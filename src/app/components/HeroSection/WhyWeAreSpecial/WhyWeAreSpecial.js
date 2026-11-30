@@ -201,43 +201,19 @@ const WhyWeAreSpecial = () => {
             </p>
           </div>
 
-          <div className={styles.problemGrid}>
-            <div className={styles.problemCard}>
-              <div className={styles.problemIcon}>⏰</div>
-              <h3>Months of Backend Dev</h3>
-              <p>
-                Building custom integrations, RAG pipelines, and new UIs takes months.
-                By the time it launches, your menus or workflows have changed.
-              </p>
-            </div>
+        
+        <div className={styles.problemCard}>
+  <div className={styles.problemIcon}>👥</div>
+  <h3>Forcing Humans to Chat</h3>
+  <p>
+    Traditional chatbots force managers to type everything. Restaurant
+    workflows are complex and require quick selections, not typing.
+  </p>
+  <div className={styles.problemStat}>
+    <span className={styles.problemStatNegative}>❌ High user drop-off</span>
+  </div>
+</div>
 
-            <div className={styles.problemCard}>
-              <div className={styles.problemIcon}>👥</div>
-              <h3>Forcing Humans to Chat</h3>
-              <p>
-                Traditional chatbots force managers to type everything. Restaurant
-                workflows are complex and require quick selections, not typing.
-              </p>
-            </div>
-
-            <div className={styles.problemCard}>
-              <div className={styles.problemIcon}>🔧</div>
-              <h3>LLM Hallucinations</h3>
-              <p>
-                Letting an LLM generate prices or order statuses causes disasters.
-                You need a single source of truth for business data.
-              </p>
-            </div>
-
-            <div className={styles.problemCard}>
-              <div className={styles.problemIcon}>🔄</div>
-              <h3>30-Second Timeouts</h3>
-              <p>
-                If an inventory update or report generation takes 2 minutes, standard
-                chatbots just fail. You need true async support.
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -801,30 +777,30 @@ const WhyWeAreSpecial = () => {
       {/* ============================================================
       FINAL CTA SECTION
       ============================================================ */}
-     <div className={styles.ctaContent}>
-  <span className={styles.ctaBadge}>🚀 Ready to Build Your AI Layer?</span>
-  <h2 className={styles.ctaTitle}>
-    Turn Your CRM into an <span className={styles.gradientText}>AI Agent</span>{" "}
-    Today
-  </h2>
-  <p className={styles.ctaSubtitle}>
-    Join the restaurant tech teams building intelligent, multi-step workflows on
-    top of existing APIs. Cut your implementation time by 90% and get started
-    with our free forever tier.
-  </p>
-  <div className={styles.ctaButtons}>
-    <button className={styles.ctaPrimaryBtn}>
-      Start Free Trial <FaArrowRight className={styles.ctaArrow} />
-    </button>
-    <button className={styles.ctaSecondaryBtn}>Schedule Demo →</button>
-  </div>
-  <div className={styles.ctaTrust}>
-    <span>🔒 No credit card required</span>
-    <span>⚡ 3-minute setup</span>
-    <span>🌟 Free forever tier</span>
-    <span>🏆 You own your users & auth</span>
-  </div>
-</div>
+      <div className={styles.ctaContent}>
+        <span className={styles.ctaBadge}>🚀 Ready to Build Your AI Layer?</span>
+        <h2 className={styles.ctaTitle}>
+          Turn Your CRM into an <span className={styles.gradientText}>AI Agent</span>{" "}
+          Today
+        </h2>
+        <p className={styles.ctaSubtitle}>
+          Join the restaurant tech teams building intelligent, multi-step workflows on
+          top of existing APIs. Cut your implementation time by 90% and get started
+          with our free forever tier.
+        </p>
+        <div className={styles.ctaButtons}>
+          <button className={styles.ctaPrimaryBtn}>
+            Start Free Trial <FaArrowRight className={styles.ctaArrow} />
+          </button>
+          <button className={styles.ctaSecondaryBtn}>Schedule Demo →</button>
+        </div>
+        <div className={styles.ctaTrust}>
+          <span>🔒 No credit card required</span>
+          <span>⚡ 3-minute setup</span>
+          <span>🌟 Free forever tier</span>
+          <span>🏆 You own your users & auth</span>
+        </div>
+      </div>
 
       {/* ============================================================
       VIDEO MODAL

@@ -1,3 +1,18 @@
+
+.problemStat {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.problemStatNegative {
+  color: #dc2626;
+  background: #fee2e2;
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
 .pageWrapper {
   position: relative;
   min-height: 100vh;

@@ -117,7 +117,7 @@ const AdminFeatures = () => {
      SECTIONS
      ============================================================ */
 
-     
+
 
   return (
     <div className={styles.pageWrapper}>
@@ -125,7 +125,7 @@ const AdminFeatures = () => {
           STICKY NAVIGATION
           ============================================================ */}
 
-     
+
       {/* ============================================================
           HERO SECTION
           ============================================================ */}
@@ -157,8 +157,8 @@ const AdminFeatures = () => {
             </h1>
 
             <p className={styles.heroSubtitle}>
-              <strong>Sageion</strong> is the white-labeled AI layer for Restaurant OS platforms (Petpooja, Posist, Rista). 
-              Turn your existing backend APIs into intelligent agents for your clients, 
+              <strong>Sageion</strong> is the white-labeled AI layer for Restaurant OS platforms (Petpooja, Posist, Rista).
+              Turn your existing backend APIs into intelligent agents for your clients,
               featuring auto-generated UI screens and enterprise-grade data safety.
             </p>
 
@@ -278,97 +278,17 @@ const AdminFeatures = () => {
           VIDEO MODAL
           ============================================================ */}
 
-  <VideoModal
-  video={activeVideo ? VIDEO_CATALOG[activeVideo] : null}
-  onClose={closeVideoModal}
-/>
-  
+      <VideoModal
+        video={activeVideo ? VIDEO_CATALOG[activeVideo] : null}
+        onClose={closeVideoModal}
+      />
+
       <HowDiffrentMagicChat />
       <PricingPlansPage />
 
-      {/* ============================================================
-          PROBLEM SECTION
-          ============================================================ */}
+   
+   
 
-      <section
-        id="problem"
-        className={styles.problemSection}
-        ref={(el) => (sectionRefs.current.problem = el)}
-      >
-        <div className={styles.sectionContainer}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionBadge}>😓 The Reality</span>
-            <h2 className={styles.sectionTitle}>
-              Why Most Restaurant AI Projects{" "}
-              <span className={styles.gradientText}>Fail</span>
-            </h2>
-            <p className={styles.sectionSubtitle}>
-              You already have the data. Why is building an AI layer on top of it so hard?
-            </p>
-          </div>
-
-          <div className={styles.problemGrid}>
-            <div className={styles.problemCard}>
-              <div className={styles.problemIcon}>⏰</div>
-              <h3>Months of Backend Dev</h3>
-              <p>
-                Building custom integrations, RAG pipelines, and new UIs takes months. 
-                By the time it launches, your clients' menus or workflows have changed.
-              </p>
-              <div className={styles.problemStat}>
-                <span className={styles.problemStatNegative}>
-                  ❌ Average: 8 months
-                </span>
-              </div>
-            </div>
-
-            <div className={styles.problemCard}>
-              <div className={styles.problemIcon}>👥</div>
-              <h3>Forcing Humans to Chat</h3>
-              <p>
-                Traditional chatbots force managers to type everything. Restaurant workflows 
-                are complex and require quick selections, not typing.
-              </p>
-              <div className={styles.problemStat}>
-                <span className={styles.problemStatNegative}>
-                  ❌ High user drop-off
-                </span>
-              </div>
-            </div>
-
-            <div className={styles.problemCard}>
-              <div className={styles.problemIcon}>🔧</div>
-              <h3>LLM Hallucinations</h3>
-              <p>
-                Letting an LLM generate prices or order statuses causes disasters. 
-                You need a single source of truth for business data.
-              </p>
-              <div className={styles.problemStat}>
-                <span className={styles.problemStatNegative}>
-                  ❌ High risk, high cost
-                </span>
-              </div>
-            </div>
-
-            <div className={styles.problemCard}>
-              <div className={styles.problemIcon}>🔄</div>
-              <h3>30-Second Timeouts</h3>
-              <p>
-                If an inventory update or report generation takes 2 minutes, standard chatbots just fail. 
-                You need true async support.
-              </p>
-              <div className={styles.problemStat}>
-                <span className={styles.problemStatNegative}>
-                  ❌ Can't handle complex APIs
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    
-    
       {/* ============================================================
           TIME SAVINGS SECTION
           ============================================================ */}
@@ -651,8 +571,8 @@ const AdminFeatures = () => {
         </div>
       </section>
 
-   
-   
+
+
 
       {/* ============================================================
           INTEGRATIONS SECTION
@@ -675,302 +595,302 @@ const AdminFeatures = () => {
             </p>
           </div>
 
-                      <div className={styles.integrationGrid}>
-              <div className={styles.integrationCard}>
-                <div className={styles.integrationIcon}>🔐</div>
-                <h3>Primary Auth</h3>
-                <p>Bearer Token, API Key, Basic Auth</p>
-              </div>
-
-              <div className={styles.integrationCard}>
-                <div className={styles.integrationIcon}>🛡️</div>
-                <h3>Secondary Auth</h3>
-                <p>OAuth2, JWT, Custom Headers</p>
-              </div>
-
-              <div className={styles.integrationCard}>
-                <div className={styles.integrationIcon}>🌐</div>
-                <h3>Public APIs</h3>
-                <p>REST, GraphQL, WebSocket</p>
-              </div>
-
-              <div className={styles.integrationCard}>
-                <div className={styles.integrationIcon}>🏢</div>
-                <h3>Protected APIs</h3>
-                <p>Internal systems, enterprise APIs</p>
-              </div>
-
-              <div className={styles.integrationCard}>
-                <div className={styles.integrationIcon}>📨</div>
-                <h3>Webhooks</h3>
-                <p>True async support, no 30s timeout</p>
-              </div>
-
-
+          <div className={styles.integrationGrid}>
+            <div className={styles.integrationCard}>
+              <div className={styles.integrationIcon}>🔐</div>
+              <h3>Primary Auth</h3>
+              <p>Bearer Token, API Key, Basic Auth</p>
             </div>
 
-            <div className={styles.integrationCTA}>
-              <p>Need to integrate with a specific system?</p>
-              <button className={styles.integrationCTABtn}>Let's Talk →</button>
+            <div className={styles.integrationCard}>
+              <div className={styles.integrationIcon}>🛡️</div>
+              <h3>Secondary Auth</h3>
+              <p>OAuth2, JWT, Custom Headers</p>
             </div>
+
+            <div className={styles.integrationCard}>
+              <div className={styles.integrationIcon}>🌐</div>
+              <h3>Public APIs</h3>
+              <p>REST, GraphQL, WebSocket</p>
+            </div>
+
+            <div className={styles.integrationCard}>
+              <div className={styles.integrationIcon}>🏢</div>
+              <h3>Protected APIs</h3>
+              <p>Internal systems, enterprise APIs</p>
+            </div>
+
+            <div className={styles.integrationCard}>
+              <div className={styles.integrationIcon}>📨</div>
+              <h3>Webhooks</h3>
+              <p>True async support, no 30s timeout</p>
+            </div>
+
+
           </div>
-        </section>
 
-        {/* ============================================================
+          <div className={styles.integrationCTA}>
+            <p>Need to integrate with a specific system?</p>
+            <button className={styles.integrationCTABtn}>Let's Talk →</button>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
             SECURITY SECTION
             ============================================================ */}
 
-        <section
-          id="security"
-          className={styles.securitySection}
-          ref={(el) => (sectionRefs.current.security = el)}
-        >
-          <div className={styles.sectionContainer}>
-            <div className={styles.sectionHeader}>
-              <span className={styles.sectionBadge}>🔒 Security</span>
-              <h2 className={styles.sectionTitle}>
-                Enterprise-Grade{" "}
-                <span className={styles.gradientText}>Security</span>
-              </h2>
-              <p className={styles.sectionSubtitle}>
-                No XSS attacks. No stored scripts. Complete peace of mind.
+      <section
+        id="security"
+        className={styles.securitySection}
+        ref={(el) => (sectionRefs.current.security = el)}
+      >
+        <div className={styles.sectionContainer}>
+          <div className={styles.sectionHeader}>
+            <span className={styles.sectionBadge}>🔒 Security</span>
+            <h2 className={styles.sectionTitle}>
+              Enterprise-Grade{" "}
+              <span className={styles.gradientText}>Security</span>
+            </h2>
+            <p className={styles.sectionSubtitle}>
+              No XSS attacks. No stored scripts. Complete peace of mind.
+            </p>
+          </div>
+
+          <div className={styles.securityGrid}>
+            <div className={styles.securityCard}>
+              <div className={styles.securityIcon}>🚫</div>
+              <h3>No XSS Attacks</h3>
+              <p>
+                We never store HTML/JS in the database. Templates +
+                transformations are applied client-side as DOM operations.
               </p>
+              <div className={styles.securityTags}>
+                <span>No innerHTML</span>
+                <span>DOM operations only</span>
+                <span>No stored scripts</span>
+              </div>
             </div>
 
-            <div className={styles.securityGrid}>
-              <div className={styles.securityCard}>
-                <div className={styles.securityIcon}>🚫</div>
-                <h3>No XSS Attacks</h3>
-                <p>
-                  We never store HTML/JS in the database. Templates +
-                  transformations are applied client-side as DOM operations.
-                </p>
-                <div className={styles.securityTags}>
-                  <span>No innerHTML</span>
-                  <span>DOM operations only</span>
-                  <span>No stored scripts</span>
-                </div>
+            <div className={styles.securityCard}>
+              <div className={styles.securityIcon}>👤</div>
+              <h3>Role-Based Access Control</h3>
+              <p>
+                Granular permissions for every user. Super Admin, Tenant Admin,
+                Support Admin — complete control.
+              </p>
+              <div className={styles.securityTags}>
+                <span>RBAC</span>
+                <span>Audit logs</span>
+                <span>Team workflows</span>
               </div>
+            </div>
 
-              <div className={styles.securityCard}>
-                <div className={styles.securityIcon}>👤</div>
-                <h3>Role-Based Access Control</h3>
-                <p>
-                  Granular permissions for every user. Super Admin, Tenant Admin,
-                  Support Admin — complete control.
-                </p>
-                <div className={styles.securityTags}>
-                  <span>RBAC</span>
-                  <span>Audit logs</span>
-                  <span>Team workflows</span>
-                </div>
-              </div>
-
-              <div className={styles.securityCard}>
-                <div className={styles.securityIcon}>🔑</div>
-                <h3>Secure API Management</h3>
-                <p>
-                  Primary + Secondary authentication. API key rotation. Secure
-                  storage.
-                </p>
-                <div className={styles.securityTags}>
-                  <span>Bearer Token</span>
-                  <span>API Keys</span>
-                  <span>OAuth2</span>
-                </div>
+            <div className={styles.securityCard}>
+              <div className={styles.securityIcon}>🔑</div>
+              <h3>Secure API Management</h3>
+              <p>
+                Primary + Secondary authentication. API key rotation. Secure
+                storage.
+              </p>
+              <div className={styles.securityTags}>
+                <span>Bearer Token</span>
+                <span>API Keys</span>
+                <span>OAuth2</span>
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ============================================================
+      {/* ============================================================
             SCALABILITY SECTION
             ============================================================ */}
 
-        <section
-          id="scalability"
-          className={styles.scalabilitySection}
-          ref={(el) => (sectionRefs.current.scalability = el)}
-        >
-          <div className={styles.sectionContainer}>
-            <div className={styles.sectionHeader}>
-              <span className={styles.sectionBadge}>📈 Scalability</span>
-              <h2 className={styles.sectionTitle}>
-                Scale Without <span className={styles.gradientText}>Limits</span>
-              </h2>
-              <p className={styles.sectionSubtitle}>
-                Start free. Grow to millions. No architecture changes required.
+      <section
+        id="scalability"
+        className={styles.scalabilitySection}
+        ref={(el) => (sectionRefs.current.scalability = el)}
+      >
+        <div className={styles.sectionContainer}>
+          <div className={styles.sectionHeader}>
+            <span className={styles.sectionBadge}>📈 Scalability</span>
+            <h2 className={styles.sectionTitle}>
+              Scale Without <span className={styles.gradientText}>Limits</span>
+            </h2>
+            <p className={styles.sectionSubtitle}>
+              Start free. Grow to millions. No architecture changes required.
+            </p>
+          </div>
+
+          <div className={styles.scalabilityGrid}>
+            <div className={styles.scalabilityCard}>
+              <div className={styles.scalabilityIcon}>🚀</div>
+              <h3>From Startup to Enterprise</h3>
+              <p>
+                Start free with full features. Scale to millions of users
+                without changing your architecture.
               </p>
-            </div>
-
-            <div className={styles.scalabilityGrid}>
-              <div className={styles.scalabilityCard}>
-                <div className={styles.scalabilityIcon}>🚀</div>
-                <h3>From Startup to Enterprise</h3>
-                <p>
-                  Start free with full features. Scale to millions of users
-                  without changing your architecture.
-                </p>
-                <div className={styles.scalabilityMetrics}>
-                  <span>0 → 1M+ users</span>
-                  <span>1 → 1000+ agents</span>
-                  <span>Single → Multi-tenant</span>
-                </div>
-              </div>
-
-              <div className={styles.scalabilityCard}>
-                <div className={styles.scalabilityIcon}>💰</div>
-                <h3>No Per-Query AI Costs</h3>
-                <p>
-                  Inbuilt RAG engine means you don't pay per query to OpenAI,
-                  DeepSeek, or others.
-                </p>
-                <div className={styles.scalabilityMetrics}>
-                  <span>Fixed monthly cost</span>
-                  <span>Unlimited queries</span>
-                  <span>No token surprises</span>
-                </div>
-              </div>
-
-              <div className={styles.scalabilityCard}>
-                <div className={styles.scalabilityIcon}>🏢</div>
-                <h3>Multi-Tenant Ready</h3>
-                <p>
-                  Manage multiple clients, brands, or products from a single
-                  dashboard. One-click to enable multi-tenant mode.
-                </p>
-                <div className={styles.scalabilityMetrics}>
-                  <span>Agency management</span>
-                  <span>Product line separation</span>
-                  <span>White-label ready</span>
-                </div>
+              <div className={styles.scalabilityMetrics}>
+                <span>0 → 1M+ users</span>
+                <span>1 → 1000+ agents</span>
+                <span>Single → Multi-tenant</span>
               </div>
             </div>
 
-            {/* Growth Path */}
-            <div className={styles.growthPathSection}>
-              <h3>Your Growth Path with Sageion</h3>
-              <div className={styles.growthPathSteps}>
-                <div className={styles.growthStep}>
-                  <div className={styles.stepNumber}>1</div>
-                  <div className={styles.stepContent}>
-                    <strong>Start Free</strong>
-                    <span>Full features, 2 agents, unlimited websites</span>
-                  </div>
+            <div className={styles.scalabilityCard}>
+              <div className={styles.scalabilityIcon}>💰</div>
+              <h3>No Per-Query AI Costs</h3>
+              <p>
+                Inbuilt RAG engine means you don't pay per query to OpenAI,
+                DeepSeek, or others.
+              </p>
+              <div className={styles.scalabilityMetrics}>
+                <span>Fixed monthly cost</span>
+                <span>Unlimited queries</span>
+                <span>No token surprises</span>
+              </div>
+            </div>
+
+            <div className={styles.scalabilityCard}>
+              <div className={styles.scalabilityIcon}>🏢</div>
+              <h3>Multi-Tenant Ready</h3>
+              <p>
+                Manage multiple clients, brands, or products from a single
+                dashboard. One-click to enable multi-tenant mode.
+              </p>
+              <div className={styles.scalabilityMetrics}>
+                <span>Agency management</span>
+                <span>Product line separation</span>
+                <span>White-label ready</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Growth Path */}
+          <div className={styles.growthPathSection}>
+            <h3>Your Growth Path with Sageion</h3>
+            <div className={styles.growthPathSteps}>
+              <div className={styles.growthStep}>
+                <div className={styles.stepNumber}>1</div>
+                <div className={styles.stepContent}>
+                  <strong>Start Free</strong>
+                  <span>Full features, 2 agents, unlimited websites</span>
                 </div>
-                <div className={styles.growthArrow}>→</div>
-                <div className={styles.growthStep}>
-                  <div className={styles.stepNumber}>2</div>
-                  <div className={styles.stepContent}>
-                    <strong>Grow Your Team</strong>
-                    <span>Add agents, enable multi-tenant, scale up</span>
-                  </div>
+              </div>
+              <div className={styles.growthArrow}>→</div>
+              <div className={styles.growthStep}>
+                <div className={styles.stepNumber}>2</div>
+                <div className={styles.stepContent}>
+                  <strong>Grow Your Team</strong>
+                  <span>Add agents, enable multi-tenant, scale up</span>
                 </div>
-                <div className={styles.growthArrow}>→</div>
-                <div className={styles.growthStep}>
-                  <div className={styles.stepNumber}>3</div>
-                  <div className={styles.stepContent}>
-                    <strong>Enterprise</strong>
-                    <span>Custom deployments, dedicated support, SLA</span>
-                  </div>
+              </div>
+              <div className={styles.growthArrow}>→</div>
+              <div className={styles.growthStep}>
+                <div className={styles.stepNumber}>3</div>
+                <div className={styles.stepContent}>
+                  <strong>Enterprise</strong>
+                  <span>Custom deployments, dedicated support, SLA</span>
                 </div>
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ============================================================
+      {/* ============================================================
             COMPARISON SECTION
             ============================================================ */}
 
-        <section
-          id="comparison"
-          className={styles.comparisonSection}
-          ref={(el) => (sectionRefs.current.comparison = el)}
-        >
-          <div className={styles.sectionContainer}>
-            <div className={styles.sectionHeader}>
-              <span className={styles.sectionBadge}>⚔️ Comparison</span>
-              <h2 className={styles.sectionTitle}>
-                Sageion vs. <span className={styles.gradientText}>The Rest</span>
-              </h2>
-              <p className={styles.sectionSubtitle}>
-                See for yourself why Sageion is the clear choice.
-              </p>
-            </div>
+      <section
+        id="comparison"
+        className={styles.comparisonSection}
+        ref={(el) => (sectionRefs.current.comparison = el)}
+      >
+        <div className={styles.sectionContainer}>
+          <div className={styles.sectionHeader}>
+            <span className={styles.sectionBadge}>⚔️ Comparison</span>
+            <h2 className={styles.sectionTitle}>
+              Sageion vs. <span className={styles.gradientText}>The Rest</span>
+            </h2>
+            <p className={styles.sectionSubtitle}>
+              See for yourself why Sageion is the clear choice.
+            </p>
+          </div>
 
-            <div className={styles.comparisonTable}>
-              <div className={styles.comparisonRow}>
-                <div className={styles.comparisonCellHeader}>Aspect</div>
-                <div className={styles.comparisonCellHeader}>Traditional</div>
-                <div className={styles.comparisonCellHeader}>Sageion</div>
-              </div>
-              <div className={styles.comparisonRow}>
-                <span>Implementation Time</span>
-                <span className={styles.negative}>6-12 months</span>
-                <span className={styles.positive}>2-4 weeks</span>
-              </div>
-              <div className={styles.comparisonRow}>
-                <span>Team Required</span>
-                <span className={styles.negative}>8-15 people</span>
-                <span className={styles.positive}>1-2 people</span>
-              </div>
-              <div className={styles.comparisonRow}>
-                <span>System Changes Needed</span>
-                <span className={styles.negative}>Major rewrites</span>
-                <span className={styles.positive}>None</span>
-              </div>
-              <div className={styles.comparisonRow}>
-                <span>Update Deployment Time</span>
-                <span className={styles.negative}>Days to weeks</span>
-                <span className={styles.positive}>Instant</span>
-              </div>
-              <div className={styles.comparisonRow}>
-                <span>API Integration Complexity</span>
-                <span className={styles.negative}>Extensive coding</span>
-                <span className={styles.positive}>Visual chaining</span>
-              </div>
-              <div className={styles.comparisonRow}>
-                <span>Cost</span>
-                <span className={styles.negative}>$100K+ upfront</span>
-                <span className={styles.positive}>$0 to start</span>
-              </div>
-              <div className={styles.comparisonRow}>
-                <span>AI Query Costs</span>
-                <span className={styles.negative}>Pay per query</span>
-                <span className={styles.positive}>Fixed cost</span>
-              </div>
-              <div className={styles.comparisonRow}>
-                <span>Async Webhook Support</span>
-                <span className={styles.negative}>30s timeout</span>
-                <span className={styles.positive}>No timeout</span>
-              </div>
-              <div className={styles.comparisonRow}>
-                <span>Dynamic UI Generation</span>
-                <span className={styles.negative}>Hardcoded screens</span>
-                <span className={styles.positive}>Template-based</span>
-              </div>
-              <div className={styles.comparisonRow}>
-                <span>Multi-Tenant</span>
-                <span className={styles.negative}>Custom build</span>
-                <span className={styles.positive}>One-click</span>
-              </div>
-              <div className={styles.comparisonRow}>
-                <span>Security (No XSS)</span>
-                <span className={styles.negative}>Varies</span>
-                <span className={styles.positive}>Built-in</span>
-              </div>
+          <div className={styles.comparisonTable}>
+            <div className={styles.comparisonRow}>
+              <div className={styles.comparisonCellHeader}>Aspect</div>
+              <div className={styles.comparisonCellHeader}>Traditional</div>
+              <div className={styles.comparisonCellHeader}>Sageion</div>
+            </div>
+            <div className={styles.comparisonRow}>
+              <span>Implementation Time</span>
+              <span className={styles.negative}>6-12 months</span>
+              <span className={styles.positive}>2-4 weeks</span>
+            </div>
+            <div className={styles.comparisonRow}>
+              <span>Team Required</span>
+              <span className={styles.negative}>8-15 people</span>
+              <span className={styles.positive}>1-2 people</span>
+            </div>
+            <div className={styles.comparisonRow}>
+              <span>System Changes Needed</span>
+              <span className={styles.negative}>Major rewrites</span>
+              <span className={styles.positive}>None</span>
+            </div>
+            <div className={styles.comparisonRow}>
+              <span>Update Deployment Time</span>
+              <span className={styles.negative}>Days to weeks</span>
+              <span className={styles.positive}>Instant</span>
+            </div>
+            <div className={styles.comparisonRow}>
+              <span>API Integration Complexity</span>
+              <span className={styles.negative}>Extensive coding</span>
+              <span className={styles.positive}>Visual chaining</span>
+            </div>
+            <div className={styles.comparisonRow}>
+              <span>Cost</span>
+              <span className={styles.negative}>$100K+ upfront</span>
+              <span className={styles.positive}>$0 to start</span>
+            </div>
+            <div className={styles.comparisonRow}>
+              <span>AI Query Costs</span>
+              <span className={styles.negative}>Pay per query</span>
+              <span className={styles.positive}>Fixed cost</span>
+            </div>
+            <div className={styles.comparisonRow}>
+              <span>Async Webhook Support</span>
+              <span className={styles.negative}>30s timeout</span>
+              <span className={styles.positive}>No timeout</span>
+            </div>
+            <div className={styles.comparisonRow}>
+              <span>Dynamic UI Generation</span>
+              <span className={styles.negative}>Hardcoded screens</span>
+              <span className={styles.positive}>Template-based</span>
+            </div>
+            <div className={styles.comparisonRow}>
+              <span>Multi-Tenant</span>
+              <span className={styles.negative}>Custom build</span>
+              <span className={styles.positive}>One-click</span>
+            </div>
+            <div className={styles.comparisonRow}>
+              <span>Security (No XSS)</span>
+              <span className={styles.negative}>Varies</span>
+              <span className={styles.positive}>Built-in</span>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-      
-      
-     
-     
-  <WhyWeAreSpecial />
 
-      </div>
-    );
-  };
-  export default AdminFeatures;
+
+
+
+      <WhyWeAreSpecial />
+
+    </div>
+  );
+};
+export default AdminFeatures;
