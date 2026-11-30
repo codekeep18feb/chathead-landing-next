@@ -4,11 +4,9 @@ import React, { useState, useEffect, useRef } from "react";
 import styles from "./AdminFeatures.module.css";
 
 import {
-  FaShieldAlt,
   FaPlug,
   FaNetworkWired,
   FaPaintBrush,
-  FaLock,
   FaCheckCircle,
 } from "react-icons/fa";
 
@@ -19,20 +17,17 @@ import KeyFeaturesCardview from "./KeyFeaturesCardview";
 // Sibling sections
 import HowDiffrentMagicChat from "../HowDiffrentMagicChat";
 import PricingPlansPage from "../PricingPlansPage";
-
+import WhyWeAreSpecial from "../WhyWeAreSpecial/WhyWeAreSpecial";
 
 // Shared video modal
 import VideoModal from "./VideoModal";
 import { VIDEO_CATALOG } from "./videoCatalog";
-import WhyWeAreSpecial from "../WhyWeAreSpecial/WhyWeAreSpecial";
 
 /* ============================================================
    ADMIN FEATURES
    ============================================================ */
 
 const AdminFeatures = () => {
-  const [activeSection, setActiveSection] = useState("hero");
-  const [isVisible, setIsVisible] = useState({});
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [activeVideo, setActiveVideo] = useState(null);
   const [featurePages, setFeaturePages] = useState({});
@@ -65,16 +60,7 @@ const AdminFeatures = () => {
 
   useEffect(() => {
     observerRef.current = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible((prev) => ({
-              ...prev,
-              [entry.target.id]: true,
-            }));
-          }
-        });
-      },
+      () => {},
       { threshold: 0.15 }
     );
 
@@ -100,22 +86,6 @@ const AdminFeatures = () => {
     setVideoModalOpen(false);
     setActiveVideo(null);
   };
-
-  /* ============================================================
-     SECTIONS (nav labels)
-     ============================================================ */
-
-  const sections = [
-    { id: "hero", label: "Overview" },
-    { id: "key-features", label: "Key Features" },
-    { id: "time-savings", label: "Time Savings" },
-    { id: "architecture", label: "Architecture" },
-    { id: "integrations", label: "Integrations" },
-    { id: "security", label: "Security" },
-    { id: "scalability", label: "Scalability" },
-    { id: "comparison", label: "Comparison" },
-    { id: "testimonials", label: "Testimonials" },
-  ];
 
   return (
     <div className={styles.pageWrapper}>
@@ -209,7 +179,7 @@ const AdminFeatures = () => {
       </section>
 
       {/* ============================================================
-          KEY FEATURES SECTION - SEPARATE COMPONENT
+          KEY FEATURES SECTION
           ============================================================ */}
 
       <section
@@ -771,16 +741,7 @@ const AdminFeatures = () => {
       </section>
 
       {/* ============================================================
-          COMPARISON — note: kept in AdminFeatures only if you delete
-          it from WhyWeAreSpecial. Since we're keeping the merged
-          table in WhyWeAreSpecial (below), this section has been
-          DELETED from AdminFeatures. Leaving no placeholder.
-          ============================================================ */}
-
-      {/* ============================================================
-          WHY WE ARE SPECIAL (contains Problem, Solution/AI Layer,
-          Key Features — deleted, Architecture, Workflows,
-          Comparison, Final CTA, Video Modal)
+          WHY WE ARE SPECIAL
           ============================================================ */}
 
       <WhyWeAreSpecial />

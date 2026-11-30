@@ -4,60 +4,30 @@ import React, { useState, useEffect, useRef } from "react";
 import styles from "./WhyWeAreSpecial.module.css";
 
 import {
-  FaRocket,
   FaShieldAlt,
-  FaPlug,
   FaNetworkWired,
   FaPaintBrush,
   FaLock,
   FaPlayCircle,
   FaArrowRight,
-  FaCog,
-  FaProjectDiagram,
   FaWaveSquare,
-  FaChevronDown,
-  FaChevronUp,
-  FaLayerGroup,
-  FaCodeBranch,
-  FaMagic,
   FaServer,
-  FaLink,
-  FaKey,
-  FaClock,
-  FaRandom,
-  FaExclamationTriangle,
-  FaTasks,
-  FaBolt,
-  FaUsers,
 } from "react-icons/fa";
 
-// Shared video modal
-import VideoModal from "./VideoModal";
+// Shared video modal (lives in AdminFeatures folder)
+import VideoModal from "../AdminFeatures/VideoModal";
 import { VIDEO_CATALOG } from "../AdminFeatures/videoCatalog";
 
-
 const WhyWeAreSpecial = () => {
-  const [activeSection, setActiveSection] = useState("hero");
-  const [isVisible, setIsVisible] = useState({});
-  const [expandedFeature, setExpandedFeature] = useState(null);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [activeVideo, setActiveVideo] = useState(null);
   const sectionRefs = useRef({});
   const observerRef = useRef(null);
 
-  // Intersection Observer for animations
+  // Intersection Observer (kept for future scroll animations)
   useEffect(() => {
     observerRef.current = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible((prev) => ({
-              ...prev,
-              [entry.target.id]: true,
-            }));
-          }
-        });
-      },
+      () => {},
       { threshold: 0.15 }
     );
 
@@ -70,10 +40,6 @@ const WhyWeAreSpecial = () => {
     };
   }, []);
 
-  const toggleFeature = (id) => {
-    setExpandedFeature(expandedFeature === id ? null : id);
-  };
-
   const openVideoModal = (videoId) => {
     setActiveVideo(videoId);
     setVideoModalOpen(true);
@@ -83,14 +49,6 @@ const WhyWeAreSpecial = () => {
     setVideoModalOpen(false);
     setActiveVideo(null);
   };
-
-  const sections = [
-    { id: "problem", label: "The Problem" },
-    { id: "solution", label: "The AI Layer" },
-    { id: "architecture", label: "Architecture" },
-    { id: "workflows", label: "Restaurant Use Cases" },
-    { id: "comparison", label: "Comparison" },
-  ];
 
   return (
     <div className={styles.pageWrapper}>
@@ -650,7 +608,7 @@ const WhyWeAreSpecial = () => {
       </section>
 
       {/* ============================================================
-          FINAL CTA SECTION (merged copy)
+          FINAL CTA SECTION
           ============================================================ */}
       <section className={styles.finalCTASection}>
         <div className={styles.sectionContainer}>
