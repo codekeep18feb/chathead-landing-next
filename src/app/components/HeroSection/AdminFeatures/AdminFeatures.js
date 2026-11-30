@@ -8,6 +8,7 @@ import {
   FaNetworkWired,
   FaPaintBrush,
   FaCheckCircle,
+  FaPlayCircle
 } from "react-icons/fa";
 
 // Key Features views
@@ -60,7 +61,7 @@ const AdminFeatures = () => {
 
   useEffect(() => {
     observerRef.current = new IntersectionObserver(
-      () => {},
+      () => { },
       { threshold: 0.15 }
     );
 
@@ -159,22 +160,37 @@ const AdminFeatures = () => {
             </div>
           </div>
 
+
           <div className={styles.heroVisual}>
-            <div className={styles.heroVisualPlaceholder}>
-              <div className={styles.visualPlaceholderContent}>
-                <span className={styles.placeholderIcon}>🤖</span>
-                <span className={styles.placeholderText}>
-                  Sageion Platform Demo
-                </span>
-                <span className={styles.placeholderSubtext}>
-                  Interactive AI agent builder
-                </span>
-                <span className={styles.placeholderDimensions}>
-                  16:9 • Click to play
+            <a
+              href="http://demo.sageion.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.heroDemoCard}
+            >
+              {/* Background visual element */}
+              <div className={styles.demoCardGlow} />
+
+              <div className={styles.demoCardContent}>
+                <div className={styles.demoPlayIconWrapper}>
+                  {/* Icon changed to a rocket or external link to imply leaving to a new site */}
+                  <span className={styles.demoPlayIcon}>🚀</span>
+                </div>
+
+                <h3 className={styles.demoCardTitle}>Explore the Live Demo</h3>
+
+                <p className={styles.demoCardText}>
+                  <strong>Loaded with real AI agents and workflows</strong> on a reference CRM. 
+                  See exactly how your existing backend APIs can power this with the least effort—real developer-friendly, zero backend rewrites.
+                </p>
+
+                <span className={styles.demoCardBtn}>
+                  Check Demo Website <span>→</span>
                 </span>
               </div>
-            </div>
+            </a>
           </div>
+
         </div>
       </section>
 
@@ -201,17 +217,15 @@ const AdminFeatures = () => {
 
             <div className={styles.viewTabs}>
               <button
-                className={`${styles.viewTab} ${
-                  viewMode === "accordion" ? styles.viewTabActive : ""
-                }`}
+                className={`${styles.viewTab} ${viewMode === "accordion" ? styles.viewTabActive : ""
+                  }`}
                 onClick={() => setViewMode("accordion")}
               >
                 Accordion View
               </button>
               <button
-                className={`${styles.viewTab} ${
-                  viewMode === "card" ? styles.viewTabActive : ""
-                }`}
+                className={`${styles.viewTab} ${viewMode === "card" ? styles.viewTabActive : ""
+                  }`}
                 onClick={() => setViewMode("card")}
               >
                 Card View
@@ -564,11 +578,7 @@ const AdminFeatures = () => {
               <p>True async support, no 30s timeout</p>
             </div>
 
-            <div className={styles.integrationCard}>
-              <div className={styles.integrationIcon}>📁</div>
-              <h3>File Upload</h3>
-              <p>Images, PDFs, documents</p>
-            </div>
+          
           </div>
 
           <div className={styles.integrationCTA}>

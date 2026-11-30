@@ -8,11 +8,8 @@ import { FaPlayCircle } from "react-icons/fa";
  * Shared video modal used by AdminFeatures + WhyWeAreSpecial.
  *
  * Props:
- *   video     — the catalog entry object, or null to close
+ *   video     — catalog entry object, or null to close
  *   onClose   — () => void
- *
- * Uses its OWN CSS module (VideoModal.module.css) so both parents can
- * consume it regardless of which page-level stylesheet they import.
  */
 const VideoModal = ({ video, onClose }) => {
   // Lock body scroll while open
@@ -36,6 +33,14 @@ const VideoModal = ({ video, onClose }) => {
   }, [video, onClose]);
 
   if (!video) return null;
+
+  // Custom coming-soon copy if provided, otherwise generic fallback
+  const comingSoon = video.comingSoon || {
+    message:
+      "This demo is being recorded. Book a live walkthrough and we'll show you the full workflow in real time.",
+    ctaLabel: "Book a Live Demo →",
+    ctaHref: "/contact_us",
+  };
 
   return (
     <div className={styles.overlay} onClick={onClose}>
@@ -71,20 +76,19 @@ const VideoModal = ({ video, onClose }) => {
             <div className={styles.comingSoon}>
               <FaPlayCircle className={styles.comingSoonIcon} />
               <h3 className={styles.comingSoonTitle}>{video.title}</h3>
-              <p className={styles.comingSoonText}>
-                This demo is being recorded. Book a live walkthrough and we'll
-                show you the full workflow in real time.
-              </p>
-              <a href="/contact_us" className={styles.comingSoonBtn}>
-                Book a Live Demo →
-              </a>
+              <p className={styles.comingSoonText}>{comingSoon.message}</p>
+              {comingSoon.ctaHref && (
+                <a href={comingSoon.ctaHref} className={styles.comingSoonBtn}>
+                  {comingSoon.ctaLabel}
+                </a>
+              )}
             </div>
           )}
 
           <div className={styles.info}>
             <h3>{video.title}</h3>
             <p>{video.description}</p>
-            {video.duration && (
+            {video.duration && video.duration !== "—" && (
               <span className={styles.duration}>⏱ {video.duration}</span>
             )}
           </div>
