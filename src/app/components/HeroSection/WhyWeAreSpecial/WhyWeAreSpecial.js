@@ -144,7 +144,7 @@ const WhyWeAreSpecial = () => {
     { id: "comparison", label: "Comparison" },
   ];
 
-  
+
 
   return (
     <div className={styles.pageWrapper}>
@@ -303,19 +303,22 @@ const WhyWeAreSpecial = () => {
               </p>
             </div>
 
+
             <div className={styles.solutionCard}>
               <div
                 className={styles.solutionIcon}
                 style={{ background: "#EC489A20", color: "#EC489A" }}
               >
-                <FaShieldAlt />
+                <FaLock />
               </div>
-              <h3>Zero Data Storage</h3>
+              <h3>Deterministic Responses</h3>
               <p>
-                No API request or response is stored by default. History is enabled
-                per-API and only persists during a session. Explicit opt-in only.
+                Tolerate LLM for intent matching, but rely on your APIs for the truth.
+                Never hallucinate a price or order status again.
               </p>
             </div>
+
+
           </div>
 
           {/* ============ VIDEO PROOF SECTION ============ */}
@@ -356,7 +359,7 @@ const WhyWeAreSpecial = () => {
                       Async Webhook Demo
                     </span>
                   </div>
-                  
+
                   {VIDEO_CATALOG["webhook-async"].duration}
 
                 </div>
@@ -377,7 +380,7 @@ const WhyWeAreSpecial = () => {
                       Generative Forms Demo
                     </span>
                   </div>
-                  
+
                   {VIDEO_CATALOG["form-generation"].duration}
 
                 </div>
@@ -391,8 +394,8 @@ const WhyWeAreSpecial = () => {
         </div>
       </section>
 
- 
- 
+
+
 
       {/* ============================================================
       ARCHITECTURE SECTION
@@ -798,35 +801,30 @@ const WhyWeAreSpecial = () => {
       {/* ============================================================
       FINAL CTA SECTION
       ============================================================ */}
-      <section className={styles.finalCTASection}>
-        <div className={styles.sectionContainer}>
-          <div className={styles.ctaCard}>
-            <div className={styles.ctaContent}>
-              <span className={styles.ctaBadge}>🚀 Ready to Build Your AI Layer?</span>
-              <h2 className={styles.ctaTitle}>
-                Turn Your CRM into an <span className={styles.gradientText}>AI Agent</span>{" "}
-                Today
-              </h2>
-              <p className={styles.ctaSubtitle}>
-                Join the restaurant tech teams building intelligent, multi-step workflows on
-                top of existing APIs. Start with our free forever tier.
-              </p>
-              <div className={styles.ctaButtons}>
-                <button className={styles.ctaPrimaryBtn}>
-                  Start Free Trial <FaArrowRight className={styles.ctaArrow} />
-                </button>
-                <button className={styles.ctaSecondaryBtn}>Schedule Demo →</button>
-              </div>
-              <div className={styles.ctaTrust}>
-                <span>🔒 No credit card required</span>
-                <span>⚡ 3-minute setup</span>
-                <span>🌟 Free forever tier</span>
-                <span>🏆 You own your users & auth</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+     <div className={styles.ctaContent}>
+  <span className={styles.ctaBadge}>🚀 Ready to Build Your AI Layer?</span>
+  <h2 className={styles.ctaTitle}>
+    Turn Your CRM into an <span className={styles.gradientText}>AI Agent</span>{" "}
+    Today
+  </h2>
+  <p className={styles.ctaSubtitle}>
+    Join the restaurant tech teams building intelligent, multi-step workflows on
+    top of existing APIs. Cut your implementation time by 90% and get started
+    with our free forever tier.
+  </p>
+  <div className={styles.ctaButtons}>
+    <button className={styles.ctaPrimaryBtn}>
+      Start Free Trial <FaArrowRight className={styles.ctaArrow} />
+    </button>
+    <button className={styles.ctaSecondaryBtn}>Schedule Demo →</button>
+  </div>
+  <div className={styles.ctaTrust}>
+    <span>🔒 No credit card required</span>
+    <span>⚡ 3-minute setup</span>
+    <span>🌟 Free forever tier</span>
+    <span>🏆 You own your users & auth</span>
+  </div>
+</div>
 
       {/* ============================================================
       VIDEO MODAL
@@ -835,11 +833,11 @@ const WhyWeAreSpecial = () => {
       iframe. Otherwise, render a clean "coming soon" state so we
       never ship "Replace with actual video embed" text again.
       ============================================================ */}
-     <VideoModal
-  video={activeVideo ? VIDEO_CATALOG[activeVideo] : null}
-  onClose={closeVideoModal}
-/>
-     
+      <VideoModal
+        video={activeVideo ? VIDEO_CATALOG[activeVideo] : null}
+        onClose={closeVideoModal}
+      />
+
     </div>
   );
 };
