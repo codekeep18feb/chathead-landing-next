@@ -121,7 +121,7 @@ const Navbar = () => {
           </li>
 
           <li className={styles.links} style={{ display: "flex" }}>
-            <Link href="/developers" onClick={closeMenu}>
+            <Link href="/documentation" onClick={closeMenu}>
               Developers
             </Link>
           </li>
