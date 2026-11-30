@@ -143,13 +143,13 @@ const AdminFeatures = () => {
 
             <div className={styles.heroButtons}>
               <button className={styles.heroPrimaryBtn}>
-                Start Free Trial <span className={styles.btnArrow}>→</span>
+                Start Free Trial <span>→</span>
               </button>
               <button
                 className={styles.heroSecondaryBtn}
                 onClick={() => openVideoModal("api-chaining")}
               >
-                <span className={styles.btnPlay}>▶</span> Watch Demo
+                ▶ Watch Demo
               </button>
             </div>
 
@@ -180,7 +180,7 @@ const AdminFeatures = () => {
                 <h3 className={styles.demoCardTitle}>Explore the Live Demo</h3>
 
                 <p className={styles.demoCardText}>
-                  <strong>Loaded with real AI agents and workflows</strong> on a reference CRM. 
+                  <strong>Loaded with real AI agents and workflows</strong> on a reference CRM.
                   See exactly how your existing backend APIs can power this with the least effort—real developer-friendly, zero backend rewrites.
                 </p>
 
@@ -578,7 +578,7 @@ const AdminFeatures = () => {
               <p>True async support, no 30s timeout</p>
             </div>
 
-          
+
           </div>
 
           <div className={styles.integrationCTA}>
