@@ -1,7 +1,5 @@
 "use client";
-import { FiDollarSign, FiTrendingUp, FiSettings } from "react-icons/fi";
-import { AiOutlineFieldTime } from "react-icons/ai";
-import { MdOutlineIntegrationInstructions } from "react-icons/md";
+import { FiServer, FiClock, FiUsers, FiDollarSign, FiShield } from "react-icons/fi";
 import { useEffect, useState, useRef } from "react";
 
 import styles from "./HowDiffrentMagicChat.module.css";
@@ -14,54 +12,53 @@ export default function HowDiffrentMagicChat() {
 
   const differentiators = [
     {
-      icon: <AiOutlineFieldTime size={24} color="#4bcf9e" />,
-      title: "Saves You Time",
+      icon: <FiServer size={24} color="#4bcf9e" />,
+      title: "Runtime provided",
       gradient: "linear-gradient(135deg, #4bcf9e, #2d9c73)",
       points: [
-        "One-Time Integration: Add a simple drag-and-drop snippet once — no recurring setup or maintenance.",
-        "Instant Updates: Any admin change (chat UI, flow, text, or rules) goes live instantly — no redeploys or user re-logins.",
-        "Real-Time Admin Control: Modify, preview, and apply updates without waiting on developer cycles.",
+        "Framework: you build the runtime yourself — the state store, the retry loop, the multi-tenancy layer.",
+        "Sageion: it ships built-in. You drop in 2 lines per endpoint and the runtime is already there.",
+        "The runtime is the hard part. The framework is the easy part. We sell the hard part.",
+      ],
+    },
+    {
+      icon: <FiClock size={24} color="#4bcf9e" />,
+      title: "Async + webhooks",
+      gradient: "linear-gradient(135deg, #4bcf9e, #3b82f6)",
+      points: [
+        "Framework: you write the retry logic, the state persistence, the resumption, the correlation IDs.",
+        "Sageion: durable pause/resume is a first-class primitive. State lives in DynamoDB with a TTL.",
+        "A refund paused for manager approval at 11pm resumes at 9am. No polling. No state loss.",
+      ],
+    },
+    {
+      icon: <FiUsers size={24} color="#4bcf9e" />,
+      title: "Multi-tenancy",
+      gradient: "linear-gradient(135deg, #4bcf9e, #8b5cf6)",
+      points: [
+        "Framework: you own tenant isolation. One misconfig and the blast radius is every tenant.",
+        "Sageion: opt-in attachment model. Nothing auto-inherits. Detach is a single click.",
+        "70,000 restaurants share one tenant library. One store leaving doesn't break the rest.",
       ],
     },
     {
       icon: <FiDollarSign size={24} color="#4bcf9e" />,
-      title: "Reduces Cost",
-      gradient: "linear-gradient(135deg, #4bcf9e, #3b82f6)",
-      points: [
-        "In-Built RAG Chatbot: Get a robust, AI-powered chatbot without paying per-query fees to external LLMs like OpenAI or DeepSeek.",
-        "Low-Cost Infrastructure: No hidden AI or API costs; your RAG engine runs within Sageion's optimized framework.",
-        "Free Tier With Everything: Build, test, and deploy with full features. Pay only when you scale.",
-      ],
-    },
-    {
-      icon: <FiTrendingUp size={24} color="#4bcf9e" />,
-      title: "Scales Effortlessly",
-      gradient: "linear-gradient(135deg, #4bcf9e, #8b5cf6)",
-      points: [
-        "Built for All Sizes: Start small, grow big — Sageion adapts from solo startups to enterprise-scale setups.",
-        "One-Click Multi-Tenant Mode: Manage multiple clients, projects, or products in one dashboard.",
-        "Enterprise Features: Team collaboration, secure chat routing, offline notifications, and easy data migration.",
-      ],
-    },
-    {
-      icon: <FiSettings size={24} color="#4bcf9e" />,
-      title: "Gives You Total Control",
+      title: "Billing & metering",
       gradient: "linear-gradient(135deg, #4bcf9e, #f59e0b)",
       points: [
-        "Deep Customization Without Code: Control tone, design, chatbot behavior, triggers, and logic — all from the admin dashboard.",
-        "Instant Client Sync: Admin changes are broadcast to all live clients automatically.",
-        "Flexible Architecture: Every configuration, from colors to logic, can be adjusted visually.",
+        "Framework: you build the attribution layer. Every dollar of revenue needs a data pipeline.",
+        "Sageion: every execution carries app_name and user_id. The metering export drops onto the CRM's invoice.",
+        "Designed for exit. If you leave, your backend still works and your billing history is yours.",
       ],
     },
     {
-      icon: <MdOutlineIntegrationInstructions size={24} color="#4bcf9e" />,
-      title: "Simplifies Integration & Auth",
+      icon: <FiShield size={24} color="#4bcf9e" />,
+      title: "Deterministic routing",
       gradient: "linear-gradient(135deg, #4bcf9e, #ec489a)",
       points: [
-        "Auth-Agnostic Design: Works with or without your product's authentication.",
-        "Inbuilt Auto-Scaling Auth System: Plug-and-play login flow available if needed.",
-        "CMS Plugins: Ready for WordPress; more platforms (Shopify, Webflow, etc.) coming soon.",
-        "No Code Dependency: Developers integrate once, then business users take over.",
+        "Framework: usually LLM-allowed. The model decides the next step. Probabilistic by default.",
+        "Sageion: the LLM classifies intent only. The chain branches on the HTTP status code your API returns.",
+        "No probabilistic money movement. The audit trail is the API trace. The API is the source of truth.",
       ],
     },
   ];
@@ -82,7 +79,6 @@ export default function HowDiffrentMagicChat() {
     return () => clearInterval(interval);
   }, [autoPlay, differentiators.length]);
 
-  // Parallax effect on scroll
   useEffect(() => {
     const handleScroll = () => {
       if (sectionRef.current) {
@@ -90,37 +86,43 @@ export default function HowDiffrentMagicChat() {
         const sectionTop = sectionRef.current.offsetTop;
         const sectionHeight = sectionRef.current.offsetHeight;
         const viewportHeight = window.innerHeight;
-        
-        if (scrolled + viewportHeight > sectionTop && scrolled < sectionTop + sectionHeight) {
-          const progress = (scrolled + viewportHeight - sectionTop) / (sectionHeight + viewportHeight);
-          sectionRef.current.style.setProperty('--scroll-progress', Math.min(Math.max(progress, 0), 1));
+
+        if (
+          scrolled + viewportHeight > sectionTop &&
+          scrolled < sectionTop + sectionHeight
+        ) {
+          const progress =
+            (scrolled + viewportHeight - sectionTop) /
+            (sectionHeight + viewportHeight);
+          sectionRef.current.style.setProperty(
+            "--scroll-progress",
+            Math.min(Math.max(progress, 0), 1)
+          );
         }
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // State for particle positions (only used on client)
   const [particlePositions, setParticlePositions] = useState([]);
 
   useEffect(() => {
-    // Generate random positions only on client side
-    const positions = Array(20).fill(null).map(() => `${Math.random() * 100}%`);
+    const positions = Array(20)
+      .fill(null)
+      .map(() => `${Math.random() * 100}%`);
     setParticlePositions(positions);
   }, []);
 
   return (
     <section ref={sectionRef} className={styles.section}>
-      {/* Animated background elements */}
       <div className={styles.bgOrb1} />
       <div className={styles.bgOrb2} />
       <div className={styles.bgOrb3} />
       <div className={styles.gridOverlay} />
-      
+
       <div className={styles.container}>
-        {/* Floating particles - only render after mounted with suppressHydrationWarning */}
         {mounted && (
           <div className={styles.particles} suppressHydrationWarning>
             {particlePositions.map((position, i) => (
@@ -128,10 +130,10 @@ export default function HowDiffrentMagicChat() {
                 key={i}
                 className={styles.particle}
                 style={{
-                  '--delay': `${i * 0.5}s`,
-                  '--duration': `${3 + (i % 5)}s`,
-                  '--size': `${3 + (i % 7)}px`,
-                  '--start-x': position,
+                  "--delay": `${i * 0.5}s`,
+                  "--duration": `${3 + (i % 5)}s`,
+                  "--size": `${3 + (i % 7)}px`,
+                  "--start-x": position,
                 }}
               />
             ))}
@@ -139,40 +141,36 @@ export default function HowDiffrentMagicChat() {
         )}
 
         <h2 className={styles.heading}>
-          How are we different from others?
-          {/* <span className={styles.headingGlow}>How are we different</span>
-          <span className={styles.headingHighlight}> from others?</span> */}
+          Runtime vs. Framework
         </h2>
 
         <div className={styles.tabContainer}>
-          {/* Sidebar Tabs */}
           <div className={styles.sidebar}>
             {differentiators.map((item, index) => (
               <button
                 key={index}
-                className={`${styles.tabButton} ${activeTab === index ? styles.activeTab : ""}`}
+                className={`${styles.tabButton} ${
+                  activeTab === index ? styles.activeTab : ""
+                }`}
                 onClick={() => {
                   setActiveTab(index);
                   setAutoPlay(false);
                 }}
-                style={{
-                  '--tab-gradient': item.gradient,
-                }}
+                style={{ "--tab-gradient": item.gradient }}
               >
                 <span className={styles.tabIcon}>{item.icon}</span>
                 <span className={styles.tabTitle}>{item.title}</span>
-                {activeTab === index && <span className={styles.tabActiveIndicator} />}
+                {activeTab === index && (
+                  <span className={styles.tabActiveIndicator} />
+                )}
               </button>
             ))}
           </div>
 
-          {/* Content Panel */}
           <div className={styles.contentPanel} key={activeTab}>
-            <div 
+            <div
               className={styles.panelGradient}
-              style={{
-                background: activeDifferentiator.gradient,
-              }}
+              style={{ background: activeDifferentiator.gradient }}
             />
             <div className={styles.panelHeader}>
               <div className={styles.panelIconWrapper}>
@@ -183,20 +181,19 @@ export default function HowDiffrentMagicChat() {
                 </div>
               </div>
               <div>
-                <div className={styles.panelBadge}>Key Differentiator</div>
+                <div className={styles.panelBadge}>Key Difference</div>
                 <h3 className={styles.panelTitle}>
                   {activeDifferentiator.title}
                 </h3>
               </div>
             </div>
-            
-            {/* Progress bar for auto-play */}
+
             {autoPlay && (
               <div className={styles.progressBar}>
                 <div className={styles.progressFill} />
               </div>
             )}
-            
+
             <ul className={styles.pointsList}>
               {activeDifferentiator.points.map((point, i) => (
                 <li key={i} style={{ animationDelay: `${i * 0.1}s` }}>
@@ -205,25 +202,41 @@ export default function HowDiffrentMagicChat() {
                 </li>
               ))}
             </ul>
-            
-            {/* Decorative element */}
+
             <div className={styles.panelDecoration}>
               <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
-                <circle cx="60" cy="60" r="58" stroke="rgba(75, 207, 158, 0.1)" strokeWidth="2" />
-                <circle cx="60" cy="60" r="45" stroke="rgba(75, 207, 158, 0.08)" strokeWidth="1.5" />
-                <circle cx="60" cy="60" r="32" stroke="rgba(75, 207, 158, 0.06)" strokeWidth="1" />
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="58"
+                  stroke="rgba(75, 207, 158, 0.1)"
+                  strokeWidth="2"
+                />
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="45"
+                  stroke="rgba(75, 207, 158, 0.08)"
+                  strokeWidth="1.5"
+                />
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="32"
+                  stroke="rgba(75, 207, 158, 0.06)"
+                  strokeWidth="1"
+                />
               </svg>
             </div>
           </div>
         </div>
-        
-        {/* Auto-play indicator */}
+
         <div className={styles.autoPlayIndicator}>
-          <button 
-            className={`${styles.autoPlayBtn} ${autoPlay ? styles.active : ''}`}
+          <button
+            className={`${styles.autoPlayBtn} ${autoPlay ? styles.active : ""}`}
             onClick={() => setAutoPlay(!autoPlay)}
           >
-            {autoPlay ? '⏸ Pause Auto-rotate' : '▶ Auto-rotate'}
+            {autoPlay ? "⏸ Pause Auto-rotate" : "▶ Auto-rotate"}
           </button>
         </div>
       </div>

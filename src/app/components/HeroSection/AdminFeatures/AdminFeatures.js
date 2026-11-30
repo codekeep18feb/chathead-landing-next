@@ -8,24 +8,22 @@ import {
   FaNetworkWired,
   FaPaintBrush,
   FaCheckCircle,
-  FaPlayCircle
 } from "react-icons/fa";
 
-// Key Features views
 import KeyFeaturesSection from "./KeyFeaturesSection";
 import KeyFeaturesCardview from "./KeyFeaturesCardview";
 
-// Sibling sections
-import HowDiffrentMagicChat from "../HowDiffrentMagicChat";
-import PricingPlansPage from "../PricingPlansPage";
-import WhyWeAreSpecial from "../WhyWeAreSpecial/WhyWeAreSpecial";
-
-// Shared video modal
 import VideoModal from "./VideoModal";
 import { VIDEO_CATALOG } from "./videoCatalog";
 
 /* ============================================================
    ADMIN FEATURES
+   This file is now a REUSABLE BLOCK:
+   - Key Features (accordion / card view)
+   - Architecture (3 layers)
+   Everything else (Time Savings, Integrations, Security,
+   Scalability, Growth Path, WhyWeAreSpecial, HowDiffrentMagicChat)
+   lives in page.js or has been deleted.
    ============================================================ */
 
 const AdminFeatures = () => {
@@ -38,10 +36,7 @@ const AdminFeatures = () => {
   const sectionRefs = useRef({});
   const observerRef = useRef(null);
 
-  /* ============================================================
-     VIEW MODE PERSISTENCE - First time shows Card View
-     ============================================================ */
-
+  /* View mode persistence: first visit shows card view */
   useEffect(() => {
     const visitCount = localStorage.getItem("sageionVisitCount");
     const count = visitCount ? parseInt(visitCount, 10) : 0;
@@ -55,15 +50,11 @@ const AdminFeatures = () => {
     localStorage.setItem("sageionVisitCount", (count + 1).toString());
   }, []);
 
-  /* ============================================================
-     INTERSECTION OBSERVER
-     ============================================================ */
-
+  /* Intersection observer (kept for future scroll animations) */
   useEffect(() => {
-    observerRef.current = new IntersectionObserver(
-      () => { },
-      { threshold: 0.15 }
-    );
+    observerRef.current = new IntersectionObserver(() => {}, {
+      threshold: 0.15,
+    });
 
     Object.values(sectionRefs.current).forEach((ref) => {
       if (ref) observerRef.current.observe(ref);
@@ -73,10 +64,6 @@ const AdminFeatures = () => {
       if (observerRef.current) observerRef.current.disconnect();
     };
   }, []);
-
-  /* ============================================================
-     VIDEO MODAL
-     ============================================================ */
 
   const openVideoModal = (videoId) => {
     setActiveVideo(videoId);
@@ -91,113 +78,8 @@ const AdminFeatures = () => {
   return (
     <div className={styles.pageWrapper}>
       {/* ============================================================
-          HERO SECTION
+          KEY FEATURES
           ============================================================ */}
-
-      <section
-        id="hero"
-        className={styles.heroSection}
-        ref={(el) => {
-          sectionRefs.current["hero"] = el;
-        }}
-      >
-        <div className={styles.heroBackground}>
-          <div className={styles.heroOrb1} />
-          <div className={styles.heroOrb2} />
-          <div className={styles.heroOrb3} />
-          <div className={styles.heroGrid} />
-        </div>
-
-        <div className={styles.sectionContainer}>
-          <div className={styles.heroContent}>
-            <div className={styles.heroBadge}>
-              <span className={styles.pulseDot} />
-              <span>🚀 The Enterprise AI Add-on for Restaurant CRMs</span>
-            </div>
-
-            <h1 className={styles.heroTitle}>
-              Give Your High-Stake Clients an{" "}
-              <span className={styles.heroHighlight}>AI Interface</span>
-            </h1>
-
-            <p className={styles.heroSubtitle}>
-              <strong>Sageion</strong> is the white-labeled AI layer for Restaurant OS platforms (Petpooja, Posist, Rista).
-              Turn your existing backend APIs into intelligent agents for your clients,
-              featuring auto-generated UI screens and enterprise-grade data safety.
-            </p>
-
-            <div className={styles.heroStats}>
-              <div className={styles.heroStat}>
-                <span className={styles.heroStatNumber}>0</span>
-                <span className={styles.heroStatLabel}>Code required</span>
-              </div>
-              <div className={styles.heroStat}>
-                <span className={styles.heroStatNumber}>100%</span>
-                <span className={styles.heroStatLabel}>Data Safety</span>
-              </div>
-              <div className={styles.heroStat}>
-                <span className={styles.heroStatNumber}>5K+</span>
-                <span className={styles.heroStatLabel}>Enterprise Seats</span>
-              </div>
-            </div>
-
-            <div className={styles.heroButtons}>
-              <button className={styles.heroPrimaryBtn}>
-                Start Free Trial <span>→</span>
-              </button>
-              <button
-                className={styles.heroSecondaryBtn}
-                onClick={() => openVideoModal("api-chaining")}
-              >
-                ▶ Watch Demo
-              </button>
-            </div>
-
-            <div className={styles.heroTrust}>
-              <span>🔒 No credit card required</span>
-              <span>⚡ 3-minute setup</span>
-              <span>🌟 Free forever tier</span>
-            </div>
-          </div>
-
-
-          <div className={styles.heroVisual}>
-            <a
-              href="http://demo.sageion.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.heroDemoCard}
-            >
-              {/* Background visual element */}
-              <div className={styles.demoCardGlow} />
-
-              <div className={styles.demoCardContent}>
-                <div className={styles.demoPlayIconWrapper}>
-                  {/* Icon changed to a rocket or external link to imply leaving to a new site */}
-                  <span className={styles.demoPlayIcon}>🚀</span>
-                </div>
-
-                <h3 className={styles.demoCardTitle}>Explore the Live Demo</h3>
-
-                <p className={styles.demoCardText}>
-                  <strong>Loaded with real AI agents and workflows</strong> on a reference CRM.
-                  See exactly how your existing backend APIs can power this with the least effort—real developer-friendly, zero backend rewrites.
-                </p>
-
-                <span className={styles.demoCardBtn}>
-                  Check Demo Website <span>→</span>
-                </span>
-              </div>
-            </a>
-          </div>
-
-        </div>
-      </section>
-
-      {/* ============================================================
-          KEY FEATURES SECTION
-          ============================================================ */}
-
       <section
         id="key-features"
         className={styles.featuresSection}
@@ -217,15 +99,17 @@ const AdminFeatures = () => {
 
             <div className={styles.viewTabs}>
               <button
-                className={`${styles.viewTab} ${viewMode === "accordion" ? styles.viewTabActive : ""
-                  }`}
+                className={`${styles.viewTab} ${
+                  viewMode === "accordion" ? styles.viewTabActive : ""
+                }`}
                 onClick={() => setViewMode("accordion")}
               >
                 Accordion View
               </button>
               <button
-                className={`${styles.viewTab} ${viewMode === "card" ? styles.viewTabActive : ""
-                  }`}
+                className={`${styles.viewTab} ${
+                  viewMode === "card" ? styles.viewTabActive : ""
+                }`}
                 onClick={() => setViewMode("card")}
               >
                 Card View
@@ -254,124 +138,8 @@ const AdminFeatures = () => {
       </section>
 
       {/* ============================================================
-          VIDEO MODAL (shared)
+          ARCHITECTURE
           ============================================================ */}
-
-      <VideoModal
-        video={activeVideo ? VIDEO_CATALOG[activeVideo] : null}
-        onClose={closeVideoModal}
-      />
-
-      <HowDiffrentMagicChat />
-      <PricingPlansPage />
-
-      {/* ============================================================
-          TIME SAVINGS SECTION
-          ============================================================ */}
-
-      <section
-        id="time-savings"
-        className={styles.timeSavingsSection}
-        ref={(el) => (sectionRefs.current["time-savings"] = el)}
-      >
-        <div className={styles.sectionContainer}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionBadge}>⏱️ Time Savings</span>
-            <h2 className={styles.sectionTitle}>
-              From Months to <span className={styles.gradientText}>Days</span>
-            </h2>
-            <p className={styles.sectionSubtitle}>
-              We've benchmarked hundreds of implementations. The numbers are
-              staggering.
-            </p>
-          </div>
-
-          <div className={styles.timeSavingsMetrics}>
-            <div className={styles.timeMetric}>
-              <div className={styles.timeMetricValue}>90%</div>
-              <div className={styles.timeMetricLabel}>
-                Implementation Time Reduction
-              </div>
-              <div className={styles.timeMetricCompare}>
-                <span className={styles.oldValue}>8 months →</span>
-                <span className={styles.newValue}>2 weeks</span>
-              </div>
-            </div>
-
-            <div className={styles.timeMetric}>
-              <div className={styles.timeMetricValue}>85%</div>
-              <div className={styles.timeMetricLabel}>
-                Cost Savings vs. Building In-House
-              </div>
-              <div className={styles.timeMetricCompare}>
-                <span className={styles.oldValue}>$100K+ →</span>
-                <span className={styles.newValue}>$0 start</span>
-              </div>
-            </div>
-
-            <div className={styles.timeMetric}>
-              <div className={styles.timeMetricValue}>100x</div>
-              <div className={styles.timeMetricLabel}>
-                Faster Update Deployment
-              </div>
-              <div className={styles.timeMetricCompare}>
-                <span className={styles.oldValue}>Days/Weeks →</span>
-                <span className={styles.newValue}>Seconds</span>
-              </div>
-            </div>
-
-            <div className={styles.timeMetric}>
-              <div className={styles.timeMetricValue}>1 vs 10+</div>
-              <div className={styles.timeMetricLabel}>Team Size Needed</div>
-              <div className={styles.timeMetricCompare}>
-                <span className={styles.oldValue}>10+ people →</span>
-                <span className={styles.newValue}>1 person</span>
-              </div>
-            </div>
-          </div>
-
-          <div className={styles.caseStudySection}>
-            <div className={styles.caseStudyHeader}>
-              <span className={styles.caseStudyBadge}>
-                📋 Real-World Case Study
-              </span>
-              <h3>How a Restaurant OS Built 15 Workflows in 3 Weeks</h3>
-            </div>
-            <div className={styles.caseStudyContent}>
-              <div className={styles.caseStudyMetrics}>
-                <div className={styles.caseMetric}>
-                  <span className={styles.caseMetricNumber}>15</span>
-                  <span className={styles.caseMetricLabel}>Workflows Built</span>
-                </div>
-                <div className={styles.caseMetric}>
-                  <span className={styles.caseMetricNumber}>8</span>
-                  <span className={styles.caseMetricLabel}>APIs Integrated</span>
-                </div>
-                <div className={styles.caseMetric}>
-                  <span className={styles.caseMetricNumber}>5</span>
-                  <span className={styles.caseMetricLabel}>Product Lines</span>
-                </div>
-                <div className={styles.caseMetric}>
-                  <span className={styles.caseMetricNumber}>1</span>
-                  <span className={styles.caseMetricLabel}>Business Analyst</span>
-                </div>
-              </div>
-              <div className={styles.caseStudyResult}>
-                <span className={styles.resultBadge}>✅ Success</span>
-                <span>
-                  Deployed in 3 weeks, 0 developers needed, $0 additional
-                  infrastructure cost
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          ARCHITECTURE SECTION
-          ============================================================ */}
-
       <section
         id="architecture"
         className={styles.architectureSection}
@@ -425,14 +193,6 @@ const AdminFeatures = () => {
                     <FaCheckCircle /> Multiple screens from single API response
                   </li>
                 </ul>
-                <div className={styles.layerScreenshot}>
-                  <div className={styles.layerScreenshotPlaceholder}>
-                    <span>Presentation Layer Screenshot</span>
-                    <span className={styles.placeholderSubtext}>
-                      Placeholder: UI generation demo
-                    </span>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -469,14 +229,6 @@ const AdminFeatures = () => {
                     <FaCheckCircle /> RAG integration for knowledge retrieval
                   </li>
                 </ul>
-                <div className={styles.layerScreenshot}>
-                  <div className={styles.layerScreenshotPlaceholder}>
-                    <span>Orchestration Layer Screenshot</span>
-                    <span className={styles.placeholderSubtext}>
-                      Placeholder: Workflow builder demo
-                    </span>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -512,249 +264,16 @@ const AdminFeatures = () => {
                     <FaCheckCircle /> Multi-tenant ready from day one
                   </li>
                 </ul>
-                <div className={styles.layerScreenshot}>
-                  <div className={styles.layerScreenshotPlaceholder}>
-                    <span>Integration Layer Screenshot</span>
-                    <span className={styles.placeholderSubtext}>
-                      Placeholder: API connector demo
-                    </span>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ============================================================
-          INTEGRATIONS SECTION
-          ============================================================ */}
-
-      <section
-        id="integrations"
-        className={styles.integrationsSection}
-        ref={(el) => (sectionRefs.current.integrations = el)}
-      >
-        <div className={styles.sectionContainer}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionBadge}>🔌 Integrations</span>
-            <h2 className={styles.sectionTitle}>
-              Connect to <span className={styles.gradientText}>Anything</span>
-            </h2>
-            <p className={styles.sectionSubtitle}>
-              Primary + Secondary authentication. Public + Protected APIs. We
-              handle it all.
-            </p>
-          </div>
-
-          <div className={styles.integrationGrid}>
-            <div className={styles.integrationCard}>
-              <div className={styles.integrationIcon}>🔐</div>
-              <h3>Primary Auth</h3>
-              <p>Bearer Token, API Key, Basic Auth</p>
-            </div>
-
-            <div className={styles.integrationCard}>
-              <div className={styles.integrationIcon}>🛡️</div>
-              <h3>Secondary Auth</h3>
-              <p>OAuth2, JWT, Custom Headers</p>
-            </div>
-
-            <div className={styles.integrationCard}>
-              <div className={styles.integrationIcon}>🌐</div>
-              <h3>Public APIs</h3>
-              <p>REST, GraphQL, WebSocket</p>
-            </div>
-
-            <div className={styles.integrationCard}>
-              <div className={styles.integrationIcon}>🏢</div>
-              <h3>Protected APIs</h3>
-              <p>Internal systems, enterprise APIs</p>
-            </div>
-
-            <div className={styles.integrationCard}>
-              <div className={styles.integrationIcon}>📨</div>
-              <h3>Webhooks</h3>
-              <p>True async support, no 30s timeout</p>
-            </div>
-
-
-          </div>
-
-          <div className={styles.integrationCTA}>
-            <p>Need to integrate with a specific system?</p>
-            <button className={styles.integrationCTABtn}>Let's Talk →</button>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          SECURITY SECTION
-          ============================================================ */}
-
-      <section
-        id="security"
-        className={styles.securitySection}
-        ref={(el) => (sectionRefs.current.security = el)}
-      >
-        <div className={styles.sectionContainer}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionBadge}>🔒 Security</span>
-            <h2 className={styles.sectionTitle}>
-              Enterprise-Grade{" "}
-              <span className={styles.gradientText}>Security</span>
-            </h2>
-            <p className={styles.sectionSubtitle}>
-              No XSS attacks. No stored scripts. Complete peace of mind.
-            </p>
-          </div>
-
-          <div className={styles.securityGrid}>
-            <div className={styles.securityCard}>
-              <div className={styles.securityIcon}>🚫</div>
-              <h3>No XSS Attacks</h3>
-              <p>
-                We never store HTML/JS in the database. Templates +
-                transformations are applied client-side as DOM operations.
-              </p>
-              <div className={styles.securityTags}>
-                <span>No innerHTML</span>
-                <span>DOM operations only</span>
-                <span>No stored scripts</span>
-              </div>
-            </div>
-
-            <div className={styles.securityCard}>
-              <div className={styles.securityIcon}>👤</div>
-              <h3>Role-Based Access Control</h3>
-              <p>
-                Granular permissions for every user. Super Admin, Tenant Admin,
-                Support Admin — complete control.
-              </p>
-              <div className={styles.securityTags}>
-                <span>RBAC</span>
-                <span>Audit logs</span>
-                <span>Team workflows</span>
-              </div>
-            </div>
-
-            <div className={styles.securityCard}>
-              <div className={styles.securityIcon}>🔑</div>
-              <h3>Secure API Management</h3>
-              <p>
-                Primary + Secondary authentication. API key rotation. Secure
-                storage.
-              </p>
-              <div className={styles.securityTags}>
-                <span>Bearer Token</span>
-                <span>API Keys</span>
-                <span>OAuth2</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          SCALABILITY SECTION
-          ============================================================ */}
-
-      <section
-        id="scalability"
-        className={styles.scalabilitySection}
-        ref={(el) => (sectionRefs.current.scalability = el)}
-      >
-        <div className={styles.sectionContainer}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionBadge}>📈 Scalability</span>
-            <h2 className={styles.sectionTitle}>
-              Scale Without <span className={styles.gradientText}>Limits</span>
-            </h2>
-            <p className={styles.sectionSubtitle}>
-              Start free. Grow to millions. No architecture changes required.
-            </p>
-          </div>
-
-          <div className={styles.scalabilityGrid}>
-            <div className={styles.scalabilityCard}>
-              <div className={styles.scalabilityIcon}>🚀</div>
-              <h3>From Startup to Enterprise</h3>
-              <p>
-                Start free with full features. Scale to millions of users
-                without changing your architecture.
-              </p>
-              <div className={styles.scalabilityMetrics}>
-                <span>0 → 1M+ users</span>
-                <span>1 → 1000+ agents</span>
-                <span>Single → Multi-tenant</span>
-              </div>
-            </div>
-
-            <div className={styles.scalabilityCard}>
-              <div className={styles.scalabilityIcon}>💰</div>
-              <h3>No Per-Query AI Costs</h3>
-              <p>
-                Inbuilt RAG engine means you don't pay per query to OpenAI,
-                DeepSeek, or others.
-              </p>
-              <div className={styles.scalabilityMetrics}>
-                <span>Fixed monthly cost</span>
-                <span>Unlimited queries</span>
-                <span>No token surprises</span>
-              </div>
-            </div>
-
-            <div className={styles.scalabilityCard}>
-              <div className={styles.scalabilityIcon}>🏢</div>
-              <h3>Multi-Tenant Ready</h3>
-              <p>
-                Manage multiple clients, brands, or products from a single
-                dashboard. One-click to enable multi-tenant mode.
-              </p>
-              <div className={styles.scalabilityMetrics}>
-                <span>Agency management</span>
-                <span>Product line separation</span>
-                <span>White-label ready</span>
-              </div>
-            </div>
-          </div>
-
-          <div className={styles.growthPathSection}>
-            <h3>Your Growth Path with Sageion</h3>
-            <div className={styles.growthPathSteps}>
-              <div className={styles.growthStep}>
-                <div className={styles.stepNumber}>1</div>
-                <div className={styles.stepContent}>
-                  <strong>Start Free</strong>
-                  <span>Full features, 2 agents, unlimited websites</span>
-                </div>
-              </div>
-              <div className={styles.growthArrow}>→</div>
-              <div className={styles.growthStep}>
-                <div className={styles.stepNumber}>2</div>
-                <div className={styles.stepContent}>
-                  <strong>Grow Your Team</strong>
-                  <span>Add agents, enable multi-tenant, scale up</span>
-                </div>
-              </div>
-              <div className={styles.growthArrow}>→</div>
-              <div className={styles.growthStep}>
-                <div className={styles.stepNumber}>3</div>
-                <div className={styles.stepContent}>
-                  <strong>Enterprise</strong>
-                  <span>Custom deployments, dedicated support, SLA</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          WHY WE ARE SPECIAL
-          ============================================================ */}
-
-      <WhyWeAreSpecial />
+      <VideoModal
+        video={activeVideo ? VIDEO_CATALOG[activeVideo] : null}
+        onClose={closeVideoModal}
+      />
     </div>
   );
 };

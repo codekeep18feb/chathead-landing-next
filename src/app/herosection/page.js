@@ -1,15 +1,7 @@
 import React from "react";
 import HeroSection from "../components/HeroSection/HeroSection";
-
 import RoadmapNextPage from "../components/HeroSection/RoadmapNextPage";
-
-import ClientFeatures from "../components/HeroSection/ClientFeatures/ClientFeatures";
 import AdminFeatures from "../components/HeroSection/AdminFeatures/AdminFeatures";
-
-// export const metadata = {
-//   title: "Hero Section | Sageion",
-//   description: "What do we solve",
-// };
 
 const HeroSectionPage = () => {
   return (
@@ -22,42 +14,9 @@ const HeroSectionPage = () => {
           borderRadius: "0px 0px 80px 80px",
         }}
       >
-        <ClientFeatures />
-
         <AdminFeatures />
-
-        {/* <WhatWeOffer /> */}
-        {/* <HowToGetStartedPage /> */}
-        {/* <OverviewIntro /> */}
       </div>
-      {/* <PlatformFeaturesTimeline /> */}
-      {/* <ProblemsSolved /> */}
-      {/* <HowDiffrentMagicChat /> */}
-      {/* <TargetAudiencePage /> */}
-      {/* <HowItWorksPage /> */}
-      {/* <ExpectedResultsPage /> */}
-      {/* <PricingPlansPage /> */}
       <RoadmapNextPage />
-      {/* <WhyChooseNowPage /> */}
-      {/* <EngagementSectionPage /> */}
-      {/* <Hero /> */}
-
-      <br />
-      <br />
-      <br />
-      <br />
-
-      <br />
-      <br />
-      <br />
-      <br />
-
-      <br />
-      <br />
-      <br />
-      <br />
-
-      {/* <HowToGetStartedPage /> */}
     </>
   );
 };
