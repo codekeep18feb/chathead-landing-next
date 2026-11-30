@@ -2,19 +2,17 @@
 import React, { useEffect, useState } from "react";
 import styles from "./HeroSection.module.css";
 import ChatComponent from "../ChatComponent";
-import TryMeModal from "./TryMeModal";
 
 const HeroSection = () => {
   const [currentVideo, setCurrentVideo] = useState(0);
-  const [isTryMeOpen, setIsTryMeOpen] = useState(false);
   const [typedText, setTypedText] = useState("");
 
   // ─── Typed tagline ─────────────────────────────────────────────
   // Line 1: "Your systems. Your AI. Your Rules."
-  // Line 2: "The AI runtime your Restaurant CRM was missing."
+  // Line 2: "The runtime your vertical SaaS was missing."
   // ───────────────────────────────────────────────────────────────
   const firstText = "Your systems. Your AI. Your Rules.";
-  const secondText = "The runtime your Restaurant CRM was missing.";
+  const secondText = "The runtime your vertical SaaS was missing.";
 
   useEffect(() => {
     const fullText = `${firstText}|${secondText}`;
@@ -26,7 +24,6 @@ const HeroSection = () => {
 
       index++;
 
-      // Restart typing after completing everything
       if (index >= fullText.length) {
         index = 0;
         setTypedText("");
@@ -59,19 +56,19 @@ const HeroSection = () => {
             {/* ===== HEADLINE ===== */}
             <div>
               <h1 className={styles.title}>
-                The AI Runtime for
+                The Deterministic AI Runtime for
                 <br />
-                <span className={styles.highlight}>Restaurant CRMs.</span>
+                <span className={styles.highlight}>Vertical SaaS CRMs.</span>
               </h1>
 
               {/* ===== SUBHEADLINE ===== */}
               <p className={styles.subtitle}>
-                Turn your existing POS, inventory, and payment APIs into
-                deterministic AI agents.
+                Your competitors are 8 months into an AI agent that won't ship.
+                You can ship in 2 weeks.
                 <br />
                 <span style={{ fontSize: "0.9em", opacity: 0.8 }}>
-                  Auto-generated UI screens. Zero data stored. Built for
-                  70,000-restaurant scale.
+                  Keep your backend. Add 2 lines of code. Ship AI agents that
+                  never hallucinate a refund. Built for 70,000-restaurant scale.
                 </span>
               </p>
             </div>
@@ -88,12 +85,10 @@ const HeroSection = () => {
 
                     return (
                       <>
-                        {/* Your systems. */}
                         <span className={styles.taglineHighlight}>
                           {first.slice(0, systems.length)}
                         </span>
 
-                        {/* Your AI. */}
                         {first.length > systems.length && (
                           <span>
                             {first.slice(
@@ -103,19 +98,16 @@ const HeroSection = () => {
                           </span>
                         )}
 
-                        {/* Your Rules. */}
                         {first.length > systems.length + ai.length && (
                           <span className={styles.taglineHighlight}>
                             {first.slice(systems.length + ai.length)}
                           </span>
                         )}
 
-                        {/* Cursor for first line */}
                         {!typedText.includes("|") && (
                           <span className={styles.typingCursor}>|</span>
                         )}
 
-                        {/* Second line starts after first line finishes */}
                         {typedText.includes("|") && (
                           <>
                             <br />
@@ -124,7 +116,6 @@ const HeroSection = () => {
                               {second}
                             </span>
 
-                            {/* Cursor for second line */}
                             {second.length < secondText.length && (
                               <span className={styles.typingCursor}>|</span>
                             )}
@@ -159,7 +150,7 @@ const HeroSection = () => {
                       )
                     }
                   >
-                    Try Me →
+                    Break the Demo →
                   </button>
                 </div>
               </div>
@@ -173,8 +164,8 @@ const HeroSection = () => {
           <div className={styles.valueProps}>
             <div className={styles.valuePropsTrack}>
               <span className={styles.valueProp}>
-                <span className={styles.valueIcon}>⚡</span> Deploy in days,
-                not quarters
+                <span className={styles.valueIcon}>⚡</span> Runtime, not
+                framework
               </span>
               <span className={styles.valueProp}>
                 <span className={styles.valueIcon}>🔒</span> Zero data stored
@@ -200,8 +191,6 @@ const HeroSection = () => {
           </div>
         </div>
       </div>
-
-      {isTryMeOpen && <TryMeModal onClose={() => setIsTryMeOpen(false)} />}
     </section>
   );
 };
