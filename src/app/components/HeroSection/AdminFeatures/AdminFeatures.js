@@ -907,95 +907,8 @@ const AdminFeatures = () => {
         </div>
       </section>
 
-      {/* ============================================================
-          WORKFLOWS SECTION
-          ============================================================ */}
-
-      <section
-        id="workflows"
-        className={styles.workflowsSection}
-        ref={(el) => (sectionRefs.current.workflows = el)}
-      >
-        <div className={styles.sectionContainer}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionBadge}>🔄 Workflows</span>
-            <h2 className={styles.sectionTitle}>
-              Built for <span className={styles.gradientText}>Restaurant Operations</span>
-            </h2>
-            <p className={styles.sectionSubtitle}>
-              From simple queries to complex multi-step franchise management.
-            </p>
-          </div>
-
-          <div className={styles.workflowsGrid}>
-            <div className={styles.workflowCard}>
-              <div className={styles.workflowIcon}>🍽️</div>
-              <h3>Table Reservations</h3>
-              <p>Multi-step API chaining checking availability, holding the table, and confirming payment.</p>
-              <div className={styles.workflowTags}>
-                <span>Availability API</span>
-                <span>Payment API</span>
-                <span>Confirmation</span>
-              </div>
-            </div>
-
-            <div className={styles.workflowCard}>
-              <div className={styles.workflowIcon}>📦</div>
-              <h3>Order Status & Tracking</h3>
-              <p>Users ask "Where is my order?". The AI hits your POS API and generates a custom UI timeline.</p>
-              <div className={styles.workflowTags}>
-                <span>POS API</span>
-                <span>Auto-UI</span>
-                <span>Async Check</span>
-              </div>
-            </div>
-
-            <div className={styles.workflowCard}>
-              <div className={styles.workflowIcon}>💸</div>
-              <h3>Refund Approvals</h3>
-              <p>AI detects a refund intent, extracts the amount, and pauses the workflow for a Manager (Human-in-the-loop) to approve.</p>
-              <div className={styles.workflowTags}>
-                <span>RBAC</span>
-                <span>Manual Pause</span>
-                <span>Payment API</span>
-              </div>
-            </div>
-
-            <div className={styles.workflowCard}>
-              <div className={styles.workflowIcon}>🏢</div>
-              <h3>Franchise Management</h3>
-              <p>Franchise owners ask for daily sales. The AI agent chains multiple store APIs, aggregates data, and renders a dynamic table.</p>
-              <div className={styles.workflowTags}>
-                <span>Multi-Tenant</span>
-                <span>Data Aggregation</span>
-                <span>Table Generation</span>
-              </div>
-            </div>
-
-            <div className={styles.workflowCard}>
-              <div className={styles.workflowIcon}>📊</div>
-              <h3>Inventory Updates</h3>
-              <p>Staff can update stock via natural language. The AI maps this to your backend inventory API without needing a new UI.</p>
-              <div className={styles.workflowTags}>
-                <span>Intent Detection</span>
-                <span>Inventory API</span>
-                <span>Custom Forms</span>
-              </div>
-            </div>
-
-            <div className={styles.workflowCard}>
-              <div className={styles.workflowIcon}>👨‍🍳</div>
-              <h3>Staff Scheduling</h3>
-              <p>Managers ask to swap shifts. The AI generates a form with available staff, and upon submission, triggers the HR API.</p>
-              <div className={styles.workflowTags}>
-                <span>HR API</span>
-                <span>Generative Forms</span>
-                <span>Conflict Check</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+   
+   
 
       {/* ============================================================
           INTEGRATIONS SECTION
@@ -1049,11 +962,7 @@ const AdminFeatures = () => {
                 <p>True async support, no 30s timeout</p>
               </div>
 
-              <div className={styles.integrationCard}>
-                <div className={styles.integrationIcon}>📁</div>
-                <h3>File Upload</h3>
-                <p>Images, PDFs, documents</p>
-              </div>
+
             </div>
 
             <div className={styles.integrationCTA}>
