@@ -21,8 +21,9 @@ import KeyFeaturesCardview from "./KeyFeaturesCardview";
 import HowDiffrentMagicChat from "../HowDiffrentMagicChat";
 // import TargetAudiencePage from "../TargetAudiencePage";
 import PricingPlansPage from "../PricingPlansPage";
-import WhyWeAreSpecial from "../WhyWeAreSpecial";
-
+import WhyWeAreSpecial from "../WhyWeAreSpecial/WhyWeAreSpecial";
+import VideoModal from "./VideoModal";
+import { VIDEO_CATALOG } from "./videoCatalog";
 
 /* ============================================================
    ADMIN FEATURES
@@ -110,31 +111,7 @@ const AdminFeatures = () => {
      VIDEO DATA
      ============================================================ */
 
-  const videos = {
-    "api-chaining": {
-      title: "API Chaining Demo",
-      description: "Complex API workflows built visually in minutes",
-      thumbnail: "/videos/api-chaining-thumbnail.jpg",
-    },
 
-    "form-generation": {
-      title: "Generative Forms Demo",
-      description: "AI-generated forms with pre-filled data",
-      thumbnail: "/videos/form-generation-thumbnail.jpg",
-    },
-
-    "webhook-async": {
-      title: "Async Webhook Demo",
-      description: "True async support with no 30-second timeout",
-      thumbnail: "/videos/webhook-async-thumbnail.jpg",
-    },
-
-    "admin-panel": {
-      title: "Admin Panel Demo",
-      description: "Complete control over your AI agents and workflows",
-      thumbnail: "/videos/admin-panel-thumbnail.jpg",
-    },
-  };
 
   /* ============================================================
      SECTIONS
@@ -350,37 +327,11 @@ const AdminFeatures = () => {
           VIDEO MODAL
           ============================================================ */}
 
-      {videoModalOpen && activeVideo && videos[activeVideo] && (
-        <div className={styles.videoModalOverlay} onClick={closeVideoModal}>
-          <div
-            className={styles.videoModal}
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              className={styles.videoModalClose}
-              onClick={closeVideoModal}
-              aria-label="Close video"
-            >
-              ×
-            </button>
-
-            <div className={styles.videoModalContent}>
-              <h3>{videos[activeVideo].title}</h3>
-
-              <p>{videos[activeVideo].description}</p>
-
-              <div className={styles.videoPlaceholder}>
-                <img
-                  src={videos[activeVideo].thumbnail}
-                  alt={videos[activeVideo].title}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
+  <VideoModal
+  video={activeVideo ? VIDEO_CATALOG[activeVideo] : null}
+  onClose={closeVideoModal}
+/>
+  
       <HowDiffrentMagicChat />
       <PricingPlansPage />
 

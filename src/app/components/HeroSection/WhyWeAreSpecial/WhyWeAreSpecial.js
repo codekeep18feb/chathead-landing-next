@@ -35,6 +35,10 @@ import {
 } from "react-icons/fa";
 
 
+import { VIDEO_CATALOG } from "../AdminFeatures/videoCatalog";
+import VideoModal from "./VideoModal";
+
+
 /* ============================================================
    VIDEO SOURCE MAP
    ------------------------------------------------------------
@@ -115,17 +119,6 @@ const WhyWeAreSpecial = () => {
     };
   }, []);
 
-  // Lock body scroll while video modal is open
-  useEffect(() => {
-    if (videoModalOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [videoModalOpen]);
 
   const toggleFeature = (id) => {
     setExpandedFeature(expandedFeature === id ? null : id);
@@ -151,8 +144,7 @@ const WhyWeAreSpecial = () => {
     { id: "comparison", label: "Comparison" },
   ];
 
-  // Currently active video object (or null)
-  const currentVideo = activeVideo ? VIDEOS[activeVideo] : null;
+  
 
   return (
     <div className={styles.pageWrapper}>
@@ -344,9 +336,8 @@ const WhyWeAreSpecial = () => {
                       API Chaining Demo
                     </span>
                   </div>
-                  <div className={styles.videoDuration}>
-                    {VIDEOS["api-chaining"].duration}
-                  </div>
+                  {VIDEO_CATALOG["api-chaining"].duration}
+
                 </div>
                 <div className={styles.videoProofInfo}>
                   <h4>Complex API Chaining</h4>
@@ -365,9 +356,9 @@ const WhyWeAreSpecial = () => {
                       Async Webhook Demo
                     </span>
                   </div>
-                  <div className={styles.videoDuration}>
-                    {VIDEOS["webhook-async"].duration}
-                  </div>
+                  
+                  {VIDEO_CATALOG["webhook-async"].duration}
+
                 </div>
                 <div className={styles.videoProofInfo}>
                   <h4>Durable Pause & Resume</h4>
@@ -386,9 +377,9 @@ const WhyWeAreSpecial = () => {
                       Generative Forms Demo
                     </span>
                   </div>
-                  <div className={styles.videoDuration}>
-                    {VIDEOS["form-generation"].duration}
-                  </div>
+                  
+                  {VIDEO_CATALOG["form-generation"].duration}
+
                 </div>
                 <div className={styles.videoProofInfo}>
                   <h4>Auto-UI Generation</h4>
@@ -844,60 +835,11 @@ const WhyWeAreSpecial = () => {
       iframe. Otherwise, render a clean "coming soon" state so we
       never ship "Replace with actual video embed" text again.
       ============================================================ */}
-      {videoModalOpen && currentVideo && (
-        <div className={styles.videoModal} onClick={closeVideoModal}>
-          <div
-            className={styles.videoModalContent}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              className={styles.videoModalClose}
-              onClick={closeVideoModal}
-              aria-label="Close video"
-            >
-              ✕
-            </button>
-
-            <div className={styles.videoModalBody}>
-              {currentVideo.videoUrl ? (
-                <div className={styles.videoEmbedWrapper}>
-                  <iframe
-                    className={styles.videoEmbed}
-                    src={currentVideo.videoUrl}
-                    title={currentVideo.title}
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  />
-                </div>
-              ) : (
-                <div className={styles.videoComingSoon}>
-                  <FaPlayCircle className={styles.videoComingSoonIcon} />
-                  <h3 className={styles.videoComingSoonTitle}>
-                    {currentVideo.title}
-                  </h3>
-                  <p className={styles.videoComingSoonText}>
-                    This demo is being recorded. Book a live walkthrough and we'll show
-                    you the full workflow in real time.
-                  </p>
-                  <a href="/contact_us" className={styles.videoComingSoonBtn}>
-                    Book a Live Demo →
-                  </a>
-                </div>
-              )}
-
-              <div className={styles.videoModalInfo}>
-                <h3>{currentVideo.title}</h3>
-                <p>{currentVideo.description}</p>
-                <span className={styles.videoModalDuration}>
-                  ⏱ {currentVideo.duration}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+     <VideoModal
+  video={activeVideo ? VIDEO_CATALOG[activeVideo] : null}
+  onClose={closeVideoModal}
+/>
+     
     </div>
   );
 };
