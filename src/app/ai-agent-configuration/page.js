@@ -365,55 +365,14 @@ const AiAgentWorkflowInfo = () => {
         </div>
       </section>
 
-      {/* ─── Social Proof ─────────────────────────────────────────────── */}
-      <section className={styles.testimonialwraper}>
-        <h2 className={styles.sectionTitle}>
-          Trusted by Teams <span className={styles.highlight}>Like Yours</span>
-        </h2>
 
-        <p className={styles.sectionSubtitle}>Real people, real results</p>
-        <div className={styles.testimonialMasonryAlt}>
-          {SOCIAL_PROOF.map((p, i) => (
-            <div key={i} className={styles.testimonialCardImageTop}>
-              <div className={styles.imageTopContainer}>
-                <img
-                  src={`/images/testimonial${i + 1}.jpg`}
-                  alt={p.role}
-                  className={styles.imageTop}
-                />
-                <div className={styles.imageOverlayDark}></div>
-                <div className={styles.cardHeading}>
-                  <div className={styles.cardHeadingIcon}>"</div>
-                  <h3 className={styles.cardHeadingTitle}>Customer Story</h3>
-                  <p className={styles.cardHeadingSubtitle}>
-                    {p.industry} · {p.role}
-                  </p>
-                  <div className={styles.cardHeadingHint}>Hover to read →</div>
-                </div>
-                <div className={styles.imageTopBadge}>
-                  <span>⭐ Verified Review</span>
-                </div>
-              </div>
-              <div className={styles.contentBottom}>
-                <div className={styles.quoteMarkSmall}>"</div>
-                <p className={styles.quoteText}>{p.quote}</p>
-                <div className={styles.authorBottom}>
-                  <strong>{p.role}</strong>
-                  <span>{p.industry}</span>
-                </div>
-                <div className={styles.ratingStars}>★★★★★</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
 
       <ReusableCTASection />
 
-      <footer className={styles.footerNote}>
+      {/* <footer className={styles.footerNote}>
         Replace testimonials and stats with your actual data. Add illustrations
         or abstract 3D visuals in place of solid colors.
-      </footer>
+      </footer> */}
     </section>
   );
 };

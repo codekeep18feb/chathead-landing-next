@@ -88,8 +88,8 @@ const LLM_TOLERANT_ROWS = [
 
 /* The three video tiles in the scroll strip */
 const VIDEO_TILES = [
-  { id: "api-chaining",    label: "API Chaining Demo",     blurb: "Build multi-step booking flows visually in minutes",  available: true,  duration: "2:27" },
-  { id: "webhook-async",   label: "Async Webhook Demo",    blurb: "Pause for approvals, store state, resume via webhook", available: true,  duration: "9:29" },
+  { id: "api-chaining", label: "API Chaining Demo", blurb: "Build multi-step booking flows visually in minutes", available: true, duration: "2:27" },
+  { id: "webhook-async", label: "Async Webhook Demo", blurb: "Pause for approvals, store state, resume via webhook", available: true, duration: "9:29" },
   { id: "form-generation", label: "Generative Forms Demo", blurb: "Pre-filled, intelligent forms from your backend data", available: false, duration: "—" },
 ];
 
@@ -377,7 +377,7 @@ export default function Home() {
             <p>
               Loaded with real AI agents and workflows on a reference CRM. See
               exactly how your existing backend APIs can power this with the
-              least effort — zero backend rewrites.
+              least effort — zero to minimal backend endpoint rewrites .
             </p>
             <span className={styles.demoCardBtn}>
               Check Demo Website <span>→</span>
