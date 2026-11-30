@@ -106,7 +106,6 @@ const Footer = () => {
                 <Link href="/why-runtime">Runtime vs Framework</Link>
               </li>
               <li>
-                <Link href="/WhyWeAreSpecial">Why Sageion</Link>
               </li>
               <li>
                 <Link href="/pricing">Pricing</Link>

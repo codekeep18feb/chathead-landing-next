@@ -19,8 +19,10 @@ import {
 import KeyFeaturesSection from "./KeyFeaturesSection";
 import KeyFeaturesCardview from "./KeyFeaturesCardview";
 import HowDiffrentMagicChat from "../HowDiffrentMagicChat";
-import TargetAudiencePage from "../TargetAudiencePage";
+// import TargetAudiencePage from "../TargetAudiencePage";
 import PricingPlansPage from "../PricingPlansPage";
+import WhyWeAreSpecial from "../WhyWeAreSpecial";
+
 
 /* ============================================================
    ADMIN FEATURES
@@ -195,37 +197,7 @@ const AdminFeatures = () => {
           STICKY NAVIGATION
           ============================================================ */}
 
-      <nav className={styles.stickyNav}>
-        <div className={styles.navContainer}>
-          <div className={styles.navLogo}>
-            <span className={styles.logoIcon}>🧠</span>
-            <span className={styles.logoText}>Sageion</span>
-          </div>
-
-          <div className={styles.navLinks}>
-            {sections.map((section) => (
-              <a
-                key={section.id}
-                href={`#${section.id}`}
-                className={`${styles.navLink} ${activeSection === section.id ? styles.navLinkActive : ""
-                  }`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  setActiveSection(section.id);
-                  document.getElementById(section.id)?.scrollIntoView({
-                    behavior: "smooth",
-                  });
-                }}
-              >
-                {section.label}
-              </a>
-            ))}
-          </div>
-
-          <button className={styles.navCta}>Get Started</button>
-        </div>
-      </nav>
-
+     
       {/* ============================================================
           HERO SECTION
           ============================================================ */}
@@ -410,7 +382,6 @@ const AdminFeatures = () => {
       )}
 
       <HowDiffrentMagicChat />
-      <TargetAudiencePage />
       <PricingPlansPage />
 
       {/* ============================================================
@@ -1340,76 +1311,8 @@ const AdminFeatures = () => {
           </div>
         </section>
 
-        {/* ============================================================
-            TESTIMONIALS SECTION
-            ============================================================ */}
-
-        {/* <section
-          id="testimonials"
-          className={styles.testimonialsSection}
-          ref={(el) => (sectionRefs.current.testimonials = el)}
-        >
-          <div className={styles.sectionContainer}>
-            <div className={styles.sectionHeader}>
-              <span className={styles.sectionBadge}>⭐ Testimonials</span>
-              <h2 className={styles.sectionTitle}>
-                Trusted by <span className={styles.gradientText}>5,000+</span>{" "}
-                Teams
-              </h2>
-              <p className={styles.sectionSubtitle}>
-                Real results from real customers.
-              </p>
-            </div>
-
-            <div className={styles.testimonialsGrid}>
-              <div className={styles.testimonialCard}>
-                <div className={styles.testimonialRating}>★★★★★</div>
-                <p className={styles.testimonialText}>
-                  "Cut our response time by 60% and completely eliminated the need
-                  for a dedicated support team."
-                </p>
-                <div className={styles.testimonialAuthor}>
-                  <div className={styles.testimonialAvatar}>SC</div>
-                  <div>
-                    <div className={styles.testimonialName}>Sarah Chen</div>
-                    <div className={styles.testimonialTitle}>CTO, GrowthAI</div>
-                  </div>
-                </div>
-              </div>
-
-              <div className={styles.testimonialCard}>
-                <div className={styles.testimonialRating}>★★★★★</div>
-                <p className={styles.testimonialText}>
-                  "Best decision we made this year. Our customers can't tell it's
-                  AI, and our team is finally free."
-                </p>
-                <div className={styles.testimonialAuthor}>
-                  <div className={styles.testimonialAvatar}>MR</div>
-                  <div>
-                    <div className={styles.testimonialName}>Marcus Rodriguez</div>
-                    <div className={styles.testimonialTitle}>Support Lead</div>
-                  </div>
-                </div>
-              </div>
-
-              <div className={styles.testimonialCard}>
-                <div className={styles.testimonialRating}>★★★★★</div>
-                <p className={styles.testimonialText}>
-                  "We built 15 complex workflows in 1 week with just 1 person.
-                  Sageion saved us months of development."
-                </p>
-                <div className={styles.testimonialAuthor}>
-                  <div className={styles.testimonialAvatar}>JP</div>
-                  <div>
-                    <div className={styles.testimonialName}>Jamie Park</div>
-                    <div className={styles.testimonialTitle}>Founder</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section> */}
-
+      
+      
         {/* ============================================================
             FINAL CTA SECTION
             ============================================================ */}
@@ -1445,8 +1348,9 @@ const AdminFeatures = () => {
             </div>
           </div>
         </section>
+  <WhyWeAreSpecial />
+
       </div>
     );
   };
-
   export default AdminFeatures;

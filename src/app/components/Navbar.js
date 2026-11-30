@@ -336,14 +336,7 @@ const Navbar = () => {
             <Link href="/why-runtime">Why Runtime</Link>
           </li>
 
-          {/* Why Sageion */}
-          <li
-            className={styles.links}
-            onClick={handleWhySageion}
-            style={{ display: "flex" }}
-          >
-            <Link href="/WhyWeAreSpecial">Why Sageion</Link>
-          </li>
+          
         </div>
 
         {/* Mobile Auth Buttons */}

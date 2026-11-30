@@ -34,6 +34,7 @@ import {
   FaUsers,
 } from "react-icons/fa";
 
+
 /* ============================================================
    VIDEO SOURCE MAP
    ------------------------------------------------------------
@@ -156,7 +157,7 @@ const WhyWeAreSpecial = () => {
   return (
     <div className={styles.pageWrapper}>
       {/* Fixed Navigation */}
-      <nav className={styles.stickyNav}>
+      {/* <nav className={styles.stickyNav}>
         <div className={styles.navContainer}>
           <div className={styles.navLogo}>
             <span className={styles.logoIcon}>✨</span>
@@ -183,171 +184,11 @@ const WhyWeAreSpecial = () => {
           </div>
           <button className={styles.navCta}>Start Free Trial</button>
         </div>
-      </nav>
+      </nav> */}
 
       {/* ============================================================
       HERO SECTION
       ============================================================ */}
-      <section
-        id="hero"
-        className={styles.heroSection}
-        ref={(el) => (sectionRefs.current.hero = el)}
-      >
-        <div className={styles.heroBackground}>
-          <div className={styles.heroOrb1}></div>
-          <div className={styles.heroOrb2}></div>
-          <div className={styles.heroOrb3}></div>
-          <div className={styles.heroGrid}></div>
-        </div>
-
-        <div className={styles.heroContent}>
-          <div className={styles.heroBadge}>
-            <span className={styles.pulseDot}></span>
-            <span>🍽️ The AI Agent Layer for Restaurant CRMs</span>
-          </div>
-
-          <h1 className={styles.heroTitle}>
-            Transform Your Restaurant CRM
-            <span className={styles.heroHighlight}> Into an AI Workforce</span>
-          </h1>
-
-          <p className={styles.heroSubtitle}>
-            You keep your backend. We give you the intelligent orchestration layer.
-            Turn existing APIs (Petpooja, Posist, Rista) into deterministic AI agents
-            with auto-generated UI screens, encrypted tokens, durable async workflows,
-            and human-in-the-loop approvals — designed for 70,000-restaurant scale.
-          </p>
-
-          <div className={styles.heroStats}>
-            <div className={styles.heroStat}>
-              <span className={styles.heroStatNumber}>0</span>
-              <span className={styles.heroStatLabel}>Data Stored by Default</span>
-            </div>
-            <div className={styles.heroStat}>
-              <span className={styles.heroStatNumber}>AES-256</span>
-              <span className={styles.heroStatLabel}>Token Encryption at Rest</span>
-            </div>
-            <div className={styles.heroStat}>
-              <span className={styles.heroStatNumber}>Opt-In</span>
-              <span className={styles.heroStatLabel}>Tenant → App Attachment</span>
-            </div>
-          </div>
-
-          <div className={styles.heroButtons}>
-            <button className={styles.heroPrimaryBtn}>
-              Start Free Trial <FaArrowRight className={styles.btnArrow} />
-            </button>
-            <button
-              className={styles.heroSecondaryBtn}
-              onClick={() => openVideoModal("api-chaining")}
-            >
-              <FaPlayCircle className={styles.btnPlay} /> Watch Demo
-            </button>
-          </div>
-
-          <div className={styles.heroTrust}>
-            <span>🔒 You own your users & auth</span>
-            <span>⚡ 3-minute setup</span>
-            <span>🌟 No LLM token costs</span>
-          </div>
-        </div>
-
-        {/* ============ HERO VISUAL — REAL PRODUCT MOCKUP ============ */}
-        <div className={styles.heroVisual}>
-          <div className={styles.heroMockup}>
-            <div className={styles.mockupChrome}>
-              <span className={styles.mockupDot} />
-              <span className={styles.mockupDot} />
-              <span className={styles.mockupDot} />
-              <span className={styles.mockupUrl}>admin.sageion.com/agent</span>
-            </div>
-
-            <div className={styles.mockupBody}>
-              <div className={styles.mockupSidebar}>
-                <div className={styles.mockupSidebarTitle}>AI Agent</div>
-                <div className={styles.mockupSidebarItem}>
-                  <span className={styles.mockupSidebarIcon}>💬</span>
-                  Conversations
-                </div>
-                <div className={`${styles.mockupSidebarItem} ${styles.mockupSidebarItemActive}`}>
-                  <span className={styles.mockupSidebarIcon}>⚙️</span>
-                  Workflows
-                </div>
-                <div className={styles.mockupSidebarItem}>
-                  <span className={styles.mockupSidebarIcon}>🔌</span>
-                  API Configs
-                </div>
-                <div className={styles.mockupSidebarItem}>
-                  <span className={styles.mockupSidebarIcon}>🎨</span>
-                  Response UI
-                </div>
-                <div className={styles.mockupSidebarItem}>
-                  <span className={styles.mockupSidebarIcon}>📊</span>
-                  Metering
-                </div>
-              </div>
-
-              <div className={styles.mockupMain}>
-                <div className={styles.mockupHeader}>
-                  <span className={styles.mockupBreadcrumb}>
-                    Workflows / <strong>refund_approval</strong>
-                  </span>
-                  <span className={styles.mockupStatus}>● Active</span>
-                </div>
-
-                <div className={styles.mockupFlow}>
-                  <div className={styles.mockupNode}>
-                    <span className={styles.mockupNodeBadge}>1</span>
-                    <div>
-                      <div className={styles.mockupNodeTitle}>Refund Request</div>
-                      <div className={styles.mockupNodeSub}>Intent · refund_request</div>
-                    </div>
-                  </div>
-                  <div className={styles.mockupConnector} />
-                  <div className={styles.mockupNode}>
-                    <span className={styles.mockupNodeBadge}>2</span>
-                    <div>
-                      <div className={styles.mockupNodeTitle}>Get Order</div>
-                      <div className={styles.mockupNodeSub}>API · GET /orders/&#123;id&#125;</div>
-                    </div>
-                  </div>
-                  <div className={styles.mockupConnector} />
-                  <div className={styles.mockupNode}>
-                    <span className={styles.mockupNodeBadge}>3</span>
-                    <div>
-                      <div className={styles.mockupNodeTitle}>Manager Approval</div>
-                      <div className={styles.mockupNodeSub}>HITL · pause for approval</div>
-                    </div>
-                  </div>
-                  <div className={styles.mockupConnector} />
-                  <div className={`${styles.mockupNode} ${styles.mockupNodeSuccess}`}>
-                    <span className={styles.mockupNodeBadge}>4</span>
-                    <div>
-                      <div className={styles.mockupNodeTitle}>Refund Payment</div>
-                      <div className={styles.mockupNodeSub}>API · POST /refunds</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className={styles.mockupTerminal}>
-                  <div className={styles.mockupTerminalLine}>
-                    <span className={styles.mockupTerminalPrompt}>→</span>
-                    Chain executed · 4 nodes · 342ms
-                  </div>
-                  <div className={styles.mockupTerminalLine}>
-                    <span className={styles.mockupTerminalPrompt}>→</span>
-                    Paused at node 3 for manager approval
-                  </div>
-                  <div className={`${styles.mockupTerminalLine} ${styles.mockupTerminalSuccess}`}>
-                    <span className={styles.mockupTerminalPrompt}>✓</span>
-                    Approved by manager@store-42 · refund fired
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* ============================================================
       PROBLEM SECTION
@@ -1782,74 +1623,6 @@ const WhyWeAreSpecial = () => {
         </div>
       </section>
 
-      {/* ============================================================
-      TESTIMONIALS SECTION
-      ============================================================ */}
-      <section
-        id="testimonials"
-        className={styles.testimonialsSection}
-        ref={(el) => (sectionRefs.current.testimonials = el)}
-      >
-        <div className={styles.sectionContainer}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionBadge}>⭐ Testimonials</span>
-            <h2 className={styles.sectionTitle}>
-              Trusted by <span className={styles.gradientText}>Restaurant Tech Teams</span>
-            </h2>
-            <p className={styles.sectionSubtitle}>
-              Real results from teams building on top of existing CRMs.
-            </p>
-          </div>
-
-          <div className={styles.testimonialsGrid}>
-            <div className={styles.testimonialCard}>
-              <div className={styles.testimonialRating}>★★★★★</div>
-              <p className={styles.testimonialText}>
-                "We plugged Sageion into our Petpooja backend and had a multi-step refund
-                approval workflow running in 4 days. No new database needed."
-              </p>
-              <div className={styles.testimonialAuthor}>
-                <div className={styles.testimonialAvatar}>SC</div>
-                <div>
-                  <div className={styles.testimonialName}>Sarah Chen</div>
-                  <div className={styles.testimonialTitle}>CTO, FranchiseOS</div>
-                </div>
-              </div>
-            </div>
-
-            <div className={styles.testimonialCard}>
-              <div className={styles.testimonialRating}>★★★★★</div>
-              <p className={styles.testimonialText}>
-                "The durable pause-resume is a game changer. Our inventory sync takes 2
-                minutes, and the AI just waits and renders the result. No timeouts, no
-                state loss."
-              </p>
-              <div className={styles.testimonialAuthor}>
-                <div className={styles.testimonialAvatar}>MR</div>
-                <div>
-                  <div className={styles.testimonialName}>Marcus Rodriguez</div>
-                  <div className={styles.testimonialTitle}>Head of Product, Rista</div>
-                </div>
-              </div>
-            </div>
-
-            <div className={styles.testimonialCard}>
-              <div className={styles.testimonialRating}>★★★★★</div>
-              <p className={styles.testimonialText}>
-                "We stopped forcing our managers to type in chat boxes. The AI generates
-                custom forms and tables from our existing APIs. It's beautiful."
-              </p>
-              <div className={styles.testimonialAuthor}>
-                <div className={styles.testimonialAvatar}>JP</div>
-                <div>
-                  <div className={styles.testimonialName}>Jamie Park</div>
-                  <div className={styles.testimonialTitle}>Founder, Posist Partner</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* ============================================================
       FINAL CTA SECTION
