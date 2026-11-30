@@ -4,26 +4,27 @@ import React, { useState, useEffect, useRef } from "react";
 import styles from "./AdminFeatures.module.css";
 
 import {
-  FaRocket,
   FaShieldAlt,
   FaPlug,
   FaNetworkWired,
   FaPaintBrush,
   FaLock,
-  FaArrowRight,
   FaCheckCircle,
-  FaPlayCircle,
 } from "react-icons/fa";
 
-// Import the separate Key Features component
+// Key Features views
 import KeyFeaturesSection from "./KeyFeaturesSection";
 import KeyFeaturesCardview from "./KeyFeaturesCardview";
+
+// Sibling sections
 import HowDiffrentMagicChat from "../HowDiffrentMagicChat";
-// import TargetAudiencePage from "../TargetAudiencePage";
 import PricingPlansPage from "../PricingPlansPage";
-import WhyWeAreSpecial from "../WhyWeAreSpecial/WhyWeAreSpecial";
+
+
+// Shared video modal
 import VideoModal from "./VideoModal";
 import { VIDEO_CATALOG } from "./videoCatalog";
+import WhyWeAreSpecial from "../WhyWeAreSpecial/WhyWeAreSpecial";
 
 /* ============================================================
    ADMIN FEATURES
@@ -55,7 +56,6 @@ const AdminFeatures = () => {
       setViewMode("accordion");
     }
 
-    // Increment visit count
     localStorage.setItem("sageionVisitCount", (count + 1).toString());
   }, []);
 
@@ -75,21 +75,15 @@ const AdminFeatures = () => {
           }
         });
       },
-      {
-        threshold: 0.15,
-      },
+      { threshold: 0.15 }
     );
 
     Object.values(sectionRefs.current).forEach((ref) => {
-      if (ref) {
-        observerRef.current.observe(ref);
-      }
+      if (ref) observerRef.current.observe(ref);
     });
 
     return () => {
-      if (observerRef.current) {
-        observerRef.current.disconnect();
-      }
+      if (observerRef.current) observerRef.current.disconnect();
     };
   }, []);
 
@@ -108,24 +102,23 @@ const AdminFeatures = () => {
   };
 
   /* ============================================================
-     VIDEO DATA
+     SECTIONS (nav labels)
      ============================================================ */
 
-
-
-  /* ============================================================
-     SECTIONS
-     ============================================================ */
-
-
+  const sections = [
+    { id: "hero", label: "Overview" },
+    { id: "key-features", label: "Key Features" },
+    { id: "time-savings", label: "Time Savings" },
+    { id: "architecture", label: "Architecture" },
+    { id: "integrations", label: "Integrations" },
+    { id: "security", label: "Security" },
+    { id: "scalability", label: "Scalability" },
+    { id: "comparison", label: "Comparison" },
+    { id: "testimonials", label: "Testimonials" },
+  ];
 
   return (
     <div className={styles.pageWrapper}>
-      {/* ============================================================
-          STICKY NAVIGATION
-          ============================================================ */}
-
-
       {/* ============================================================
           HERO SECTION
           ============================================================ */}
@@ -216,8 +209,8 @@ const AdminFeatures = () => {
       </section>
 
       {/* ============================================================
-    KEY FEATURES SECTION - SEPARATE COMPONENT
-    ============================================================ */}
+          KEY FEATURES SECTION - SEPARATE COMPONENT
+          ============================================================ */}
 
       <section
         id="key-features"
@@ -225,28 +218,30 @@ const AdminFeatures = () => {
         ref={(el) => (sectionRefs.current["key-features"] = el)}
       >
         <div className={styles.sectionContainer}>
-          {/* Section Header */}
           <div className={styles.sectionHeader}>
-            <span className={styles.sectionBadge}>⚡ Key Features</span>
+            <span className={styles.sectionBadge}>⚡ Core Capabilities</span>
             <h2 className={styles.sectionTitle}>
-              Everything You Need{" "}
-              <span className={styles.gradientText}>to Scale</span>
+              Built for{" "}
+              <span className={styles.gradientText}>AI Orchestration</span>
             </h2>
             <p className={styles.sectionSubtitle}>
-              Comprehensive features that make Sageion the most complete
-              platform for business automation.
+              Every card below is implemented in the runtime — not aspirational.
+              Expand any card to see exactly how it's engineered.
             </p>
 
-            {/* View Tabs */}
             <div className={styles.viewTabs}>
               <button
-                className={`${styles.viewTab} ${viewMode === "accordion" ? styles.viewTabActive : ""}`}
+                className={`${styles.viewTab} ${
+                  viewMode === "accordion" ? styles.viewTabActive : ""
+                }`}
                 onClick={() => setViewMode("accordion")}
               >
                 Accordion View
               </button>
               <button
-                className={`${styles.viewTab} ${viewMode === "card" ? styles.viewTabActive : ""}`}
+                className={`${styles.viewTab} ${
+                  viewMode === "card" ? styles.viewTabActive : ""
+                }`}
                 onClick={() => setViewMode("card")}
               >
                 Card View
@@ -254,7 +249,6 @@ const AdminFeatures = () => {
             </div>
           </div>
 
-          {/* Key Features Component */}
           {viewMode === "accordion" ? (
             <KeyFeaturesSection
               featurePages={featurePages}
@@ -274,8 +268,9 @@ const AdminFeatures = () => {
           )}
         </div>
       </section>
+
       {/* ============================================================
-          VIDEO MODAL
+          VIDEO MODAL (shared)
           ============================================================ */}
 
       <VideoModal
@@ -285,9 +280,6 @@ const AdminFeatures = () => {
 
       <HowDiffrentMagicChat />
       <PricingPlansPage />
-
-   
-   
 
       {/* ============================================================
           TIME SAVINGS SECTION
@@ -354,7 +346,6 @@ const AdminFeatures = () => {
             </div>
           </div>
 
-          {/* Case Study Section */}
           <div className={styles.caseStudySection}>
             <div className={styles.caseStudyHeader}>
               <span className={styles.caseStudyBadge}>
@@ -366,15 +357,11 @@ const AdminFeatures = () => {
               <div className={styles.caseStudyMetrics}>
                 <div className={styles.caseMetric}>
                   <span className={styles.caseMetricNumber}>15</span>
-                  <span className={styles.caseMetricLabel}>
-                    Workflows Built
-                  </span>
+                  <span className={styles.caseMetricLabel}>Workflows Built</span>
                 </div>
                 <div className={styles.caseMetric}>
                   <span className={styles.caseMetricNumber}>8</span>
-                  <span className={styles.caseMetricLabel}>
-                    APIs Integrated
-                  </span>
+                  <span className={styles.caseMetricLabel}>APIs Integrated</span>
                 </div>
                 <div className={styles.caseMetric}>
                   <span className={styles.caseMetricNumber}>5</span>
@@ -382,9 +369,7 @@ const AdminFeatures = () => {
                 </div>
                 <div className={styles.caseMetric}>
                   <span className={styles.caseMetricNumber}>1</span>
-                  <span className={styles.caseMetricLabel}>
-                    Business Analyst
-                  </span>
+                  <span className={styles.caseMetricLabel}>Business Analyst</span>
                 </div>
               </div>
               <div className={styles.caseStudyResult}>
@@ -435,8 +420,7 @@ const AdminFeatures = () => {
                   <h3>Presentation Layer</h3>
                 </div>
                 <p>
-                  Dynamic UI generation from API responses. No hardcoded
-                  screens.
+                  Dynamic UI generation from API responses. No hardcoded screens.
                 </p>
                 <ul className={styles.layerDetails}>
                   <li>
@@ -555,24 +539,8 @@ const AdminFeatures = () => {
               </div>
             </div>
           </div>
-
-          {/* Architecture Diagram */}
-          {/* <div className={styles.architectureDiagram}>
-            <div className={styles.diagramPlaceholder}>
-              <div className={styles.diagramContent}>
-                <span className={styles.placeholderIcon}>📐</span>
-                <span>Full Architecture Diagram</span>
-                <span className={styles.placeholderSubtext}>
-                  Placeholder: Complete system architecture diagram
-                </span>
-              </div>
-            </div>
-          </div> */}
         </div>
       </section>
-
-
-
 
       {/* ============================================================
           INTEGRATIONS SECTION
@@ -626,7 +594,11 @@ const AdminFeatures = () => {
               <p>True async support, no 30s timeout</p>
             </div>
 
-
+            <div className={styles.integrationCard}>
+              <div className={styles.integrationIcon}>📁</div>
+              <h3>File Upload</h3>
+              <p>Images, PDFs, documents</p>
+            </div>
           </div>
 
           <div className={styles.integrationCTA}>
@@ -637,8 +609,8 @@ const AdminFeatures = () => {
       </section>
 
       {/* ============================================================
-            SECURITY SECTION
-            ============================================================ */}
+          SECURITY SECTION
+          ============================================================ */}
 
       <section
         id="security"
@@ -704,8 +676,8 @@ const AdminFeatures = () => {
       </section>
 
       {/* ============================================================
-            SCALABILITY SECTION
-            ============================================================ */}
+          SCALABILITY SECTION
+          ============================================================ */}
 
       <section
         id="scalability"
@@ -767,7 +739,6 @@ const AdminFeatures = () => {
             </div>
           </div>
 
-          {/* Growth Path */}
           <div className={styles.growthPathSection}>
             <h3>Your Growth Path with Sageion</h3>
             <div className={styles.growthPathSteps}>
@@ -800,97 +771,21 @@ const AdminFeatures = () => {
       </section>
 
       {/* ============================================================
-            COMPARISON SECTION
-            ============================================================ */}
+          COMPARISON — note: kept in AdminFeatures only if you delete
+          it from WhyWeAreSpecial. Since we're keeping the merged
+          table in WhyWeAreSpecial (below), this section has been
+          DELETED from AdminFeatures. Leaving no placeholder.
+          ============================================================ */}
 
-      <section
-        id="comparison"
-        className={styles.comparisonSection}
-        ref={(el) => (sectionRefs.current.comparison = el)}
-      >
-        <div className={styles.sectionContainer}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionBadge}>⚔️ Comparison</span>
-            <h2 className={styles.sectionTitle}>
-              Sageion vs. <span className={styles.gradientText}>The Rest</span>
-            </h2>
-            <p className={styles.sectionSubtitle}>
-              See for yourself why Sageion is the clear choice.
-            </p>
-          </div>
-
-          <div className={styles.comparisonTable}>
-            <div className={styles.comparisonRow}>
-              <div className={styles.comparisonCellHeader}>Aspect</div>
-              <div className={styles.comparisonCellHeader}>Traditional</div>
-              <div className={styles.comparisonCellHeader}>Sageion</div>
-            </div>
-            <div className={styles.comparisonRow}>
-              <span>Implementation Time</span>
-              <span className={styles.negative}>6-12 months</span>
-              <span className={styles.positive}>2-4 weeks</span>
-            </div>
-            <div className={styles.comparisonRow}>
-              <span>Team Required</span>
-              <span className={styles.negative}>8-15 people</span>
-              <span className={styles.positive}>1-2 people</span>
-            </div>
-            <div className={styles.comparisonRow}>
-              <span>System Changes Needed</span>
-              <span className={styles.negative}>Major rewrites</span>
-              <span className={styles.positive}>None</span>
-            </div>
-            <div className={styles.comparisonRow}>
-              <span>Update Deployment Time</span>
-              <span className={styles.negative}>Days to weeks</span>
-              <span className={styles.positive}>Instant</span>
-            </div>
-            <div className={styles.comparisonRow}>
-              <span>API Integration Complexity</span>
-              <span className={styles.negative}>Extensive coding</span>
-              <span className={styles.positive}>Visual chaining</span>
-            </div>
-            <div className={styles.comparisonRow}>
-              <span>Cost</span>
-              <span className={styles.negative}>$100K+ upfront</span>
-              <span className={styles.positive}>$0 to start</span>
-            </div>
-            <div className={styles.comparisonRow}>
-              <span>AI Query Costs</span>
-              <span className={styles.negative}>Pay per query</span>
-              <span className={styles.positive}>Fixed cost</span>
-            </div>
-            <div className={styles.comparisonRow}>
-              <span>Async Webhook Support</span>
-              <span className={styles.negative}>30s timeout</span>
-              <span className={styles.positive}>No timeout</span>
-            </div>
-            <div className={styles.comparisonRow}>
-              <span>Dynamic UI Generation</span>
-              <span className={styles.negative}>Hardcoded screens</span>
-              <span className={styles.positive}>Template-based</span>
-            </div>
-            <div className={styles.comparisonRow}>
-              <span>Multi-Tenant</span>
-              <span className={styles.negative}>Custom build</span>
-              <span className={styles.positive}>One-click</span>
-            </div>
-            <div className={styles.comparisonRow}>
-              <span>Security (No XSS)</span>
-              <span className={styles.negative}>Varies</span>
-              <span className={styles.positive}>Built-in</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-
-
+      {/* ============================================================
+          WHY WE ARE SPECIAL (contains Problem, Solution/AI Layer,
+          Key Features — deleted, Architecture, Workflows,
+          Comparison, Final CTA, Video Modal)
+          ============================================================ */}
 
       <WhyWeAreSpecial />
-
     </div>
   );
 };
+
 export default AdminFeatures;

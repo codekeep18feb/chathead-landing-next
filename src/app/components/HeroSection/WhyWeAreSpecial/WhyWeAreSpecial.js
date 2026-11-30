@@ -1,20 +1,17 @@
 "use client";
+
 import React, { useState, useEffect, useRef } from "react";
 import styles from "./WhyWeAreSpecial.module.css";
 
-// Icons
 import {
   FaRocket,
   FaShieldAlt,
   FaPlug,
-  FaBrain,
   FaNetworkWired,
   FaPaintBrush,
   FaLock,
-  FaRobot,
-  FaArrowRight,
-  FaCheckCircle,
   FaPlayCircle,
+  FaArrowRight,
   FaCog,
   FaProjectDiagram,
   FaWaveSquare,
@@ -34,54 +31,10 @@ import {
   FaUsers,
 } from "react-icons/fa";
 
-
-import { VIDEO_CATALOG } from "../AdminFeatures/videoCatalog";
+// Shared video modal
 import VideoModal from "./VideoModal";
+import { VIDEO_CATALOG } from "../AdminFeatures/videoCatalog";
 
-
-/* ============================================================
-   VIDEO SOURCE MAP
-   ------------------------------------------------------------
-   Add the real embed URL for each demo when available.
-
-   Accepted formats for `videoUrl`:
-     - YouTube:  "https://www.youtube.com/embed/VIDEO_ID"
-     - Vimeo:    "https://player.vimeo.com/video/VIDEO_ID"
-     - Loom:     "https://www.loom.com/embed/VIDEO_ID"
-
-   While a URL is `null`, the modal renders a clean
-   "Coming soon" state instead of a broken iframe.
-   ============================================================ */
-const VIDEOS = {
-  "api-chaining": {
-    title: "API Chaining Demo",
-    description: "Complex API workflows built visually in minutes",
-    duration: "3:15",
-    // TODO: replace with real embed URL
-    videoUrl: null,
-  },
-  "webhook-async": {
-    title: "Async Webhook Demo",
-    description: "True pause-and-resume — durable state, no timeouts",
-    duration: "2:45",
-    // TODO: replace with real embed URL
-    videoUrl: null,
-  },
-  "form-generation": {
-    title: "Generative Forms Demo",
-    description: "AI-generated forms with pre-filled data",
-    duration: "2:30",
-    // TODO: replace with real embed URL
-    videoUrl: null,
-  },
-  "admin-panel": {
-    title: "Admin Panel Demo",
-    description: "Complete control over your AI agents and workflows",
-    duration: "4:00",
-    // TODO: replace with real embed URL
-    videoUrl: null,
-  },
-};
 
 const WhyWeAreSpecial = () => {
   const [activeSection, setActiveSection] = useState("hero");
@@ -113,12 +66,9 @@ const WhyWeAreSpecial = () => {
     });
 
     return () => {
-      if (observerRef.current) {
-        observerRef.current.disconnect();
-      }
+      if (observerRef.current) observerRef.current.disconnect();
     };
   }, []);
-
 
   const toggleFeature = (id) => {
     setExpandedFeature(expandedFeature === id ? null : id);
@@ -135,56 +85,18 @@ const WhyWeAreSpecial = () => {
   };
 
   const sections = [
-    { id: "hero", label: "Overview" },
     { id: "problem", label: "The Problem" },
     { id: "solution", label: "The AI Layer" },
-    { id: "key-features", label: "Key Features" },
     { id: "architecture", label: "Architecture" },
     { id: "workflows", label: "Restaurant Use Cases" },
     { id: "comparison", label: "Comparison" },
   ];
 
-
-
   return (
     <div className={styles.pageWrapper}>
-      {/* Fixed Navigation */}
-      {/* <nav className={styles.stickyNav}>
-        <div className={styles.navContainer}>
-          <div className={styles.navLogo}>
-            <span className={styles.logoIcon}>✨</span>
-            <span className={styles.logoText}>Sageion</span>
-          </div>
-          <div className={styles.navLinks}>
-            {sections.map((section) => (
-              <a
-                key={section.id}
-                href={`#${section.id}`}
-                className={`${styles.navLink} ${activeSection === section.id ? styles.navLinkActive : ""}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  const el = document.getElementById(section.id);
-                  if (el) {
-                    el.scrollIntoView({ behavior: "smooth" });
-                    setActiveSection(section.id);
-                  }
-                }}
-              >
-                {section.label}
-              </a>
-            ))}
-          </div>
-          <button className={styles.navCta}>Start Free Trial</button>
-        </div>
-      </nav> */}
-
       {/* ============================================================
-      HERO SECTION
-      ============================================================ */}
-
-      {/* ============================================================
-      PROBLEM SECTION
-      ============================================================ */}
+          PROBLEM SECTION
+          ============================================================ */}
       <section
         id="problem"
         className={styles.problemSection}
@@ -194,32 +106,69 @@ const WhyWeAreSpecial = () => {
           <div className={styles.sectionHeader}>
             <span className={styles.sectionBadge}>😓 The Reality</span>
             <h2 className={styles.sectionTitle}>
-              Why Most Restaurant AI Projects <span className={styles.gradientText}>Fail</span>
+              Why Most Restaurant AI Projects{" "}
+              <span className={styles.gradientText}>Fail</span>
             </h2>
             <p className={styles.sectionSubtitle}>
               You already have the data. Why is building an AI layer on top of it so hard?
             </p>
           </div>
 
-        
-        <div className={styles.problemCard}>
-  <div className={styles.problemIcon}>👥</div>
-  <h3>Forcing Humans to Chat</h3>
-  <p>
-    Traditional chatbots force managers to type everything. Restaurant
-    workflows are complex and require quick selections, not typing.
-  </p>
-  <div className={styles.problemStat}>
-    <span className={styles.problemStatNegative}>❌ High user drop-off</span>
-  </div>
-</div>
+          <div className={styles.problemGrid}>
+            <div className={styles.problemCard}>
+              <div className={styles.problemIcon}>⏰</div>
+              <h3>Months of Backend Dev</h3>
+              <p>
+                Building custom integrations, RAG pipelines, and new UIs takes months.
+                By the time it launches, your clients' menus or workflows have changed.
+              </p>
+              <div className={styles.problemStat}>
+                <span className={styles.problemStatNegative}>❌ Average: 8 months</span>
+              </div>
+            </div>
 
+            <div className={styles.problemCard}>
+              <div className={styles.problemIcon}>👥</div>
+              <h3>Forcing Humans to Chat</h3>
+              <p>
+                Traditional chatbots force managers to type everything. Restaurant
+                workflows are complex and require quick selections, not typing.
+              </p>
+              <div className={styles.problemStat}>
+                <span className={styles.problemStatNegative}>❌ High user drop-off</span>
+              </div>
+            </div>
+
+            <div className={styles.problemCard}>
+              <div className={styles.problemIcon}>🔧</div>
+              <h3>LLM Hallucinations</h3>
+              <p>
+                Letting an LLM generate prices or order statuses causes disasters.
+                You need a single source of truth for business data.
+              </p>
+              <div className={styles.problemStat}>
+                <span className={styles.problemStatNegative}>❌ High risk, high cost</span>
+              </div>
+            </div>
+
+            <div className={styles.problemCard}>
+              <div className={styles.problemIcon}>🔄</div>
+              <h3>30-Second Timeouts</h3>
+              <p>
+                If an inventory update or report generation takes 2 minutes, standard
+                chatbots just fail. You need true async support.
+              </p>
+              <div className={styles.problemStat}>
+                <span className={styles.problemStatNegative}>❌ Can't handle complex APIs</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ============================================================
-      SOLUTION SECTION
-      ============================================================ */}
+          SOLUTION / AI LAYER SECTION
+          ============================================================ */}
       <section
         id="solution"
         className={styles.solutionSection}
@@ -229,7 +178,8 @@ const WhyWeAreSpecial = () => {
           <div className={styles.sectionHeader}>
             <span className={styles.sectionBadge}>✨ The AI Layer</span>
             <h2 className={styles.sectionTitle}>
-              This Is How <span className={styles.gradientText}>AI Agents Should Work</span>
+              This Is How{" "}
+              <span className={styles.gradientText}>AI Agents Should Work</span>
             </h2>
             <p className={styles.sectionSubtitle}>
               You keep your backend. We give you the intelligent orchestration layer.
@@ -279,7 +229,6 @@ const WhyWeAreSpecial = () => {
               </p>
             </div>
 
-
             <div className={styles.solutionCard}>
               <div
                 className={styles.solutionIcon}
@@ -293,8 +242,6 @@ const WhyWeAreSpecial = () => {
                 Never hallucinate a price or order status again.
               </p>
             </div>
-
-
           </div>
 
           {/* ============ VIDEO PROOF SECTION ============ */}
@@ -315,8 +262,9 @@ const WhyWeAreSpecial = () => {
                       API Chaining Demo
                     </span>
                   </div>
-                  {VIDEO_CATALOG["api-chaining"].duration}
-
+                  <div className={styles.videoDuration}>
+                    {VIDEO_CATALOG["api-chaining"].duration}
+                  </div>
                 </div>
                 <div className={styles.videoProofInfo}>
                   <h4>Complex API Chaining</h4>
@@ -335,9 +283,9 @@ const WhyWeAreSpecial = () => {
                       Async Webhook Demo
                     </span>
                   </div>
-
-                  {VIDEO_CATALOG["webhook-async"].duration}
-
+                  <div className={styles.videoDuration}>
+                    {VIDEO_CATALOG["webhook-async"].duration}
+                  </div>
                 </div>
                 <div className={styles.videoProofInfo}>
                   <h4>Durable Pause & Resume</h4>
@@ -356,9 +304,9 @@ const WhyWeAreSpecial = () => {
                       Generative Forms Demo
                     </span>
                   </div>
-
-                  {VIDEO_CATALOG["form-generation"].duration}
-
+                  <div className={styles.videoDuration}>
+                    {VIDEO_CATALOG["form-generation"].duration}
+                  </div>
                 </div>
                 <div className={styles.videoProofInfo}>
                   <h4>Auto-UI Generation</h4>
@@ -370,12 +318,9 @@ const WhyWeAreSpecial = () => {
         </div>
       </section>
 
-
-
-
       {/* ============================================================
-      ARCHITECTURE SECTION
-      ============================================================ */}
+          ARCHITECTURE SECTION
+          ============================================================ */}
       <section
         id="architecture"
         className={styles.architectureSection}
@@ -419,146 +364,57 @@ const WhyWeAreSpecial = () => {
                   >
                     <thead>
                       <tr style={{ background: "#f8fafc", textAlign: "left" }}>
-                        <th
-                          style={{
-                            padding: "12px",
-                            borderBottom: "2px solid #e2e8f0",
-                          }}
-                        >
+                        <th style={{ padding: "12px", borderBottom: "2px solid #e2e8f0" }}>
                           Concern
                         </th>
-                        <th
-                          style={{
-                            padding: "12px",
-                            borderBottom: "2px solid #e2e8f0",
-                          }}
-                        >
+                        <th style={{ padding: "12px", borderBottom: "2px solid #e2e8f0" }}>
                           Deterministic
                         </th>
-                        <th
-                          style={{
-                            padding: "12px",
-                            borderBottom: "2px solid #e2e8f0",
-                          }}
-                        >
+                        <th style={{ padding: "12px", borderBottom: "2px solid #e2e8f0" }}>
                           LLM-Allowed
                         </th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
-                        <td
-                          style={{
-                            padding: "12px",
-                            borderBottom: "1px solid #e2e8f0",
-                          }}
-                        >
+                        <td style={{ padding: "12px", borderBottom: "1px solid #e2e8f0" }}>
                           Intent classification
                         </td>
-                        <td
-                          style={{
-                            padding: "12px",
-                            borderBottom: "1px solid #e2e8f0",
-                          }}
-                        >
-                          —
-                        </td>
-                        <td
-                          style={{
-                            padding: "12px",
-                            borderBottom: "1px solid #e2e8f0",
-                            color: "#10b981",
-                          }}
-                        >
+                        <td style={{ padding: "12px", borderBottom: "1px solid #e2e8f0" }}>—</td>
+                        <td style={{ padding: "12px", borderBottom: "1px solid #e2e8f0", color: "#10b981" }}>
                           ✅
                         </td>
                       </tr>
                       <tr>
-                        <td
-                          style={{
-                            padding: "12px",
-                            borderBottom: "1px solid #e2e8f0",
-                          }}
-                        >
+                        <td style={{ padding: "12px", borderBottom: "1px solid #e2e8f0" }}>
                           API URL / method / auth
                         </td>
-                        <td
-                          style={{
-                            padding: "12px",
-                            borderBottom: "1px solid #e2e8f0",
-                            color: "#10b981",
-                          }}
-                        >
+                        <td style={{ padding: "12px", borderBottom: "1px solid #e2e8f0", color: "#10b981" }}>
                           ✅
                         </td>
-                        <td
-                          style={{
-                            padding: "12px",
-                            borderBottom: "1px solid #e2e8f0",
-                          }}
-                        >
-                          ❌
-                        </td>
+                        <td style={{ padding: "12px", borderBottom: "1px solid #e2e8f0" }}>❌</td>
                       </tr>
                       <tr>
-                        <td
-                          style={{
-                            padding: "12px",
-                            borderBottom: "1px solid #e2e8f0",
-                          }}
-                        >
+                        <td style={{ padding: "12px", borderBottom: "1px solid #e2e8f0" }}>
                           Response content
                         </td>
-                        <td
-                          style={{
-                            padding: "12px",
-                            borderBottom: "1px solid #e2e8f0",
-                            color: "#10b981",
-                          }}
-                        >
+                        <td style={{ padding: "12px", borderBottom: "1px solid #e2e8f0", color: "#10b981" }}>
                           ✅
                         </td>
-                        <td
-                          style={{
-                            padding: "12px",
-                            borderBottom: "1px solid #e2e8f0",
-                          }}
-                        >
-                          ❌
-                        </td>
+                        <td style={{ padding: "12px", borderBottom: "1px solid #e2e8f0" }}>❌</td>
                       </tr>
                       <tr>
-                        <td
-                          style={{
-                            padding: "12px",
-                            borderBottom: "1px solid #e2e8f0",
-                          }}
-                        >
+                        <td style={{ padding: "12px", borderBottom: "1px solid #e2e8f0" }}>
                           Template rendering
                         </td>
-                        <td
-                          style={{
-                            padding: "12px",
-                            borderBottom: "1px solid #e2e8f0",
-                            color: "#10b981",
-                          }}
-                        >
+                        <td style={{ padding: "12px", borderBottom: "1px solid #e2e8f0", color: "#10b981" }}>
                           ✅
                         </td>
-                        <td
-                          style={{
-                            padding: "12px",
-                            borderBottom: "1px solid #e2e8f0",
-                          }}
-                        >
-                          ❌
-                        </td>
+                        <td style={{ padding: "12px", borderBottom: "1px solid #e2e8f0" }}>❌</td>
                       </tr>
                       <tr>
                         <td style={{ padding: "12px" }}>Data storage</td>
-                        <td style={{ padding: "12px", color: "#10b981" }}>
-                          ✅ (off by default)
-                        </td>
+                        <td style={{ padding: "12px", color: "#10b981" }}>✅ (off by default)</td>
                         <td style={{ padding: "12px" }}>❌</td>
                       </tr>
                     </tbody>
@@ -571,8 +427,8 @@ const WhyWeAreSpecial = () => {
       </section>
 
       {/* ============================================================
-      WORKFLOWS SECTION
-      ============================================================ */}
+          WORKFLOWS SECTION
+          ============================================================ */}
       <section
         id="workflows"
         className={styles.workflowsSection}
@@ -582,7 +438,8 @@ const WhyWeAreSpecial = () => {
           <div className={styles.sectionHeader}>
             <span className={styles.sectionBadge}>🔄 Use Cases</span>
             <h2 className={styles.sectionTitle}>
-              Built for <span className={styles.gradientText}>Restaurant Operations</span>
+              Built for{" "}
+              <span className={styles.gradientText}>Restaurant Operations</span>
             </h2>
             <p className={styles.sectionSubtitle}>
               From table bookings to complex franchise workflows.
@@ -679,8 +536,8 @@ const WhyWeAreSpecial = () => {
       </section>
 
       {/* ============================================================
-      COMPARISON SECTION
-      ============================================================ */}
+          COMPARISON SECTION (merged 17 rows)
+          ============================================================ */}
       <section
         id="comparison"
         className={styles.comparisonSection}
@@ -715,13 +572,13 @@ const WhyWeAreSpecial = () => {
             </div>
             <div className={styles.comparisonRow}>
               <span>Workflow Complexity</span>
-              <span className={styles.negative}>Single-step Q&A</span>
+              <span className={styles.negative}>Single-step Q&amp;A</span>
               <span className={styles.positive}>Multi-step API chaining</span>
             </div>
             <div className={styles.comparisonRow}>
               <span>Human-in-the-Loop</span>
               <span className={styles.negative}>None</span>
-              <span className={styles.positive}>Manual pauses & approvals</span>
+              <span className={styles.positive}>Manual pauses &amp; approvals</span>
             </div>
             <div className={styles.comparisonRow}>
               <span>Long-Running Tasks</span>
@@ -733,22 +590,6 @@ const WhyWeAreSpecial = () => {
               <span className={styles.negative}>Stores everything</span>
               <span className={styles.positive}>Zero by default</span>
             </div>
-            <div className={styles.comparisonRow}>
-              <span>Billing attribution</span>
-              <span className={styles.negative}>Build your own pipeline</span>
-              <span className={styles.positive}>Per-execution (app_name + uid)</span>
-            </div>
-            <div className={styles.comparisonRow}>
-              <span>Data custody</span>
-              <span className={styles.negative}>Full context required</span>
-              <span className={styles.positive}>Opaque uid only</span>
-            </div>
-            <div className={styles.comparisonRow}>
-              <span>Billing lock-in</span>
-              <span className={styles.negative}>Bundled / contractual</span>
-              <span className={styles.positive}>Designed for exit</span>
-            </div>
-
             <div className={styles.comparisonRow}>
               <span>Attachment Model</span>
               <span className={styles.negative}>All-or-nothing</span>
@@ -762,58 +603,93 @@ const WhyWeAreSpecial = () => {
             <div className={styles.comparisonRow}>
               <span>Core System Changes</span>
               <span className={styles.negative}>Major rewrites</span>
-              <span className={styles.positive}>Zero changes</span>
+              <span className={styles.positive}>None</span>
             </div>
             <div className={styles.comparisonRow}>
               <span>Implementation Time</span>
-              <span className={styles.negative}>6-12 months</span>
+              <span className={styles.negative}>6–12 months</span>
               <span className={styles.positive}>Days to weeks</span>
+            </div>
+            <div className={styles.comparisonRow}>
+              <span>Team Required</span>
+              <span className={styles.negative}>8–15 people</span>
+              <span className={styles.positive}>1–2 people</span>
+            </div>
+            <div className={styles.comparisonRow}>
+              <span>Update Deployment Time</span>
+              <span className={styles.negative}>Days to weeks</span>
+              <span className={styles.positive}>Instant</span>
+            </div>
+            <div className={styles.comparisonRow}>
+              <span>API Integration Complexity</span>
+              <span className={styles.negative}>Extensive coding</span>
+              <span className={styles.positive}>Visual chaining</span>
+            </div>
+            <div className={styles.comparisonRow}>
+              <span>Cost</span>
+              <span className={styles.negative}>$100K+ upfront</span>
+              <span className={styles.positive}>$0 to start</span>
+            </div>
+            <div className={styles.comparisonRow}>
+              <span>AI Query Costs</span>
+              <span className={styles.negative}>Pay per query</span>
+              <span className={styles.positive}>Fixed cost</span>
+            </div>
+            <div className={styles.comparisonRow}>
+              <span>Security (No XSS)</span>
+              <span className={styles.negative}>Varies</span>
+              <span className={styles.positive}>Built-in</span>
+            </div>
+            <div className={styles.comparisonRow}>
+              <span>Multi-Tenant</span>
+              <span className={styles.negative}>Custom build</span>
+              <span className={styles.positive}>One-click</span>
             </div>
           </div>
         </div>
       </section>
 
+      {/* ============================================================
+          FINAL CTA SECTION (merged copy)
+          ============================================================ */}
+      <section className={styles.finalCTASection}>
+        <div className={styles.sectionContainer}>
+          <div className={styles.ctaCard}>
+            <div className={styles.ctaContent}>
+              <span className={styles.ctaBadge}>🚀 Ready to Build Your AI Layer?</span>
+              <h2 className={styles.ctaTitle}>
+                Turn Your CRM into an <span className={styles.gradientText}>AI Agent</span>{" "}
+                Today
+              </h2>
+              <p className={styles.ctaSubtitle}>
+                Join the restaurant tech teams building intelligent, multi-step workflows on
+                top of existing APIs. Cut your implementation time by 90% and get started
+                with our free forever tier.
+              </p>
+              <div className={styles.ctaButtons}>
+                <button className={styles.ctaPrimaryBtn}>
+                  Start Free Trial <FaArrowRight className={styles.ctaArrow} />
+                </button>
+                <button className={styles.ctaSecondaryBtn}>Schedule Demo →</button>
+              </div>
+              <div className={styles.ctaTrust}>
+                <span>🔒 No credit card required</span>
+                <span>⚡ 3-minute setup</span>
+                <span>🌟 Free forever tier</span>
+                <span>🏆 You own your users &amp; auth</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ============================================================
-      FINAL CTA SECTION
-      ============================================================ */}
-      <div className={styles.ctaContent}>
-        <span className={styles.ctaBadge}>🚀 Ready to Build Your AI Layer?</span>
-        <h2 className={styles.ctaTitle}>
-          Turn Your CRM into an <span className={styles.gradientText}>AI Agent</span>{" "}
-          Today
-        </h2>
-        <p className={styles.ctaSubtitle}>
-          Join the restaurant tech teams building intelligent, multi-step workflows on
-          top of existing APIs. Cut your implementation time by 90% and get started
-          with our free forever tier.
-        </p>
-        <div className={styles.ctaButtons}>
-          <button className={styles.ctaPrimaryBtn}>
-            Start Free Trial <FaArrowRight className={styles.ctaArrow} />
-          </button>
-          <button className={styles.ctaSecondaryBtn}>Schedule Demo →</button>
-        </div>
-        <div className={styles.ctaTrust}>
-          <span>🔒 No credit card required</span>
-          <span>⚡ 3-minute setup</span>
-          <span>🌟 Free forever tier</span>
-          <span>🏆 You own your users & auth</span>
-        </div>
-      </div>
-
-      {/* ============================================================
-      VIDEO MODAL
-      ------------------------------------------------------------
-      If the active video has a real `videoUrl`, embed it as an
-      iframe. Otherwise, render a clean "coming soon" state so we
-      never ship "Replace with actual video embed" text again.
-      ============================================================ */}
+          VIDEO MODAL (shared)
+          ============================================================ */}
       <VideoModal
         video={activeVideo ? VIDEO_CATALOG[activeVideo] : null}
         onClose={closeVideoModal}
       />
-
     </div>
   );
 };
