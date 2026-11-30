@@ -1,14 +1,16 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import HeroSectionPage from "./herosection/page";
 import PricingPlansPage from "./components/HeroSection/PricingPlansPage";
 import RoadmapNextPage from "./components/HeroSection/RoadmapNextPage";
+import VideoModal from "./components/shared/VideoModal";
+import { VIDEO_CATALOG } from "./components/shared/videoCatalog";
 import styles from "./page.module.css";
 
 /* ============================================================
-   THE STORY: Nightmare → Awakening → Mechanism → Proof
+   THE STORY: Nightmare → Awakening → Mechanism → Proof → Videos
    ============================================================ */
 
 const NIGHTMARE = [
@@ -84,7 +86,33 @@ const LLM_TOLERANT_ROWS = [
   { concern: "Data storage", deterministic: true, llm: false, note: "off by default" },
 ];
 
+/* The three video tiles in the scroll strip */
+const VIDEO_TILES = [
+  { id: "api-chaining",    label: "API Chaining Demo",     blurb: "Build multi-step booking flows visually in minutes",  available: true,  duration: "2:27" },
+  { id: "webhook-async",   label: "Async Webhook Demo",    blurb: "Pause for approvals, store state, resume via webhook", available: true,  duration: "9:29" },
+  { id: "form-generation", label: "Generative Forms Demo", blurb: "Pre-filled, intelligent forms from your backend data", available: false, duration: "—" },
+];
+
 export default function Home() {
+  const [videoModalOpen, setVideoModalOpen] = useState(false);
+  const [activeVideo, setActiveVideo] = useState(null);
+  const keyFeaturesRef = useRef(null);
+
+  const openVideoModal = (videoId) => {
+    setActiveVideo(videoId);
+    setVideoModalOpen(true);
+  };
+  const closeVideoModal = () => {
+    setVideoModalOpen(false);
+    setActiveVideo(null);
+  };
+
+  const scrollToKeyFeatures = () => {
+    if (keyFeaturesRef.current) {
+      keyFeaturesRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <div className="body_contnet_section">
       {/* 1. HERO */}
@@ -99,8 +127,7 @@ export default function Home() {
             <span className={styles.storyHighlight}>fail</span>
           </h2>
           <p className={styles.storySubtitle}>
-            You already have the data. Why is building an AI layer on top of it
-            so hard?
+            You already have the data. Why is building an AI layer on top of it so hard?
           </p>
         </div>
 
@@ -128,8 +155,7 @@ export default function Home() {
             <span className={styles.storyHighlight}>AI agents should work</span>
           </h2>
           <p className={styles.storySubtitle}>
-            You keep your backend. We give you the intelligent orchestration
-            layer.
+            You keep your backend. We give you the intelligent orchestration layer.
           </p>
         </div>
 
@@ -184,6 +210,24 @@ export default function Home() {
           <Link href="/why-runtime" className={styles.compareCtaLink}>
             Read the full Runtime vs. Framework breakdown →
           </Link>
+        </div>
+
+        {/* MID-PAGE CTA pair — for the visitor who just read the table */}
+        <div className={styles.midCtaRow}>
+          <button
+            className={styles.midCtaSecondary}
+            onClick={() => openVideoModal("api-chaining")}
+          >
+            ▶ Watch the 2-minute demo
+          </button>
+          <a
+            className={styles.midCtaPrimary}
+            href="https://demo.sageion.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Break the Live Demo →
+          </a>
         </div>
       </section>
 
@@ -260,7 +304,52 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. PROOF: LIVE DEMO */}
+      {/* 5. SEE IT IN ACTION — video strip */}
+      <section className={styles.videoStripSection}>
+        <div className={styles.storyHeader}>
+          <span className={styles.storyBadge}>See It In Action</span>
+          <h2 className={styles.storyTitle}>
+            Watch Sageion <span className={styles.storyHighlight}>transform a CRM</span>
+          </h2>
+          <p className={styles.storySubtitle}>
+            Short, real recordings — not slide decks. More are added every month.
+          </p>
+        </div>
+
+        <div className={styles.videoStripWrap}>
+          <div className={styles.videoStrip}>
+            {VIDEO_TILES.map((tile) => (
+              <button
+                key={tile.id}
+                type="button"
+                className={styles.videoTile}
+                onClick={() => tile.available && openVideoModal(tile.id)}
+                disabled={!tile.available}
+              >
+                <div className={`${styles.videoTileThumb} ${!tile.available ? styles.videoTileThumbDisabled : ""}`}>
+                  <span className={styles.videoTilePlay}>{tile.available ? "▶" : "🔒"}</span>
+                  <span className={styles.videoTileDuration}>{tile.duration}</span>
+                </div>
+                <div className={styles.videoTileBody}>
+                  <h4>{tile.label}</h4>
+                  <p>{tile.blurb}</p>
+                  <span className={styles.videoTileCta}>
+                    {tile.available ? "Watch →" : "Coming soon"}
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className={styles.videoStripFooter}>
+          <button onClick={scrollToKeyFeatures} className={styles.videoStripMoreBtn}>
+            See all features →
+          </button>
+        </div>
+      </section>
+
+      {/* 6. PROOF: LIVE DEMO */}
       <section className={styles.demoSection}>
         <div className={styles.storyHeader}>
           <span className={styles.storyBadge}>Proof</span>
@@ -297,11 +386,53 @@ export default function Home() {
         </a>
       </section>
 
-      {/* 6. PRICING */}
+      {/* 7. PRICING */}
+      <div ref={keyFeaturesRef} />
       <PricingPlansPage />
 
-      {/* 7. ROADMAP */}
-      <RoadmapNextPage />
+      {/* 8. FINAL CTA — catch-all before roadmap */}
+      <section className={styles.finalCtaSection}>
+        <div className={styles.storyHeader}>
+          <span className={styles.storyBadge}>Ready?</span>
+          <h2 className={styles.storyTitle}>
+            Stop building AI infrastructure.{" "}
+            <span className={styles.storyHighlight}>Start shipping AI features.</span>
+          </h2>
+          <p className={styles.storySubtitle}>
+            Start free. Ship in days. Rip it out in a weekend if you ever want to.
+          </p>
+        </div>
+        <div className={styles.finalCtaRow}>
+          <button
+            className={styles.finalCtaPrimary}
+            onClick={() => (window.location.href = "/pricing")}
+          >
+            Start Free Trial →
+          </button>
+          <button
+            className={styles.finalCtaSecondary}
+            onClick={() => openVideoModal("api-chaining")}
+          >
+            ▶ Watch Demo
+          </button>
+          <a
+            className={styles.finalCtaTertiary}
+            href="https://demo.sageion.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Break the Demo →
+          </a>
+        </div>
+      </section>
+
+      {/* 9. ROADMAP */}
+      {/* <RoadmapNextPage /> */}
+
+      <VideoModal
+        video={activeVideo ? VIDEO_CATALOG[activeVideo] : null}
+        onClose={closeVideoModal}
+      />
     </div>
   );
 }

@@ -16,7 +16,7 @@ const HeroSectionPage = () => {
       >
         <AdminFeatures />
       </div>
-      <RoadmapNextPage />
+      {/* <RoadmapNextPage /> */}
     </>
   );
 };

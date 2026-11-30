@@ -2,28 +2,26 @@
 import React, { useEffect, useState } from "react";
 import styles from "./HeroSection.module.css";
 import ChatComponent from "../ChatComponent";
+import VideoModal from "../shared/VideoModal";
+import { VIDEO_CATALOG } from "../shared/videoCatalog";
 
 const HeroSection = () => {
   const [currentVideo, setCurrentVideo] = useState(0);
   const [typedText, setTypedText] = useState("");
+  const [videoModalOpen, setVideoModalOpen] = useState(false);
+  const [activeVideo, setActiveVideo] = useState(null);
 
   // ─── Typed tagline ─────────────────────────────────────────────
-  // Line 1: "Your systems. Your AI. Your Rules."
-  // Line 2: "The runtime your vertical SaaS was missing."
-  // ───────────────────────────────────────────────────────────────
   const firstText = "Your systems. Your AI. Your Rules.";
   const secondText = "The runtime your vertical SaaS was missing.";
 
   useEffect(() => {
     const fullText = `${firstText}|${secondText}`;
-
     let index = 0;
 
     const typingInterval = setInterval(() => {
       setTypedText(fullText.slice(0, index + 1));
-
       index++;
-
       if (index >= fullText.length) {
         index = 0;
         setTypedText("");
@@ -34,6 +32,16 @@ const HeroSection = () => {
   }, []);
 
   const videos = ["/video/video1.mp4", "/video/video4.mp4"];
+
+  const openVideoModal = (videoId) => {
+    setActiveVideo(videoId);
+    setVideoModalOpen(true);
+  };
+
+  const closeVideoModal = () => {
+    setVideoModalOpen(false);
+    setActiveVideo(null);
+  };
 
   return (
     <section className={styles["solve-section"]}>
@@ -53,7 +61,7 @@ const HeroSection = () => {
 
         <div className={styles.hero_content}>
           <div className={styles.container}>
-            {/* ===== HEADLINE ===== */}
+            {/* HEADLINE */}
             <div>
               <h1 className={styles.title}>
                 The Deterministic AI Runtime for
@@ -61,7 +69,6 @@ const HeroSection = () => {
                 <span className={styles.highlight}>Vertical SaaS CRMs.</span>
               </h1>
 
-              {/* ===== SUBHEADLINE ===== */}
               <p className={styles.subtitle}>
                 Your competitors are 8 months into an AI agent that won't ship.
                 You can ship in 2 weeks.
@@ -78,7 +85,6 @@ const HeroSection = () => {
                 <p className={styles.tagline}>
                   {(() => {
                     const [first = "", second = ""] = typedText.split("|");
-
                     const systems = "Your systems.";
                     const ai = " Your AI.";
                     const rules = " Your Rules.";
@@ -88,7 +94,6 @@ const HeroSection = () => {
                         <span className={styles.taglineHighlight}>
                           {first.slice(0, systems.length)}
                         </span>
-
                         {first.length > systems.length && (
                           <span>
                             {first.slice(
@@ -97,25 +102,20 @@ const HeroSection = () => {
                             )}
                           </span>
                         )}
-
                         {first.length > systems.length + ai.length && (
                           <span className={styles.taglineHighlight}>
                             {first.slice(systems.length + ai.length)}
                           </span>
                         )}
-
                         {!typedText.includes("|") && (
                           <span className={styles.typingCursor}>|</span>
                         )}
-
                         {typedText.includes("|") && (
                           <>
                             <br />
-
                             <span className={styles.backendTagline}>
                               {second}
                             </span>
-
                             {second.length < secondText.length && (
                               <span className={styles.typingCursor}>|</span>
                             )}
@@ -126,7 +126,7 @@ const HeroSection = () => {
                   })()}
                 </p>
 
-                {/* ===== BUTTONS ===== */}
+                {/* THREE CTAs */}
                 <div className={styles.bannerActions}>
                   <button
                     className={`${styles.learnMoreBtn} ${styles.primaryButton}`}
@@ -136,9 +136,9 @@ const HeroSection = () => {
                   </button>
                   <button
                     className={`${styles.learnMoreBtn} ${styles.secondaryButton}`}
-                    onClick={() => (window.location.href = "/contact_us")}
+                    onClick={() => openVideoModal("api-chaining")}
                   >
-                    Book a Demo →
+                    ▶ Watch Demo
                   </button>
                   <button
                     className={`${styles.learnMoreBtn} ${styles.tryMe}`}
@@ -160,7 +160,7 @@ const HeroSection = () => {
             </div>
           </div>
 
-          {/* ===== VALUE PROPS ===== */}
+          {/* VALUE PROPS */}
           <div className={styles.valueProps}>
             <div className={styles.valuePropsTrack}>
               <span className={styles.valueProp}>
@@ -168,12 +168,11 @@ const HeroSection = () => {
                 framework
               </span>
               <span className={styles.valueProp}>
-                <span className={styles.valueIcon}>🔒</span> Zero data stored
-                by default
+                <span className={styles.valueIcon}>🔒</span> Zero data stored by
+                default
               </span>
               <span className={styles.valueProp}>
-                <span className={styles.valueIcon}>💰</span> No LLM token
-                costs
+                <span className={styles.valueIcon}>💰</span> No LLM token costs
               </span>
               <span className={styles.valueProp}>
                 <span className={styles.valueIcon}>🔗</span> Your APIs do the
@@ -191,6 +190,11 @@ const HeroSection = () => {
           </div>
         </div>
       </div>
+
+      <VideoModal
+        video={activeVideo ? VIDEO_CATALOG[activeVideo] : null}
+        onClose={closeVideoModal}
+      />
     </section>
   );
 };

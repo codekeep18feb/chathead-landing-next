@@ -13,8 +13,9 @@ import {
 import KeyFeaturesSection from "./KeyFeaturesSection";
 import KeyFeaturesCardview from "./KeyFeaturesCardview";
 
-import VideoModal from "./VideoModal";
-import { VIDEO_CATALOG } from "./videoCatalog";
+
+import { VIDEO_CATALOG } from "../../shared/videoCatalog";
+import VideoModal from "../../shared/VideoModal";
 
 /* ============================================================
    ADMIN FEATURES
@@ -52,7 +53,7 @@ const AdminFeatures = () => {
 
   /* Intersection observer (kept for future scroll animations) */
   useEffect(() => {
-    observerRef.current = new IntersectionObserver(() => {}, {
+    observerRef.current = new IntersectionObserver(() => { }, {
       threshold: 0.15,
     });
 
@@ -99,17 +100,15 @@ const AdminFeatures = () => {
 
             <div className={styles.viewTabs}>
               <button
-                className={`${styles.viewTab} ${
-                  viewMode === "accordion" ? styles.viewTabActive : ""
-                }`}
+                className={`${styles.viewTab} ${viewMode === "accordion" ? styles.viewTabActive : ""
+                  }`}
                 onClick={() => setViewMode("accordion")}
               >
                 Accordion View
               </button>
               <button
-                className={`${styles.viewTab} ${
-                  viewMode === "card" ? styles.viewTabActive : ""
-                }`}
+                className={`${styles.viewTab} ${viewMode === "card" ? styles.viewTabActive : ""
+                  }`}
                 onClick={() => setViewMode("card")}
               >
                 Card View
