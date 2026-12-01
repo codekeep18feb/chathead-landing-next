@@ -193,21 +193,23 @@ const Navbar = () => {
   };
 
   return (
-    <nav className={styles.navbar}>
-      {/* Logo */}
-      <div className={styles.logo} onClick={handleLogoClick}>
-        <div className={styles.logoImg}>
-          <img src={`${basePath}/logo/sageion-logo.svg`} alt="Sageion" />
+    <>
+      <nav className={styles.navbar}>
+        {/* Logo */}
+        <div className={styles.logo} onClick={handleLogoClick}>
+          <div className={styles.logoImg}>
+            <img src={`${basePath}/logo/sageion-logo.svg`} alt="Sageion" />
+          </div>
+          <h2>
+            <span className={styles.sageText}>Sage</span>
+            <span className={styles.ionText}>ion</span>
+          </h2>
         </div>
-        <h2>
-          <span className={styles.sageText}>Sage</span>
-          <span className={styles.ionText}>ion</span>
-        </h2>
-      </div>
 
-      {/* Desktop Trust Strip */}
-      {!isMobile && (
-        <div style={{ 
+        {/* Desktop Trust Strip */}
+        {/* {!isMobile && (
+        <div 
+         style={{ 
           fontSize: '11px', 
           color: '#64748b', 
           display: 'flex', 
@@ -215,139 +217,171 @@ const Navbar = () => {
           marginLeft: '24px',
           borderLeft: '1px solid #e2e8f0',
           paddingLeft: '24px'
-        }}>
+        }}
+        >
           <span>⚙️ Runtime, not framework</span>
           <span>🔒 Zero-data default</span>
           <span>💰 No LLM token costs</span>
         </div>
-      )}
+      )} */}
 
-      {/* Burger Icon */}
-      <div
-        className={`${styles["burger-icon"]} ${isMobile ? styles.visible : ""}`}
-        onClick={toggleMenu}
-      >
-        {menuOpen ? <HiOutlineX size={28} /> : <HiOutlineMenuAlt3 size={28} />}
-      </div>
+        {/* Burger Icon */}
+        <div
+          className={`${styles["burger-icon"]} ${isMobile ? styles.visible : ""}`}
+          onClick={toggleMenu}
+        >
+          {menuOpen ? (
+            <HiOutlineX size={28} />
+          ) : (
+            <HiOutlineMenuAlt3 size={28} />
+          )}
+        </div>
 
-      <div
-        className={`${styles.nav_overlay} ${menuOpen ? styles.active : ""}`}
-        onClick={toggleMenu}
-      ></div>
+        <div
+          className={`${styles.nav_overlay} ${menuOpen ? styles.active : ""}`}
+          onClick={toggleMenu}
+        ></div>
 
-      <ul
-        className={`${styles["nav-links"]} ${menuOpen ? styles.active : ""}`}
-        id="nav-links"
-      >
-        <div className={styles.navList}>
-          
-          {/* Features / Platform */}
-          <div
-            className={styles.hoverWrapper}
-            onMouseEnter={() => handleMouseEnter("platform")}
-            onMouseLeave={handleMouseLeave}
-          >
-            <li
-              className={`${styles.links} ${isMobile && hoveredContentKey === "platform" ? styles.activeLink : ""}`}
-              onClick={(e) => handleNavItemClick("platform", e)}
+        <ul
+          className={`${styles["nav-links"]} ${menuOpen ? styles.active : ""}`}
+          id="nav-links"
+        >
+          <div className={styles.navList}>
+            {/* Features / Platform */}
+            <div
+              className={styles.hoverWrapper}
+              onMouseEnter={() => handleMouseEnter("platform")}
+              onMouseLeave={handleMouseLeave}
             >
-              <div className={styles.linkContent}>
-                <Link href="/platform">Platform</Link>
-                {isMobile && (
-                  <span className={styles.arrowIcon}>
-                    {hoveredContentKey === "platform" ? <FaChevronUp /> : <FaChevronDown />}
-                  </span>
-                )}
-              </div>
-              {isMobile && hoveredContentKey === "platform" && (
-                <div className={styles.mobileDropdownContent}>
-                  <Platform onCloseMenu={closeMenu} />
+              <li
+                className={`${styles.links} ${isMobile && hoveredContentKey === "platform" ? styles.activeLink : ""}`}
+                onClick={(e) => handleNavItemClick("platform", e)}
+              >
+                <div className={styles.linkContent}>
+                  <Link href="/platform">Platform</Link>
+                  {isMobile && (
+                    <span className={styles.arrowIcon}>
+                      {hoveredContentKey === "platform" ? (
+                        <FaChevronUp />
+                      ) : (
+                        <FaChevronDown />
+                      )}
+                    </span>
+                  )}
                 </div>
-              )}
-            </li>
-          </div>
+                {isMobile && hoveredContentKey === "platform" && (
+                  <div className={styles.mobileDropdownContent}>
+                    <Platform onCloseMenu={closeMenu} />
+                  </div>
+                )}
+              </li>
+            </div>
 
-          {/* Solutions */}
-          <div
-            className={styles.hoverWrapper}
-            onMouseEnter={() => handleMouseEnter("solutions")}
-            onMouseLeave={handleMouseLeave}
-          >
-            <li
-              className={`${styles.links} ${isMobile && hoveredContentKey === "solutions" ? styles.activeLink : ""}`}
-              onClick={(e) => handleNavItemClick("solutions", e)}
+            {/* Solutions */}
+            <div
+              className={styles.hoverWrapper}
+              onMouseEnter={() => handleMouseEnter("solutions")}
+              onMouseLeave={handleMouseLeave}
             >
-              <div className={styles.linkContent}>
-                <Link href="/solutions">Solutions</Link>
-                {isMobile && (
-                  <span className={styles.arrowIcon}>
-                    {hoveredContentKey === "solutions" ? <FaChevronUp /> : <FaChevronDown />}
-                  </span>
-                )}
-              </div>
-              {isMobile && hoveredContentKey === "solutions" && (
-                <div className={styles.mobileDropdownContent}>
-                  <Solutions onCloseModal={handleCloseModal} onCloseMenu={closeMenu} />
+              <li
+                className={`${styles.links} ${isMobile && hoveredContentKey === "solutions" ? styles.activeLink : ""}`}
+                onClick={(e) => handleNavItemClick("solutions", e)}
+              >
+                <div className={styles.linkContent}>
+                  <Link href="/solutions">Solutions</Link>
+                  {isMobile && (
+                    <span className={styles.arrowIcon}>
+                      {hoveredContentKey === "solutions" ? (
+                        <FaChevronUp />
+                      ) : (
+                        <FaChevronDown />
+                      )}
+                    </span>
+                  )}
                 </div>
-              )}
-            </li>
-          </div>
+                {isMobile && hoveredContentKey === "solutions" && (
+                  <div className={styles.mobileDropdownContent}>
+                    <Solutions
+                      onCloseModal={handleCloseModal}
+                      onCloseMenu={closeMenu}
+                    />
+                  </div>
+                )}
+              </li>
+            </div>
 
-          {/* Developers */}
-          <div
-            className={styles.hoverWrapper}
-            onMouseEnter={() => handleMouseEnter("developers")}
-            onMouseLeave={handleMouseLeave}
-          >
-            <li
-              className={`${styles.links} ${isMobile && hoveredContentKey === "developers" ? styles.activeLink : ""}`}
-              onClick={(e) => handleNavItemClick("developers", e)}
+            {/* Developers */}
+            <div
+              className={styles.hoverWrapper}
+              onMouseEnter={() => handleMouseEnter("developers")}
+              onMouseLeave={handleMouseLeave}
             >
-              <div className={styles.linkContent}>
-                <Link href="/documentation">Developers</Link>
-                {isMobile && (
-                  <span className={styles.arrowIcon}>
-                    {hoveredContentKey === "developers" ? <FaChevronUp /> : <FaChevronDown />}
-                  </span>
-                )}
-              </div>
-              {isMobile && hoveredContentKey === "developers" && (
-                <div className={styles.mobileDropdownContent}>
-                  <Developers onCloseModal={handleCloseModal} onCloseMenu={closeMenu} />
+              <li
+                className={`${styles.links} ${isMobile && hoveredContentKey === "developers" ? styles.activeLink : ""}`}
+                onClick={(e) => handleNavItemClick("developers", e)}
+              >
+                <div className={styles.linkContent}>
+                  <Link href="/documentation">Developers</Link>
+                  {isMobile && (
+                    <span className={styles.arrowIcon}>
+                      {hoveredContentKey === "developers" ? (
+                        <FaChevronUp />
+                      ) : (
+                        <FaChevronDown />
+                      )}
+                    </span>
+                  )}
                 </div>
-              )}
+                {isMobile && hoveredContentKey === "developers" && (
+                  <div className={styles.mobileDropdownContent}>
+                    <Developers
+                      onCloseModal={handleCloseModal}
+                      onCloseMenu={closeMenu}
+                    />
+                  </div>
+                )}
+              </li>
+            </div>
+
+            {/* Pricing */}
+            <li
+              className={styles.links}
+              onClick={handlePricingClick}
+              style={{ display: "flex" }}
+            >
+              <Link href="/pricing">Pricing</Link>
             </li>
-          </div>
 
-          {/* Pricing */}
-          <li
-            className={styles.links}
-            onClick={handlePricingClick}
-            style={{ display: "flex" }}
-          >
-            <Link href="/pricing">Pricing</Link>
-          </li>
+            {/* Why Runtime (New direct link) */}
+            <li className={styles.links} style={{ display: "flex" }}>
+              <Link href="/why-runtime">Why Runtime</Link>
+            </li>
 
-          {/* Why Runtime (New direct link) */}
-          <li
-            className={styles.links}
-            style={{ display: "flex" }}
-          >
-            <Link href="/why-runtime">Why Runtime</Link>
-          </li>
-
-          {/* Why Sageion */}
-          {/* <li
+            {/* Why Sageion */}
+            {/* <li
             className={styles.links}
             onClick={handleWhySageion}
             style={{ display: "flex" }}
           >
             <Link href="/WhyWeAreSpecial">Why Sageion</Link>
           </li> */}
-        </div>
+          </div>
 
-        {/* Mobile Auth Buttons */}
-        <div className={`${styles["mobile-auth-buttons"]}`}>
+          {/* Mobile Auth Buttons */}
+          <div className={`${styles["mobile-auth-buttons"]}`}>
+            <a href="https://admin.sageion.com/login">
+              <button className={styles.login}>Log-in</button>
+            </a>
+            <a href="https://admin.sageion.com/signup">
+              <button className={styles.signup}>Sign-up</button>
+            </a>
+          </div>
+        </ul>
+
+        {/* Desktop Auth Buttons */}
+        <div
+          className={`${styles["auth-buttons"]} ${isMobile ? styles.hidden : ""}`}
+        >
           <a href="https://admin.sageion.com/login">
             <button className={styles.login}>Log-in</button>
           </a>
@@ -355,38 +389,42 @@ const Navbar = () => {
             <button className={styles.signup}>Sign-up</button>
           </a>
         </div>
-      </ul>
 
-      {/* Desktop Auth Buttons */}
-      <div
-        className={`${styles["auth-buttons"]} ${isMobile ? styles.hidden : ""}`}
-      >
-        <a href="https://admin.sageion.com/login">
-          <button className={styles.login}>Log-in</button>
-        </a>
-        <a href="https://admin.sageion.com/signup">
-          <button className={styles.signup}>Sign-up</button>
-        </a>
-      </div>
+        {/* Modal Dropdown - Desktop only */}
+        {!isMobile && hoveredContentKey && (
+          <>
+            <div
+              className={`${styles.nav_overlay} ${styles.active}`}
+              onClick={handleCloseModal}
+            ></div>
+            <div
+              ref={dropdownRef}
+              className={styles.modalDropdown}
+              onMouseEnter={handleMouseEnterDropdown}
+              onMouseLeave={handleMouseLeaveDropdown}
+            >
+              <div className={styles.modalContentWrapper}>
+                {renderContent()}
+              </div>
+            </div>
+          </>
+        )}
+      </nav>
 
-      {/* Modal Dropdown - Desktop only */}
-      {!isMobile && hoveredContentKey && (
-        <>
-          <div
-            className={`${styles.nav_overlay} ${styles.active}`}
-            onClick={handleCloseModal}
-          ></div>
-          <div
-            ref={dropdownRef}
-            className={styles.modalDropdown}
-            onMouseEnter={handleMouseEnterDropdown}
-            onMouseLeave={handleMouseLeaveDropdown}
-          >
-            <div className={styles.modalContentWrapper}>{renderContent()}</div>
-          </div>
-        </>
+      {!isMobile && (
+      <div className={styles.trustPills}>
+  <span className={styles.pill}>
+    <span className={styles.pillDot} /> Runtime, not framework
+  </span>
+  <span className={styles.pill}>
+    <span className={styles.pillDot} /> Zero-data default
+  </span>
+  <span className={styles.pill}>
+    <span className={styles.pillDot} /> No LLM token costs
+  </span>
+</div>
       )}
-    </nav>
+    </>
   );
 };
 

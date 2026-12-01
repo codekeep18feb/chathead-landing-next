@@ -6,7 +6,7 @@
 }
 :root {
   /* Primary Theme */
-  --primary-color: #205ae3;
+  --primary-color: #3b4bf8;
   --secondaryy-color: #60a5fa;
   --light-secondary-color: #eaf4ff;
   --light-primary-color: #dce8ff;
@@ -30,6 +30,12 @@
     #3b82f6 55%,
     #205ae3 100%
   );
+
+  /* Hover */
+  --primary-hover-color: #2f3de0;
+
+  /* Headings color */
+  --main-h1-heading-col: #0f172a;
 
   --primary-gradientss: linear-gradient(
     135deg,
