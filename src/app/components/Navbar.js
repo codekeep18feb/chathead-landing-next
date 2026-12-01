@@ -1,16 +1,25 @@
 // src/app/components/Navbar.js
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import Platform from "./Platform";
+import Solutions from "./Solutions";
+import Developers from "./Developers";
+import Resources from "./Resources";
 import { HiOutlineMenuAlt3, HiOutlineX } from "react-icons/hi";
+import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import styles from "./NavbarSty.module.css";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hoveredContentKey, setHoveredContentKey] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
   const router = useRouter();
+  const dropdownRef = useRef(null);
+  const hoverTimeoutRef = useRef(null);
+  const isHoveringDropdownRef = useRef(false);
 
   useEffect(() => {
     const handleResize = () => {
@@ -29,6 +38,14 @@ const Navbar = () => {
 
     return () => window.removeEventListener("resize", handleResize);
   }, [menuOpen]);
+
+  useEffect(() => {
+    return () => {
+      if (hoverTimeoutRef.current) {
+        clearTimeout(hoverTimeoutRef.current);
+      }
+    };
+  }, []);
 
   const toggleMenu = () => {
     setMenuOpen((prev) => !prev);
@@ -50,19 +67,130 @@ const Navbar = () => {
       document.body.style.position = "";
       document.body.style.width = "";
     }
+    if (hoveredContentKey) {
+      setHoveredContentKey(null);
+    }
+  };
+
+  const handleCloseModal = () => {
+    setHoveredContentKey(null);
+    document.body.style.overflow = "auto";
+    document.body.style.position = "static";
+    document.body.style.width = "auto";
+  };
+
+  const handleMouseEnter = (key) => {
+    if (!isMobile) {
+      if (hoverTimeoutRef.current) {
+        clearTimeout(hoverTimeoutRef.current);
+        hoverTimeoutRef.current = null;
+      }
+      setHoveredContentKey(key);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (!isMobile && !isHoveringDropdownRef.current) {
+      hoverTimeoutRef.current = setTimeout(() => {
+        setHoveredContentKey(null);
+        document.body.style.overflow = "auto";
+        document.body.style.position = "static";
+        document.body.style.width = "auto";
+        hoverTimeoutRef.current = null;
+      }, 200);
+    }
+  };
+
+  const handleMouseEnterDropdown = () => {
+    isHoveringDropdownRef.current = true;
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+      hoverTimeoutRef.current = null;
+    }
+  };
+
+  const handleMouseLeaveDropdown = () => {
+    isHoveringDropdownRef.current = false;
+    if (!isMobile) {
+      hoverTimeoutRef.current = setTimeout(() => {
+        setHoveredContentKey(null);
+        document.body.style.overflow = "auto";
+        document.body.style.position = "static";
+        document.body.style.width = "auto";
+        hoverTimeoutRef.current = null;
+      }, 200);
+    }
   };
 
   const handleLogoClick = () => {
-    closeMenu();
+    if (menuOpen) {
+      setMenuOpen(false);
+      document.body.style.overflow = "";
+      document.body.style.position = "";
+      document.body.style.width = "";
+    }
+    if (hoveredContentKey) {
+      setHoveredContentKey(null);
+    }
     router.push("/");
   };
 
-  const handlePricingClick = () => {
-    closeMenu();
+  const handleNavItemClick = (key, e) => {
+    e.stopPropagation();
+    if (isMobile) {
+      e.preventDefault();
+      if (hoveredContentKey === key) {
+        setHoveredContentKey(null);
+      } else {
+        setHoveredContentKey(key);
+      }
+    }
+  };
+
+  const handlePricingClick = (e) => {
+    if (menuOpen) {
+      setMenuOpen(false);
+      document.body.style.overflow = "";
+      document.body.style.position = "";
+      document.body.style.width = "";
+    }
+    if (hoveredContentKey) {
+      setHoveredContentKey(null);
+    }
     router.push("/pricing");
   };
 
+  const handleWhySageion = (e) => {
+    if (menuOpen) {
+      setMenuOpen(false);
+      document.body.style.overflow = "";
+      document.body.style.position = "";
+      document.body.style.width = "";
+    }
+    if (hoveredContentKey) {
+      setHoveredContentKey(null);
+    }
+    router.push("/WhyWeAreSpecial");
+  };
+
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+  const renderContent = () => {
+    switch (hoveredContentKey) {
+      case "platform":
+        return <Platform onCloseMenu={closeMenu} />;
+      case "solutions":
+        return (
+          <Solutions onCloseModal={handleCloseModal} onCloseMenu={closeMenu} />
+        );
+      case "developers":
+        return <Developers onCloseMenu={closeMenu} />;
+      case "resources":
+        return <Resources onCloseMenu={closeMenu} />;
+      default:
+        return null;
+    }
+  };
 
   return (
     <nav className={styles.navbar}>
@@ -79,17 +207,15 @@ const Navbar = () => {
 
       {/* Desktop Trust Strip */}
       {!isMobile && (
-        <div
-          style={{
-            fontSize: "11px",
-            color: "#64748b",
-            display: "flex",
-            gap: "12px",
-            marginLeft: "24px",
-            borderLeft: "1px solid #e2e8f0",
-            paddingLeft: "24px",
-          }}
-        >
+        <div style={{ 
+          fontSize: '11px', 
+          color: '#64748b', 
+          display: 'flex', 
+          gap: '12px', 
+          marginLeft: '24px',
+          borderLeft: '1px solid #e2e8f0',
+          paddingLeft: '24px'
+        }}>
           <span>⚙️ Runtime, not framework</span>
           <span>🔒 Zero-data default</span>
           <span>💰 No LLM token costs</span>
@@ -114,18 +240,86 @@ const Navbar = () => {
         id="nav-links"
       >
         <div className={styles.navList}>
-          <li className={styles.links} style={{ display: "flex" }}>
-            <Link href="/why-runtime" onClick={closeMenu}>
-              Why Runtime
-            </Link>
-          </li>
+          
+          {/* Features / Platform */}
+          <div
+            className={styles.hoverWrapper}
+            onMouseEnter={() => handleMouseEnter("platform")}
+            onMouseLeave={handleMouseLeave}
+          >
+            <li
+              className={`${styles.links} ${isMobile && hoveredContentKey === "platform" ? styles.activeLink : ""}`}
+              onClick={(e) => handleNavItemClick("platform", e)}
+            >
+              <div className={styles.linkContent}>
+                <Link href="/platform">Platform</Link>
+                {isMobile && (
+                  <span className={styles.arrowIcon}>
+                    {hoveredContentKey === "platform" ? <FaChevronUp /> : <FaChevronDown />}
+                  </span>
+                )}
+              </div>
+              {isMobile && hoveredContentKey === "platform" && (
+                <div className={styles.mobileDropdownContent}>
+                  <Platform onCloseMenu={closeMenu} />
+                </div>
+              )}
+            </li>
+          </div>
 
-          <li className={styles.links} style={{ display: "flex" }}>
-            <Link href="/documentation" onClick={closeMenu}>
-              Developers
-            </Link>
-          </li>
+          {/* Solutions */}
+          <div
+            className={styles.hoverWrapper}
+            onMouseEnter={() => handleMouseEnter("solutions")}
+            onMouseLeave={handleMouseLeave}
+          >
+            <li
+              className={`${styles.links} ${isMobile && hoveredContentKey === "solutions" ? styles.activeLink : ""}`}
+              onClick={(e) => handleNavItemClick("solutions", e)}
+            >
+              <div className={styles.linkContent}>
+                <Link href="/solutions">Solutions</Link>
+                {isMobile && (
+                  <span className={styles.arrowIcon}>
+                    {hoveredContentKey === "solutions" ? <FaChevronUp /> : <FaChevronDown />}
+                  </span>
+                )}
+              </div>
+              {isMobile && hoveredContentKey === "solutions" && (
+                <div className={styles.mobileDropdownContent}>
+                  <Solutions onCloseModal={handleCloseModal} onCloseMenu={closeMenu} />
+                </div>
+              )}
+            </li>
+          </div>
 
+          {/* Developers */}
+          <div
+            className={styles.hoverWrapper}
+            onMouseEnter={() => handleMouseEnter("developers")}
+            onMouseLeave={handleMouseLeave}
+          >
+            <li
+              className={`${styles.links} ${isMobile && hoveredContentKey === "developers" ? styles.activeLink : ""}`}
+              onClick={(e) => handleNavItemClick("developers", e)}
+            >
+              <div className={styles.linkContent}>
+                <Link href="/documentation">Developers</Link>
+                {isMobile && (
+                  <span className={styles.arrowIcon}>
+                    {hoveredContentKey === "developers" ? <FaChevronUp /> : <FaChevronDown />}
+                  </span>
+                )}
+              </div>
+              {isMobile && hoveredContentKey === "developers" && (
+                <div className={styles.mobileDropdownContent}>
+                  <Developers onCloseModal={handleCloseModal} onCloseMenu={closeMenu} />
+                </div>
+              )}
+            </li>
+          </div>
+
+          {/* Pricing */}
           <li
             className={styles.links}
             onClick={handlePricingClick}
@@ -133,6 +327,23 @@ const Navbar = () => {
           >
             <Link href="/pricing">Pricing</Link>
           </li>
+
+          {/* Why Runtime (New direct link) */}
+          <li
+            className={styles.links}
+            style={{ display: "flex" }}
+          >
+            <Link href="/why-runtime">Why Runtime</Link>
+          </li>
+
+          {/* Why Sageion */}
+          {/* <li
+            className={styles.links}
+            onClick={handleWhySageion}
+            style={{ display: "flex" }}
+          >
+            <Link href="/WhyWeAreSpecial">Why Sageion</Link>
+          </li> */}
         </div>
 
         {/* Mobile Auth Buttons */}
@@ -157,6 +368,24 @@ const Navbar = () => {
           <button className={styles.signup}>Sign-up</button>
         </a>
       </div>
+
+      {/* Modal Dropdown - Desktop only */}
+      {!isMobile && hoveredContentKey && (
+        <>
+          <div
+            className={`${styles.nav_overlay} ${styles.active}`}
+            onClick={handleCloseModal}
+          ></div>
+          <div
+            ref={dropdownRef}
+            className={styles.modalDropdown}
+            onMouseEnter={handleMouseEnterDropdown}
+            onMouseLeave={handleMouseLeaveDropdown}
+          >
+            <div className={styles.modalContentWrapper}>{renderContent()}</div>
+          </div>
+        </>
+      )}
     </nav>
   );
 };

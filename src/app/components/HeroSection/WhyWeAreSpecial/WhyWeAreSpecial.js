@@ -139,8 +139,8 @@ const WhyWeAreSpecial = () => {
                   <h3>LLM Tolerant Architecture</h3>
                 </div>
                 <p>
-                  We use LLMs where it's safe (intent matching) and
-                  deterministic APIs where it matters (data retrieval).
+                  LLMs interpret customer intent. 
+                  Your business APIs remain the source of truth, while SageIon executes the workflow and renders the response.
                 </p>
 
                 <div style={{ overflowX: "auto", marginTop: "20px" }}>

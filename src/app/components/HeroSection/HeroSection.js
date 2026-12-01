@@ -1,4 +1,6 @@
+
 "use client";
+
 import React, { useEffect, useState } from "react";
 import styles from "./HeroSection.module.css";
 import ChatComponent from "../ChatComponent";
@@ -11,9 +13,9 @@ const HeroSection = () => {
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [activeVideo, setActiveVideo] = useState(null);
 
-  // ─── Typed tagline ─────────────────────────────────────────────
+  // Animated tagline
   const firstText = "Your systems. Your AI. Your Rules.";
-  const secondText = "The runtime your vertical SaaS was missing.";
+  const secondText = "Your Runtime.";
 
   useEffect(() => {
     const fullText = `${firstText}|${secondText}`;
@@ -22,6 +24,7 @@ const HeroSection = () => {
     const typingInterval = setInterval(() => {
       setTypedText(fullText.slice(0, index + 1));
       index++;
+
       if (index >= fullText.length) {
         index = 0;
         setTypedText("");
@@ -31,6 +34,7 @@ const HeroSection = () => {
     return () => clearInterval(typingInterval);
   }, []);
 
+  // Hero background videos
   const videos = ["/video/video1.mp4", "/video/video4.mp4"];
 
   const openVideoModal = (videoId) => {
@@ -52,7 +56,9 @@ const HeroSection = () => {
           autoPlay
           muted
           playsInline
-          onEnded={() => setCurrentVideo((prev) => (prev + 1) % videos.length)}
+          onEnded={() =>
+            setCurrentVideo((prev) => (prev + 1) % videos.length)
+          }
         >
           <source src={videos[currentVideo]} type="video/mp4" />
         </video>
@@ -61,30 +67,55 @@ const HeroSection = () => {
 
         <div className={styles.hero_content}>
           <div className={styles.container}>
+
             {/* HEADLINE */}
             <div>
               <h1 className={styles.title}>
-                The Deterministic AI Runtime for
+                The AI Runtime for
                 <br />
-                <span className={styles.highlight}>Vertical SaaS CRMs.</span>
+                <span className={styles.highlight}>
+                  Restaurant CRMs.
+                </span>
               </h1>
 
+              {/* COMPETITIVE HOOK + SUPPORTING DESCRIPTION */}
               <p className={styles.subtitle}>
-                Your competitors are 8 months into an AI agent that won't ship.
-                You can ship in 2 weeks.
-                <br />
-                <span style={{ fontSize: "0.9em", opacity: 0.8 }}>
-                  Keep your backend. Add 2 lines of code. Ship AI agents that
-                  never hallucinate a refund. Built for 70,000-restaurant scale.
+                <span
+                  style={{
+                    display: "block",
+                    fontWeight: 700,
+                  }}
+                >
+                  Your competitors are spending 8 months building AI agents
+                  that still aren't shipping.
+                  <br />
+                  You can ship yours in 2 weeks.
+                </span>
+
+                <span
+                  style={{
+                    display: "block",
+                    marginTop: "10px",
+                    fontSize: "0.9em",
+                    opacity: 0.8,
+                    fontWeight: 400,
+                  }}
+                >
+                  Turn your existing APIs into customer-facing AI agents
+                  with intelligent workflows, dynamic UI, and long-running
+                  execution — without rebuilding your backend.
                 </span>
               </p>
             </div>
 
-            <div className={`${styles.middlesection}`}>
+            {/* MIDDLE SECTION */}
+            <div className={styles.middlesection}>
               <div className={styles.middleContent}>
                 <p className={styles.tagline}>
                   {(() => {
-                    const [first = "", second = ""] = typedText.split("|");
+                    const [first = "", second = ""] =
+                      typedText.split("|");
+
                     const systems = "Your systems.";
                     const ai = " Your AI.";
                     const rules = " Your Rules.";
@@ -94,30 +125,42 @@ const HeroSection = () => {
                         <span className={styles.taglineHighlight}>
                           {first.slice(0, systems.length)}
                         </span>
+
                         {first.length > systems.length && (
                           <span>
                             {first.slice(
                               systems.length,
-                              systems.length + ai.length,
+                              systems.length + ai.length
                             )}
                           </span>
                         )}
-                        {first.length > systems.length + ai.length && (
+
+                        {first.length >
+                          systems.length + ai.length && (
                           <span className={styles.taglineHighlight}>
-                            {first.slice(systems.length + ai.length)}
+                            {first.slice(
+                              systems.length + ai.length
+                            )}
                           </span>
                         )}
+
                         {!typedText.includes("|") && (
-                          <span className={styles.typingCursor}>|</span>
+                          <span className={styles.typingCursor}>
+                            |
+                          </span>
                         )}
+
                         {typedText.includes("|") && (
                           <>
                             <br />
                             <span className={styles.backendTagline}>
                               {second}
                             </span>
+
                             {second.length < secondText.length && (
-                              <span className={styles.typingCursor}>|</span>
+                              <span className={styles.typingCursor}>
+                                |
+                              </span>
                             )}
                           </>
                         )}
@@ -130,23 +173,27 @@ const HeroSection = () => {
                 <div className={styles.bannerActions}>
                   <button
                     className={`${styles.learnMoreBtn} ${styles.primaryButton}`}
-                    onClick={() => (window.location.href = "/pricing")}
+                    onClick={() =>
+                      (window.location.href = "/pricing")
+                    }
                   >
                     Start Free Trial →
                   </button>
+
                   <button
                     className={`${styles.learnMoreBtn} ${styles.secondaryButton}`}
                     onClick={() => openVideoModal("api-chaining")}
                   >
                     ▶ Watch Demo
                   </button>
+
                   <button
                     className={`${styles.learnMoreBtn} ${styles.tryMe}`}
                     onClick={() =>
                       window.open(
                         "https://demo.sageion.com/",
                         "_blank",
-                        "noopener,noreferrer",
+                        "noopener,noreferrer"
                       )
                     }
                   >
@@ -154,43 +201,46 @@ const HeroSection = () => {
                   </button>
                 </div>
               </div>
+
               <div className={styles.chatPart}>
                 <ChatComponent />
               </div>
             </div>
           </div>
 
-          {/* VALUE PROPS */}
+          {/* UPDATED VALUE PROPOSITIONS */}
           <div className={styles.valueProps}>
             <div className={styles.valuePropsTrack}>
               <span className={styles.valueProp}>
-                <span className={styles.valueIcon}>⚡</span> Runtime, not
-                framework
+                <span className={styles.valueIcon}>🔒</span>
+                Your Data Stays Yours
               </span>
+
               <span className={styles.valueProp}>
-                <span className={styles.valueIcon}>🔒</span> Zero data stored by
-                default
+                <span className={styles.valueIcon}>⚡</span>
+                Deterministic Execution
               </span>
+
               <span className={styles.valueProp}>
-                <span className={styles.valueIcon}>💰</span> No LLM token costs
+                <span className={styles.valueIcon}>🖥️</span>
+                Dynamic Customer UI
               </span>
+
               <span className={styles.valueProp}>
-                <span className={styles.valueIcon}>🔗</span> Your APIs do the
-                work, not the model
+                <span className={styles.valueIcon}>🔗</span>
+                Works With Your Existing APIs
               </span>
+
               <span className={styles.valueProp}>
-                <span className={styles.valueIcon}>🧩</span> Built for 70,000
-                restaurants
-              </span>
-              <span className={styles.valueProp}>
-                <span className={styles.valueIcon}>🔐</span> You own your users
-                &amp; auth
+                <span className={styles.valueIcon}>🧩</span>
+                Multi-Tenant Ready
               </span>
             </div>
           </div>
         </div>
       </div>
 
+      {/* VIDEO MODAL */}
       <VideoModal
         video={activeVideo ? VIDEO_CATALOG[activeVideo] : null}
         onClose={closeVideoModal}
