@@ -1,26 +1,7 @@
 import React from "react";
 import HeroSection from "../components/HeroSection/HeroSection";
-import Hero from "../components/HeroSection/HeroSection2";
-import HowDiffrentMagicChat from "../components/HeroSection/HowDiffrentMagicChat";
-import ProblemsSolved from "../components/HeroSection/ProblemsSolved";
-import PlatformFeaturesTimeline from "../components/HeroSection/PlatformFeaturesPage";
-import HowToGetStartedPage from "../components/HeroSection/HowToGetStartedPage";
-import TargetAudiencePage from "../components/HeroSection/TargetAudiencePage";
-import WhatWeOffer from "../components/HeroSection/whatWeOffer/WhatWeOffer";
-import OverviewIntro from "../components/magicchatOverview/OverviewIntro";
-import HowItWorksPage from "../components/HeroSection/HowItWorksPage";
-import ExpectedResultsPage from "../components/HeroSection/ExpectedResultsPage";
-import PricingPlansPage from "../components/HeroSection/PricingPlansPage";
 import RoadmapNextPage from "../components/HeroSection/RoadmapNextPage";
-import WhyChooseNowPage from "../components/HeroSection/WhyChooseNowPage";
-import EngagementSectionPage from "../components/HeroSection/EngagementSectionPage";
-import ClientFeatures from "../components/HeroSection/ClientFeatures/ClientFeatures";
 import AdminFeatures from "../components/HeroSection/AdminFeatures/AdminFeatures";
-
-// export const metadata = {
-//   title: "Hero Section | Sageion",
-//   description: "What do we solve",
-// };
 
 const HeroSectionPage = () => {
   return (
@@ -33,42 +14,9 @@ const HeroSectionPage = () => {
           borderRadius: "0px 0px 80px 80px",
         }}
       >
-        <ClientFeatures />
-
         <AdminFeatures />
-
-        {/* <WhatWeOffer /> */}
-        {/* <HowToGetStartedPage /> */}
-        {/* <OverviewIntro /> */}
       </div>
-      {/* <PlatformFeaturesTimeline /> */}
-      {/* <ProblemsSolved /> */}
-      {/* <HowDiffrentMagicChat /> */}
-      {/* <TargetAudiencePage /> */}
-      {/* <HowItWorksPage /> */}
-      {/* <ExpectedResultsPage /> */}
-      {/* <PricingPlansPage /> */}
-      <RoadmapNextPage />
-      {/* <WhyChooseNowPage /> */}
-      {/* <EngagementSectionPage /> */}
-      {/* <Hero /> */}
-
-      <br />
-      <br />
-      <br />
-      <br />
-
-      <br />
-      <br />
-      <br />
-      <br />
-
-      <br />
-      <br />
-      <br />
-      <br />
-
-      {/* <HowToGetStartedPage /> */}
+      {/* <RoadmapNextPage /> */}
     </>
   );
 };

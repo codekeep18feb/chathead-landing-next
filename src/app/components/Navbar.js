@@ -304,7 +304,7 @@ const Navbar = () => {
               onClick={(e) => handleNavItemClick("developers", e)}
             >
               <div className={styles.linkContent}>
-                <Link href="/developers">Developers</Link>
+                <Link href="/documentation">Developers</Link>
                 {isMobile && (
                   <span className={styles.arrowIcon}>
                     {hoveredContentKey === "developers" ? <FaChevronUp /> : <FaChevronDown />}
@@ -337,13 +337,13 @@ const Navbar = () => {
           </li>
 
           {/* Why Sageion */}
-          <li
+          {/* <li
             className={styles.links}
             onClick={handleWhySageion}
             style={{ display: "flex" }}
           >
             <Link href="/WhyWeAreSpecial">Why Sageion</Link>
-          </li>
+          </li> */}
         </div>
 
         {/* Mobile Auth Buttons */}
