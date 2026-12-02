@@ -20,35 +20,35 @@
 
 .storyBadge {
   display: inline-block;
-  padding: 6px 14px;
-  font-size: 12px;
+  padding: 8px 20px;
+  margin: 20px 0px;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #4bcf9e;
-  background: #4bcf9e18;
-  border: 1px solid #4bcf9e40;
-  border-radius: 999px;
-  margin-bottom: 16px;
+  color: var(--secondaryy-color);
+  letter-spacing: 0.5px;
+  background: var(--secondaryy-bg);
+  border: 1px solid var(--secondaryy-border-col);
+  border-radius: 50px;
 }
 
 .storyTitle {
-  font-size: clamp(28px, 4vw, 42px);
+  margin-bottom: 18px;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
   font-weight: 800;
-  line-height: 1.15;
-  color: #0f172a;
-  margin: 0 0 16px 0;
+  line-height: 1.2;
+  color: var(--main-h1-heading-col);
 }
 
 .storyHighlight {
-  color: #2d9c73;
+  color: var(--primary-color);
 }
 
 .storySubtitle {
-  font-size: 17px;
-  line-height: 1.65;
-  color: #475569;
-  margin: 0;
+  max-width: 880px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: rgba(0, 0, 0, 0.6);
 }
 
 /* ---------- Nightmare / Awakening grid ---------- */
@@ -63,7 +63,9 @@
   border: 1px solid #e2e8f0;
   border-radius: 16px;
   padding: 24px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .storyCard:hover {
@@ -118,7 +120,7 @@
 .storyPivotText {
   font-size: 14px;
   font-weight: 600;
-  color: #2d9c73;
+  color: var(--primary-color);
   white-space: nowrap;
 }
 
@@ -285,7 +287,9 @@
   background: #0f172a;
   color: #fff;
   text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .demoCard:hover {
@@ -336,9 +340,12 @@
   padding: 12px 24px;
   font-size: 14px;
   font-weight: 700;
-  color: #0f172a;
-  background: #4bcf9e;
+  color: var(--white-text-color);
+  background: var(--secondaryy-color);
   border-radius: 10px;
+}
+.demoCardBtn:hover {
+  background-color: var(--secondaryy-hover-color);
 }
 
 /* ---------- Responsive tweaks ---------- */
@@ -358,8 +365,6 @@
     padding: 28px 20px;
   }
 }
-
-
 
 .page {
   --gray-rgb: 0, 0, 0;
@@ -530,7 +535,6 @@ a.secondary {
   }
 }
 
-
 /* ============================================================
    ADDITIONS: mid-page CTA, video strip, final CTA
    ============================================================ */
@@ -548,31 +552,34 @@ a.secondary {
   padding: 12px 22px;
   font-size: 14px;
   font-weight: 600;
-  color: #0f172a;
-  background: #fff;
+  color: var(--main-h1-heading-col);
+  background: var(--white-text-color);
   border: 1px solid #e2e8f0;
   border-radius: 10px;
   cursor: pointer;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
 }
 .midCtaSecondary:hover {
-  border-color: #4bcf9e;
-  transform: translateY(-1px);
+  border-color: var(--primary-border-col);
+  color: var(--primary-color);
 }
 
 .midCtaPrimary {
   padding: 12px 22px;
   font-size: 14px;
   font-weight: 700;
-  color: #fff;
-  background: #2d9c73;
+  color: var(--white-text-color);
+  background: var(--primary-color);
   border-radius: 10px;
   text-decoration: none;
-  transition: background 0.15s ease, transform 0.15s ease;
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
 }
 .midCtaPrimary:hover {
-  background: #1f7a58;
-  transform: translateY(-1px);
+  background: var(--primary-hover-color);
 }
 
 /* ---------- Video strip ---------- */
@@ -614,7 +621,9 @@ a.secondary {
   padding: 0;
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .videoTile:hover {
   transform: translateY(-3px);
@@ -686,16 +695,18 @@ a.secondary {
   padding: 10px 20px;
   font-size: 14px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--main-h1-heading-col);
   background: #fff;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
   cursor: pointer;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
 }
 .videoStripMoreBtn:hover {
-  border-color: #4bcf9e;
-  transform: translateY(-1px);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
 }
 
 /* ---------- Final CTA ---------- */
@@ -718,48 +729,54 @@ a.secondary {
   padding: 14px 26px;
   font-size: 15px;
   font-weight: 700;
-  color: #fff;
-  background: #2d9c73;
+  color: var(--white-text-color);
+  background: var(--primary-color);
   border: none;
   border-radius: 10px;
   cursor: pointer;
-  transition: background 0.15s ease, transform 0.15s ease;
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
 }
 .finalCtaPrimary:hover {
-  background: #1f7a58;
-  transform: translateY(-1px);
+  background: var(--primary-hover-color);
 }
 
 .finalCtaSecondary {
   padding: 14px 26px;
   font-size: 15px;
   font-weight: 600;
-  color: #0f172a;
-  background: #fff;
+  color: var(--main-h1-heading-col);
+  background: var(--white-text-color);
   border: 1px solid #e2e8f0;
   border-radius: 10px;
   cursor: pointer;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
 }
 .finalCtaSecondary:hover {
-  border-color: #4bcf9e;
-  transform: translateY(-1px);
+  border-color: var(--primary-border-col);
+  /* transform: translateY(-1px); */
+  color: var(--primary-color);
 }
 
 .finalCtaTertiary {
   padding: 14px 26px;
   font-size: 15px;
   font-weight: 600;
-  color: #2d9c73;
+  color: var(--secondaryy-color);
   background: transparent;
-  border: 1px dashed #4bcf9e80;
+  border: 1px dashed var(--secondaryy-color);
   border-radius: 10px;
   text-decoration: none;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
 }
 .finalCtaTertiary:hover {
-  border-color: #2d9c73;
-  transform: translateY(-1px);
+  border: 1px solid var(--secondaryy-color);
+  /* transform: translateY(-1px); */
 }
 
 /* ---------- Mobile tweaks ---------- */

@@ -46,7 +46,7 @@ const PricingPlansPage = () => {
       >
         <div
           className={styles.annualCard}
-          style={{ background: "#ecfdf5", borderColor: "#10b981" }}
+          style={{ background: "#e2e4ff", borderColor: "#2f3de0" }}
         >
           <span className={styles.annualEmoji}>🤝</span>
 
@@ -58,7 +58,7 @@ const PricingPlansPage = () => {
 
           <span
             className={styles.annualChip}
-            style={{ background: "#10b981", color: "white" }}
+            style={{ background: "#F59E0B", color: "white" }}
           >
             ACTIVE
           </span>

@@ -520,10 +520,10 @@
   justify-content: center;
   gap: 1.25rem;
   padding: 0.9rem 2rem;
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--secondaryy-bg);
   backdrop-filter: blur(20px);
   border-radius: 60px;
-  border: 1px solid rgba(16, 185, 129, 0.2);
+  border: 1px solid var(--secondaryy-border-col);
   font-size: 0.9rem;
   color: #334155;
   box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.08);
@@ -545,12 +545,12 @@
 }
 
 .annualChip {
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: var(--primary-color);
   padding: 0.25rem 0.75rem;
   border-radius: 30px;
   font-size: 0.7rem;
   font-weight: 700;
-  color: white;
+  color: var(--white-text-color);
   letter-spacing: 0.5px;
 }
 
