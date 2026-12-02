@@ -7,7 +7,7 @@
 :root {
   /* Primary Theme */
   --primary-color: #3b4bf8;
-  --secondaryy-color: #F59E0B;
+  --secondaryy-color: #f59e0b;
   --light-secondary-color: #eaf4ff;
   --light-primary-color: #dce8ff;
 
@@ -33,18 +33,16 @@
 
   /* Hover */
   --primary-hover-color: #2f3de0;
-  --secondaryy-hover-color: #D98A06;
+  --secondaryy-hover-color: #d98a06;
 
-   /* border */
+  /* border */
 
-   --secondaryy-border-col: #ffae22;
-   --primary-border-col: #e2e4ff;
+  --secondaryy-border-col: #ffae22;
+  --primary-border-col: #e2e4ff;
 
-
-   /* bg */
-   --secondaryy-bg : #ffe5b9;
-   --primary-bg : #ffe5b9;
-
+  /* bg */
+  --secondaryy-bg: #ffe5b9;
+  --primary-bg: #ffe5b9;
 
   /* Headings color */
   --main-h1-heading-col: #0f172a;
@@ -131,6 +129,7 @@ body {
   overflow-x: hidden;
   width: 100%;
   position: relative;
+  overflow-x: clip;
 }
 /* Header Styles */
 .header {

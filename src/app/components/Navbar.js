@@ -16,6 +16,7 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [hoveredContentKey, setHoveredContentKey] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const router = useRouter();
   const dropdownRef = useRef(null);
   const hoverTimeoutRef = useRef(null);
@@ -45,6 +46,13 @@ const Navbar = () => {
         clearTimeout(hoverTimeoutRef.current);
       }
     };
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const toggleMenu = () => {
@@ -194,7 +202,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className={styles.navbar}>
+      <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}>
         {/* Logo */}
         <div className={styles.logo} onClick={handleLogoClick}>
           <div className={styles.logoImg}>
@@ -412,17 +420,17 @@ const Navbar = () => {
       </nav>
 
       {!isMobile && (
-      <div className={styles.trustPills}>
-  <span className={styles.pill}>
-    <span className={styles.pillDot} /> Runtime, not framework
-  </span>
-  <span className={styles.pill}>
-    <span className={styles.pillDot} /> Zero-data default
-  </span>
-  <span className={styles.pill}>
-    <span className={styles.pillDot} /> No LLM token costs
-  </span>
-</div>
+        <div className={styles.trustPills}>
+          <span className={styles.pill}>
+            <span className={styles.pillDot} /> Runtime, not framework
+          </span>
+          <span className={styles.pill}>
+            <span className={styles.pillDot} /> Zero-data default
+          </span>
+          <span className={styles.pill}>
+            <span className={styles.pillDot} /> No LLM token costs
+          </span>
+        </div>
       )}
     </>
   );
