@@ -38,11 +38,13 @@
    /* border */
 
    --secondaryy-border-col: #ffae22;
-   --primary-border-col: #3b4bf8;
+   --primary-border-col: #e2e4ff;
 
 
    /* bg */
    --secondaryy-bg : #ffe5b9;
+   --primary-bg : #ffe5b9;
+
 
   /* Headings color */
   --main-h1-heading-col: #0f172a;

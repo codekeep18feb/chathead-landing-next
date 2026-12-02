@@ -1224,6 +1224,7 @@
   background: rgba(75, 207, 158, 0.08);
   border-radius: 8px;
   border-left: 3px solid #4BCF9E;
+  width: 100%;
 }
 
 .featureBenefit span {

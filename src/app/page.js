@@ -312,7 +312,12 @@ export default function Home() {
               key={i}
               className={`${styles.storyCard} ${styles.storyCardGood}`}
             >
-              <div className={styles.storyIcon}>{item.icon}</div>
+              <div
+                className={styles.storyIcon}
+                style={{ background: "#e2e4ff" }}
+              >
+                {item.icon}
+              </div>
 
               <h3>{item.title}</h3>
 

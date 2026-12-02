@@ -129,7 +129,7 @@
   font-size: 0.85rem;
   font-weight: 800;
   color: #fff;
-  background: linear-gradient(135deg, #4bcf9e, #2d9c73);
+  background: linear-gradient(135deg, #F59E0B, #3b4bf8);
   border-radius: 50%;
   box-shadow: 0 4px 16px rgba(75, 207, 158, 0.3);
   z-index: 2;
@@ -426,7 +426,7 @@
 }
 
 .cardFeatureEven:hover {
-  border-left-color: #4bcf9e;
+  border-left-color: var(--primary-color);
 }
 
 .cardFeatureOdd {
@@ -434,8 +434,8 @@
 }
 
 .cardFeatureOdd:hover {
-  border-right-color: #4bcf9e;
-}
+  border-right-color: var(--primary-color);
+} 
 
 /* ============================================================
    BACKGROUND VARIATIONS

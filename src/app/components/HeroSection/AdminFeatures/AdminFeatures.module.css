@@ -261,14 +261,12 @@
   padding: 0 20px;
   position: relative;
   z-index: 2;
-  border: 1px solid red;
 }
 
 .sectionHeader {
   max-width: 1200px;
   margin: 0 auto 56px;
   text-align: center;
-  border: 1px solid red;
 }
 
 /* This creates the side-by-side layout */
@@ -434,7 +432,7 @@
 .sectionSubtitle {
   max-width: 880px;
   margin: 0 auto;
-  font-size: 1.10rem;
+  font-size: 1.1rem;
   line-height: 1.7;
   color: rgba(0, 0, 0, 0.6);
 }
@@ -1024,7 +1022,7 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: 20px;
+  padding: 10px;
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -1095,7 +1093,7 @@
   margin: 14px 0;
   font-size: 1rem;
   font-weight: 700;
-  color: #4bcf9e;
+  color: var(--secondaryy-color);
 }
 
 .featureDescription ul {
@@ -1117,15 +1115,19 @@
 
 .featureBenefit {
   padding: 12px 18px;
-  background: rgba(75, 207, 158, 0.08);
-  border-left: 4px solid #4bcf9e;
+  background: var(--secondaryy-bg);
+  border-left: 4px solid var(--secondaryy-border-col);
   border-radius: 10px;
+  width: 100%;
 }
 
 .featureBenefit span {
   font-size: 0.9rem;
   font-weight: 500;
-  color: #4bcf9e;
+  color: var(--secondaryy-color);
+}
+.featureBenefit .tags {
+  color: var(--main-h1-heading-col);
 }
 
 .featureVisual {
@@ -1571,6 +1573,7 @@
   position: relative;
   padding: 100px 24px;
   border-radius: 0px 0px 90px 90px;
+  padding-bottom: 20px;
 }
 
 .architectureLayers {
@@ -1597,7 +1600,7 @@
 }
 
 .layerNumber {
-  display: flex;
+  display: none;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
