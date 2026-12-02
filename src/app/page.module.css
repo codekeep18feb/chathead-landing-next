@@ -56,67 +56,106 @@
 /* ---------- Nightmare / Awakening grid ---------- */
 .storyGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 20px;
+  align-items: stretch;
 }
 
 .storyCard {
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 24px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e6e9f2;
+  border-radius: 18px;
+  padding: 28px 26px 24px;
+  text-align: left;
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+  overflow: hidden;
+}
+.storyCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f59e0b, #ef4444);
+  opacity: 0;
+  transition: opacity 0.22s ease;
 }
 
 .storyCard:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+  transform: translateY(-4px);
+  border-color: #d6dbea;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.09);
 }
-
+.storyCard:hover::before {
+  opacity: 1;
+}
 .storyCardGood {
-  border-color: #4bcf9e40;
-  background: #f5fdf9;
+  background: #fbfefc;
+  border-color: #d8f0e4;
+}
+.storyCardGood::before {
+  background: linear-gradient(90deg, #F59E0B, #3b4bf8);
 }
 
+.storyCardGood:hover {
+  border-color: var(--secondaryy-border-col);
+  box-shadow: 0 16px 36px rgba(185, 157, 16, 0.1);
+}
 .storyIcon {
-  font-size: 28px;
-  margin-bottom: 12px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  margin: auto;
-  background: var(--secondaryy-bg);
-  opacity: 0.8;
+  width: 48px;
+  height: 48px;
+  margin: 0 0 18px 0;
+  border-radius: 12px;
+  font-size: 22px;
+  line-height: 1;
+  background: #fff4e6; /* warm tint for problem cards */
+  border: 1px solid #ffe4c2;
 }
-
+.storyCardGood .storyIcon {
+  background: #eef1ff;
+  border-color: #dde2ff;
+}
 .storyCard h3 {
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 700;
+  line-height: 1.35;
   color: #0f172a;
   margin: 0 0 8px 0;
-  margin-top: 10px;
 }
 
 .storyCard p {
   font-size: 14px;
-  line-height: 1.6;
-  color: #475569;
-  margin: 0 0 12px 0;
+  line-height: 1.65;
+  color: #5b6478;
+  margin: 0 0 18px 0;
+  flex: 1;
 }
 
 .storyStat {
-  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 5px 12px;
+  font-size: 12px;
   font-weight: 600;
-  color: #dc2626;
-  background: #f5bdbd;
-  padding: 6px;
-  border-radius: 30px;
-  text-align: center;
+  letter-spacing: 0.01em;
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: 999px;
+  text-align: left;
+  margin-top: auto;
 }
 
 /* ---------- Pivot divider ---------- */
