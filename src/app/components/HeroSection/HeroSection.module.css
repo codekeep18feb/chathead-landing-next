@@ -108,13 +108,11 @@
 
 .title {
   margin: 0;
-
   font-size: clamp(2rem, 4vw, 4rem);
   line-height: 1.1;
-
   font-weight: 700;
-
   text-align: center;
+  color: var(--white-text-color);
 }
 
 /* =========================================================
@@ -132,13 +130,14 @@
 .subtitle {
   margin-top: 1rem;
   margin-bottom: 0;
-
+  color: var(--light-gray-text-col);
   font-size: clamp(0.95rem, 1.5vw, 1.2rem);
   line-height: 1.6;
 
   text-align: center;
 
   opacity: 0.95;
+  color: var(--secondaryy-color);
 }
 
 /* =========================================================
@@ -287,12 +286,13 @@
 ========================================================= */
 
 .primaryButton {
-  background: #3b82f6;
-  color: white;
+  background: var(--main-h1-heading-col);
+  color: var(--white-text-color);
 }
 
 .primaryButton:hover {
   opacity: 0.9;
+  border-color: var(--heading-color);
 }
 
 /* =========================================================
@@ -315,12 +315,12 @@
 ========================================================= */
 
 .tryMe {
-  background: #205ae3;
-  color: white;
+  background: var(--primary-color);
+  color: var(--white-text-color);
 }
 
 .tryMe:hover {
-  opacity: 0.9;
+  background: var(--primary-hover-color);
 }
 
 /* =========================================================

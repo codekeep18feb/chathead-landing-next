@@ -56,7 +56,9 @@ const PaginatedFeatureList = ({
       </ul>
 
       <div className={styles.featureBenefit}>
-        <span>✅ Benefit: {benefit}</span>
+        <span>
+          ✅ <strong className={styles.tags}>Benefit:</strong> {benefit}
+        </span>
       </div>
 
       {items.length > ITEMS_PER_PAGE && (

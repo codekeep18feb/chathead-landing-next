@@ -97,8 +97,9 @@ const HeroSection = () => {
                     display: "block",
                     marginTop: "10px",
                     fontSize: "0.9em",
-                    opacity: 0.8,
+                    // opacity: 0.8,
                     fontWeight: 400,
+                    color:"#fff"
                   }}
                 >
                   Turn your existing APIs into customer-facing AI agents
