@@ -1,69 +1,356 @@
+/* ============================================================
+   BASE
+   ============================================================ */
 .container {
-max-width: 1200px;
-margin: 0 auto;
-padding: 3rem 2rem;
-font-family: 'Inter', sans-serif;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  font-family: 'Inter', sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.container *,
+.container *::before,
+.container *::after {
+  box-sizing: border-box;
 }
 
 .section {
-margin-bottom: 4rem;
+  margin-bottom: 4rem;
 }
 
 .heading {
-font-size: 1.8rem;
-font-weight: 600;
-margin-bottom: 2rem;
-text-align: left;
-color: #111827;
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  text-align: left;
+  color: #111827;
+  line-height: 1.3;
 }
 
 .cards {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
 }
 
 .card {
-display: block;
-background: linear-gradient(135deg, #ffffff, #f3f4f6);
-border-radius: 16px;
-padding: 1.5rem 1.8rem;
-text-decoration: none;
-color: inherit;
-box-shadow: 0 6px 15px rgba(0,0,0,0.05);
-transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-cursor: pointer;
+  display: block;
+  background: linear-gradient(135deg, #ffffff, #f3f4f6);
+  border-radius: 16px;
+  padding: 1.5rem 1.8rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  cursor: pointer;
 }
 
 .card:hover {
-transform: translateY(-6px);
-box-shadow: 0 12px 20px rgba(0,0,0,0.12);
-background: linear-gradient(135deg, #eef2ff, #f3f4f6);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+  background: linear-gradient(135deg, #eef2ff, #f3f4f6);
 }
 
 .subHeading {
-font-size: 1.25rem; 
-font-weight: 600;
-margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
 }
 
 .text {
-font-size: 0.95rem; /* Slightly smaller text */
-color: #4b5563;
-line-height: 1.5;
+  font-size: 0.95rem;
+  color: #4b5563;
+  line-height: 1.5;
 }
 
 .icon_wrapper {
-background-color: #e2ffe7;
-width: 48px;
-height: 48px;
-border-radius: 50%;
-display: flex;
-align-items: center;
-justify-content: center;
-}
-.card-icon {
-font-size: 22px;
-color: #4caf50;
+  background-color: #e2ffe7;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
+.card-icon {
+  font-size: 22px;
+  color: #4caf50;
+}
+
+/* ============================================================
+   LARGE DESKTOP (≥ 1440px)
+   ============================================================ */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1320px;
+    padding: 4rem 2.5rem;
+  }
+
+  .heading {
+    font-size: 2rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.75rem;
+  }
+
+  .card {
+    padding: 1.75rem 2rem;
+  }
+}
+
+/* ============================================================
+   DESKTOP (1024px – 1439px)
+   ============================================================ */
+@media (max-width: 1439px) and (min-width: 1024px) {
+  .container {
+    padding: 3rem 2rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+}
+
+/* ============================================================
+   TABLET LANDSCAPE (768px – 1023px)
+   ============================================================ */
+@media (max-width: 1023px) {
+  .container {
+    padding: 2.5rem 1.75rem;
+  }
+
+  .section {
+    margin-bottom: 3rem;
+  }
+
+  .heading {
+    font-size: 1.6rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .card {
+    padding: 1.35rem 1.5rem;
+    border-radius: 14px;
+  }
+
+  .subHeading {
+    font-size: 1.15rem;
+  }
+
+  .text {
+    font-size: 0.9rem;
+  }
+}
+
+/* ============================================================
+   TABLET PORTRAIT (641px – 767px)
+   ============================================================ */
+@media (max-width: 767px) {
+  .container {
+    padding: 2rem 1.5rem;
+  }
+
+  .section {
+    margin-bottom: 2.5rem;
+  }
+
+  .heading {
+    font-size: 1.45rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    padding: 1.25rem 1.35rem;
+  }
+
+  .icon_wrapper {
+    width: 44px;
+    height: 44px;
+  }
+
+  .card-icon {
+    font-size: 20px;
+  }
+}
+
+/* ============================================================
+   MOBILE (481px – 640px)
+   ============================================================ */
+@media (max-width: 640px) {
+  .container {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .section {
+    margin-bottom: 2rem;
+  }
+
+  .heading {
+    font-size: 1.35rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .card {
+    padding: 1.25rem 1.25rem;
+    border-radius: 12px;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  .subHeading {
+    font-size: 1.1rem;
+  }
+
+  .text {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .icon_wrapper {
+    width: 40px;
+    height: 40px;
+  }
+
+  .card-icon {
+    font-size: 18px;
+  }
+}
+
+/* ============================================================
+   SMALL MOBILE (361px – 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+  .container {
+    padding: 1.5rem 1rem;
+  }
+
+  .section {
+    margin-bottom: 1.75rem;
+  }
+
+  .heading {
+    font-size: 1.25rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .card {
+    padding: 1.1rem 1.1rem;
+    border-radius: 10px;
+  }
+
+  .subHeading {
+    font-size: 1.05rem;
+  }
+
+  .text {
+    font-size: 0.875rem;
+  }
+
+  .icon_wrapper {
+    width: 36px;
+    height: 36px;
+  }
+
+  .card-icon {
+    font-size: 16px;
+  }
+}
+
+/* ============================================================
+   TINY MOBILE (≤ 360px)
+   ============================================================ */
+@media (max-width: 360px) {
+  .container {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .heading {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+  }
+
+  .cards {
+    gap: 0.75rem;
+  }
+
+  .card {
+    padding: 1rem 0.9rem;
+  }
+
+  .subHeading {
+    font-size: 1rem;
+  }
+
+  .text {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .icon_wrapper {
+    width: 32px;
+    height: 32px;
+  }
+
+  .card-icon {
+    font-size: 15px;
+  }
+}
+
+/* ============================================================
+   LANDSCAPE PHONES (max-height 500px)
+   ============================================================ */
+@media (max-height: 500px) and (orientation: landscape) {
+  .container {
+    padding: 1.5rem 1.5rem;
+  }
+
+  .section {
+    margin-bottom: 1.5rem;
+  }
+
+  .heading {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+/* ============================================================
+   ACCESSIBILITY — Reduced Motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
