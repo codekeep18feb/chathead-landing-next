@@ -73,13 +73,13 @@
 }
 
 .authFlowCard {
-  background: white;
+  background: var(--white-text-color);
   border: 1px solid #e2e8f0;
   border-radius: 16px;
   padding: 24px;
   width: 100%;
   max-width: 400px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -1437,8 +1437,33 @@
 }
 
 @media (max-width: 480px) {
+  .container {
+    padding: 0px 14px;
+  }
+  .secondaryAuthSection {
+    padding: 20px 4px;
+  }
+  .authFlowCard {
+    padding: 24px 0px;
+  }
+  .authFlowStepSuccess {
+    width: 90%;
+    margin: auto;
+  }
+  .valuePrpWrap{
+    padding: 0px;
+  }
+  .benefitsStickyNote{
+    padding-bottom: 0rem;
+  }
+  .problemSolution {
+    padding: 3rem 0.1rem;
+  }
   .howItWorksCard {
     padding: 24px 16px 20px;
+  }
+  .howItWorksSection {
+    padding: 1rem 0rem;
   }
   .howItWorksStep {
     width: 50px;
@@ -1478,16 +1503,16 @@
     background: transparent;
     padding-bottom: 2rem;
   }
-  .valuePrpWrap{
+  .valuePrpWrap {
     padding: 2rem 0rem;
   }
-  .benefitsStickyNote{
+  .benefitsStickyNote {
     margin-bottom: 20px;
   }
-  .benefitsSubtitle{
+  .benefitsSubtitle {
     margin-top: 0px;
   }
-  .testimonialwraper{
+  .testimonialwraper {
     padding: 0rem 0rem;
     padding-bottom: 2rem;
   }
