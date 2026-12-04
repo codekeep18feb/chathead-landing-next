@@ -25,7 +25,7 @@
   overflow: hidden;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   text-align: center;
-  text-decoration: none; /* Add this line */
+  text-decoration: none;
 }
 
 .heroDemoCard:hover {
@@ -36,7 +36,6 @@
   border-color: rgba(75, 207, 158, 0.6);
 }
 
-/* Soft pulsing gradient glow in the background */
 .demoCardGlow {
   position: absolute;
   top: 50%;
@@ -90,7 +89,7 @@
 .demoPlayIcon {
   font-size: 32px;
   color: #4bcf9e;
-  margin-left: 4px; /* visually center the play triangle */
+  margin-left: 4px;
 }
 
 .demoCardTitle {
@@ -140,6 +139,7 @@
   border-radius: 6px;
   display: inline-block;
 }
+
 .pageWrapper {
   position: relative;
   min-height: 100vh;
@@ -184,6 +184,7 @@
   position: relative;
   z-index: 1;
 }
+
 /* ============================================================
    2. NAVIGATION
    ============================================================ */
@@ -300,7 +301,6 @@
   text-align: center;
 }
 
-/* This creates the side-by-side layout */
 .heroSection .sectionContainer {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -314,7 +314,6 @@
   align-items: flex-start;
 }
 
-/* Typography spacing */
 .heroTitle {
   font-size: 56px;
   line-height: 1.1;
@@ -329,7 +328,6 @@
   max-width: 90%;
 }
 
-/* Stats row */
 .heroStats {
   display: flex;
   gap: 40px;
@@ -354,7 +352,6 @@
   font-weight: 500;
 }
 
-/* Buttons */
 .heroButtons {
   display: flex;
   gap: 16px;
@@ -399,7 +396,6 @@
   background: #f1f5f9;
 }
 
-/* Trust Badges */
 .heroTrust {
   display: flex;
   gap: 16px;
@@ -407,9 +403,6 @@
   color: #64748b;
 }
 
-/* =========================================
-   Responsive Stack for Mobile
-   ========================================= */
 @media (max-width: 992px) {
   .heroSection .sectionContainer {
     grid-template-columns: 1fr;
@@ -453,10 +446,6 @@
 }
 
 .gradientText {
-  /* background: linear-gradient(135deg, #4bcf9e, #667eea); */
-  /* -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text; */
   color: var(--primary-color);
 }
 
@@ -1023,6 +1012,7 @@
 
 .featuresSection {
   position: relative;
+  overflow-x: hidden;
 }
 
 .featuresGrid {
@@ -1075,6 +1065,7 @@
 
 .featureTitle {
   flex: 1;
+  min-width: 0;
 }
 
 .featureTitle h3 {
@@ -1107,6 +1098,11 @@
   padding: 0 28px 28px;
   border-top: 1px solid rgba(0, 0, 0, 0.06);
   animation: fadeInUp 0.4s ease;
+  min-width: 0;
+}
+
+.featureContent > * {
+  min-width: 0;
 }
 
 @keyframes fadeInUp {
@@ -1138,6 +1134,8 @@
   font-size: 0.9rem;
   color: rgba(0, 0, 0, 0.7);
   border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .featureDescription ul li:last-child {
@@ -1150,13 +1148,17 @@
   border-left: 4px solid var(--secondaryy-border-col);
   border-radius: 10px;
   width: 100%;
+  box-sizing: border-box;
 }
 
 .featureBenefit span {
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--secondaryy-color);
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
+
 .featureBenefit .tags {
   color: var(--main-h1-heading-col);
 }
@@ -1165,6 +1167,9 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+  width: 100%;
+  min-width: 0;
+  align-items: stretch;
 }
 
 /* ============================================================
@@ -1327,9 +1332,14 @@
   color: rgba(0, 0, 0, 0.2);
 }
 
+/* ============================================================
+   WATCH DEMO BUTTON
+   ============================================================ */
+
 .watchDemoBtn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   align-self: flex-start;
   padding: 12px 24px;
@@ -1341,12 +1351,26 @@
   border-radius: 10px;
   cursor: pointer;
   transition: all 0.3s ease;
+  width: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  visibility: visible;
+  opacity: 1;
+  position: relative;
+  z-index: 5;
+  white-space: nowrap;
 }
 
 .watchDemoBtn:hover {
   background: rgba(75, 207, 158, 0.2);
   transform: translateY(-2px);
 }
+
+.watchDemoBtn svg {
+  flex-shrink: 0;
+}
+
 .viewTabs {
   display: flex;
   justify-content: center;
@@ -1608,7 +1632,6 @@
   isolation: isolate;
 }
 
-/* Soft gradient backdrop + dot pattern */
 .architectureSection::before {
   content: "";
   position: absolute;
@@ -1652,13 +1675,11 @@
   opacity: 0.55;
 }
 
-/* Ensure content sits above the patterns */
 .architectureSection .sectionContainer {
   position: relative;
   z-index: 1;
 }
 
-/* ---------- Layers stack ---------- */
 .architectureLayers {
   display: flex;
   flex-direction: column;
@@ -1667,7 +1688,6 @@
   position: relative;
 }
 
-/* Vertical connector line running through the stack */
 .architectureLayers::before {
   content: "";
   position: absolute;
@@ -1694,7 +1714,6 @@
   }
 }
 
-/* ---------- Individual layer card ---------- */
 .architectureLayer {
   position: relative;
   display: flex;
@@ -1710,7 +1729,6 @@
   z-index: 1;
 }
 
-/* Top accent strip per layer (uses brand colors from inline icon bg) */
 .architectureLayer::before {
   content: "";
   position: absolute;
@@ -1769,7 +1787,6 @@
     box-shadow 0.22s ease;
 }
 
-/* Per-layer color tint for the number badge */
 .architectureLayer:nth-child(1) .layerNumber {
   color: #0f7a55;
   background: linear-gradient(145deg, #ecfdf5, #d1fae5);
@@ -1798,7 +1815,6 @@
   transform: scale(1.06);
 }
 
-/* ---------- Layer content ---------- */
 .layerContent {
   flex: 1;
   min-width: 0;
@@ -1874,7 +1890,6 @@
   color: #10b981;
 }
 
-/* Tint checkmarks per layer to match its theme */
 .architectureLayer:nth-child(2) .layerDetails li svg {
   color: #667eea;
 }
@@ -2775,9 +2790,12 @@
   }
   .featuresSection {
     padding: 0px 10px;
+    overflow-x: hidden;
   }
   .sectionContainer {
     padding: 0 10px;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .architectureLayer {
@@ -2902,6 +2920,17 @@
   .paginationInfo {
     font-size: 12px;
   }
+
+  /* ✅ Watch Demo — force visible on tablet/mobile */
+  .watchDemoBtn {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: auto;
+    max-width: 100%;
+    z-index: 10;
+    position: relative;
+  }
 }
 
 @media (max-width: 480px) {
@@ -3017,10 +3046,20 @@
     font-size: 11px;
     min-width: 40px;
   }
+
+  /* ✅ Watch Demo — full width, visible, centered */
   .watchDemoBtn {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
     width: 100%;
-    display: block;
+    max-width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+    position: relative;
+    z-index: 10;
   }
+
   .viewTabs {
     flex-direction: row;
     gap: 6px;
