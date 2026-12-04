@@ -5,16 +5,16 @@ export const clientIntegration = [
     children: [
       {
         tag_type: "h2",
-        text: "Client Integration", // ⭐ Changed from "Project setup"
+        text: "Client Integration",
         selector_uid: "v2_client_integration",
       },
       {
         tag_type: "h4",
-        text: "Client Side Integration",
+        text: "Client-Side Integration",
       },
       {
         tag_type: "p",
-        text: "Sageion exposes two methods on [[window.sageion_os]]: [[setUp()]] and [[initialize()]]. Everything else — sockets, DOM, auth lifecycle, teardown — is handled internally.",
+        text: "Sageion exposes one primary method on [[window.sageion_os]]: [[mount()]]. Everything else — scripts, sockets, DOM, auth lifecycle, route detection, teardown — is handled internally.",
       },
       {
         tag_type: "callout",
@@ -23,7 +23,7 @@ export const clientIntegration = [
         children: [
           {
             tag_type: "p",
-            text: "Call [[setUp()]] once per page load. Call [[initialize({ uid })]] whenever the current user changes — logged in, logged out, or switched. That's the entire contract.",
+            text: "Call [[mount({ appId, apiKey, region, match })]] once per page load. Then call [[updateUid(uid)]] whenever the current user changes — logged in, logged out, or switched. That's the entire contract.",
           },
         ],
       },
@@ -34,20 +34,19 @@ export const clientIntegration = [
       {
         tag_type: "callout",
         type: "success",
-        title: "The four rules of a correct integration",
+        title: "The three rules of a correct integration",
         children: [
           {
             tag_type: "ol",
             items: [
-              { tag_type: "li", text: "[[setUp()]] runs once, awaited, before any [[initialize()]]." },
-              { tag_type: "li", text: "[[initialize()]] is called from exactly one place in your app." },
-              { tag_type: "li", text: "[[initialize()]] is gated on your auth state having settled — not on the user being non-null." },
-              { tag_type: "li", text: "[[initialize()]] receives the current user, once per change." },
+              { tag_type: "li", text: "Load the Socket.IO and Sageion bundle scripts once, in your app's HTML shell. Order matters: Socket.IO first, Sageion bundle second." },
+              { tag_type: "li", text: "Call [[mount(...)]] exactly once, in your app's bootstrap. It handles [[setUp()]] and [[initialize()]] internally, in the right order, with the right state." },
+              { tag_type: "li", text: "When the current user changes, call [[handle.updateUid(uid)]]. Never call [[mount()]] again — one mount per page load." },
             ],
           },
           {
             tag_type: "p",
-            text: "Follow these four rules and Sageion handles every transition — login, logout, user-switch, token refresh — without a page reload. The SDK is idempotent: calling [[initialize()]] twice with the same payload is a safe no-op, so you never need to add re-render guards.",
+            text: "Follow these three rules and Sageion handles every transition — login, logout, user-switch, token refresh, route change — without a page reload. [[updateUid()]] is idempotent: calling it twice with the same uid is a safe no-op. [[mount()]] is not idempotent in the same way — a second call logs a warning and only the last call's config wins.",
           },
         ],
       },
@@ -59,70 +58,122 @@ export const clientIntegration = [
           {
             tag_type: "ol",
             items: [
-              { tag_type: "li", text: "Load the Socket.IO and Sageion bundle [[<script>]] tags once, in your app's HTML shell. Order matters: Socket.IO first, Sageion bundle second." },
-              { tag_type: "li", text: "Call [[setUp()]] once — after the scripts load, before anything else. Await it." },
-              { tag_type: "li", text: "Call [[initialize({ uid })]] for a logged-in user, or [[initialize({})]] for anonymous. Do this once your auth layer has settled." },
-              { tag_type: "li", text: "When the user logs in, logs out, or switches, call [[initialize()]] again with the new payload. No page reload, no second [[setUp()]]." },
+              { tag_type: "li", text: "Load the Socket.IO and Sageion bundle [[<script>]] tags once, in your app's HTML shell." },
+              { tag_type: "li", text: "Call [[const handle = mount({...})]] once, in your app bootstrap, with your credentials and a route matcher." },
+              { tag_type: "li", text: "The SDK calls [[setUp()]] internally. On success it calls [[initialize()]] with the current uid (or anonymous if none)." },
+              { tag_type: "li", text: "When the current user changes, call [[handle.updateUid(newUid)]] or [[handle.updateUid(null)]] for logout. The SDK re-runs [[initialize()]] with the new payload." },
+              { tag_type: "li", text: "On route changes that no longer match, the SDK tears the widget down. When a route matches again, it re-mounts. You do not call anything." },
+              { tag_type: "li", text: "On page unload (rare), call [[handle.unmount()]] to tear down cleanly. Optional — the SDK handles it on [[beforeunload]]." },
             ],
           },
         ],
       },
 
       // ============================================================
-      // METHODS (ACCORDION)
+      // WHEN TO USE MOUNT VS SETUP
       // ============================================================
       {
-        tag_type: "accordion",
-        title: "Method 1 — setUp()",
+        tag_type: "callout",
+        type: "info",
+        title: "When to use mount() vs. setUp() + initialize()",
         children: [
           {
             tag_type: "p",
-            text: "[[setUp()]] is configuration. It loads app data from the server, verifies your API key, and prepares the SDK. It runs once per page load.",
+            text: "[[mount()]] is the recommended path for 99% of integrations. It is route-aware, idempotent, and handles every lifecycle transition for you.",
+          },
+          {
+            tag_type: "p",
+            text: "Use the underlying [[setUp()]] + [[initialize()]] methods directly only if you are building your own route supervisor, or if you have a single-route app (no client-side routing) and want the smallest possible bundle surface. Both paths use the exact same SDK internals.",
+          },
+        ],
+      },
+
+      // ============================================================
+      // METHODS
+      // ============================================================
+      {
+        tag_type: "accordion",
+        title: "Method 1 — mount() (Recommended)",
+        children: [
+          {
+            tag_type: "p",
+            text: "[[mount()]] is a route-scoped supervisor over [[setUp()]] + [[initialize()]] + [[teardown()]]. It watches [[history.pushState]] and [[history.replaceState]], and tears down or re-mounts the widget as the route changes. It is the smallest integration surface you can have.",
           },
           {
             tag_type: "code_with_copy",
-            code: `await window.sageion_os.setUp(
-  "your_app_id",       // the app_id shown in your Sageion dashboard
-  "YOUR_API_KEY",      // the auth_key shown in your Sageion dashboard
-  "US",                // region: "US" or "IN"
-  "sageion-chat-root"  // optional: id of a DOM element to mount into
-);`,
+            code: `const handle = window.sageion_os.mount({
+  appId: "your_app_id",
+  apiKey: "YOUR_API_KEY",
+  region: "US",              // "US" or "IN"
+  rootId: "sageion-chat-root", // optional: id of a DOM element to mount into
+  match: "/support",         // route matcher (see below)
+});
+
+// Later, when the user changes:
+handle.updateUid(user ? String(user.id) : null);`,
             language: "javascript",
           },
           {
             tag_type: "callout",
-            type: "warning",
-            title: "Call setUp() exactly once per page load",
+            type: "success",
+            title: "The matcher is path-only",
             children: [
               {
-                tag_type: "ul",
-                items: [
-                  { tag_type: "li", text: "It is not a per-route or per-navigation call. Client-side route changes do not need it to re-run." },
-                  { tag_type: "li", text: "After login or logout, do NOT call [[setUp()]] again. Use [[initialize()]] instead." },
-                  { tag_type: "li", text: "The only case where [[setUp()]] runs again is a full browser reload." },
+                tag_type: "table",
+                headers: ["Match", "What it does"],
+                rows: [
+                  ["\"/\"", "Matches the entire site (any path)."],
+                  ["\"/support\"", "Matches /support AND everything under /support/*"],
+                  ["\"/foo/*\"", "Matches exactly one path segment after /foo"],
+                  ["\"/foo/**\"", "Matches /foo AND any depth under it"],
+                  ["RegExp", "Tested directly against pathname (e.g. /^\\/orders\\/\\d+$/)"],
+                  ["Function", "Called with window.location; return true to match"],
                 ],
               },
-            ],
-          },
-          {
-            tag_type: "callout",
-            type: "success",
-            title: "The fourth argument is optional",
-            children: [
               {
                 tag_type: "p",
-                text: "When [[chat_root_id]] is omitted, the widget floats in the bottom-right corner of the page. When provided, it mounts inside the element with that id.",
+                text: "Hostname is deliberately NOT matched. The bundle is already host-scoped by the <script> tag that loaded it. Deploying to a different domain is done by deploying a different HTML page with a different config.",
               },
             ],
           },
           {
             tag_type: "callout",
             type: "info",
-            title: "If your app is still in draft mode",
+            title: "Returned handle",
+            children: [
+              {
+                tag_type: "ul",
+                items: [
+                  { tag_type: "li", text: "[[handle.updateUid(uid)]] — set the current user. Pass null for anonymous / logged out." },
+                  { tag_type: "li", text: "[[handle.unmount()]] — tear down the widget and stop watching routes. Rarely needed (the SDK handles page unload)." },
+                  { tag_type: "li", text: "[[handle.isMounted()]] — true if the widget is currently mounted and live." },
+                ],
+              },
+            ],
+          },
+          {
+            tag_type: "callout",
+            type: "warning",
+            title: "Call mount() exactly once per page load",
+            children: [
+              {
+                tag_type: "ul",
+                items: [
+                  { tag_type: "li", text: "It is not a per-route or per-navigation call. Client-side route changes are handled by the SDK." },
+                  { tag_type: "li", text: "After login or logout, call [[handle.updateUid()]] — never [[mount()]] again." },
+                  { tag_type: "li", text: "The only case where [[mount()]] runs again is a full browser reload." },
+                ],
+              },
+            ],
+          },
+          {
+            tag_type: "callout",
+            type: "info",
+            title: "Draft-mode behaviour",
             children: [
               {
                 tag_type: "p",
-                text: "If the app has not been published yet in your Sageion dashboard, [[setUp()]] completes without error but deliberately does not mount the widget. Any subsequent [[initialize()]] call becomes a no-op. Publish the app from the dashboard, then reload.",
+                text: "If your app has not been published yet in the Sageion dashboard, [[setUp()]] completes without error but deliberately does not mount the widget. The SDK stays in the TEARDOWN state and will re-attempt on the next route dispatch. Publish the app from the dashboard, then reload.",
               },
             ],
           },
@@ -130,18 +181,25 @@ export const clientIntegration = [
       },
       {
         tag_type: "accordion",
-        title: "Method 2 — initialize()",
+        title: "Method 2 — setUp() + initialize() (Advanced)",
         children: [
           {
             tag_type: "p",
-            text: "[[initialize()]] tells the SDK who the current user is, and the SDK reflects that in the widget. It handles every auth transition — login, logout, and user-switch — without a page reload.",
+            text: "The low-level methods. Use these only if you are building your own route supervisor or have a single-route app. For most integrations, use [[mount()]] instead.",
           },
           {
             tag_type: "code_with_copy",
-            code: `// User is logged in
+            code: `await window.sageion_os.setUp(
+  "your_app_id",
+  "YOUR_API_KEY",
+  "US",
+  "sageion-chat-root" // optional
+);
+
+// Once the user is known:
 await window.sageion_os.initialize({ uid: "42" });
 
-// User is anonymous, or just logged out
+// On logout:
 await window.sageion_os.initialize({});`,
             language: "javascript",
           },
@@ -149,24 +207,25 @@ await window.sageion_os.initialize({});`,
             tag_type: "table",
             headers: ["Current state", "Call", "What happens"],
             rows: [
-              ["Anonymous visitor", "initialize({ uid: \"Alice's id\" })", "Chat opens as Alice."],
+              ["Anonymous", "initialize({ uid: \"Alice's id\" })", "Chat opens as Alice."],
               ["Logged in as Alice", "initialize({})", "Alice is logged out; chat stays mounted as anonymous."],
               ["Logged in as Alice", "initialize({ uid: \"Alice's id\" })", "Safe no-op — nothing changes."],
               ["Logged in as Alice", "initialize({ uid: \"Bob's id\" })", "Chat switches to Bob."],
-              ["Anonymous visitor", "initialize({})", "Safe no-op."],
+              ["Anonymous", "initialize({})", "Safe no-op."],
             ],
           },
           {
             tag_type: "callout",
             type: "warning",
-            title: "Call initialize() from exactly one place",
+            title: "If you use these directly, YOU own the lifecycle",
             children: [
               {
                 tag_type: "ul",
                 items: [
-                  { tag_type: "li", text: "Don't call it speculatively — for example with [[{}]] \"to start\" and then with [[{ uid }]] a moment later." },
-                  { tag_type: "li", text: "Wait until your auth layer has finished resolving before calling. If your auth state has a [[loading]] flag, gate on [[loading === false]]." },
-                  { tag_type: "li", text: "If two different effects in your app both call [[initialize()]], they will race. Consolidate into a single effect." },
+                  { tag_type: "li", text: "You must call [[setUp()]] once, awaited, before any [[initialize()]]." },
+                  { tag_type: "li", text: "You must call [[initialize()]] from exactly one place, gated on your auth layer having settled." },
+                  { tag_type: "li", text: "You must handle route changes yourself — the SDK does not do it on this path." },
+                  { tag_type: "li", text: "You must call [[teardown()]] on route unmount, if your app needs that." },
                 ],
               },
             ],
@@ -209,7 +268,7 @@ await window.sageion_os.initialize({});`,
         children: [
           {
             tag_type: "p",
-            text: "By default, the chat bubble floats in the bottom-right corner. To anchor it inside a specific container, add an empty element to your markup and pass its id as the fourth argument to [[setUp()]]:",
+            text: "By default, the chat bubble floats in the bottom-right corner. To anchor it inside a specific container, add an empty element to your markup and pass its id as [[rootId]]:",
           },
           {
             tag_type: "code_with_copy",
@@ -228,7 +287,18 @@ await window.sageion_os.initialize({});`,
       },
       {
         tag_type: "p",
-        text: "Pick your framework from the tabs below. Inside each you will find three integration styles — choose the one that matches your app's structure.",
+        text: "Pick your framework from the tabs below. All examples use [[mount()]] because it is the smallest, most robust integration surface.",
+      },
+      {
+        tag_type: "callout",
+        type: "info",
+        title: "These are examples, not requirements",
+        children: [
+          {
+            tag_type: "p",
+            text: "The binding contract is the three rules above — load scripts in order, call [[mount()]] once, call [[updateUid()]] on every auth change. The code below shows one valid implementation per framework. Place the mount wherever your app already boots (root layout, a dedicated component, a global provider) and call [[updateUid()]] from wherever your app already tracks the current user. The structure is yours; the contract is not negotiable.",
+          },
+        ],
       },
       {
         tag_type: "tabs",
@@ -238,88 +308,35 @@ await window.sageion_os.initialize({});`,
             label: "Vanilla JS",
             content: [
               {
-                tag_type: "tabs",
-                items: [
-                  {
-                    label: "Single-Block (Recommended)",
-                    content: [
-                      {
-                        tag_type: "code_with_copy",
-                        code: `<script>
+                tag_type: "code_with_copy",
+                code: `<script src="https://cdn.socket.io/4.1.2/socket.io.min.js"></script>
+<script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js"></script>
+
+<script>
   (async () => {
     try {
-      await window.sageion_os.setUp("your_app_id", "YOUR_API_KEY", "US");
+      const handle = window.sageion_os.mount({
+        appId: "your_app_id",
+        apiKey: "YOUR_API_KEY",
+        region: "US",
+        match: "/",
+      });
 
-      const token = localStorage.getItem("token");
-      let payload = {};
-
-      if (token) {
-        const res = await fetch("https://api.yourbackend.com/auth/profile", {
-          headers: { Authorization: \`Bearer \${token}\` }
-        });
-        if (res.ok) {
-          const user = await res.json();
-          payload = { uid: user.id.toString() };
-        } else {
-          localStorage.removeItem("token");
-        }
-      }
-      await window.sageion_os.initialize(payload);
+      // window.onAuthChanged is your own global, not an SDK method.
+      // Call it from wherever your app already tracks the current user.
+      window.onAuthChanged = (user) => {
+        handle.updateUid(user ? String(user.id) : null);
+      };
     } catch (err) {
-      console.error("[Sageion] bootstrap failed:", err);
+      console.error("[Sageion] mount failed:", err);
     }
   })();
 </script>`,
-                        language: "javascript",
-                      },
-                      {
-                        tag_type: "callout",
-                        type: "success",
-                        title: "Reflecting login & logout at runtime",
-                        children: [
-                          {
-                            tag_type: "code_with_copy",
-                            code: `// wherever your app knows the user changed:
-function onAuthChanged(user, loading) {
-  if (loading) return;
-  window.sageion_os
-    .initialize(user ? { uid: String(user.id) } : {})
-    .catch(err => console.error("[Sageion] sync failed:", err));
-}`,
-                            language: "javascript",
-                          },
-                        ],
-                      },
-                    ],
-                  },
-                  {
-                    label: "Two-Block (Split)",
-                    content: [
-                      {
-                        tag_type: "code_with_copy",
-                        code: `<script>
-  window.__sageionSetup = (async function () {
-    await window.sageion_os.setUp("your_app_id", "YOUR_API_KEY", "US");
-    const token = localStorage.getItem("token");
-    if (!token) return {};
-    try {
-      const res = await fetch("https://api.yourbackend.com/auth/profile", {
-        headers: { Authorization: \`Bearer \${token}\` }
-      });
-      return res.ok ? { uid: (await res.json()).id.toString() } : {};
-    } catch { return {}; }
-  })();
-</script>
-<script>
-  window.__sageionSetup
-    .then(payload => window.sageion_os.initialize(payload))
-    .catch(err => console.error("[Sageion] bootstrap failed:", err));
-</script>`,
-                        language: "javascript",
-                      },
-                    ],
-                  },
-                ],
+                language: "javascript",
+              },
+              {
+                tag_type: "p",
+                text: "**Gotcha:** if your app uses a client-side router, do not call [[mount()]] again on navigation. The SDK watches [[history.pushState]] and [[history.replaceState]] itself.",
               },
             ],
           },
@@ -329,68 +346,55 @@ function onAuthChanged(user, loading) {
             label: "React",
             content: [
               {
-                tag_type: "tabs",
-                items: [
-                  {
-                    label: "Single-Block (Recommended)",
-                    content: [
-                      {
-                        tag_type: "code_with_copy",
-                        code: `import { useEffect, useRef } from "react";
+                tag_type: "code_with_copy",
+                code: `import { useEffect, useRef } from "react";
 import { useAuth } from "./context/AuthContext";
 
 function App() {
-  const ran = useRef(false);
+  const handleRef = useRef(null);
+  const bootedRef = useRef(false);
 
   useEffect(() => {
-    if (ran.current) return;
-    ran.current = true;
+    if (bootedRef.current) return;
+    bootedRef.current = true;
+
     (async () => {
       try {
-        await window.sageion_os.setUp("your_app_id", "YOUR_API_KEY", "US");
-      } catch (err) { console.error("[Sageion] setUp failed:", err); }
+        handleRef.current = window.sageion_os.mount({
+          appId: "your_app_id",
+          apiKey: "YOUR_API_KEY",
+          region: "US",
+          match: "/",
+        });
+      } catch (err) {
+        console.error("[Sageion] mount failed:", err);
+      }
     })();
   }, []);
 
-  useSageionUserSync();
+  useSageionUserSync(handleRef);
   return <YourApp />;
 }
 
-function useSageionUserSync() {
+function useSageionUserSync(handleRef) {
   const { user, loading } = useAuth();
 
   useEffect(() => {
-    if (loading) return; // wait until auth settles
-    window.sageion_os
-      .initialize(user ? { uid: String(user.id) } : {})
-      .catch(err => console.error("[Sageion] sync failed:", err));
+    if (loading) return;
+    const handle = handleRef.current;
+    if (!handle) return;
+    try {
+      handle.updateUid(user ? String(user.id) : null);
+    } catch (err) {
+      console.error("[Sageion] updateUid failed:", err);
+    }
   }, [user, loading]);
 }`,
-                        language: "javascript",
-                      },
-                      {
-                        tag_type: "callout",
-                        type: "info",
-                        title: "Why one effect handles the whole bootstrap",
-                        children: [
-                          {
-                            tag_type: "p",
-                            text: "The sync effect fires on the first settled render too. One call site covers both the initial load and every subsequent auth change.",
-                          },
-                        ],
-                      },
-                    ],
-                  },
-                  {
-                    label: "With runtime auth sync",
-                    content: [
-                      {
-                        tag_type: "p",
-                        text: "Same bootstrap as Single-Block, but with the [[useSageionUserSync]] hook watching your auth store. This is the only SDK code you need for login, logout, and user-switch — no page reload.",
-                      },
-                    ],
-                  },
-                ],
+                language: "javascript",
+              },
+              {
+                tag_type: "p",
+                text: "**Gotcha:** the [[bootedRef]] guard is optional — [[mount()]] itself warns and refuses a second config. Keep it if you use StrictMode (React 18 dev) so the mount is genuinely called once, not twice.",
               },
             ],
           },
@@ -400,60 +404,62 @@ function useSageionUserSync() {
             label: "Next.js",
             content: [
               {
-                tag_type: "tabs",
-                items: [
-                  {
-                    label: "Single-Block (Recommended)",
-                    content: [
-                      {
-                        tag_type: "code_with_copy",
-                        code: `// app/layout.jsx
+                tag_type: "code_with_copy",
+                code: `// app/layout.jsx
 import Script from "next/script";
+import { AuthProvider, useAuth } from "@/context/AuthContext";
+import { useEffect, useRef } from "react";
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        {children}
+        <AuthProvider>
+          <SageionMount />
+          {children}
+        </AuthProvider>
         <Script src="https://cdn.socket.io/4.1.2/socket.io.min.js" strategy="beforeInteractive" />
         <Script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js" strategy="beforeInteractive" />
-        <SageionBootstrap />
       </body>
     </html>
   );
 }
 
-// app/components/SageionBootstrap.jsx
-"use client";
-import { useEffect, useRef } from "react";
+function SageionMount() {
+  const handleRef = useRef(null);
+  const bootedRef = useRef(false);
+  const { user, loading } = useAuth();
 
-export default function SageionBootstrap() {
-  const ran = useRef(false);
   useEffect(() => {
-    if (ran.current) return;
-    ran.current = true;
-    (async () => {
-      try {
-        await window.sageion_os.setUp("your_app_id", "YOUR_API_KEY", "US");
-        const token = localStorage.getItem("token");
-        let payload = {};
-        if (token) {
-          const res = await fetch("https://api.yourbackend.com/auth/profile", {
-            headers: { Authorization: \`Bearer \${token}\` }
-          });
-          if (res.ok) payload = { uid: (await res.json()).id.toString() };
-        }
-        await window.sageion_os.initialize(payload);
-      } catch (err) { console.error("[Sageion] bootstrap failed:", err); }
-    })();
+    if (bootedRef.current) return;
+    bootedRef.current = true;
+    if (typeof window === "undefined" || !window.sageion_os) return;
+
+    try {
+      handleRef.current = window.sageion_os.mount({
+        appId: "your_app_id",
+        apiKey: "YOUR_API_KEY",
+        region: "US",
+        match: "/",
+      });
+    } catch (err) {
+      console.error("[Sageion] mount failed:", err);
+    }
   }, []);
+
+  useEffect(() => {
+    if (loading) return;
+    if (!handleRef.current) return;
+    handleRef.current.updateUid(user ? String(user.id) : null);
+  }, [user, loading]);
+
   return null;
 }`,
-                        language: "javascript",
-                      },
-                    ],
-                  },
-                ],
+                language: "javascript",
+              },
+              {
+                tag_type: "p",
+                text: "**Gotcha:** the [[SageionMount]] component must be a client component. If you extract it into its own file, add [[\"use client\"]] at the top. If your app has both a public and an authenticated layout group, mount here in the root layout once — do not mount in each group, or [[mount()]] will warn and only the last call will win.",
               },
             ],
           },
@@ -470,24 +476,36 @@ import { onMounted, watch } from "vue";
 import { useAuthStore } from "./stores/auth";
 
 const auth = useAuthStore();
+let handle = null;
 
 onMounted(async () => {
-  try { await window.sageion_os.setUp("your_app_id", "YOUR_API_KEY", "US"); } 
-  catch (err) { console.error("[Sageion] setUp failed:", err); }
+  try {
+    handle = window.sageion_os.mount({
+      appId: "your_app_id",
+      apiKey: "YOUR_API_KEY",
+      region: "US",
+      match: "/",
+    });
+  } catch (err) {
+    console.error("[Sageion] mount failed:", err);
+  }
 });
 
 watch(
   () => [auth.user, auth.loading],
   ([user, loading]) => {
     if (loading) return;
-    window.sageion_os
-      .initialize(user ? { uid: String(user.id) } : {})
-      .catch(err => console.error("[Sageion] sync failed:", err));
+    if (!handle) return;
+    handle.updateUid(user ? String(user.id) : null);
   }
 );
 </script>
 <template><router-view /></template>`,
                 language: "javascript",
+              },
+              {
+                tag_type: "p",
+                text: "**Gotcha:** [[let handle]] at the top of [[<script setup>]] is intentional — [[handle]] must survive component re-renders, so it cannot be [[ref()]] that gets reset by hot reload. If you use Pinia, you can also stash it on a store, but a plain module-scoped [[let]] is sufficient.",
               },
             ],
           },
@@ -505,26 +523,31 @@ watch(
 <script>
   (async () => {
     try {
-      await window.sageion_os.setUp("your_app_id", "YOUR_API_KEY", "US");
-      const token = localStorage.getItem("token");
-      let payload = {};
-      if (token) {
-        const res = await fetch("https://api.yourbackend.com/auth/profile", {
-          headers: { Authorization: \`Bearer \${token}\` }
-        });
-        if (res.ok) payload = { uid: (await res.json()).id.toString() };
-      }
-      await window.sageion_os.initialize(payload);
+      const handle = window.sageion_os.mount({
+        appId: "your_app_id",
+        apiKey: "YOUR_API_KEY",
+        region: "US",
+        match: "/",
+      });
+
+      // window.onAuthChanged is your own global, not an SDK method.
+      window.onAuthChanged = (user) => {
+        handle.updateUid(user ? String(user.id) : null);
+      };
     } catch (err) {
-      console.error("[Sageion] bootstrap failed:", err);
+      console.error("[Sageion] mount failed:", err);
     }
   })();
 </script>`,
                 language: "html",
               },
+              {
+                tag_type: "p",
+                text: "**Gotcha:** if your Django app is full-page-reload (classic MPA), each navigation reloads the page and the mount re-runs. That is fine — [[mount()]] is built for this. Do not try to preserve [[handle]] across reloads; it is not possible and not needed.",
+              },
             ],
           },
-          
+
           // ==================== RAILS ====================
           {
             label: "Rails",
@@ -538,22 +561,26 @@ watch(
 <script>
   (async () => {
     try {
-      await window.sageion_os.setUp("your_app_id", "YOUR_API_KEY", "US");
-      const token = localStorage.getItem("token");
-      let payload = {};
-      if (token) {
-        const res = await fetch("https://api.yourbackend.com/auth/profile", {
-          headers: { Authorization: \`Bearer \${token}\` }
-        });
-        if (res.ok) payload = { uid: (await res.json()).id.toString() };
-      }
-      await window.sageion_os.initialize(payload);
+      const handle = window.sageion_os.mount({
+        appId: "your_app_id",
+        apiKey: "YOUR_API_KEY",
+        region: "US",
+        match: "/",
+      });
+
+      window.onAuthChanged = (user) => {
+        handle.updateUid(user ? String(user.id) : null);
+      };
     } catch (err) {
-      console.error("[Sageion] bootstrap failed:", err);
+      console.error("[Sageion] mount failed:", err);
     }
   })();
 </script>`,
                 language: "html",
+              },
+              {
+                tag_type: "p",
+                text: "**Gotcha:** if your Rails app uses Turbolinks or Turbo Drive, page navigations do not do a full reload — the SDK's route watcher will handle that. In that case [[mount()]] runs once at initial page load and never again, which is exactly right.",
               },
             ],
           },
@@ -571,22 +598,26 @@ watch(
 <script>
   (async () => {
     try {
-      await window.sageion_os.setUp("your_app_id", "YOUR_API_KEY", "US");
-      const token = localStorage.getItem("token");
-      let payload = {};
-      if (token) {
-        const res = await fetch("https://api.yourbackend.com/auth/profile", {
-          headers: { Authorization: \`Bearer \${token}\` }
-        });
-        if (res.ok) payload = { uid: (await res.json()).id.toString() };
-      }
-      await window.sageion_os.initialize(payload);
+      const handle = window.sageion_os.mount({
+        appId: "your_app_id",
+        apiKey: "YOUR_API_KEY",
+        region: "US",
+        match: "/",
+      });
+
+      window.onAuthChanged = (user) => {
+        handle.updateUid(user ? String(user.id) : null);
+      };
     } catch (err) {
-      console.error("[Sageion] bootstrap failed:", err);
+      console.error("[Sageion] mount failed:", err);
     }
   })();
 </script>`,
                 language: "html",
+              },
+              {
+                tag_type: "p",
+                text: "**Gotcha:** if you use Livewire or Inertia, page changes are client-side and the SDK's route watcher handles them. The mount still happens once at initial page load. Do not call [[mount()]] from a Livewire component or Inertia page — it belongs in the layout, once.",
               },
             ],
           },
@@ -594,7 +625,7 @@ watch(
       },
 
       // ============================================================
-      // COMMON MISTAKES (ACCORDION)
+      // COMMON MISTAKES
       // ============================================================
       {
         tag_type: "h3",
@@ -610,7 +641,7 @@ watch(
         children: [
           {
             tag_type: "p",
-            text: "**Cause:** The credentials you passed to [[setUp()]] do not match this app.",
+            text: "**Cause:** The credentials you passed to [[mount()]] do not match this app.",
           },
           {
             tag_type: "p",
@@ -638,11 +669,11 @@ watch(
         children: [
           {
             tag_type: "p",
-            text: "**Cause:** [[initialize()]] was called from a separate DOMContentLoaded listener, or from two separate scripts.",
+            text: "**Cause:** You are using the low-level [[setUp()]] + [[initialize()]] methods directly and called them out of order, or from separate scripts.",
           },
           {
             tag_type: "p",
-            text: "**Fix:** Use the Single-Block or Two-Block pattern. If you must split, bridge with a shared promise as shown.",
+            text: "**Fix:** Switch to [[mount()]] — it handles the order for you. If you must use the low-level methods, bridge them with a shared promise.",
           },
         ],
       },
@@ -652,11 +683,11 @@ watch(
         children: [
           {
             tag_type: "p",
-            text: "**Cause:** [[setUp()]] or [[initialize()]] threw an error and the widget was never mounted, or the scripts never loaded.",
+            text: "**Cause:** [[mount()]] threw an error and the widget was never created, or the scripts never loaded, or your route matcher does not match the current path.",
           },
           {
             tag_type: "p",
-            text: "**Fix:** Check the console for errors. Confirm both script tags are present in your HTML shell and appear in the correct order.",
+            text: "**Fix:** Check the console for errors. Confirm both script tags are present. Confirm your [[match]] value matches [[window.location.pathname]] (remember: [[\"/\"]] matches everything).",
           },
         ],
       },
@@ -666,11 +697,11 @@ watch(
         children: [
           {
             tag_type: "p",
-            text: "**Cause:** The SDK was not notified of the auth change.",
+            text: "**Cause:** You never called [[handle.updateUid()]] on the auth change.",
           },
           {
             tag_type: "p",
-            text: "**Fix:** Call [[initialize({ uid } | {})]] whenever your auth state changes — a single effect watching your auth store covers every case.",
+            text: "**Fix:** Call [[handle.updateUid(uid)]] (or [[handle.updateUid(null)]] for logout) whenever your auth state changes. A single effect watching your auth store covers every case.",
           },
         ],
       },
@@ -680,11 +711,25 @@ watch(
         children: [
           {
             tag_type: "p",
-            text: "**Cause:** [[initialize()]] was called twice — once with [[{}]] before auth resolved, once with [[{ uid }]] after.",
+            text: "**Cause:** You called [[handle.updateUid()]] with [[null]] before auth resolved, then with the real uid after.",
           },
           {
             tag_type: "p",
-            text: "**Fix:** Gate [[initialize()]] on your auth layer's [[loading === false]] state. Only call it once the current user is known.",
+            text: "**Fix:** Gate [[handle.updateUid()]] on your auth layer's [[loading === false]] state. Only call it once the current user is known.",
+          },
+        ],
+      },
+      {
+        tag_type: "accordion",
+        title: "❌ mount() called while another config is active",
+        children: [
+          {
+            tag_type: "p",
+            text: "**Cause:** You called [[mount()]] more than once on the same page load. The SDK warns about this because only one app can be mounted per page load — the last call wins.",
+          },
+          {
+            tag_type: "p",
+            text: "**Fix:** Call [[mount()]] exactly once, in your app bootstrap. For multiple apps on different routes, deploy separate pages (or separate bundles) that each call [[mount()]] once with the right [[match]].",
           },
         ],
       },
@@ -703,7 +748,7 @@ watch(
           {
             tag_type: "ul",
             items: [
-              { tag_type: "li", text: "[[Solid]], [[Preact]], [[Lit]] — use the React or Vanilla JS pattern." },
+              { tag_type: "li", text: "[[Solid]], [[Preact]], [[Lit]] — use the React pattern." },
               { tag_type: "li", text: "[[Phoenix]] (Elixir) — use the Django or Rails pattern." },
               { tag_type: "li", text: "[[Hugo]], [[Jekyll]], [[Eleventy]] — static site generators; use the Vanilla JS pattern and place scripts in your base layout." },
               { tag_type: "li", text: "[[Gatsby]] — use the React pattern; add the scripts to [[gatsby-ssr.js]]." },
