@@ -1,0 +1,458 @@
+/* ============================================================
+   MAIN CONTAINER
+   ============================================================ */
+.pricingPage {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.headerSection {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.headerContent h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #1f2937;
+  margin: 0 0 0.75rem 0;
+  line-height: 1.2;
+}
+
+.headerContent h1 span {
+  background: linear-gradient(135deg, #4d6bdf, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.headerContent p {
+  font-size: 1.2rem;
+  color: #6b7280;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Value Props */
+.valueProps {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  margin: 1.5rem 0 1.5rem 0;
+  flex-wrap: wrap;
+}
+
+.valueProp {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+.valueIcon {
+  font-size: 1.2rem;
+}
+
+/* Promo Banner */
+.promoBanner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 100px;
+  padding: 0.6rem 1.5rem;
+  font-size: 0.9rem;
+  color: #0369a1;
+  margin: 0.5rem auto 0;
+}
+
+/* ============================================================
+   BILLING TOGGLE
+   ============================================================ */
+.billingToggle {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #f3f4f6;
+  padding: 0.4rem;
+  border-radius: 100px;
+  max-width: 320px;
+  margin: 0 auto 3rem;
+}
+
+.toggleBtn {
+  padding: 0.6rem 1.8rem;
+  border: none;
+  border-radius: 100px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: transparent;
+  color: #6b7280;
+}
+
+.toggleBtn:hover {
+  color: #1f2937;
+}
+
+.activeToggle {
+  background: white;
+  color: #1f2937;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.saveBadge {
+  background: #4d6bdf;
+  color: white;
+  font-size: 0.65rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 100px;
+  font-weight: 700;
+  margin-left: 0.3rem;
+}
+
+/* ============================================================
+   PRICING CARDS
+   ============================================================ */
+.pricingCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.pricingCard {
+  background: white;
+  border-radius: 16px;
+  padding: 1.8rem 1.5rem;
+  border: 2px solid #f3f4f6;
+  transition: all 0.3s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.pricingCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+.popularCard {
+  border-color: #4d6bdf;
+  background: #fafbff;
+  transform: scale(1.02);
+}
+
+.popularCard:hover {
+  transform: scale(1.02) translateY(-4px);
+}
+
+.enterpriseCard {
+  border-color: #7c3aed;
+  background: #faf5ff;
+}
+
+/* Card Badge */
+.cardBadge {
+  position: absolute;
+  top: -10px;
+  right: 1.2rem;
+  padding: 0.2rem 1rem;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Card Header */
+.cardHeader {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.planIcon {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+.planName {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0.25rem 0;
+}
+
+.planPrice {
+  margin: 0.5rem 0;
+}
+
+.priceAmount {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1f2937;
+}
+
+.pricePeriod {
+  font-size: 0.9rem;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.freePrice {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #10b981;
+}
+
+.customPrice {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #7c3aed;
+}
+
+.planDescription {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin: 0.25rem 0 0;
+  line-height: 1.5;
+}
+
+/* Key Features */
+.keyFeatures {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem 0;
+  flex: 1;
+}
+
+.keyFeatures li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #4b5563;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid #f9fafb;
+}
+
+.keyFeatures li:last-child {
+  border-bottom: none;
+}
+
+.featureCheck {
+  color: #10b981;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* CTA Button */
+.ctaButton {
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  text-align: center;
+}
+
+.ctaButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.primaryCta {
+  background: #4d6bdf;
+  color: white;
+}
+
+/* Slider Section */
+.sliderSection {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f3f4f6;
+}
+
+.sliderLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-bottom: 0.4rem;
+}
+
+.sliderValue {
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.slider {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #4d6bdf;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #4d6bdf;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================================
+   SEE ALL FEATURES
+   ============================================================ */
+.seeAllWrapper {
+  text-align: center;
+  margin: 2rem 0 3rem;
+}
+
+.seeAllButton {
+  background: transparent;
+  border: 2px solid #4d6bdf;
+  color: #4d6bdf;
+  padding: 0.7rem 2rem;
+  border-radius: 100px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.seeAllButton:hover {
+  background: #4d6bdf;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(77, 107, 223, 0.3);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .pricingCards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .popularCard {
+    transform: none;
+  }
+
+  .popularCard:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 768px) {
+  .pricingPage {
+    padding: 1rem 1rem 3rem;
+  }
+
+  .headerContent h1 {
+    font-size: 2.2rem;
+  }
+
+  .headerContent p {
+    font-size: 1rem;
+  }
+
+  .valueProps {
+    gap: 1.2rem;
+    justify-content: center;
+  }
+
+  .valueProp {
+    font-size: 0.85rem;
+  }
+
+  .promoBanner {
+    font-size: 0.8rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .pricingCards {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .popularCard {
+    transform: none;
+    order: -1;
+  }
+
+  .popularCard:hover {
+    transform: translateY(-4px);
+  }
+
+  .billingToggle {
+    max-width: 280px;
+  }
+
+  .toggleBtn {
+    font-size: 0.85rem;
+    padding: 0.5rem 1.4rem;
+  }
+
+  .priceAmount {
+    font-size: 1.8rem;
+  }
+
+  .planName {
+    font-size: 1.1rem;
+  }
+
+  .seeAllButton {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .headerContent h1 {
+    font-size: 1.8rem;
+  }
+
+  .pricingCard {
+    padding: 1.5rem 1.2rem;
+  }
+
+  .keyFeatures li {
+    font-size: 0.8rem;
+  }
+
+  .ctaButton {
+    font-size: 0.85rem;
+  }
+}
