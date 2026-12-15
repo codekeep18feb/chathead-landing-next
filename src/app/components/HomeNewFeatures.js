@@ -9,25 +9,25 @@ const BUILD_FASTER = [
   {
     icon: "fa-solid fa-terminal",
     title: "Bulk import from cURL",
-    body: "Paste a browser “Copy all as cURL” or a file of requests. Each one becomes an API config with its sample responses — duplicates, credentials and browser-only headers are flagged first.",
-    proof: "Dozens of endpoints in one sitting",
+    body: "Open your POS or booking dashboard, “Copy all as cURL”, and paste. Every request becomes an API config with its sample responses — duplicates, credentials and browser-only headers are flagged first.",
+    proof: "Your whole POS API in one sitting",
   },
   {
     icon: "fa-solid fa-file-code",
     title: "Upload an OpenAPI / Swagger spec",
-    body: "OpenAPI 3.x or Swagger 2.0, JSON or YAML. Every operation becomes an API config, with per-status sample responses from the spec and auth turned into {{ token }} / {{ api_key }} placeholders.",
+    body: "Have docs for your orders, inventory or reservations API? Upload the OpenAPI 3.x or Swagger 2.0 spec and every operation becomes an API config, with sample responses and auth placeholders filled in.",
     proof: "Your API docs become agent tools",
   },
   {
     icon: "fa-solid fa-clone",
-    title: "Set up an app like another app",
-    body: "Launching for a new brand or franchise? Pick an existing app and a guided walk-through copies its auth, API configs, chains, connectors and skills — re-pointed at the new app's own configs.",
-    proof: "App #2 takes minutes, not weeks",
+    title: "Launch every brand and franchise in minutes",
+    body: "Set up a new brand, outlet group or franchisee like one you already run. A guided walk-through copies its auth, API configs, chains, connectors and skills — re-pointed at the new app's own configs.",
+    proof: "Brand #2 takes minutes, not weeks",
   },
   {
     icon: "fa-solid fa-play",
     title: "Run & test from the dashboard",
-    body: "Every API config and chain has a Run button. Inputs are pre-filled from the original cURL; chains show a step-by-step trace, including webhook and manual-approval pauses.",
+    body: "Run “check stock → raise purchase order → manager approval” straight from the dashboard. Inputs are pre-filled from the original cURL, and chains show a step-by-step trace, including approval pauses.",
     proof: "Verify before you go live",
   },
 ];
@@ -50,7 +50,7 @@ const DEPLOY = [
     title: "Sageion Cloud",
     tag: "Fully managed. Start today.",
     points: [
-      "Sign up and connect your APIs the same day",
+      "Connect your POS and booking APIs the same day",
       "Hosted AI, scaling and upgrades handled for you",
       "Per-tenant isolation out of the box",
     ],
@@ -60,7 +60,7 @@ const DEPLOY = [
     featured: true,
     status: ["New", styles.new],
     title: "Sageion On-Prem",
-    tag: "The whole platform, on your servers.",
+    tag: "Guest and payment data never leaves your servers.",
     points: [
       "One Docker Compose stack — gateway, services, database, queue, storage",
       "Your own domain, SMTP, MongoDB and AI endpoints",
@@ -86,28 +86,27 @@ export function BuildFasterSection() {
       <div className={page.storyHeader}>
         <span className={page.storyBadge}>✨ New: Faster Onboarding</span>
         <h2 className={page.storyTitle}>
-          From API Docs to a Working Agent
+          From Your POS API to a Working Agent
           <br />
           <span className={page.storyHighlight}>In an Afternoon</span>
         </h2>
         <p className={page.storySubtitle}>
-          You already have the APIs. Bring them in all at once, test them on the
-          spot, and reuse a finished app as the template for the next one.
+          Your orders, inventory and reservations APIs already exist. Bring them
+          in all at once, test them on the spot, and have your first agent
+          running the same day — then take it to production in about two weeks.
         </p>
       </div>
 
       <div className={styles.flow}>
         <span className={styles.flowStep}>
-          <code>curl</code> / <code>openapi.yaml</code>
+          Your POS API <code>openapi.yaml</code>
         </span>
         <span className={styles.flowArrow}>→</span>
-        <span className={styles.flowStep}>API Configs</span>
-        <span className={styles.flowArrow}>→</span>
-        <span className={styles.flowStep}>Chains &amp; Skills</span>
+        <span className={styles.flowStep}>“Show tonight's reservations”</span>
         <span className={styles.flowArrow}>→</span>
         <span className={styles.flowStep}>▶ Run &amp; test</span>
         <span className={styles.flowArrow}>→</span>
-        <span className={styles.flowStep}>Live agent</span>
+        <span className={styles.flowStep}>Live in your app</span>
       </div>
 
       <div className={styles.grid}>
@@ -126,6 +125,10 @@ export function BuildFasterSection() {
 
       <div className={styles.connectors}>
         <div className={styles.connectorsLabel}>Connectors now live</div>
+        <p className={styles.connectorsLead}>
+          Confirm bookings on WhatsApp, alert managers on Slack or Teams, text
+          guests with Twilio, take deposits with Stripe.
+        </p>
         <div className={styles.chips}>
           {CONNECTORS.map((c) => (
             <span key={c.name} className={styles.chip}>
@@ -152,8 +155,8 @@ export function DeployAnywhereSection() {
         </h2>
         <p className={page.storySubtitle}>
           Same agents, same API configs, same chains — managed by us in the cloud,
-          or installed on your own servers when data residency and compliance
-          demand it.
+          or installed on your own servers so guest, order and payment data
+          never leaves your network.
         </p>
       </div>
 

@@ -20,7 +20,7 @@ const Footer = () => {
             </Link>
 
             <p className={styles.description}>
-              The AI runtime for Restaurant CRMs and vertical SaaS platforms.
+              The AI runtime for restaurant and hospitality software.
               Turn your existing business APIs into customer-facing AI agents
               with intelligent workflows, dynamic UI, and long-running
               execution — without rebuilding your backend.
@@ -105,7 +105,7 @@ const Footer = () => {
 
               <li>
                 <Link href="/solutions/startup-saas">
-                  Growing Vertical SaaS
+                  Startup Restaurant SaaS
                 </Link>
               </li>
             </ul>

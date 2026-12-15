@@ -71,7 +71,7 @@ const HeroSection = () => {
             {/* ANNOUNCEMENT */}
             <a href="/deployment/" className={styles.announce}>
               <span className={styles.announceTag}>NEW</span>
-              Sageion On-Prem is here — run the full platform on your own servers
+              Sageion On-Prem is here — keep guest and payment data on your own servers
               <span aria-hidden="true">→</span>
             </a>
 
@@ -81,7 +81,7 @@ const HeroSection = () => {
                 The AI Runtime for
                 <br />
                 <span className={styles.highlight}>
-                  Restaurant CRMs.
+                  Restaurant &amp; Hospitality Software.
                 </span>
               </h1>
 
@@ -96,7 +96,7 @@ const HeroSection = () => {
                   Your competitors are spending 8 months building AI agents
                   that still aren't shipping.
                   <br />
-                  You can ship yours in 2 weeks.
+                  You can have your first agent running this afternoon — and in production in 2 weeks.
                 </span>
 
                 <span
@@ -109,9 +109,10 @@ const HeroSection = () => {
                     color:"#fff"
                   }}
                 >
-                  Turn your existing APIs into customer-facing AI agents
-                  with intelligent workflows, dynamic UI, and long-running
-                  execution — without rebuilding your backend.
+                  Turn your existing POS, reservation and CRM APIs into AI
+                  agents for guests, staff and managers — with intelligent
+                  workflows, dynamic UI, and long-running execution — without
+                  rebuilding your backend.
                 </span>
               </p>
             </div>

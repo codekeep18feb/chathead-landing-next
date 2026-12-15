@@ -18,7 +18,7 @@ import {
    THE PROBLEM → THE SOLUTION → THE DIFFERENCE → PROOF
 
    Positioning:
-   The AI Runtime for Restaurant CRMs and Vertical SaaS.
+   The AI Runtime for Restaurant & Hospitality Software.
 
    SageIon connects existing business APIs, orchestrates
    intelligent workflows, and delivers dynamic customer-facing

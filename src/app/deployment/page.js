@@ -25,7 +25,7 @@ const options = [
       "Connectors with OAuth: Slack, Teams, Google Drive, WhatsApp, Telegram, Twilio, Stripe",
       "Also the place where on-prem licences are issued",
     ],
-    footer: "Best for: teams that want to ship fast with no infrastructure.",
+    footer: "Best for: restaurant groups and hospitality software teams that want to ship fast with no infrastructure.",
   },
   {
     key: "onprem",
@@ -43,7 +43,7 @@ const options = [
       "Signed licence key: the first signup with a valid licence owns the install",
       "Install owner controls the signup policy and invites new admins",
     ],
-    footer: "Best for: regulated industries, data-residency rules and air-gapped networks.",
+    footer: "Best for: hotel chains, large POS and restaurant-software vendors, and franchise groups with data-residency or compliance requirements.",
   },
   {
     key: "hybrid",
@@ -81,8 +81,8 @@ export default function DeploymentPage() {
         <h1 className={styles.title}>Run Sageion where your business needs it</h1>
         <p className={styles.lead}>
           One platform, three ways to run it. Start on Sageion Cloud in minutes, or
-          install the full stack on your own servers — same agents, same API configs,
-          same chains.
+          install the full stack on your own servers so guest, order and payment
+          data stays in your network — same agents, same API configs, same chains.
         </p>
       </div>
 
