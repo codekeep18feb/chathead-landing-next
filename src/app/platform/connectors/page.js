@@ -110,31 +110,65 @@ const ConnectorsPage = () => {
       status: "live",
     },
     {
+      provider: "Google Drive",
+      icon: "🗂️",
+      operations: [
+        { name: "create_folder", label: "Create folder" },
+        { name: "share_file", label: "Share a file" },
+      ],
+      status: "live",
+    },
+    {
       provider: "Slack",
       icon: "💬",
       operations: [
         { name: "post_message", label: "Post message to channel" },
-        { name: "send_dm", label: "Send direct message" },
+        { name: "list_channels", label: "List channels" },
       ],
-      status: "pipeline",
+      status: "live",
+    },
+    {
+      provider: "Microsoft Teams",
+      icon: "👥",
+      operations: [
+        { name: "send_channel_message", label: "Send channel message" },
+        { name: "list_teams", label: "List teams & channels" },
+      ],
+      status: "live",
     },
     {
       provider: "WhatsApp",
       icon: "📱",
       operations: [
+        { name: "send_text", label: "Send text message" },
         { name: "send_template", label: "Send template message" },
-        { name: "send_media", label: "Send media message" },
       ],
-      status: "pipeline",
+      status: "live",
+    },
+    {
+      provider: "Telegram",
+      icon: "✈️",
+      operations: [
+        { name: "send_message", label: "Send message" },
+      ],
+      status: "live",
+    },
+    {
+      provider: "Twilio",
+      icon: "📲",
+      operations: [
+        { name: "send_sms", label: "Send SMS" },
+      ],
+      status: "live",
     },
     {
       provider: "Stripe",
       icon: "💳",
       operations: [
+        { name: "create_checkout_session", label: "Create checkout session" },
         { name: "create_payment_link", label: "Create payment link" },
-        { name: "refund_payment", label: "Refund a payment" },
       ],
-      status: "pipeline",
+      status: "live",
     },
     {
       provider: "HubSpot",
@@ -451,16 +485,15 @@ const ConnectorsPage = () => {
         <div className={styles.sectionHeader}>
           <span className={styles.sectionBadge}>🚀 Roadmap</span>
           <h2 className={styles.sectionTitle}>
-            <span className={styles.highlight}>Shipping Soon</span>
+            <span className={styles.highlight}>Connector Roadmap</span>
           </h2>
         </div>
 
         <div className={styles.roadmapList}>
           {[
-            { q: "Q1", items: ["Slack post_message, send_dm", "WhatsApp template messages"] },
-            { q: "Q2", items: ["Stripe payment links & refunds", "HubSpot contacts & deals"] },
-            { q: "Q3", items: ["Twilio SMS", "Salesforce basic operations"] },
-            { q: "Q4", items: ["Custom REST/HTTP endpoint operation", "Generic webhook operation"] },
+            { q: "Live", items: ["Slack, Microsoft Teams & Google Drive (OAuth)", "WhatsApp text & template messages", "Telegram & Twilio", "Stripe checkout & payment links"] },
+            { q: "Next", items: ["Stripe refunds", "HubSpot contacts & deals"] },
+            { q: "Later", items: ["Salesforce basic operations", "Generic webhook operation"] },
           ].map((phase, idx) => (
             <div key={idx} className={styles.roadmapItem}>
               <div className={styles.roadmapQuarter}>{phase.q}</div>

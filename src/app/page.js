@@ -8,6 +8,10 @@ import RoadmapNextPage from "./components/HeroSection/RoadmapNextPage";
 import VideoModal from "./components/shared/VideoModal";
 import { VIDEO_CATALOG } from "./components/shared/videoCatalog";
 import styles from "./page.module.css";
+import {
+  BuildFasterSection,
+  DeployAnywhereSection,
+} from "./components/HomeNewFeatures";
 
 /* ============================================================
    THE STORY:
@@ -328,6 +332,12 @@ export default function Home() {
       </section>
 
       {/* ============================================================
+          2b. NEW: BULK IMPORT, COPY AN APP, RUN & TEST, CONNECTORS
+          ============================================================ */}
+
+      <BuildFasterSection />
+
+      {/* ============================================================
           3. WHY A RUNTIME INSTEAD OF BUILDING FROM FRAMEWORKS?
           ============================================================ */}
 
@@ -625,6 +635,12 @@ export default function Home() {
       {/* ============================================================
           7. PRICING
           ============================================================ */}
+
+      {/* ============================================================
+          6b. DEPLOY ANYWHERE: CLOUD / ON-PREM / HYBRID
+          ============================================================ */}
+
+      <DeployAnywhereSection />
 
       <div ref={keyFeaturesRef} />
 

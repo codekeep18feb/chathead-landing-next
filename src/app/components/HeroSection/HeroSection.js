@@ -68,6 +68,13 @@ const HeroSection = () => {
         <div className={styles.hero_content}>
           <div className={styles.container}>
 
+            {/* ANNOUNCEMENT */}
+            <a href="/deployment/" className={styles.announce}>
+              <span className={styles.announceTag}>NEW</span>
+              Sageion On-Prem is here — run the full platform on your own servers
+              <span aria-hidden="true">→</span>
+            </a>
+
             {/* HEADLINE */}
             <div>
               <h1 className={styles.title}>

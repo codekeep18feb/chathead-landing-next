@@ -32,6 +32,18 @@ export const platformList = {
       slug: "whitelabel-billing",
       text: "Custom domains per app. Every execution is metered with app_name and user_identity — invoice-shaped billing at 70k-restaurant granularity.",
     },
+    {
+      icon: "fa-solid fa-server",
+      subHeading: "Cloud, On-Prem & Hybrid",
+      href: "/deployment",
+      text: "Run Sageion as a managed cloud service, or install the full platform on your own servers with Docker Compose. Hybrid is coming soon.",
+    },
+    {
+      icon: "fa-solid fa-clone",
+      subHeading: "Set Up Like Another App",
+      href: "/whats-new",
+      text: "Start a new app from an existing one. A guided walk-through copies auth, API configs, chains, connectors and skills — re-pointed at the new app.",
+    },
   ],
   integration: [
     {
@@ -56,7 +68,20 @@ export const platformList = {
       icon: "fa-solid fa-cloud",
       subHeading: "Connections & Actions",
       slug: "connections-actions",
-      text: "OAuth grants for Google Sheets, Gmail, Calendar, and Slack. Attach connector actions to any chain node as parallel triggers.",
+      href: "/platform/connectors",
+      text: "OAuth grants for Google Sheets, Gmail, Calendar, Drive, Slack and Teams, plus WhatsApp, Telegram, Twilio and Stripe. Attach connector actions to any chain node as parallel triggers.",
+    },
+    {
+      icon: "fa-solid fa-file-import",
+      subHeading: "Bulk Import: cURL & OpenAPI",
+      href: "/whats-new",
+      text: "Paste a batch of cURLs or upload an OpenAPI / Swagger spec and turn every operation into an API config, with sample responses per status code.",
+    },
+    {
+      icon: "fa-solid fa-play",
+      subHeading: "Run & Test",
+      href: "/whats-new",
+      text: "Run any API config or chain straight from the dashboard and see the response — chains show a step-by-step trace.",
     },
   ],
 };

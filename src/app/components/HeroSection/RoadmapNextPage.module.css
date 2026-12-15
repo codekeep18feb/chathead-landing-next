@@ -463,6 +463,12 @@ color: transparent; */
   border: 1px solid rgba(99, 102, 241, 0.2);
 }
 
+.statusBadge.shipped {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
 /* Footer Note */
 .footerNote {
   max-width: 700px;

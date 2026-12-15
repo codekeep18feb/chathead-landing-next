@@ -5,6 +5,24 @@ import styles from "./RoadmapNextPage.module.css";
 export default function RoadmapNextPage() {
   const roadmapItems = [
     {
+      icon: "🏢",
+      title: "Sageion On-Prem",
+      description: "The full platform on your own servers as one Docker Compose stack, with your own domain, mail and database. Licence-based install ownership and invite-only signup.",
+      status: "shipped",
+    },
+    {
+      icon: "📥",
+      title: "Bulk API Import & Copy an App",
+      description: "Create API configs in bulk from cURLs or OpenAPI/Swagger specs, and set up a new app like an existing one, step by step.",
+      status: "shipped",
+    },
+    {
+      icon: "🌗",
+      title: "Sageion Hybrid",
+      description: "Keep your data plane on-prem while using Sageion Cloud services such as hosted AI inference, chosen service by service.",
+      status: "upcoming",
+    },
+    {
       icon: "🎙️",
       title: "Voice-Enabled AI Chat",
       description: "Speak directly to the AI agent. Native voice input and real-time audio synthesis for a hands-free restaurant operator experience.",
@@ -19,13 +37,13 @@ export default function RoadmapNextPage() {
     {
       icon: "🔌",
       title: "Expanded Connector Library",
-      description: "Slack, WhatsApp Business, Stripe, HubSpot, Twilio, and custom REST endpoints. Every new connector ships automatically without any UI rebuild.",
+      description: "Slack, Microsoft Teams, Google Drive, WhatsApp, Telegram, Twilio and Stripe are live. HubSpot and Salesforce are next — every new connector ships without any UI rebuild.",
       status: "in-progress",
     },
     {
       icon: "🔍",
       title: "Semantic API Discovery",
-      description: "Point the AI agent at your API docs and let it auto-generate intent mappings and sample payloads with a single click.",
+      description: "OpenAPI/Swagger import already turns your API docs into API configs with sample responses. Next: let the AI agent generate intent mappings from them automatically.",
       status: "planned",
     },
   ];
@@ -85,7 +103,9 @@ export default function RoadmapNextPage() {
                 <span
                   className={`${styles.statusBadge} ${styles[item.status]}`}
                 >
-                  {item.status === "upcoming"
+                  {item.status === "shipped"
+                    ? "✅ Shipped"
+                    : item.status === "upcoming"
                     ? "🔜 Upcoming"
                     : item.status === "in-progress"
                       ? "⚡ In Progress"
@@ -102,7 +122,8 @@ export default function RoadmapNextPage() {
         <div className={styles.noteIcon}>💡</div>
         <p>
           Our roadmap is shaped by user feedback and emerging AI innovation — ensuring
-          Sageion evolves with your restaurant operations.
+          Sageion evolves with your restaurant operations. See everything we have
+          shipped on the <a href="/whats-new/">What's New</a> page.
         </p>
       </div>
     </div>

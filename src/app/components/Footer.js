@@ -166,6 +166,18 @@ const Footer = () => {
               </li>
 
               <li>
+                <Link href="/deployment">
+                  Cloud, On-Prem & Hybrid
+                </Link>
+              </li>
+
+              <li>
+                <Link href="/whats-new">
+                  What's New
+                </Link>
+              </li>
+
+              <li>
                 <Link href="/roadmap">
                   Roadmap
                 </Link>

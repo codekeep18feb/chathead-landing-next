@@ -360,6 +360,11 @@ const Navbar = () => {
               <Link href="/pricing">Pricing</Link>
             </li>
 
+            {/* Deployment options */}
+            <li className={styles.links} style={{ display: "flex" }}>
+              <Link href="/deployment">Deployment</Link>
+            </li>
+
             {/* Why Runtime (New direct link) */}
             <li className={styles.links} style={{ display: "flex" }}>
               <Link href="/why-runtime">Why Runtime</Link>
