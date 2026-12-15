@@ -456,3 +456,13 @@
     font-size: 0.85rem;
   }
 }
+
+.fairUseNote {
+  max-width: 900px;
+  margin: 8px auto 0;
+  padding: 0 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #6b7280;
+  text-align: center;
+}

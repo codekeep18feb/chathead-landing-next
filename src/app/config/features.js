@@ -5,7 +5,8 @@
  * Single source of truth. Nothing else should hardcode
  * "is this product enabled".
  */
-const ENV = process.env.NEXT_PUBLIC_FEATURE_ENV || "production";
+const ENV_ALIASES = { production: "prod", prod: "prod", staging: "staging", development: "dev", dev: "dev" };
+const ENV = ENV_ALIASES[process.env.NEXT_PUBLIC_FEATURE_ENV || "production"] || "prod";
 
 const FLAGS = {
   // ── AI Agent (current focus) ─────────────────────────────

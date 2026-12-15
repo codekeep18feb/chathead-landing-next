@@ -596,3 +596,12 @@
   scrollbar-width: thin;
   scrollbar-color: #d1d5db #f1f5f9;
 }
+
+.fairUseNote {
+  max-width: 900px;
+  margin: 16px auto 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #6b7280;
+  text-align: center;
+}

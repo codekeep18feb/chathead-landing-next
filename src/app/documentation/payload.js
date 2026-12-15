@@ -783,7 +783,7 @@ const payload = {
                     [
                       "FIRST MSG ON EVERY APP",
                       "Triggers when the first message arrives on every app since admin went offline",
-                      "📌 ADVANCE Plan Only",
+                      "📌 Runtime & Dedicated Plans",
                     ],
                   ],
                 },
@@ -805,7 +805,7 @@ const payload = {
                   children: [
                     {
                       tag_type: "p",
-                      text: '"FIRST MSG ON EVERY APP" is only available on the ADVANCE plan. Upgrade your plan to access this feature.',
+                      text: '"FIRST MSG ON EVERY APP" is available on the Runtime and Dedicated plans. Upgrade your plan to access this feature.',
                     },
                   ],
                 },

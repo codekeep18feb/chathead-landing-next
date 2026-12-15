@@ -34,34 +34,9 @@ const PricingPlansPage = () => {
         <div className={styles.annualCard}>
           <span className={styles.annualEmoji}>📅</span>
           <div>
-            <strong>Annual Plans</strong> include 30% off + priority support.
+            <strong>Yearly Runtime</strong> is ₹1,43,990, about 20% less than paying monthly.
           </div>
-          <span className={styles.annualChip}>SAVE 30%</span>
-        </div>
-      </div>
-
-      <div
-        className={styles.annualTerminal}
-        style={{ marginTop: "-10px", marginBottom: "30px" }}
-      >
-        <div
-          className={styles.annualCard}
-          style={{ background: "#e2e4ff", borderColor: "#2f3de0" }}
-        >
-          <span className={styles.annualEmoji}>🤝</span>
-
-          <div style={{ color: "#065f46" }}>
-            <strong>72-Hour Free Access:</strong> Explore and build during your
-            first 72 hours without hard usage quotas. Fair-use safeguards and
-            soft limits still apply.
-          </div>
-
-          <span
-            className={styles.annualChip}
-            style={{ background: "#F59E0B", color: "white" }}
-          >
-            ACTIVE
-          </span>
+          <span className={styles.annualChip}>SAVE 20%</span>
         </div>
       </div>
 
@@ -95,12 +70,12 @@ const PricingPlansPage = () => {
                 </div>
 
                 <div className={styles.cardName}>
-                  <strong>Runtime Free</strong>
+                  <strong>Pilot</strong>
                 </div>
               </td>
 
               <td className={styles.bestForCell}>
-                Prototypes & Pilots
+                Trying agents on one venue
               </td>
 
               <td className={styles.priceTerminal}>
@@ -111,16 +86,17 @@ const PricingPlansPage = () => {
               </td>
 
               <td className={styles.highlightCell}>
-                1 App · Sync execution only (30s) · ~500 executions/day ·
-                Throttling at usage limits · Zero-data default
+                1 App · 25 monthly active users · 50 AI messages · 100
+                invocations a month · Unlimited API configs, chains & skills*
               </td>
 
               <td className={styles.actionCell}>
                 <button
                   className={styles.swipeBtn}
                   style={{ "--btn-color": "#9CA3AF" }}
+                  onClick={() => (window.location.href = "https://admin.sageion.com/signup")}
                 >
-                  <span>Start Building</span>
+                  <span>Start Free</span>
                   <span className={styles.swipeArrow}>→</span>
                 </button>
               </td>
@@ -137,7 +113,7 @@ const PricingPlansPage = () => {
                   className={styles.cardIconWrapper}
                   style={{ background: "#ECFDF5" }}
                 >
-                  <span className={styles.cardIcon}>🌱</span>
+                  <span className={styles.cardIcon}>⚡</span>
                 </div>
 
                 <div className={styles.cardName}>
@@ -147,27 +123,27 @@ const PricingPlansPage = () => {
               </td>
 
               <td className={styles.bestForCell}>
-                Production AI Agents
+                Restaurants & groups running agents live
               </td>
 
               <td className={styles.priceTerminal}>
                 <span className={styles.currencySymbol}>₹</span>
-                <span className={styles.priceNumber}>16,999</span>
+                <span className={styles.priceNumber}>14,999</span>
                 <span className={styles.priceSlash}>/</span>
                 <span className={styles.pricePeriod}>month</span>
               </td>
 
               <td className={styles.highlightCell}>
-                50 Apps included (+$99 → 200 · +$399 → 500) · 500K executions
-                included · $0.08/1K overage · 30-min async execution
-                (upgrades +$50/+$150/+$400) · 30-day retention
-                (upgrades +$30/+$100) · Multi-Admin
+                10 Apps · 2,500 monthly active users · 7,500 AI messages ·
+                5,000 invocations a month · 10 team members · Top-up packs
+                from ₹1,500 · Priority support
               </td>
 
               <td className={styles.actionCell}>
                 <button
                   className={styles.swipeBtn}
                   style={{ "--btn-color": "#4BCF9E" }}
+                  onClick={() => (window.location.href = "https://admin.sageion.com/pricing")}
                 >
                   <span>Start Shipping</span>
                   <span className={styles.swipeArrow}>→</span>
@@ -190,17 +166,17 @@ const PricingPlansPage = () => {
                 </div>
 
                 <div className={styles.cardName}>
-                  <strong>Enterprise Runtime</strong>
+                  <strong>Dedicated</strong>
                 </div>
               </td>
 
               <td className={styles.bestForCell}>
-                Large Platforms & Restaurant OS
+                Chains, groups & restaurant platforms
               </td>
 
               <td className={styles.priceTerminal}>
                 <span className={styles.priceNumber} style={{ fontSize: "16px" }}>
-                  From $1,500/mo
+                  Custom
                 </span>
 
                 <span
@@ -211,22 +187,23 @@ const PricingPlansPage = () => {
                     marginTop: "4px",
                   }}
                 >
-                  + $15,000 activation
+                  Annual contract
                 </span>
               </td>
 
               <td className={styles.highlightCell}>
-                Unlimited Apps & Executions · Unlimited async · BYO storage ·
-                3-month minimum · $15K activation
-                (workshops + onboarding) · Dedicated SLA · 24/7 support
+                Limits sized to your volume · Cloud or on-prem · Up to 50
+                team members · Custom SLA · Dedicated account manager · 24/7
+                support
               </td>
 
               <td className={styles.actionCell}>
                 <button
                   className={styles.swipeBtn}
                   style={{ "--btn-color": "#6366F1" }}
+                  onClick={() => (window.location.href = "/contact_us/")}
                 >
-                  <span>Contact Sales</span>
+                  <span>Talk to Us</span>
                   <span className={styles.swipeArrow}>→</span>
                 </button>
               </td>
@@ -242,8 +219,8 @@ const PricingPlansPage = () => {
           </div>
 
           <div className={styles.securityBadge}>
-            <span>🔒</span> Customer-Owned Data · Secure Execution ·
-            Transparent Overage Rates
+            <span>🔒</span> Customer-Owned Data · Secure Execution · No LLM
+            Token Bills · Prices in INR
           </div>
         </div>
       </div>

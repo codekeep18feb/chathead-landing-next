@@ -2,43 +2,36 @@ import React, { useState } from "react";
 import styles from "./ComparisonTable.module.css";
 import { FiChevronDown, FiChevronRight } from "react-icons/fi";
 import Modal from "./Modal";
+import { isEnabled } from "@/app/config/features";
+// Rows for hidden products (knowledge sources / QnA bot) stay in the data
+// and reappear when their feature flag is turned on.
+const isRowVisible = row => !row.flag || isEnabled(row.flag);
 
 const featureDescriptions = {
-  // ===== CORE FEATURES =====
-  "Monthly Active Users": "Total unique end-users who can interact with your AI agents per month.",
-  "Agents": "Number of independent AI agents you can create and train with custom knowledge.",
-  "Apps": "Number of separate applications you can create and manage under one tenant account.",
-  "Team Members": "Number of admin and developer seats who can access the dashboard.",
-  
-  // ===== AI AGENT & INVOCATIONS =====
-  "AI Messages / month": "Monthly limit for AI chat interactions. There are no hidden LLM token costs.",
-  "Max Invocations": "Total number of times your AI agents can trigger an API or Chain per month.",
+  "Monthly Active Users": "Unique end-users who interact with your AI agents in a month. Allowances renew each month on your billing date.",
+  "AI Messages / month": "User messages your AI agents understand and route to a skill. There are no hidden LLM token costs.",
+  "Invocations / month": "Times your agents run an API config or a chain step, including chain test runs from the dashboard.",
   "Knowledge Base per Agent": "Maximum amount of training data (text, docs, URLs) allowed per AI agent.",
+  "Apps": "Separate apps under one tenant — typically one per brand, outlet group or franchisee.",
+  "API Configs, Chains & Skills": "Not capped on any plan (fair use). You pay for what your agents run, not for what you configure.",
+  "Webhooks": "Webhook and manual-approval steps in chains. Not capped on any plan (fair use).",
+  "Bulk Import (cURL & OpenAPI)": "Create many API configs at once from pasted cURLs or an OpenAPI / Swagger spec.",
+  "Set Up Like Another App": "Start a new app from an existing one with a guided walk-through that copies its setup.",
+  "Run & Test": "Run any API config or chain from the dashboard and see the response and a per-step trace.",
+  "Connectors": "Slack, Microsoft Teams, Google Sheets, Gmail, Calendar and Drive, WhatsApp, Telegram, Twilio and Stripe.",
+  "Custom Intent Configuration": "Define custom intents, extract fields, and map them to APIs.",
+  "Visual Response Designer": "No-code designer for deterministic UI cards, forms and tables in agent responses.",
   "AI Bot Type": "Level of AI sophistication, reasoning, and context window available for your agents.",
-  "Intents/Skills": "Number of distinct conversational skills or intents your AI agent can recognize and handle.",
-  "Custom Intent Configuration": "Ability to define custom intents, extract fields, and map them to APIs.",
-  
-  // ===== API & WORKFLOWS =====
-  "API Configurations": "Number of REST endpoints or GraphQL APIs you can configure for your agents to call.",
-  "API Chains (Workflows)": "Multi-step API workflows where the response from one API determines the next API call.",
-  "Webhooks": "Receive real-time notifications and trigger external actions when agents execute.",
-  
-  // ===== VISUAL DESIGNER =====
-  "Visual Response Designer": "No-code visual interface for designing deterministic UI cards and agent responses.",
-  
-  // ===== ANALYTICS & ADMIN =====
-  "Analytics": "Insights and reporting on agent usage, intent detection, and API execution success.",
   "RBAC (Role-Based Access Control)": "Granular permission control for teams. Assign specific roles and scopes per app.",
-  "Multi-Admin": "Enable multiple administrators with role-based access control and permission management.",
-  
-  // ===== BRANDING & SUPPORT =====
-  "Remove Branding": "Option to remove 'Powered by Sageion' from your chat interface.",
+  "Team Members": "People besides the owner who can sign in to manage your apps (admins and developers).",
+  "Top-up Packs": "Extra AI messages, invocations or monthly active users in ₹1,500 packs, kept until used.",
+  "Analytics": "Insights and reporting on agent usage, intent detection, and API execution success.",
+  "Remove Branding": "Remove 'Powered by Sageion' from your AI agent interface.",
   "Priority Support": "Get faster help from our support team.",
   "Dedicated Account Manager": "Single point of contact for support and strategy.",
   "24/7 Priority Support": "Round-the-clock premium support availability.",
   "SLA": "Service Level Agreement for uptime and reliability.",
-  
-  // ===== ENTERPRISE FEATURES =====
+  "On-Prem Deployment": "Run the full Sageion platform on your own servers with a signed licence.",
   "Custom API Rate Limits": "Tailored API rate limits for your specific needs.",
   "Multi-region Hosting": "Data hosting across multiple geographic regions (US, IN).",
   "Custom AI Training": "Train AI models specifically for your domain or proprietary data.",
@@ -47,141 +40,50 @@ const featureDescriptions = {
 };
 
 const plans = [
-  { name: "Launch 🚀" },
-  { name: "Starter 🌟" },
-  { name: "Growth 🌱", popular: true },
-  { name: "Scale ⚡" },
-  { name: "Enterprise 🏢" },
+  { name: "Pilot" },
+  { name: "Runtime", popular: true },
+  { name: "Dedicated" },
 ];
 
 const groupedFeatures = {
-  "Core Features": [
-    {
-      label: "Monthly Active Users",
-      values: ["25", "500", "2,500", "10,000", "Custom"]
-    },
-    {
-      label: "Agents",
-      values: ["Up to 1", "Up to 5", "Up to 15", "Up to 50", "Unlimited"]
-    },
-    {
-      label: "Apps",
-      values: ["1 app", "3 apps", "10 apps", "25 apps", "Unlimited"]
-    },
-    {
-      label: "Team Members",
-      values: ["1 Admin + 1 Dev", "1 Admin + 5 Dev", "1 Admin + 10 Dev", "Unlimited Admins", "Unlimited Admins"]
-    },
+  "Usage (metered monthly)": [
+    { label: "Monthly Active Users", values: ["25", "2,500", "Sized to you"] },
+    { label: "AI Messages / month", values: ["50", "7,500", "Sized to you"] },
+    { label: "Invocations / month", values: ["100", "5,000", "Sized to you"] },
+    { label: "Knowledge Base per Agent", flag: "faqQna", values: ["5 MB", "250 MB", "Custom"] },
+    { label: "Top-up Packs", values: ["❌", "✅ From ₹1,500", "✅ In your contract"] },
   ],
-  
-  "AI Agent Capabilities": [
-    {
-      label: "AI Messages / month",
-      values: ["50", "1,250", "7,500", "30,000", "Unlimited"]
-    },
-    {
-      label: "Max Invocations",
-      values: ["100", "1,000", "5,000", "15,000", "Unlimited"]
-    },
-    {
-      label: "Knowledge Base per Agent",
-      values: ["5 MB", "50 MB", "250 MB", "1 GB", "Custom"]
-    },
-    {
-      label: "AI Bot Type",
-      values: ["Basic AI Bot", "Enhanced AI Bot", "Advanced AI", "Enterprise-grade AI", "Custom AI"]
-    },
-    {
-      label: "Intents/Skills",
-      values: ["3", "10", "30", "100", "Unlimited"]
-    },
-    {
-      label: "Custom Intent Configuration",
-      values: ["✅ Basic", "✅ Full", "✅ Full", "✅ Full", "✅ Full + Custom"]
-    },
+  "Build": [
+    { label: "Apps", values: ["1 app", "10 apps", "Custom"] },
+    { label: "API Configs, Chains & Skills", values: ["Unlimited*", "Unlimited*", "Unlimited*"] },
+    { label: "Webhooks", values: ["Unlimited*", "Unlimited*", "Unlimited*"] },
+    { label: "Bulk Import (cURL & OpenAPI)", values: ["✅", "✅", "✅"] },
+    { label: "Set Up Like Another App", values: ["✅", "✅", "✅"] },
+    { label: "Run & Test", values: ["✅", "✅", "✅"] },
+    { label: "Connectors", values: ["✅ All", "✅ All", "✅ All + Custom"] },
+    { label: "Custom Intent Configuration", values: ["✅ Basic", "✅ Full", "✅ Full + Custom"] },
+    { label: "Visual Response Designer", values: ["✅ Basic", "✅ Full + Advanced", "✅ Full + Enterprise"] },
+    { label: "AI Bot Type", flag: "faqQna", values: ["Basic AI Bot", "Advanced AI", "Custom AI"] },
   ],
-  
-  "API & Workflows": [
-    {
-      label: "API Configurations",
-      values: ["2", "5", "20", "50", "Unlimited"]
-    },
-    {
-      label: "API Chains (Workflows)",
-      values: ["2", "3", "15", "40", "Unlimited"]
-    },
-    {
-      label: "Webhooks",
-      values: ["1", "3", "10", "25", "Unlimited"]
-    },
+  "Team & Analytics": [
+    { label: "Team Members", values: ["1", "10", "Up to 50"] },
+    { label: "RBAC (Role-Based Access Control)", values: ["✅ Basic", "✅ Full", "✅ Full + Custom"] },
+    { label: "Analytics", values: ["Basic", "Advanced", "Enterprise"] },
   ],
-  
-  "Visual Designer": [
-    {
-      label: "Visual Response Designer",
-      values: ["✅ Basic", "✅ Full", "✅ Full + Advanced", "✅ Full + Advanced", "✅ Full + Enterprise"]
-    },
-  ],
-  
-  "Access Control & Analytics": [
-    {
-      label: "RBAC (Role-Based Access Control)",
-      values: ["✅ Basic", "✅ Full", "✅ Full", "✅ Full", "✅ Full + Custom"]
-    },
-    {
-      label: "Multi-Admin",
-      values: ["✅", "✅", "✅", "✅", "✅"]
-    },
-    {
-      label: "Analytics",
-      values: ["Basic", "Pro", "Advanced", "Advanced", "Enterprise"]
-    },
-  ],
-  
   "Branding & Support": [
-    {
-      label: "Remove Branding",
-      values: ["❌", "✅", "✅", "✅", "✅"]
-    },
-    {
-      label: "Priority Support",
-      values: ["❌", "✅", "✅", "✅", "✅"]
-    },
-    {
-      label: "Dedicated Account Manager",
-      values: ["❌", "❌", "❌", "✅", "✅"]
-    },
-    {
-      label: "24/7 Priority Support",
-      values: ["❌", "❌", "❌", "❌", "✅"]
-    },
-    {
-      label: "SLA",
-      values: ["❌", "❌", "❌", "✅ (99.9%)", "✅ Custom"]
-    },
+    { label: "Remove Branding", values: ["❌", "✅", "✅"] },
+    { label: "Priority Support", values: ["❌", "✅", "✅"] },
+    { label: "Dedicated Account Manager", values: ["❌", "❌", "✅"] },
+    { label: "24/7 Priority Support", values: ["❌", "❌", "✅"] },
+    { label: "SLA", values: ["❌", "❌", "✅ Custom"] },
   ],
-  
-  "Enterprise Features": [
-    {
-      label: "Custom API Rate Limits",
-      values: ["❌", "❌", "❌", "❌", "✅"]
-    },
-    {
-      label: "Multi-region Hosting",
-      values: ["❌", "❌", "❌", "❌", "✅"]
-    },
-    {
-      label: "Custom AI Training",
-      values: ["❌", "❌", "❌", "❌", "✅"]
-    },
-    {
-      label: "Audit Logs",
-      values: ["❌", "❌", "❌", "❌", "✅"]
-    },
-    {
-      label: "Quarterly Business Reviews",
-      values: ["❌", "❌", "❌", "❌", "✅"]
-    },
+  "Dedicated": [
+    { label: "On-Prem Deployment", values: ["❌", "❌", "✅"] },
+    { label: "Custom API Rate Limits", values: ["❌", "❌", "✅"] },
+    { label: "Multi-region Hosting", values: ["❌", "❌", "✅"] },
+    { label: "Custom AI Training", flag: "faqQna", values: ["❌", "❌", "✅"] },
+    { label: "Audit Logs", values: ["❌", "❌", "✅"] },
+    { label: "Quarterly Business Reviews", values: ["❌", "❌", "✅"] },
   ],
 };
 
@@ -250,7 +152,10 @@ const ComparisonTable = () => {
             </tr>
           </thead>
           <tbody>
-            {Object.entries(groupedFeatures).map(([sectionName, features], idx) => (
+            {Object.entries(groupedFeatures)
+              .map(([sectionName, rows]) => [sectionName, rows.filter(isRowVisible)])
+              .filter(([, rows]) => rows.length > 0)
+              .map(([sectionName, features], idx) => (
               <React.Fragment key={idx}>
                 <tr
                   className={styles.sectionHeader}
@@ -298,49 +203,49 @@ const ComparisonTable = () => {
         </table>
       </div>
 
+      <p className={styles.fairUseNote}>
+        * Fair use: API configs, chains, skills and webhooks are not capped on any plan. Plans are metered on monthly active users, AI messages and invocations.
+      </p>
+
       <div className={styles.quickSummary}>
         <h3>📊 Quick Plan Summary</h3>
         <div className={styles.summaryGrid}>
           <div className={styles.summaryCard}>
-            <span className={styles.summaryIcon}>🚀</span>
-            <h4>Launch</h4>
-            <p>Free forever • Perfect for testing AI Agents</p>
+            <span className={styles.summaryIcon}>🧪</span>
+            <h4>Pilot</h4>
+            <p>Free forever • Try it on one venue</p>
             <ul>
-              <li>3 Intents/Skills</li>
-              <li>2 API Configs + 2 Chains</li>
-              <li>50 AI Messages/mo</li>
-              <li>100 Max Invocations/mo</li>
-              <li>✅ Basic Visual Designer</li>
-              <li>✅ Basic RBAC + Multi-Admin</li>
+              <li>25 Monthly Active Users</li>
+              <li>50 AI Messages / month</li>
+              <li>100 Invocations / month</li>
               <li>1 App</li>
+              <li>1 Team Member</li>
             </ul>
           </div>
           <div className={`${styles.summaryCard} ${styles.popularCard}`}>
-            <span className={styles.summaryIcon}>🌱</span>
-            <h4>Growth <span className={styles.popularTag}>Most Popular</span></h4>
-            <p>₹14,999/mo • Best for growing teams</p>
+            <span className={styles.summaryIcon}>⚡</span>
+            <h4>Runtime <span className={styles.popularTag}>Most Popular</span></h4>
+            <p>₹14,999 / month • ₹1,43,990 / year</p>
             <ul>
-              <li>30 Intents/Skills</li>
-              <li>20 API Configs + 15 Chains</li>
-              <li>7,500 AI Messages/mo</li>
-              <li>5,000 Max Invocations/mo</li>
-              <li>✅ Full + Advanced Visual Designer</li>
-              <li>✅ Full RBAC + Multi-Admin</li>
+              <li>2,500 Monthly Active Users</li>
+              <li>7,500 AI Messages / month</li>
+              <li>5,000 Invocations / month</li>
               <li>10 Apps</li>
+              <li>10 Team Members</li>
+              <li>Top-up Packs from ₹1,500</li>
             </ul>
           </div>
           <div className={styles.summaryCard}>
-            <span className={styles.summaryIcon}>⚡</span>
-            <h4>Scale</h4>
-            <p>₹39,999/mo • High-volume enterprise</p>
+            <span className={styles.summaryIcon}>🏢</span>
+            <h4>Dedicated</h4>
+            <p>Annual contract • Cloud or on-prem</p>
             <ul>
-              <li>100 Intents/Skills</li>
-              <li>50 API Configs + 40 Chains</li>
-              <li>30,000 AI Messages/mo</li>
-              <li>15,000 Max Invocations/mo</li>
-              <li>✅ Full + Advanced Visual Designer</li>
-              <li>✅ Full RBAC + Multi-Admin</li>
-              <li>25 Apps</li>
+              <li>Users, AI Messages & Invocations Sized to You</li>
+              <li>On-Prem Deployment Option</li>
+              <li>Up to 50 Team Members</li>
+              <li>Custom Connectors</li>
+              <li>Custom SLA</li>
+              <li>24/7 Priority Support</li>
             </ul>
           </div>
         </div>
