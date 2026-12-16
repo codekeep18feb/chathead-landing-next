@@ -457,6 +457,33 @@
   }
 }
 
+.upgradePolicy {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  max-width: 760px;
+  margin: 20px auto 0;
+  padding: 14px 18px;
+  border: 1px solid #c7d2fe;
+  border-radius: 10px;
+  background: #eef2ff;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #374151;
+}
+
+.upgradePolicyIcon {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+@media (max-width: 480px) {
+  .upgradePolicy {
+    margin: 16px 16px 0;
+    font-size: 13px;
+  }
+}
+
 .fairUseNote {
   max-width: 900px;
   margin: 8px auto 0;

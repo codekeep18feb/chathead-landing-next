@@ -212,6 +212,16 @@ function Pricing() {
         Allowances renew every month on your billing date. Prices in INR; international cards are charged in INR and converted by your bank.
       </p>
 
+      {/* Same rule as PPProcessor UPGRADE_POLICY (apply_checkout_plan). */}
+      <div className={styles.upgradePolicy}>
+        <span className={styles.upgradePolicyIcon}>🔄</span>
+        <div>
+          <strong>Changing plans?</strong> Your new plan starts today at its full price, and anything you
+          hadn&apos;t used from your old plan (AI messages and invocations) is added to your first month.
+          Top-ups you bought stay yours.
+        </div>
+      </div>
+
       {/* ===== SEE ALL FEATURES ===== */}
       <div className={styles.seeAllWrapper}>
         <button onClick={scrollToComparison} className={styles.seeAllButton}>
