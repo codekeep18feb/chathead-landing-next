@@ -9,14 +9,14 @@ const TIERS = [
     name: "Evaluation",
     price: "Free",
     period: "for 30 days",
-    rows: ["1 brand", "3 apps", "3 team members", "500 hosted AI messages", "Your own AI models"],
+    rows: ["Try it on your own servers first", "1 brand, 3 apps, 3 team members", "500 hosted AI messages", "Your own AI models"],
     cta: "Request an evaluation",
   },
   {
     name: "Business",
     price: "₹4,99,000",
     period: "per year",
-    rows: ["1 brand", "50 apps (more in packs of 50)", "25 team members", "Any AI model, on your own keys", "Hosted AI as an add-on"],
+    rows: ["1 brand", "50 apps (more in packs of 50)", "25 team members", "Any AI model, on your own keys", "Hosted AI as an add-on", "2 free test installs"],
     cta: "Talk to us",
     featured: true,
   },
@@ -24,7 +24,7 @@ const TIERS = [
     name: "Enterprise",
     price: "From ₹12,00,000",
     period: "per year",
-    rows: ["Brands by contract", "Unlimited apps", "Unlimited team members", "50,000 hosted AI messages a month", "Priority support"],
+    rows: ["Brands by contract", "Unlimited apps", "Unlimited team members", "50,000 hosted AI messages a month", "Priority support", "2 free test installs"],
     cta: "Talk to us",
   },
 ];
@@ -79,8 +79,9 @@ export default function OnPremLicences() {
       </div>
 
       <p className={styles.note}>
-        Prices exclude GST. A licence keeps working for 14 days after it expires, so a late renewal doesn&apos;t take
-        your agents offline.
+        Prices exclude GST. Every paid licence includes two free test installs for your dev and staging servers;
+        they show &ldquo;Test install&rdquo; and end with the licence. A paid licence keeps working for 14 days after it
+        expires, so a late renewal doesn&apos;t take your agents offline. An evaluation ends on its last day.
       </p>
     </section>
   );
