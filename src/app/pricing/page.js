@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import styles from "./pricing.module.css";
 import ComparisonTable from "./ComparisonTable";
+import OnPremLicences from "./OnPremLicences";
 
 function Pricing() {
   const [billingCycle, setBillingCycle] = useState("monthly");
@@ -16,7 +17,7 @@ function Pricing() {
     });
   };
 
-  // Same plans and prices as the admin checkout (PPProcessor decides the
+  // Same plans and prices as the admin checkout (BillingHandler decides the
   // charge). Pilot = BASIC, Runtime = ADVANCE2, Dedicated = ADVANCE4.
   const RUNTIME_PRICES = { monthly: 14999, yearly: 143990 };
   const yearlySaving = Math.round((1 - RUNTIME_PRICES.yearly / (RUNTIME_PRICES.monthly * 12)) * 100);
@@ -212,7 +213,7 @@ function Pricing() {
         Allowances renew every month on your billing date. Prices in INR; international cards are charged in INR and converted by your bank.
       </p>
 
-      {/* Same rule as PPProcessor UPGRADE_POLICY (apply_checkout_plan). */}
+      {/* Same rule as BillingHandler UPGRADE_POLICY (apply_checkout_plan). */}
       <div className={styles.upgradePolicy}>
         <span className={styles.upgradePolicyIcon}>🔄</span>
         <div>
@@ -221,6 +222,9 @@ function Pricing() {
           Top-ups you bought stay yours.
         </div>
       </div>
+
+      {/* ===== ON-PREM LICENCES ===== */}
+      <OnPremLicences />
 
       {/* ===== SEE ALL FEATURES ===== */}
       <div className={styles.seeAllWrapper}>
