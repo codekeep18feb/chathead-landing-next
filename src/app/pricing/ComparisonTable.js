@@ -47,14 +47,14 @@ const plans = [
 
 const groupedFeatures = {
   "Usage (metered monthly)": [
-    { label: "Monthly Active Users", values: ["25", "2,500", "Sized to you"] },
+    { label: "Monthly Active Users", values: ["25", "5,000", "Sized to you"] },
     { label: "AI Messages / month", values: ["50", "7,500", "Sized to you"] },
-    { label: "Invocations / month", values: ["100", "5,000", "Sized to you"] },
+    { label: "Invocations / month", values: ["100", "25,000", "Sized to you"] },
     { label: "Knowledge Base per Agent", flag: "faqQna", values: ["5 MB", "250 MB", "Custom"] },
     { label: "Top-up Packs", values: ["❌", "✅ From ₹1,500", "✅ In your contract"] },
   ],
   "Build": [
-    { label: "Apps", values: ["1 app", "10 apps", "Custom"] },
+    { label: "Apps", values: ["1 app", "25 apps", "Custom"] },
     { label: "API Configs, Chains & Skills", values: ["Unlimited*", "Unlimited*", "Unlimited*"] },
     { label: "Webhooks", values: ["Unlimited*", "Unlimited*", "Unlimited*"] },
     { label: "Bulk Import (cURL & OpenAPI)", values: ["✅", "✅", "✅"] },
@@ -227,10 +227,10 @@ const ComparisonTable = () => {
             <h4>Runtime <span className={styles.popularTag}>Most Popular</span></h4>
             <p>₹14,999 / month • ₹1,43,990 / year</p>
             <ul>
-              <li>2,500 Monthly Active Users</li>
+              <li>5,000 Monthly Active Users</li>
               <li>7,500 AI Messages / month</li>
-              <li>5,000 Invocations / month</li>
-              <li>10 Apps</li>
+              <li>25,000 Invocations / month</li>
+              <li>25 Apps</li>
               <li>10 Team Members</li>
               <li>Top-up Packs from ₹1,500</li>
             </ul>

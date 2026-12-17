@@ -134,8 +134,8 @@ const PricingPlansPage = () => {
               </td>
 
               <td className={styles.highlightCell}>
-                10 Apps · 2,500 monthly active users · 7,500 AI messages ·
-                5,000 invocations a month · 10 team members · Top-up packs
+                25 Apps · 5,000 monthly active users · 7,500 AI messages ·
+                25,000 invocations a month · 10 team members · Top-up packs
                 from ₹1,500 · Priority support
               </td>
 

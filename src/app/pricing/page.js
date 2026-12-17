@@ -58,10 +58,10 @@ function Pricing() {
       description: "AI agents running live for your guests, staff and managers.",
       badge: "Most Popular",
       keyFeatures: [
-        "2,500 Monthly Active Users",
+        "5,000 Monthly Active Users",
         "7,500 AI Messages / month",
-        "5,000 Invocations / month",
-        "10 Apps",
+        "25,000 Invocations / month",
+        "25 Apps",
         "10 Team Members",
         "Everything in Pilot",
         "Full Visual Response Designer",
