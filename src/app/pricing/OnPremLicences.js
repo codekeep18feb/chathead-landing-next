@@ -16,7 +16,7 @@ const TIERS = [
     name: "Business",
     price: "₹4,99,000",
     period: "per year",
-    rows: ["1 brand", "50 apps (more in packs of 50)", "25 team members", "Your own AI models", "Hosted AI as an add-on"],
+    rows: ["1 brand", "50 apps (more in packs of 50)", "25 team members", "Any AI model, on your own keys", "Hosted AI as an add-on"],
     cta: "Talk to us",
     featured: true,
   },
@@ -40,7 +40,8 @@ export default function OnPremLicences() {
       <h2 id="onprem-title" className={styles.title}>Run Sageion on your own servers</h2>
       <p className={styles.lede}>
         For software vendors and groups that keep data in house. A signed licence, bound to your admin domain, sets
-        what your install allows. Usage on your servers isn&apos;t metered.
+        what your install allows. Usage on your servers isn&apos;t metered, and you choose the AI model for each job,
+        with your own keys, a backup model, or Sageion-hosted AI.
       </p>
 
       <div className={styles.tiers}>

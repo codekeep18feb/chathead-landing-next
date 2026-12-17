@@ -37,6 +37,12 @@ const featureDescriptions = {
   "Custom AI Training": "Train AI models specifically for your domain or proprietary data.",
   "Audit Logs": "Comprehensive logs for security and compliance.",
   "Quarterly Business Reviews": "Regular strategy sessions to optimize AI agent usage.",
+  "Copy an App for Each Client": "Make a ready copy of an app, with its knowledge, bot content and settings, for each new client or brand.",
+  "Your Own AI Provider & Keys": "Answer your guests with your own OpenAI, Anthropic, Gemini, Groq, Mistral or private model, on your own keys.",
+  "Backup AI Model": "If your chosen model fails or is busy, a backup model answers instead, so guests are never left waiting.",
+  "Compare Models Before Switching": "Ask several models the same questions on your own knowledge and compare answers, speed and cost.",
+  "AI Usage Report": "Calls and tokens by job and model over the last 30 days.",
+  "Abuse Protection": "Per-visitor and per-app limits stop scripts from using up your AI messages.",
 };
 
 const plans = [
@@ -59,11 +65,19 @@ const groupedFeatures = {
     { label: "Webhooks", values: ["Unlimited*", "Unlimited*", "Unlimited*"] },
     { label: "Bulk Import (cURL & OpenAPI)", values: ["✅", "✅", "✅"] },
     { label: "Set Up Like Another App", values: ["✅", "✅", "✅"] },
+    { label: "Copy an App for Each Client", values: ["❌", "✅", "✅"] },
     { label: "Run & Test", values: ["✅", "✅", "✅"] },
     { label: "Connectors", values: ["✅ All", "✅ All", "✅ All + Custom"] },
     { label: "Custom Intent Configuration", values: ["✅ Basic", "✅ Full", "✅ Full + Custom"] },
     { label: "Visual Response Designer", values: ["✅ Basic", "✅ Full + Advanced", "✅ Full + Enterprise"] },
     { label: "AI Bot Type", flag: "faqQna", values: ["Basic AI Bot", "Advanced AI", "Custom AI"] },
+  ],
+  "AI Models": [
+    { label: "Your Own AI Provider & Keys", values: ["❌", "✅", "✅"] },
+    { label: "Backup AI Model", values: ["❌", "✅", "✅"] },
+    { label: "Compare Models Before Switching", values: ["❌", "✅", "✅"] },
+    { label: "AI Usage Report", values: ["❌", "✅", "✅"] },
+    { label: "Abuse Protection", values: ["✅", "✅", "✅"] },
   ],
   "Team & Analytics": [
     { label: "Team Members", values: ["1", "10", "Up to 50"] },
@@ -230,7 +244,8 @@ const ComparisonTable = () => {
               <li>5,000 Monthly Active Users</li>
               <li>7,500 AI Messages / month</li>
               <li>25,000 Invocations / month</li>
-              <li>25 Apps</li>
+              <li>25 Apps, Copy an App for Each Client</li>
+              <li>Your Own AI Keys &amp; a Backup Model</li>
               <li>10 Team Members</li>
               <li>Top-up Packs from ₹1,500</li>
             </ul>
