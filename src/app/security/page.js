@@ -51,6 +51,81 @@ export default function SecurityPage() {
     },
   ];
 
+  const compliance = [
+    {
+      name: "GDPR",
+      status: "Built for it",
+      kind: "met",
+      text: "Data processing agreement, published subprocessor list, guest data export and erasure on request, and retention limits that delete data on a schedule.",
+    },
+    {
+      name: "India DPDP Act",
+      status: "Built for it",
+      kind: "met",
+      text: "A grievance officer, erasure on request, data kept only as long as needed, and breach notice to the Data Protection Board and customers.",
+    },
+    {
+      name: "CCPA / CPRA",
+      status: "Service provider",
+      kind: "met",
+      text: "We act only on the business's instructions and never sell or share personal information.",
+    },
+    {
+      name: "EU AI Act",
+      status: "Transparency",
+      kind: "met",
+      text: "Guests are told they are talking to an AI, and our AI transparency page explains how the agent works and its limits.",
+    },
+    {
+      name: "PCI DSS",
+      status: "Out of scope",
+      kind: "met",
+      text: "Cards are handled by Stripe and Razorpay. We never see or store card numbers, and payment webhooks are signature-checked.",
+    },
+    {
+      name: "NIST SSDF",
+      status: "Self-attested",
+      kind: "self",
+      text: "Reviewed changes, pinned and hash-checked dependencies, and secret and vulnerability scans on every push.",
+    },
+    {
+      name: "OWASP Top 10 and LLM Top 10",
+      status: "Self-assessed",
+      kind: "self",
+      text: "Tested against the web and LLM application risk lists, including prompt injection and excessive agency (skills that change data ask for confirmation).",
+    },
+    {
+      name: "CIS Docker Benchmark",
+      status: "Self-assessed",
+      kind: "self",
+      text: "On-prem images run as non-root, are pinned by digest, have health checks, and can run with read-only file systems.",
+    },
+    {
+      name: "CSA STAR Level 1",
+      status: "Self-assessed",
+      kind: "self",
+      text: "Full CAIQ v4 self-assessment of the Cloud Controls Matrix, available on request.",
+    },
+    {
+      name: "NIST AI RMF",
+      status: "Self-assessed",
+      kind: "self",
+      text: "AI risks mapped and managed in our AI governance policy.",
+    },
+    {
+      name: "SOC 2",
+      status: "Planned",
+      kind: "planned",
+      text: "Controls designed and documented. An independent SOC 2 audit has not been done yet.",
+    },
+    {
+      name: "ISO/IEC 27001 and 42001",
+      status: "Aligned, not certified",
+      kind: "planned",
+      text: "Our policies and controls follow these standards. Certification needs an accredited audit, which has not been done yet.",
+    },
+  ];
+
   return (
     <div className={styles.page}>
       <section className={styles.hero}>
@@ -117,6 +192,29 @@ export default function SecurityPage() {
             <p>A CSA STAR (CAIQ v4) self-assessment, with controls mapped to SOC 2, ISO/IEC 27001 and ISO/IEC 42001, is available on request. These are self-assessments, not certifications.</p>
           </div>
         </div>
+      </section>
+
+      <section className={styles.section} id="compliance">
+        <h2 className={styles.sectionTitle}>Compliance</h2>
+        <p className={styles.sectionIntro}>
+          Where a framework is a law or is self-attested by design, we say how we meet it. Where it
+          needs an independent auditor, we say so plainly: we are not certified against those yet.
+        </p>
+        <div className={styles.complianceGrid}>
+          {compliance.map((c) => (
+            <div key={c.name} className={styles.complianceItem}>
+              <div className={styles.complianceHead}>
+                <strong>{c.name}</strong>
+                <span className={`${styles.status} ${styles[c.kind]}`}>{c.status}</span>
+              </div>
+              <p>{c.text}</p>
+            </div>
+          ))}
+        </div>
+        <p className={styles.complianceNote}>
+          Our CSA STAR (CAIQ v4) self-assessment and controls mapping are available on request:{" "}
+          <a href="mailto:support@sageion.com">support@sageion.com</a>.
+        </p>
       </section>
 
       <section className={styles.section} id="disclosure">
