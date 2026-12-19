@@ -8,6 +8,9 @@ import styles from "./ArticlePage.module.css";
 
 // Pre-render only currently published posts.
 // Future posts 404 until their publish date arrives.
+// Only the paths generateStaticParams lists exist; anything else is a 404 (static export).
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return getPublishedPosts().map((post) => ({ slug: post.slug }));
 }

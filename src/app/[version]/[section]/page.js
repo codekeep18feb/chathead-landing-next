@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 // page.js
 import DetailContent from "./DetailContent";
 import ToWhomContent from "./ToWhomContent";
@@ -229,9 +230,12 @@ const contentMap = {
 export default async function Page(props) {
   const { version, section } = await props.params;
   const content = contentMap[version]?.[section];
+  if (!content) notFound();
   return <DetailContent section={section} content={content} />;
 }
 
+// Unknown /<version>/<section> paths: notFound() in the page gives the 404 (dynamicParams = false
+// makes the dev server loop on this root-level route); the static export only builds listed paths.
 export async function generateStaticParams() {
   const params = [];
   for (const version in contentMap) {

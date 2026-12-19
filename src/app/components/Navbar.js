@@ -383,10 +383,10 @@ const Navbar = () => {
           {/* Mobile Auth Buttons */}
           <div className={`${styles["mobile-auth-buttons"]}`}>
             <a href="https://admin.sageion.com/login">
-              <button className={styles.login}>Log-in</button>
+              <button className={styles.login}>Log in</button>
             </a>
             <a href="https://admin.sageion.com/signup">
-              <button className={styles.signup}>Sign-up</button>
+              <button className={styles.signup}>Sign up</button>
             </a>
           </div>
         </ul>
@@ -396,10 +396,10 @@ const Navbar = () => {
           className={`${styles["auth-buttons"]} ${isMobile ? styles.hidden : ""}`}
         >
           <a href="https://admin.sageion.com/login">
-            <button className={styles.login}>Log-in</button>
+            <button className={styles.login}>Log in</button>
           </a>
           <a href="https://admin.sageion.com/signup">
-            <button className={styles.signup}>Sign-up</button>
+            <button className={styles.signup}>Sign up</button>
           </a>
         </div>
 

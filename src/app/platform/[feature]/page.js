@@ -6,6 +6,9 @@ import EmailNotifications from "@/app/components/platform_items/email-notificati
 import Integration from "@/app/components/platform_items/integration/page";
 
 
+// Only the paths generateStaticParams lists exist; anything else is a 404 (static export).
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   // List all your features here (lowercase, URL-friendly)
   const features = [

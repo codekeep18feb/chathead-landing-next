@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import { solutionList } from "../../data/solutionList";
 import styles from "./SolutionDetail.module.css";
 
+// Only the paths generateStaticParams lists exist; anything else is a 404 (static export).
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   const allItems = [...solutionList.useCase, ...solutionList.company_type];
   return allItems.map((item) => ({

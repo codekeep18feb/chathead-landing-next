@@ -74,6 +74,7 @@
 }
 
 .nav-links a {
+  white-space: nowrap;
   text-decoration: none;
   color: var(--text-color);
   font-size: 15px;
@@ -148,6 +149,7 @@
 
 .login,
 .signup {
+  white-space: nowrap;
   padding: 10px 24px;
   border: none;
   cursor: pointer;
@@ -458,6 +460,22 @@
 
   .modalDropdown {
     max-width: 95%;
+  }
+}
+
+/* 991-1180px: desktop menu on a narrow screen: tighter spacing so nothing wraps */
+@media (min-width: 991px) and (max-width: 1180px) {
+  .navbar {
+    padding: 1rem 2rem;
+  }
+
+  .nav-links a {
+    padding: 8px 10px;
+  }
+
+  .login,
+  .signup {
+    padding: 10px 16px;
   }
 }
 

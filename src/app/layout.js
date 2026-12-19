@@ -4,9 +4,9 @@ import "./globals.css";
 import ClientLayout from "./ClientLayout";
 
 export const metadata = {
-  title: "Sageion",
+  title: "Sageion: the AI runtime for restaurant and hospitality software",
   // title: "Hero Section | Sageion",
-  description: "What do we solve",
+  description: "Turn your existing POS, reservation and CRM APIs into AI agents for guests, staff and managers, without building an AI stack.",
   icons: {
     icon: "/logo/sageion-logo.png",
   },

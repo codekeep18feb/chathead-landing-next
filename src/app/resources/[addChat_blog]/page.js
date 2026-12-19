@@ -1,6 +1,9 @@
 import React from "react";
 import Blog from "@/app/components/blogs_items/blog/page";
 
+// Only the paths generateStaticParams lists exist; anything else is a 404 (static export).
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const addChat_blog = [
     "blog",

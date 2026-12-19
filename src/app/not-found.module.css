@@ -1,0 +1,80 @@
+.page {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 24px 80px;
+  background: var(--background-color);
+}
+
+.card {
+  max-width: 560px;
+  text-align: center;
+}
+
+.code {
+  font-size: 96px;
+  line-height: 1;
+  font-weight: 800;
+  margin: 0;
+  background: var(--primary-gradientss, var(--primary-color));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.title {
+  margin: 16px 0 8px;
+  font-size: 28px;
+  color: var(--heading-color);
+}
+
+.text {
+  margin: 0 0 28px;
+  color: var(--light-text-color);
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.primary,
+.secondary {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.primary {
+  background: var(--primary-color);
+  color: var(--white-text-color);
+}
+
+.primary:hover {
+  background: var(--primary-hover-color);
+}
+
+.secondary {
+  border: 1px solid var(--primary-border-col);
+  color: var(--primary-color);
+  background: #fff;
+}
+
+.links {
+  margin-top: 32px;
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+.links a {
+  color: var(--light-text-color);
+}
