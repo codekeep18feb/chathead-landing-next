@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-9.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-10.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -22,3 +22,5 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
   security@sageion.com if you want a separate inbox, and update both.
 - LAND-7 `Expires:` in security.txt is 2027-12-18: renew it before then (RFC 9116 wants under a year).
 - LAND-8 Decide whether to promise an acknowledgement time for reports (for example 3 working days).
+- [ ] LAND-9 The home page and /security show GDPR, DPDP, CCPA and EU AI Act as "Compliant": keep
+      that true by deploying the backend and switching on the checks (see COMP-12, COMP-55, COMP-56).
