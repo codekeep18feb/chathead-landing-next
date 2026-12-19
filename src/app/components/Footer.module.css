@@ -134,6 +134,23 @@
   font-size: 14px;
 }
 
+.legalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  font-size: 13px;
+}
+
+.legalLinks a {
+  color: #a1a1aa;
+  text-decoration: none;
+}
+
+.legalLinks a:hover {
+  color: #ffffff;
+}
+
 .trustSignals {
   display: flex;
   align-items: center;

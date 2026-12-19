@@ -198,10 +198,17 @@ const Footer = () => {
             © {currentYear} Sageion — All rights reserved.
           </div>
 
+          <nav className={styles.legalLinks} aria-label="Legal">
+            <Link href="/privacy">Privacy policy</Link>
+            <Link href="/dpa">Data processing</Link>
+            <Link href="/subprocessors">Subprocessors</Link>
+            <Link href="/security">Security</Link>
+          </nav>
+
           <div className={styles.trustSignals}>
             <span>🔒 Your Users & Auth Stay Yours</span>
             <span>⚡ Deterministic Business Execution</span>
-            <span>🛡️ Zero-Data by Default</span>
+            <span>🛡️ Guest Data Deleted on a Schedule</span>
           </div>
         </div>
       </div>
