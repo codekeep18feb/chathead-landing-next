@@ -202,6 +202,7 @@ const Footer = () => {
             <Link href="/privacy">Privacy policy</Link>
             <Link href="/dpa">Data processing</Link>
             <Link href="/subprocessors">Subprocessors</Link>
+            <Link href="/ai-transparency">AI transparency</Link>
             <Link href="/security">Security</Link>
           </nav>
 

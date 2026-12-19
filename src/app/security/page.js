@@ -119,6 +119,28 @@ export default function SecurityPage() {
         </div>
       </section>
 
+      <section className={styles.section} id="disclosure">
+        <h2 className={styles.sectionTitle}>Report a Vulnerability</h2>
+        <div className={styles.auditGrid}>
+          <div className={styles.auditItem}>
+            <strong>How to report</strong>
+            <p>Email <a href="mailto:support@sageion.com">support@sageion.com</a> with &quot;Security&quot; in the subject: what you found, where, and the steps to reproduce it. Our contact details are also in <a href="/.well-known/security.txt">security.txt</a>.</p>
+          </div>
+          <div className={styles.auditItem}>
+            <strong>What we do</strong>
+            <p>We acknowledge your report, keep you updated while we fix it, and credit you if you wish once the fix is out. Please give us reasonable time before disclosing.</p>
+          </div>
+          <div className={styles.auditItem}>
+            <strong>Good-faith research</strong>
+            <p>We will not pursue legal action for research that avoids privacy violations and service disruption, uses only your own accounts or test data, and stops once you have shown the issue.</p>
+          </div>
+          <div className={styles.auditItem}>
+            <strong>Out of scope</strong>
+            <p>Denial of service, social engineering, physical attacks, spam, and reports from automated scanners without a demonstrated impact.</p>
+          </div>
+        </div>
+      </section>
+
       <section className={styles.ctaSection}>
         <h2 className={styles.ctaTitle}>
           Want the Full Security Review Package?

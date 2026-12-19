@@ -14,3 +14,9 @@
 - [ ] Decide whether to name a person as grievance officer (DPDP Rules ask for contact details of
       a person able to answer); a role mailbox is used for now.
 - [ ] Have a lawyer read /privacy and /dpa once.
+
+## Security contact (security.txt, /security#disclosure)
+- `public/.well-known/security.txt` and the disclosure section use support@sageion.com: create
+  security@sageion.com if you want a separate inbox, and update both.
+- `Expires:` in security.txt is 2027-12-18: renew it before then (RFC 9116 wants under a year).
+- Decide whether to promise an acknowledgement time for reports (for example 3 working days).

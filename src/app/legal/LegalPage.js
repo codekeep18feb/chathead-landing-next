@@ -6,6 +6,7 @@ const PAGES = [
   { href: "/privacy", label: "Privacy policy" },
   { href: "/dpa", label: "Data processing" },
   { href: "/subprocessors", label: "Subprocessors" },
+  { href: "/ai-transparency", label: "AI transparency" },
   { href: "/security", label: "Security" },
 ];
 
