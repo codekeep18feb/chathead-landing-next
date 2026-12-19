@@ -17,6 +17,18 @@ export default function RoadmapNextPage() {
       status: "shipped",
     },
     {
+      icon: "🌐",
+      title: "Multilingual Guests",
+      description: "Guests write in English, Hinglish, Hindi, Spanish and more, and get answers in their own language from the same skills and APIs. Rolling out now; more languages move from beta to tested next.",
+      status: "in-progress",
+    },
+    {
+      icon: "🏨",
+      title: "Hotels & Stays",
+      description: "After restaurants and food service: ready-made skills for hotel restaurants, room service, banquets and front-desk requests, then the rest of hospitality.",
+      status: "planned",
+    },
+    {
       icon: "🌗",
       title: "Sageion Hybrid",
       description: "Keep your data plane on-prem while using Sageion Cloud services such as hosted AI inference, chosen service by service.",

@@ -11,6 +11,8 @@ import styles from "./page.module.css";
 import {
   BuildFasterSection,
   DeployAnywhereSection,
+  GuestLanguagesSection,
+  HospitalityPathSection,
 } from "./components/HomeNewFeatures";
 
 /* ============================================================
@@ -337,6 +339,8 @@ export default function Home() {
 
       <BuildFasterSection />
 
+      <GuestLanguagesSection />
+
       {/* ============================================================
           3. WHY A RUNTIME INSTEAD OF BUILDING FROM FRAMEWORKS?
           ============================================================ */}
@@ -641,6 +645,8 @@ export default function Home() {
           ============================================================ */}
 
       <DeployAnywhereSection />
+
+      <HospitalityPathSection />
 
       <div ref={keyFeaturesRef} />
 

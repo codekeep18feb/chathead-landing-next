@@ -184,3 +184,173 @@ export function DeployAnywhereSection() {
     </section>
   );
 }
+
+const LANGUAGES = {
+  tested: ["English", "Hinglish", "Hindi · हिन्दी", "Spanish · Español"],
+  beta: ["Tamil · தமிழ்", "Tanglish", "Telugu · తెలుగు", "Bengali · বাংলা", "Banglish", "Marathi · मराठी"],
+};
+
+const LANGUAGE_POINTS = [
+  {
+    icon: "fa-solid fa-comments",
+    title: "Guests write the way they talk",
+    body: "Including a mix with English, such as Hinglish. Understanding another language costs nothing extra: it is worked out in the same AI call that picks the skill.",
+    proof: "One skill, every language",
+  },
+  {
+    icon: "fa-solid fa-reply",
+    title: "Replies in the guest’s language",
+    body: "Answer in whatever language the guest used, or always in your default. Set it once for your whole install, or per brand.",
+    proof: "Your choice, per brand",
+  },
+  {
+    icon: "fa-solid fa-plug",
+    title: "Your APIs hear it too",
+    body: "The guest’s language is sent to your POS and booking APIs as Accept-Language or {{user_lang}}, so menus, item names and order messages come back translated by your own system.",
+    proof: "No duplicate menus to maintain",
+  },
+];
+
+export function GuestLanguagesSection() {
+  return (
+    <section className={styles.section}>
+      <div className={page.storyHeader}>
+        <span className={page.storyBadge}>🌐 Rolling out: Multilingual guests</span>
+        <h2 className={page.storyTitle}>
+          Every Guest,
+          <span className={page.storyHighlight}> In Their Own Language</span>
+        </h2>
+        <p className={page.storySubtitle}>
+          The same skills, chains and APIs serve guests in English, Hinglish,
+          Hindi, Spanish and more, with nothing rebuilt per language.
+        </p>
+      </div>
+
+      <div className={styles.flow}>
+        <span className={styles.flowStep}>
+          “Rice ka stock khatam hone se pehle reorder kar do”
+        </span>
+        <span className={styles.flowArrow}>→</span>
+        <span className={styles.flowStep}>Skill: replenish inventory</span>
+        <span className={styles.flowArrow}>→</span>
+        <span className={styles.flowStep}>Purchase order raised</span>
+        <span className={styles.flowArrow}>→</span>
+        <span className={styles.flowStep}>“Order ho gaya!”</span>
+      </div>
+
+      <div className={`${styles.grid} ${styles.grid3}`}>
+        {LANGUAGE_POINTS.map((f) => (
+          <div key={f.title} className={styles.card}>
+            <span className={styles.newTag}>ROLLING OUT</span>
+            <div className={styles.icon}>
+              <i className={f.icon} />
+            </div>
+            <h3>{f.title}</h3>
+            <p>{f.body}</p>
+            <span className={styles.proof}>✓ {f.proof}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className={styles.connectors}>
+        <div className={styles.connectorsLabel}>Languages</div>
+        <p className={styles.connectorsLead}>
+          Tested languages reply out of the box. Beta languages are understood
+          well and reply with your own template translations.
+        </p>
+        <div className={styles.chips}>
+          {LANGUAGES.tested.map((l) => (
+            <span key={l} className={styles.chip}>
+              <i className="fa-solid fa-check" /> {l}
+            </span>
+          ))}
+          {LANGUAGES.beta.map((l) => (
+            <span key={l} className={`${styles.chip} ${styles.chipBeta}`}>
+              {l} <small>beta</small>
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const HOSPITALITY_PATH = [
+  {
+    key: "now",
+    status: ["Built for today", styles.live],
+    title: "Restaurants & food service",
+    tag: "Where Sageion is proven first.",
+    points: [
+      "Restaurants, QSR chains and franchises",
+      "Cafés, bakeries and cloud kitchens",
+      "Bars, catering and food courts",
+    ],
+  },
+  {
+    key: "next",
+    featured: true,
+    status: ["Next", styles.new],
+    title: "Hotels & stays",
+    tag: "The same POS, booking and inventory skills, one step out.",
+    points: [
+      "Hotel restaurants, room service and banquets",
+      "Resorts and boutique stays",
+      "Front-desk requests and guest messaging",
+    ],
+  },
+  {
+    key: "later",
+    status: ["Then", styles.soon],
+    title: "All of hospitality, then beyond",
+    tag: "One runtime, any business with APIs.",
+    points: [
+      "Travel, events and venues",
+      "Other industries on the same platform",
+      "Your skills and connectors carry over",
+    ],
+  },
+];
+
+export function HospitalityPathSection() {
+  return (
+    <section className={styles.section}>
+      <div className={page.storyHeader}>
+        <span className={page.storyBadge}>🧭 Where We’re Headed</span>
+        <h2 className={page.storyTitle}>
+          Restaurants First.
+          <span className={page.storyHighlight}> All of Hospitality Next.</span>
+        </h2>
+        <p className={page.storySubtitle}>
+          We go deep on one kind of business at a time, so every skill,
+          connector and template is shaped by real operators before we move to
+          the next.
+        </p>
+      </div>
+
+      <div className={styles.deployGrid}>
+        {HOSPITALITY_PATH.map((d) => (
+          <div
+            key={d.key}
+            className={`${styles.deployCard} ${d.featured ? styles.deployFeatured : ""}`}
+          >
+            <span className={`${styles.deployStatus} ${d.status[1]}`}>
+              {d.status[0]}
+            </span>
+            <h3>{d.title}</h3>
+            <p className={styles.deployTag}>{d.tag}</p>
+            <ul>
+              {d.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div className={styles.centerLink}>
+        <Link href="/contact_us">Running a hotel or venue? Talk to us about early access →</Link>
+      </div>
+    </section>
+  );
+}

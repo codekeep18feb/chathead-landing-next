@@ -12,6 +12,45 @@ export const metadata = {
 const releases = [
   {
     date: "December 2026",
+    tag: "AI & languages release",
+    entries: [
+      {
+        title: "Multilingual guests (rolling out)",
+        pills: ["AI Agent"],
+        text: "Guests can write in their own language, including a mix with English such as Hinglish, and the same skills, chains and APIs serve them. Rolling out to Sageion Cloud and On-Prem.",
+        points: [
+          "Tested: English, Hinglish, Hindi and Spanish. Beta: Tamil, Telugu, Bengali, Marathi and their Latin-letter mixes",
+          "Reply in the guest's language, or always in your default",
+          "The language reaches your APIs as Accept-Language or {{user_lang}}",
+          "Set once for the install, or per brand; understanding a language costs no extra AI messages",
+        ],
+      },
+      {
+        title: "Your own AI keys and a backup model",
+        pills: ["AI Agent"],
+        text: "Answer guests with your own OpenAI, Anthropic, Gemini, Groq, Mistral or private model, on your own keys. If it fails or is busy, a backup model answers instead.",
+        link: { href: "/pricing", label: "See plans →" },
+      },
+      {
+        title: "Compare models before you switch",
+        pills: ["AI Agent"],
+        text: "Ask up to four models the same questions on one app's knowledge and compare their answers, speed and cost side by side. Nothing is shown to guests and no AI messages are used.",
+      },
+      {
+        title: "AI usage report",
+        pills: ["Admin"],
+        text: "Calls and tokens by job and model over the last 30 days, alongside the AI messages your plan includes.",
+      },
+      {
+        title: "Evaluation licences and free test installs",
+        pills: ["Deployment"],
+        text: "Try Sageion On-Prem on your own server with a time-limited evaluation licence. Every paid licence includes two free test installs for dev and staging.",
+        link: { href: "/deployment#onprem", label: "Deployment options →" },
+      },
+    ],
+  },
+  {
+    date: "December 2026",
     tag: "Deployment & builder release",
     entries: [
       {
@@ -96,7 +135,7 @@ export default function WhatsNewPage() {
       </div>
 
       {releases.map((r) => (
-        <section key={r.date} className={styles.release}>
+        <section key={`${r.date}-${r.tag}`} className={styles.release}>
           <div className={styles.releaseMeta}>
             <div className={styles.releaseDate}>{r.date}</div>
             <div className={styles.releaseTag}>{r.tag}</div>
