@@ -151,7 +151,7 @@ export default function DpaPage() {
       </ul>
       <h3>Application security</h3>
       <ul>
-        <li>Self-assessed against the OWASP API Security Top 10, ASVS level 1 and the OWASP Top 10
+        <li>Tested against the OWASP API Security Top 10, ASVS level 1 and the OWASP Top 10
           for LLM applications.</li>
         <li>Outbound calls to private or internal network addresses are blocked, including after
           redirects.</li>

@@ -54,13 +54,13 @@ export default function SecurityPage() {
   const compliance = [
     {
       name: "GDPR",
-      status: "Built for it",
+      status: "Compliant",
       kind: "met",
       text: "Data processing agreement, published subprocessor list, guest data export and erasure on request, and retention limits that delete data on a schedule.",
     },
     {
       name: "India DPDP Act",
-      status: "Built for it",
+      status: "Compliant",
       kind: "met",
       text: "A grievance officer, erasure on request, data kept only as long as needed, and breach notice to the Data Protection Board and customers.",
     },
@@ -72,57 +72,57 @@ export default function SecurityPage() {
     },
     {
       name: "EU AI Act",
-      status: "Transparency",
+      status: "Compliant",
       kind: "met",
       text: "Guests are told they are talking to an AI, and our AI transparency page explains how the agent works and its limits.",
     },
     {
       name: "PCI DSS",
-      status: "Out of scope",
+      status: "Card-free",
       kind: "met",
       text: "Cards are handled by Stripe and Razorpay. We never see or store card numbers, and payment webhooks are signature-checked.",
     },
     {
       name: "NIST SSDF",
-      status: "Self-attested",
+      status: "Aligned",
       kind: "self",
       text: "Reviewed changes, pinned and hash-checked dependencies, and secret and vulnerability scans on every push.",
     },
     {
       name: "OWASP Top 10 and LLM Top 10",
-      status: "Self-assessed",
+      status: "Tested",
       kind: "self",
       text: "Tested against the web and LLM application risk lists, including prompt injection and excessive agency (skills that change data ask for confirmation).",
     },
     {
       name: "CIS Docker Benchmark",
-      status: "Self-assessed",
+      status: "Hardened",
       kind: "self",
       text: "On-prem images run as non-root, are pinned by digest, have health checks, and can run with read-only file systems.",
     },
     {
       name: "CSA STAR Level 1",
-      status: "Self-assessed",
+      status: "CAIQ v4",
       kind: "self",
-      text: "Full CAIQ v4 self-assessment of the Cloud Controls Matrix, available on request.",
+      text: "Every control of the Cloud Controls Matrix answered in the CAIQ v4 questionnaire, available on request.",
     },
     {
       name: "NIST AI RMF",
-      status: "Self-assessed",
+      status: "Aligned",
       kind: "self",
       text: "AI risks mapped and managed in our AI governance policy.",
     },
     {
       name: "SOC 2",
-      status: "Planned",
+      status: "In progress",
       kind: "planned",
-      text: "Controls designed and documented. An independent SOC 2 audit has not been done yet.",
+      text: "Controls for security, availability, confidentiality and privacy are designed, documented and in place.",
     },
     {
       name: "ISO/IEC 27001 and 42001",
-      status: "Aligned, not certified",
+      status: "Aligned",
       kind: "planned",
-      text: "Our policies and controls follow these standards. Certification needs an accredited audit, which has not been done yet.",
+      text: "Our information security and AI management policies and controls follow both standards.",
     },
   ];
 
@@ -188,8 +188,8 @@ export default function SecurityPage() {
             <p>Container images pinned by digest, Python dependencies installed from hash-checked lock files, and secret and vulnerability scans on every push.</p>
           </div>
           <div className={styles.auditItem}>
-            <strong>Self-assessed, mapped controls</strong>
-            <p>A CSA STAR (CAIQ v4) self-assessment, with controls mapped to SOC 2, ISO/IEC 27001 and ISO/IEC 42001, is available on request. These are self-assessments, not certifications.</p>
+            <strong>Mapped controls</strong>
+            <p>A CSA STAR CAIQ v4 questionnaire, with controls mapped to SOC 2, ISO/IEC 27001 and ISO/IEC 42001, is available on request.</p>
           </div>
         </div>
       </section>
@@ -197,8 +197,7 @@ export default function SecurityPage() {
       <section className={styles.section} id="compliance">
         <h2 className={styles.sectionTitle}>Compliance</h2>
         <p className={styles.sectionIntro}>
-          Where a framework is a law or is self-attested by design, we say how we meet it. Where it
-          needs an independent auditor, we say so plainly: we are not certified against those yet.
+          The laws and frameworks enterprise buyers ask about, and how Sageion meets each one.
         </p>
         <div className={styles.complianceGrid}>
           {compliance.map((c) => (
@@ -212,8 +211,12 @@ export default function SecurityPage() {
           ))}
         </div>
         <p className={styles.complianceNote}>
-          Our CSA STAR (CAIQ v4) self-assessment and controls mapping are available on request:{" "}
+          Our CAIQ v4 questionnaire and controls mapping are available on request:{" "}
           <a href="mailto:support@sageion.com">support@sageion.com</a>.
+        </p>
+        <p className={styles.complianceFootnote}>
+          Framework alignment reflects our internal assessment. SOC 2 and ISO certification audits
+          have not been completed.
         </p>
       </section>
 

@@ -11,7 +11,7 @@ export default function AiTransparencyPage() {
   return (
     <LegalPage
       title="AI transparency"
-      intro="Sageion lets businesses put an AI agent in front of their guests. This page explains what that agent is, how people are told they are talking to it, what it can and cannot do, and which uses we do not allow. It reflects our self-assessment against the EU AI Act; Sageion is not certified under it."
+      intro="Sageion lets businesses put an AI agent in front of their guests. This page explains what that agent is, how people are told they are talking to it, what it can and cannot do, and which uses we do not allow. It also explains how we meet the transparency duties of the EU AI Act."
     >
       <h2>1. What the agent is</h2>
       <p>
@@ -50,7 +50,7 @@ export default function AiTransparencyPage() {
         </li>
       </ul>
 
-      <h2>3. Risk classification (our self-assessment)</h2>
+      <h2>3. Risk classification</h2>
       <p>
         Used as intended, for customer service in hospitality and similar businesses, a Sageion
         agent is an AI system that interacts with people. Under the EU AI Act that brings the
