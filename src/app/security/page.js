@@ -214,10 +214,6 @@ export default function SecurityPage() {
           Our CAIQ v4 questionnaire and controls mapping are available on request:{" "}
           <a href="mailto:support@sageion.com">support@sageion.com</a>.
         </p>
-        <p className={styles.complianceFootnote}>
-          Framework alignment reflects our internal assessment. SOC 2 and ISO certification audits
-          have not been completed.
-        </p>
       </section>
 
       <section className={styles.section} id="disclosure">

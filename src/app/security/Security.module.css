@@ -211,13 +211,6 @@
   color: #64748b;
 }
 
-.complianceFootnote {
-  margin-top: 8px;
-  text-align: center;
-  font-size: 12px;
-  color: #94a3b8;
-}
-
 @media (max-width: 1024px) {
   .complianceGrid {
     grid-template-columns: repeat(2, 1fr);
