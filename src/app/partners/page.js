@@ -355,7 +355,7 @@ export default function PartnersPage() {
             <div className={styles.reasonIcon}>🛡️</div>
             <h3>Built for their buyers</h3>
             <p>
-              Zero-data by default. Per-tenant secrets. Encrypted tokens. The
+              Minimal data, deleted on a schedule. Per-tenant secrets. Encrypted tokens. The
               things a Restaurant CRM's CISO asks for are already in the runtime.
             </p>
           </div>

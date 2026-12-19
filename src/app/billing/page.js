@@ -21,9 +21,9 @@ export default function BillingPage() {
     },
     {
       icon: "🔒",
-      title: "Zero data custody by default",
+      title: "Minimal data custody",
       description:
-        "The runtime holds a reference, not the data. The uid is an opaque identifier only the CRM knows how to resolve. No PII, no order history, no menu, no pricing.",
+        "The runtime works from a reference: the uid is an opaque identifier only the CRM knows how to resolve. Order history, menus and pricing stay in your CRM; what guests type is kept 30 days, then deleted.",
     },
     {
       icon: "🚪",

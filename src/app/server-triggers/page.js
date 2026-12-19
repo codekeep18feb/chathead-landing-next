@@ -213,8 +213,8 @@ if (execution.status === "paused_for_approval") {
             <p>A server-triggered chain that pauses for approval uses the same DynamoDB state row. Resume works identically.</p>
           </div>
           <div className={styles.guarantee}>
-            <strong>Zero data storage</strong>
-            <p>Server-triggered requests are not saved unless the tenant explicitly opts into history for that API.</p>
+            <strong>Payloads not recorded by default</strong>
+            <p>Request and response contents are recorded only if the tenant turns capture on for that API. Run records expire after 7 to 30 days.</p>
           </div>
           <div className={styles.guarantee}>
             <strong>Deterministic execution</strong>

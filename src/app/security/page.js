@@ -9,10 +9,10 @@ export default function SecurityPage() {
   const principles = [
     {
       icon: "🛡️",
-      title: "Zero Data Storage by Default",
+      title: "Little Kept, Deleted on a Schedule",
       description:
-        "We don't save API requests. We don't save API responses. We don't save conversation history. If a tenant doesn't explicitly opt in, there is nothing on our side to leak.",
-      detail: "History is a per-API setting, disabled on create.",
+        "API request and response contents are recorded only if you turn capture on. Conversations are kept 30 days so the agent can follow them, then deleted automatically. Guest text is masked in our logs.",
+      detail: "Conversations 30 days · run history 7/30 days · logs 14 days",
     },
     {
       icon: "🔑",
@@ -30,17 +30,17 @@ export default function SecurityPage() {
     },
     {
       icon: "🗂️",
-      title: "Data Never Leaves Your System",
+      title: "Your Systems Stay the Source",
       description:
-        "The AI agent calls your APIs with your credentials and returns the result to your product. Your customer's data stays in your backend, always.",
-      detail: "We are the routing layer, not the data layer.",
+        "The AI agent calls your APIs with your credentials and returns the result to your product. Your records live in your backend; we keep only short-lived copies of what a guest typed.",
+      detail: "We are the routing layer, not your database.",
     },
     {
       icon: "📋",
-      title: "Nothing to Migrate If You Leave",
+      title: "Export or Erase Any Guest",
       description:
-        "If you stop using Sageion tomorrow, your users still exist. Your data still exists. There is no migration because there was nothing to move.",
-      detail: "The product returns to your APIs. Not to ours.",
+        "Answer a guest's access or deletion request in one call: export or erase everything Sageion holds about them. If you leave, your users and records are still in your systems.",
+      detail: "POST /privacy_request {action: export | erase}",
     },
     {
       icon: "🔍",
@@ -56,13 +56,13 @@ export default function SecurityPage() {
       <section className={styles.hero}>
         <div className={styles.badge}>🛡️ Security & Compliance</div>
         <h1 className={styles.heroTitle}>
-          We Hold Nothing.<br />
-          <span className={styles.highlight}>You Hold Everything.</span>
+          We Keep Little, Briefly.<br />
+          <span className={styles.highlight}>You Hold Everything Else.</span>
         </h1>
         <p className={styles.heroSubtitle}>
-          Enterprise buyers ask "where does my data live?" The answer is:
-          exactly where it already lives. Sageion routes requests and returns
-          results. Nothing leaves your system.
+          Enterprise buyers ask &quot;where does my data live?&quot; Your records
+          stay where they already live. Sageion routes requests, returns results,
+          and keeps only what a conversation needs, for a set time.
         </p>
       </section>
 
@@ -113,7 +113,7 @@ export default function SecurityPage() {
         </p>
         <div className={styles.ctaButtons}>
           <Link href="/contact_us" className={styles.primaryBtn}>Book a Security Review</Link>
-          <Link href="/documentation" className={styles.secondaryBtn}>Read the Docs</Link>
+          <Link href="/dpa" className={styles.secondaryBtn}>Data Processing Terms</Link>
         </div>
       </section>
     </div>

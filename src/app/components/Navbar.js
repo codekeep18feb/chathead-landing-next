@@ -228,7 +228,7 @@ const Navbar = () => {
         }}
         >
           <span>⚙️ Runtime, not framework</span>
-          <span>🔒 Zero-data default</span>
+          <span>🔒 Minimal data, auto-deleted</span>
           <span>💰 No LLM token costs</span>
         </div>
       )} */}
@@ -430,7 +430,7 @@ const Navbar = () => {
             <span className={styles.pillDot} /> Runtime, not framework
           </span>
           <span className={styles.pill}>
-            <span className={styles.pillDot} /> Zero-data default
+            <span className={styles.pillDot} /> Minimal data, auto-deleted
           </span>
           <span className={styles.pill}>
             <span className={styles.pillDot} /> No LLM token costs
