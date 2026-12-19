@@ -14,6 +14,7 @@ import {
   GuestLanguagesSection,
   HospitalityPathSection,
 } from "./components/HomeNewFeatures";
+import { TrustBadgesSection } from "./components/TrustBadges";
 
 /* ============================================================
    THE STORY:
@@ -645,6 +646,8 @@ export default function Home() {
           ============================================================ */}
 
       <DeployAnywhereSection />
+
+      <TrustBadgesSection />
 
       <HospitalityPathSection />
 
