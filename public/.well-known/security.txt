@@ -1,0 +1,6 @@
+# Sageion vulnerability disclosure (RFC 9116)
+Contact: mailto:support@sageion.com
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://sageion.com/.well-known/security.txt
+Policy: https://sageion.com/security/#disclosure
