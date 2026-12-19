@@ -1,11 +1,16 @@
 # TODO
 
-## Legal details for /privacy, /dpa and /subprocessors (blocks deploying those pages)
-Send the legal entity name, registered address and grievance officer for the pages.
-The pages use placeholders until then: fill them in `src/app/legal/entity.js` (anything in
-[brackets] shows highlighted on the page). Also in that file:
-- company registration number, EU/UK representative (if any), governing law, effective date
-- confirm or change: contact-form retention (24 months), closed-account deletion (90 days; no
-  deletion job exists yet), breach notice to customers (48 hours)
-- `src/app/subprocessors/page.js`: prod AWS regions, Hugging Face region, Mongo host and region,
-  and whether prod email is Gmail or ZeptoMail
+## Legal details for /privacy, /dpa and /subprocessors
+- [x] Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
+      CIN U62099UP2025PTC219254, registered office in Ghaziabad (from public MCA-derived records:
+      check against the MCA portal), grievance officer via support@sageion.com, no EU/UK
+      representative, Indian law and Ghaziabad courts, contact retention 24 months, closed accounts
+      deleted within 90 days, breach notice 48 hours.
+- [ ] `src/app/subprocessors/page.js`: Hugging Face region, and the execution-history database host
+      and region (still highlighted on the page). Prod email is listed as Gmail (EmailHandler's
+      default SMTP server): change it if prod uses ZeptoMail.
+- [ ] Before promising "within 90 days", switch on AuthHandler's account purge in prod
+      (`ACCOUNT_PURGE_APPLY=true` after a dry run).
+- [ ] Decide whether to name a person as grievance officer (DPDP Rules ask for contact details of
+      a person able to answer); a role mailbox is used for now.
+- [ ] Have a lawyer read /privacy and /dpa once.

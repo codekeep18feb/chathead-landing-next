@@ -100,6 +100,22 @@ export default function SecurityPage() {
             <strong>Encrypted tokens, always</strong>
             <p>Plaintext JWTs are rejected outright. Only RSA-OAEP + AES-256-GCM ciphertext is ever accepted by the runtime.</p>
           </div>
+          <div className={styles.auditItem}>
+            <strong>Two-step sign-in for admins</strong>
+            <p>Authenticator-app codes with single-use recovery codes. The two-step secret is stored encrypted.</p>
+          </div>
+          <div className={styles.auditItem}>
+            <strong>Sign-in protection</strong>
+            <p>Passwords of 12+ characters with common ones refused, lockout after repeated failures, and password-reset links that work once and expire after an hour.</p>
+          </div>
+          <div className={styles.auditItem}>
+            <strong>Pinned, scanned supply chain</strong>
+            <p>Container images pinned by digest, Python dependencies installed from hash-checked lock files, and secret and vulnerability scans on every push.</p>
+          </div>
+          <div className={styles.auditItem}>
+            <strong>Self-assessed, mapped controls</strong>
+            <p>A CSA STAR (CAIQ v4) self-assessment, with controls mapped to SOC 2, ISO/IEC 27001 and ISO/IEC 42001, is available on request. These are self-assessments, not certifications.</p>
+          </div>
         </div>
       </section>
 

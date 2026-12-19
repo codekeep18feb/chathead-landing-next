@@ -9,7 +9,7 @@ export const metadata = {
 
 // Keep in step with the platform: every provider that can receive guest or customer personal data.
 const CORE = [
-  ["Amazon Web Services, Inc.", "Hosting: serverless functions, databases, queues, secrets, logs", "Guest data, admin accounts", "[United States (us-east-1): confirm prod regions]"],
+  ["Amazon Web Services, Inc.", "Hosting: serverless functions, databases, queues, secrets, logs", "Guest data, admin accounts", "United States (us-east-1) and India (ap-south-1)"],
   ["Hugging Face, Inc.", "Hosting of the AI answer and website-reading services", "Conversations, website content", "[Region: confirm]"],
   ["[Execution history database host]", "Database for execution history", "Execution history", "[Region]"],
   ["OpenAI, L.L.C.", "Language models: understanding questions, writing answers", "Conversation text", "United States"],
