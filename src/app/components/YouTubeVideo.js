@@ -20,7 +20,7 @@ const YouTubeEmbed = ({ src, desc }) => {
           width="100%"
           height="auto"
           style={{ aspectRatio: "16/9", border: "none" }}
-          src={`https://www.youtube.com/embed/${videoId}`}
+          src={`https://www.youtube-nocookie.com/embed/${videoId}`}
           title={desc}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen

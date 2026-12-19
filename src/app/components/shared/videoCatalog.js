@@ -12,7 +12,7 @@
 // For plain "no demo yet" entries, set videoUrl: null and provide comingSoon.
 
 const YT = (id, start = 0, end = null) => {
-  const base = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+  const base = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
   const params = [start ? `start=${start}` : "", end ? `end=${end}` : ""]
     .filter(Boolean)
     .join("&");
