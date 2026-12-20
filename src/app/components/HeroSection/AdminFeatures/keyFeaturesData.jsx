@@ -146,7 +146,7 @@ export const KEY_FEATURES = [
     iconColor: "#10B981",
     iconBg: "#10B98120",
     title: "Enterprise-Grade Security",
-    subtitle: "No XSS attacks, no stored scripts, complete safety",
+    subtitle: "No HTML or scripts stored; screens are built from templates",
     items: [
       "No HTML/JS stored in database",
       "Template + transformations applied client-side",
@@ -154,7 +154,7 @@ export const KEY_FEATURES = [
       "Role-Based Access Control (RBAC)",
       "Secure API key management",
     ],
-    benefit: "Safe, secure, compliant",
+    benefit: "Security built into how screens are made",
     images: [
       "/AdminImg/Enterprise-Grade-Security/security-1.png",
       "/AdminImg/Enterprise-Grade-Security/security-2.png",

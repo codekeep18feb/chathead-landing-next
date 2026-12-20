@@ -4,9 +4,12 @@ import React from "react";
 import Link from "next/link";
 import styles from "./RootPages.module.css";
 import { platformList } from "@/app/data/platformData";
+import AdminFeatures from "@/app/components/HeroSection/AdminFeatures/AdminFeatures";
+import { BuildFasterSection } from "@/app/components/HomeNewFeatures";
 
 function PlatformRootPage() {
   return (
+    <>
     <div className={styles.container}>
       {/* Hero / Intro */}
       <div style={{ textAlign: "center", marginBottom: "40px" }}>
@@ -14,12 +17,19 @@ function PlatformRootPage() {
           The AI Agent Runtime
         </h1>
         <p style={{ fontSize: "16px", color: "#6b7280", maxWidth: "640px", margin: "0 auto" }}>
-          Turn your existing backend APIs into deterministic, multi-step workflows with 
-          auto-generated UI screens. Built for enterprise scale — 60,000 base users, 
-          10,000 power users, and 70,000+ restaurants.
+          Turn your existing backend APIs into AI agents that run multi-step operations
+          and show generated forms and tables, for every brand and outlet you serve.
         </p>
       </div>
 
+      </div>
+
+      {/* Capabilities and architecture (moved here from the home page) */}
+      <AdminFeatures />
+
+      <BuildFasterSection />
+
+      <div className={styles.container}>
       {/* Features Section */}
       <div className={styles.section}>
         <h2 className={styles.heading}>Platform Features</h2>
@@ -60,6 +70,7 @@ function PlatformRootPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }
 
