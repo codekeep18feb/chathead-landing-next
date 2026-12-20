@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-13.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-14.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -34,5 +34,7 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       and reworded where it could not be backed (feat/positioning-compare, 2026-12-20).
 - [ ] LAND-11 Re-check /compare facts (src/app/compare/data.js) every quarter and before big launches:
       these products change fast (renames, shutdowns, acquisitions). Next check: March 2027.
+- [x] LAND-13 /compare: build-it-yourself page rewritten from model-provider docs; new pages for Intercom Fin/Zendesk/Ada,
+  Voiceflow/Botpress, Copilot Studio/Dialogflow CX, Vercel AI SDK and Sierra (2026-12-20)
 - [ ] LAND-12 Replace the illustrative numbers with real ones from the first production customer
       (setup time, operations run, approval turnaround) and add a case study with their permission.
