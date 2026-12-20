@@ -152,6 +152,48 @@ export const MATRIX = [
       vertical: ["no", "General purpose"],
     },
   },
+  {
+    name: "Rasa",
+    slug: "rasa",
+    cells: {
+      agent: ["yes", "CALM: LLM understanding plus set flows"],
+      apis: ["build", "Custom actions in Python"],
+      steps: ["partly", "External events API; wiring is code"],
+      widget: ["partly", "Chat widget on a channel you host"],
+      ui: ["build", "Rich components not documented"],
+      tenants: ["build", "One bot per company on the free tier; multi-tenancy not documented"],
+      onprem: ["yes", "Self-managed on your Kubernetes"],
+      vertical: ["no", "General purpose"],
+    },
+  },
+  {
+    name: "Salesforce Agentforce",
+    slug: "agentforce",
+    cells: {
+      agent: ["yes", "Agents with topics and actions"],
+      apis: ["partly", "Apex, Flow, External Services or MuleSoft"],
+      steps: ["partly", "Callouts capped at 120 s; resume on callback not documented"],
+      widget: ["partly", "Enhanced Chat on Service Cloud messaging; JWT setup"],
+      ui: ["partly", "Custom Lightning Types: Apex and LWC code"],
+      tenants: ["partly", "Built around Salesforce orgs and AppExchange"],
+      onprem: ["no", "Hyperforce public cloud"],
+      vertical: ["no", "CRM-centred, any industry"],
+    },
+  },
+  {
+    name: "Kore.ai and Cognigy",
+    slug: "kore-ai",
+    cells: {
+      agent: ["yes", "Enterprise conversational AI platforms"],
+      apis: ["partly", "Service and HTTP nodes; 15–60 s timeouts"],
+      steps: ["yes", "Callback and inject APIs"],
+      widget: ["yes", "Web SDKs; Kore.ai signs users with JWT"],
+      ui: ["yes", "Message templates and gallery outputs"],
+      tenants: ["partly", "Organisations; per-brand packaging not documented"],
+      onprem: ["partly", "Kore.ai Enterprise only; Cognigy closed to new customers"],
+      vertical: ["no", "Enterprise contact centres"],
+    },
+  },
 ];
 
 // One page per competitor group.
@@ -483,6 +525,127 @@ export const COMPARISONS = [
       { label: "Vercel Workflows pricing", href: "https://vercel.com/docs/workflows/pricing" },
       { label: "AI SDK 5 migration guide", href: "https://ai-sdk.dev/docs/migration-guides/migration-guide-5-0" },
       { label: "AI SDK 7 migration guide", href: "https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0" },
+    ],
+  },
+  {
+    slug: "rasa",
+    name: "Rasa",
+    title: "Sageion vs Rasa",
+    metaDescription:
+      "Rasa vs Sageion for AI agents inside restaurant and hospitality software: a conversational AI framework you code and host, or configured agents on your APIs with per-customer setup.",
+    intro:
+      "Rasa is a well-known conversational AI framework, now the Rasa Platform with CALM and a no-code flow builder, and it is a common choice when everything must run on your own servers. It is a framework you build a product with. Here is what that means for agents inside the software you sell, using Rasa's own documentation.",
+    strengths: [
+      "Full control over hosting: on-premises, private cloud or OpenShift, which suits strict data-residency rules, plus a managed service option.",
+      "CALM combines LLM understanding with set business-logic flows, and Studio gives non-developers a visual flow builder.",
+      "Mature and broad: many channels, voice, multilingual assistants, MCP tool calls from flows, a large community and free production use within the Developer Edition limits.",
+    ],
+    difference: [
+      "Your APIs without code. In Rasa, calling your API is a custom action written in Python with the Rasa SDK, and even Studio's custom action step needs a connected action server. In Sageion you import your APIs from cURL or OpenAPI and chain them in a dashboard, branching on each API's answer.",
+      "Waiting for your back end. Rasa can inject an event into a live conversation through its HTTP API, but you wire it up in code, and its docs say external events do not reach request-response channels such as REST. In Sageion, any step can wait, your back end calls back with one SDK call, and the result appears in the same chat.",
+      "What you run. Self-managing Rasa means Helm on Kubernetes, a Postgres tracker store, a Redis lock store when replicated, model storage, an action server and, for Rasa Pro Services, Kafka. Sageion runs in our cloud, or on your servers on the Dedicated plan as one Docker Compose stack.",
+      "Every customer. Rasa's free licence allows one bot per company, and we found no documented way to serve many brands from one install with their own keys and usage. Sageion gives each restaurant, outlet group or franchise its own app, keys and usage records.",
+      "Screens and handover. Rasa's chat widget runs on a channel you host, and the user's identity is something you pass in; its docs do not describe forms or tables built from API data. Its default human-handoff pattern only tells the user the bot cannot help, and connecting a live agent is a custom action. Sageion's widget knows the signed-in user, shows forms and tables from your API responses, and hands over to a person.",
+      "A price you can see. Rasa's paid plans are quote-only and Open Source is in maintenance mode. Sageion publishes its plans and offers a free trial.",
+    ],
+    together:
+      "If you already run a Rasa assistant for one channel, keep it. Sageion can run the agents inside your product, calling the same APIs.",
+    pickThem:
+      "You have Python and platform engineers, want to build your own conversational AI on your own Kubernetes, and need full control of every part.",
+    pickUs:
+      "You want agents inside the software you sell to restaurants, configured rather than coded, for every customer, in our cloud or on your servers.",
+    sources: [
+      { label: "Rasa pricing", href: "https://rasa.com/pricing" },
+      { label: "Rasa Developer Edition", href: "https://rasa.com/docs/rasa-pro/developer-edition" },
+      { label: "Rasa on GitHub (Open Source maintenance mode)", href: "https://github.com/RasaHQ/rasa" },
+      { label: "Rasa custom actions", href: "https://rasa.com/docs/reference/primitives/custom-actions.md" },
+      { label: "Rasa action server", href: "https://rasa.com/docs/reference/integrations/action-server/" },
+      { label: "Rasa: inject an intent into a conversation", href: "https://rasa.com/docs/reference/api/pro/http-api/tracker/inject-an-intent-into-a-conversation/" },
+      { label: "Rasa: reaching out to the user (legacy docs)", href: "https://legacy-docs-oss.rasa.com/docs/rasa/reaching-out-to-user" },
+      { label: "Rasa Pro architecture", href: "https://rasa.com/docs/reference/architecture/rasa-pro" },
+      { label: "Rasa: deploy on Kubernetes", href: "https://rasa.com/docs/pro/deploy/deploy-kubernetes/" },
+      { label: "Rasa: your own website channel", href: "https://rasa.com/docs/reference/channels/your-own-website/" },
+      { label: "Rasa conversation patterns (human handoff)", href: "https://rasa.com/docs/reference/primitives/patterns/" },
+    ],
+  },
+  {
+    slug: "agentforce",
+    name: "Salesforce Agentforce",
+    title: "Sageion vs Salesforce Agentforce",
+    metaDescription:
+      "Salesforce Agentforce vs Sageion for AI agents inside restaurant and hospitality software: Salesforce org, Data 360 and metered credits, or agents on your own APIs with a flat monthly price.",
+    intro:
+      "Salesforce Agentforce puts AI agents on top of Salesforce: CRM data, Service Cloud and a mature contact-centre stack. If your business already runs on Salesforce, it is a natural choice. If you build restaurant software on your own stack, the agent has to live on your APIs and inside your product. Here is the difference, using Salesforce's own documentation.",
+    strengths: [
+      "Deep access to Salesforce CRM data, with the Einstein Trust Layer for data masking and zero data retention with model providers.",
+      "A mature contact-centre stack: Omni-Channel routing, handover to human agents, and web, in-app and voice channels.",
+      "Enterprise governance, permissions and audit, regional data residency on Hyperforce, many action types, and flexible ways to buy, including a route for software partners to resell credits.",
+    ],
+    difference: [
+      "Salesforce first. Salesforce's setup guide asks for Data 360 (formerly Data Cloud) to be set up before turning on its generative AI, and a customer-facing chat agent runs on Service Cloud messaging and Omni-Channel. Sageion needs none of that: it runs on the APIs you already have.",
+      "Your APIs. Agentforce actions are Apex methods, Flows, External Services or MuleSoft, and for service agents the action runs as the agent, so your Flow or Apex must check the end user is allowed. Apex callouts are capped at 120 seconds per transaction. In Sageion you import your APIs from cURL or OpenAPI, actions run as the signed-in user against your own APIs, and a slow operation becomes a step that waits for your back end and resumes in the same chat.",
+      "Screens from your data. Rich output in Agentforce chat means Custom Lightning Types: an Apex class plus a Lightning Web Component. Sageion builds forms, tables and cards from your API responses with templates, without code.",
+      "Inside your product, for every customer. Signing in your own users needs a JSON Web Key setup on the messaging channel, and software partners package agents as Salesforce components installed into Salesforce orgs. Sageion is one script tag in your web app, and each restaurant, outlet group or franchise gets its own app, keys and usage records from one install.",
+      "A price you can plan. Agentforce is metered: Flex Credits ($500 per 100,000, with each action 20 credits), or $2 per conversation, plus per-user add-ons from $150 a month, and credits do not roll over. Sageion is a flat monthly price with included AI messages, and top-up packs are kept until used.",
+      "Where it runs. Agentforce runs on Salesforce's Hyperforce public cloud, with no self-hosted option offered. Sageion runs in our cloud, or on your servers on the Dedicated plan.",
+    ],
+    together:
+      "If your own sales and support teams run on Salesforce, keep Agentforce there. Sageion can run the agents inside the software your restaurant customers use, and can hand over to your support team.",
+    pickThem:
+      "Your business runs on Salesforce, and you want agents on your CRM data and contact centre.",
+    pickUs:
+      "You build restaurant or hospitality software on your own stack and want agents inside it for every customer, on your APIs, with a predictable price and the option to run on your servers.",
+    sources: [
+      { label: "Agentforce pricing", href: "https://www.salesforce.com/agentforce/pricing/" },
+      { label: "Agentforce org setup (Data 360)", href: "https://developer.salesforce.com/docs/ai/agentforce/guide/org-setup.html" },
+      { label: "Agentforce in Enhanced Chat", href: "https://developer.salesforce.com/docs/ai/agentforce/guide/headless-examples-enhanced-chat-agent.html" },
+      { label: "Agentforce custom actions (invocable methods)", href: "https://developer.salesforce.com/docs/ai/agentforce/guide/agent-invocablemethod.html" },
+      { label: "Securing Agentforce actions", href: "https://developer.salesforce.com/docs/platform/isvforce/guide/secure-agentforce-actions.html" },
+      { label: "Apex callout timeouts", href: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_callouts_timeouts.htm" },
+      { label: "Messaging for web: user verification", href: "https://developer.salesforce.com/docs/service/messaging-web/guide/user-verification.html" },
+      { label: "Agentforce custom Lightning types", href: "https://developer.salesforce.com/docs/ai/agentforce/guide/lightning-types.html" },
+      { label: "What is Hyperforce", href: "https://www.salesforce.com/platform/what-is-hyperforce/" },
+      { label: "Agentforce for ISV partners", href: "https://www.salesforce.com/blog/agentforce-for-isv-partners/" },
+    ],
+  },
+  {
+    slug: "kore-ai",
+    name: "Kore.ai and Cognigy",
+    title: "Sageion vs Kore.ai and Cognigy",
+    metaDescription:
+      "Kore.ai and NiCE Cognigy vs Sageion for AI agents inside restaurant and hospitality software: enterprise contact-centre platforms, or agents inside the product you sell with published plans.",
+    intro:
+      "Kore.ai and Cognigy (now part of NiCE) are capable enterprise conversational AI platforms, strongest in large contact centres and voice. They can wait for outside systems and show rich messages, so the difference is less about features and more about who they are built for. Here it is, using their own documentation.",
+    strengths: [
+      "Mature voice and contact-centre stacks (Cognigy Voice Gateway, Kore.ai Contact Center AI), with NiCE CXone's large installed base behind Cognigy.",
+      "Documented ways to post results back into a live conversation (Cognigy's Inject API, Kore.ai's Webhook node), rich message templates, and signed user tokens in Kore.ai's web SDK.",
+      "Deep governance and analytics, large partner networks, and self-hosting and private cloud on Kore.ai's Enterprise plans.",
+    ],
+    difference: [
+      "Price you can see before a sales call. Kore.ai's plan list gives no prices, and Cognigy is quote-only, billed per conversation (its public AWS Marketplace listing starts at $43,080 a year for 60,000 conversations). Sageion publishes its plans and offers a free trial.",
+      "Time limits on your APIs. Cognigy's HTTP Request node times out after 15 seconds on shared SaaS (8 seconds on dedicated and on-premises), and Kore.ai's Service node allows at most 60 seconds. In Sageion, a slow operation is a step that waits for your back end, as long as you allow per API.",
+      "Your servers. Cognigy's docs say on-premises installations are no longer offered to new customers, and Kore.ai's self-hosted option is on Enterprise plans. Sageion runs on your servers on the Dedicated plan as one Docker Compose stack.",
+      "Built for the software you sell. Both platforms centre on a company's own contact centre, and neither documents packaging for a software company that serves many brands. Sageion gives each restaurant, outlet group or franchise its own app, keys and usage records from one install, and drops into your web app with one script tag.",
+      "Time to first agent. Both run certification programmes for builders, and Kore.ai's trial lasts 14 days, after which apps stop responding. In Sageion your team imports its APIs from cURL or OpenAPI and sets up actions in a dashboard the same day.",
+    ],
+    together:
+      "If your support team runs a Kore.ai or Cognigy contact centre, keep it. Sageion can run the agents inside your product and hand conversations over to people.",
+    pickThem:
+      "You run a large contact centre, especially with voice, and want an enterprise platform with a big partner network around it.",
+    pickUs:
+      "You build restaurant or hospitality software and want agents inside it for every customer, priced in the open, and running on your servers if you need.",
+    sources: [
+      { label: "NiCE closes acquisition of Cognigy", href: "https://www.cognigy.com/news/nice-closes-acquisition-of-cognigy" },
+      { label: "Kore.ai Agent Platform FAQ (plans, self-hosting)", href: "https://docs.kore.ai/agent-platform/faq" },
+      { label: "Kore.ai Service node", href: "https://docs.kore.ai/ai-for-service/automation/dialogs/node-types/service-node" },
+      { label: "Kore.ai trial", href: "https://docs.kore.ai/xo/manage-assistant/plan-and-usage/trial-overview/" },
+      { label: "Kore.ai Web SDK security", href: "https://docs.kore.ai/xo/sdk/sdk-security/" },
+      { label: "Cognigy billing", href: "https://docs.cognigy.com/ai/administer/billing" },
+      { label: "Cognigy on AWS Marketplace", href: "https://aws.amazon.com/marketplace/pp/prodview-6c25zypcl2fro" },
+      { label: "Cognigy HTTP Request node", href: "https://docs.cognigy.com/ai/agents/develop/node-reference/service/http-request" },
+      { label: "Cognigy installation (on-premises)", href: "https://docs.cognigy.com/ai/administer/installation/about" },
+      { label: "Cognigy Inject and Notify", href: "https://docs.cognigy.com/ai/agents/deploy/endpoints/inject-and-notify" },
+      { label: "Cognigy Mastery Program", href: "https://www.cognigy.com/product-updates/cognigy-mastery-program" },
     ],
   },
 ];
