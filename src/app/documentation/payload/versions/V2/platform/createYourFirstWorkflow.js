@@ -153,6 +153,6 @@ export const createYourFirstWorkflow = [
   },
   {
     tag_type: "p",
-    text: "By combining Intent Detection + API Chaining + UI Generation, you have built a robust, enterprise-grade refund workflow. You can now test this exact flow using our demo, or map it to your own Petpooja/Posist APIs."
+    text: "By combining Intent Detection + API Chaining + UI Generation, you have built a robust, enterprise-grade refund workflow. You can now test this exact flow using our demo, or map it to your own POS or CRM APIs."
   }
 ];

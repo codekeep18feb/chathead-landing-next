@@ -18,7 +18,7 @@ export const platformList = {
       icon: "fa-solid fa-user-shield",
       subHeading: "Multi-Admin & RBAC",
       slug: "multi-admin-rbac",
-      text: "Delegate safely across 70,000 restaurants. Granular roles for tenant admins, franchise managers, and support executives.",
+      text: "Delegate safely across every restaurant and franchise. Granular roles for tenant admins, franchise managers, and support executives.",
     },
     {
       icon: "fa-solid fa-paint-brush",

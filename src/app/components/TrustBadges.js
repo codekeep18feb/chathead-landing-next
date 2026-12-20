@@ -7,9 +7,9 @@ const BADGES = [
   { code: "GDPR", name: "GDPR", note: "DPA, export and erasure on request", tone: "eu" },
   { code: "DPDP", name: "India DPDP Act", note: "Grievance officer, erasure, breach notice", tone: "in" },
   { code: "CCPA", name: "CCPA / CPRA", note: "Service provider, never sells data", tone: "us" },
-  { code: "AI", name: "EU AI Act", note: "Guests always know it is an AI", tone: "eu" },
-  { code: "OWASP", name: "OWASP Top 10", note: "Web and LLM risks tested", tone: "sec" },
-  { code: "STAR", name: "CSA STAR Level 1", note: "Full CAIQ v4 questionnaire", tone: "sec" },
+  { code: "AI", name: "EU AI Act", note: "Guests are told it is an AI", tone: "eu" },
+  { code: "OWASP", name: "OWASP Top 10", note: "Changes reviewed for web and LLM risks", tone: "sec" },
+  { code: "CAIQ", name: "CSA CAIQ v4", note: "Self-assessment done; STAR listing in progress", tone: "sec" },
 ];
 
 function Shield() {

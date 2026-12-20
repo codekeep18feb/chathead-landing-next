@@ -12,7 +12,7 @@ export default function RestaurantOperationsPage() {
       role: "Kitchen Manager",
       prompt: "What's running low today?",
       action: "Inventory API → Auto-UI table → Reorder button",
-      impact: "Reorder triggered in 3 minutes, not 3 hours of stocktaking.",
+      impact: "A reorder raised from one message, instead of a stocktaking session.",
       icon: "📦",
     },
     {
@@ -36,7 +36,7 @@ export default function RestaurantOperationsPage() {
       role: "Store Manager",
       prompt: "Approve the cold food refund for order #4421",
       action: "Human-in-the-loop pause → Manager approval → payment API",
-      impact: "Refunds never auto-execute above $50. Manual approval only.",
+      impact: "Example rule: refunds above $50 always wait for a manager's approval.",
       icon: "💸",
     },
     {

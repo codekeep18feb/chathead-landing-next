@@ -11,9 +11,9 @@ const aiChatPayload = [
     text:
       "The Sageion AI Agent turns your existing backend APIs into deterministic, " +
       "multi-step workflows with auto-generated UI screens. It runs on top of " +
-      "any Restaurant CRM — Petpooja, Posist, Rista, or a custom stack — and " +
-      "is designed from the ground up for enterprise deployments supporting " +
-      "{{ 60,000 base users and 10,000 power users across 70,000+ restaurants }}.",
+      "any restaurant CRM or POS that has HTTP APIs, including a custom stack, and " +
+      "is designed from the ground up for software that serves many restaurants " +
+      "and franchise groups from one install.",
   },
 
   {

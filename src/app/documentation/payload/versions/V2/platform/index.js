@@ -16,9 +16,9 @@ const platformPayload = [
     text:
       "The Sageion AI Agent turns your existing backend APIs into deterministic, " +
       "multi-step workflows with auto-generated UI screens. It runs on top of " +
-      "any Restaurant CRM — Petpooja, Posist, Rista, or a custom stack — and " +
-      "is designed from the ground up for enterprise deployments supporting " +
-      "60,000 base users and 10,000 power users across 70,000+ restaurants.",
+      "any restaurant CRM or POS that has HTTP APIs, including a custom stack, and " +
+      "is designed from the ground up for software that serves many restaurants " +
+      "and franchise groups from one install.",
   },
   {
     tag_type: "h3",
@@ -101,7 +101,7 @@ const platformPayload = [
     tag_type: "p",
     text:
       "Sageion is built around a two-tier resource model. Understanding it is " +
-      "the key to understanding why the platform scales cleanly to 70,000 restaurants " +
+      "the key to understanding why the platform is designed to scale to large restaurant customer bases " +
       "and why multi-admin works without chaos.",
   },
   {
@@ -169,7 +169,7 @@ const platformPayload = [
   },
   {
     tag_type: "h3",
-    text: "Why this scales to 70,000 restaurants",
+    text: "Worked example: a CRM with 70,000 restaurants",
     selector_uid: "v2_scale_rationale",
   },
   {

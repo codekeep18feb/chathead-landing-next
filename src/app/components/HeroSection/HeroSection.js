@@ -77,15 +77,17 @@ const HeroSection = () => {
 
             {/* HEADLINE */}
             <div>
+              <p className={styles.eyebrow}>
+                For companies building restaurant &amp; hospitality software
+              </p>
               <h1 className={styles.title}>
-                The AI Runtime for
+                AI agents inside your product,
                 <br />
                 <span className={styles.highlight}>
-                  Restaurant &amp; Hospitality Software.
+                  built from the APIs you already have.
                 </span>
               </h1>
 
-              {/* COMPETITIVE HOOK + SUPPORTING DESCRIPTION */}
               <p className={styles.subtitle}>
                 <span
                   style={{
@@ -93,26 +95,21 @@ const HeroSection = () => {
                     fontWeight: 700,
                   }}
                 >
-                  Your competitors are spending 8 months building AI agents
-                  that still aren't shipping.
-                  <br />
-                  You can have your first agent running this afternoon — and in production in 2 weeks.
+                  Your users ask. Your backend decides. Sageion runs it.
                 </span>
-
                 <span
                   style={{
                     display: "block",
                     marginTop: "10px",
                     fontSize: "0.9em",
-                    // opacity: 0.8,
                     fontWeight: 400,
-                    color:"#fff"
+                    color: "#fff",
                   }}
                 >
-                  Turn your existing POS, reservation and CRM APIs into AI
-                  agents for guests, staff and managers — with intelligent
-                  workflows, dynamic UI, and long-running execution — without
-                  rebuilding your backend.
+                  Give guests, staff and managers an assistant in your app that
+                  checks stock, raises purchase orders, waits for approval and
+                  shows real forms and tables, without rebuilding your backend
+                  or building an AI stack of your own.
                 </span>
               </p>
             </div>
@@ -227,12 +224,12 @@ const HeroSection = () => {
 
               <span className={styles.valueProp}>
                 <span className={styles.valueIcon}>⚡</span>
-                Deterministic Execution
+                Answers From Your Own Data
               </span>
 
               <span className={styles.valueProp}>
                 <span className={styles.valueIcon}>🖥️</span>
-                Dynamic Customer UI
+                Real Forms &amp; Tables, Not Just Chat
               </span>
 
               <span className={styles.valueProp}>
@@ -242,7 +239,7 @@ const HeroSection = () => {
 
               <span className={styles.valueProp}>
                 <span className={styles.valueIcon}>🧩</span>
-                Multi-Tenant Ready
+                Cloud or On-Prem
               </span>
             </div>
           </div>

@@ -39,7 +39,7 @@ const featureDescriptions = {
   "Quarterly Business Reviews": "Regular strategy sessions to optimize AI agent usage.",
   "Copy an App for Each Client": "Make a ready copy of an app, with its knowledge, bot content and settings, for each new client or brand.",
   "Your Own AI Provider & Keys": "Answer your guests with your own OpenAI, Anthropic, Gemini, Groq, Mistral or private model, on your own keys.",
-  "Backup AI Model": "If your chosen model fails or is busy, a backup model answers instead, so guests are never left waiting.",
+  "Backup AI Model": "If your chosen model fails or is busy, a backup model answers instead, so guests are not left waiting.",
   "Compare Models Before Switching": "Ask several models the same questions on your own knowledge and compare answers, speed and cost.",
   "AI Usage Report": "Calls and tokens by job and model over the last 30 days.",
   "Abuse Protection": "Per-visitor and per-app limits stop scripts from using up your AI messages.",

@@ -21,6 +21,15 @@ export default function WhyRuntimePage() {
     { aspect: "Billing lock-in", framework: "Bundled / contractual", sageion: "Designed for exit" },
   ];
 
+  // Moved here from the home page: which parts the AI may touch.
+  const aiRows = [
+    { concern: "Understanding the request (intent)", ai: true },
+    { concern: "API URL, method and authentication", ai: false },
+    { concern: "Business data in the answer (prices, stock, status)", ai: false },
+    { concern: "Rendering forms, tables and cards", ai: false },
+    { concern: "Storing conversation data", ai: false, note: "off by default" },
+  ];
+
   return (
     <div className={styles.page}>
       <section className={styles.hero}>
@@ -56,6 +65,38 @@ export default function WhyRuntimePage() {
                   <td className={styles.aspectCell}>{row.aspect}</td>
                   <td className={styles.frameworkCell}>{row.framework}</td>
                   <td className={styles.sageionCell}>{row.sageion}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>What the AI Decides, and What It Never Does</h2>
+        <p className={styles.sectionSubtitle}>
+          The model is used where language understanding helps. Everything that
+          touches your business runs through configured, deterministic steps.
+        </p>
+
+        <div className={styles.tableWrap}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>Concern</th>
+                <th>Deterministic</th>
+                <th>AI allowed</th>
+              </tr>
+            </thead>
+            <tbody>
+              {aiRows.map((row) => (
+                <tr key={row.concern}>
+                  <td className={styles.aspectCell}>{row.concern}</td>
+                  <td className={styles.sageionCell}>
+                    {row.ai ? "—" : "✅"}
+                    {row.note ? ` (${row.note})` : ""}
+                  </td>
+                  <td className={styles.frameworkCell}>{row.ai ? "✅" : "—"}</td>
                 </tr>
               ))}
             </tbody>
@@ -100,8 +141,9 @@ export default function WhyRuntimePage() {
   <h3>Metering, Not Custody</h3>
   <p>
     Every execution carries app_name and uid. That's the entire billing surface.
-    You build the invoice, not the pipeline. The runtime never holds PII, order
-    history, or pricing — only a reference you can resolve.
+    You build the invoice, not the pipeline. The runtime does not keep your
+    customer profiles, order history or pricing: they pass through to answer a request, and
+    billing uses only a reference you can resolve.
   </p>
   <p className={styles.cardNote}>
     In a framework, you build both the metering and the custody layer. Every

@@ -10,7 +10,7 @@ const globalTenantSettingsPayload = [
     tag_type: "p",
     text:
       "Sageion is built around a two-tier resource model. Understanding it is " +
-      "the key to understanding why the platform scales cleanly to 70,000 restaurants " +
+      "the key to understanding why the platform is designed to scale to large restaurant customer bases " +
       "and why multi-admin works without chaos.",
   },
 
@@ -150,7 +150,7 @@ const globalTenantSettingsPayload = [
 
   {
     tag_type: "h3",
-    text: "Why this scales to 70,000 restaurants",
+    text: "Worked example: a CRM with 70,000 restaurants",
     selector_uid: "v2_scale_rationale",
   },
   {
