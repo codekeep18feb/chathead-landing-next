@@ -39,7 +39,7 @@ export default async function ComparisonPage({ params }) {
       <section className={styles.section}>
         <div className={styles.twoCol}>
           <div className={styles.panel}>
-            <h2>What {c.name} does well</h2>
+            <h2>{c.name.includes(" and ") ? "What they do well" : `What ${c.name} does well`}</h2>
             <ul>{c.strengths.map((s) => <li key={s}>{s}</li>)}</ul>
           </div>
           <div className={`${styles.panel} ${styles.panelUs}`}>
