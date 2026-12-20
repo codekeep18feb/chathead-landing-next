@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-16.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-17.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -39,5 +39,7 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-14 /compare round 3: pages for Salesforce Agentforce, Rasa, Kore.ai/Cognigy; Temporal and Composio folded
   into build-it-yourself; Sierra retired (old URLs refresh and are noindex) (2026-12-20)
 - [x] LAND-15 sitemap.xml and robots.txt (none before), listing public pages and every compare page (2026-12-20)
+- [x] LAND-16 SEO pass: titles 30-70 and descriptions under 160 characters on every page, canonical URLs,
+  Open Graph, Organization/SoftwareApplication JSON-LD, IndexNow ping after each deploy (2026-12-20)
 - [ ] LAND-12 Replace the illustrative numbers with real ones from the first production customer
       (setup time, operations run, approval turnaround) and add a case study with their permission.

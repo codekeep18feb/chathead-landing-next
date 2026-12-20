@@ -3,8 +3,9 @@ import LegalPage, { V } from "../legal/LegalPage";
 import { LEGAL, RETENTION } from "../legal/entity";
 
 export const metadata = {
-  title: "Privacy policy | Sageion",
-  description: "What personal data Sageion handles, why, for how long, and your rights.",
+  title: "Privacy policy: how Sageion handles data | Sageion",
+  description:
+    "What personal data Sageion handles, why we process it, how long we keep it, who we share it with, and how to exercise your privacy rights.",
 };
 
 export default function PrivacyPage() {

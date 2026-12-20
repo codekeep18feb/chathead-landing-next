@@ -3,8 +3,9 @@ import LegalPage from "../legal/LegalPage";
 import { LEGAL, RETENTION } from "../legal/entity";
 
 export const metadata = {
-  title: "AI transparency | Sageion",
-  description: "How Sageion's AI agents work, how guests are told they are talking to an AI, and the uses we do not allow.",
+  title: "AI transparency: how Sageion uses AI | Sageion",
+  description:
+    "How Sageion's AI agents work, how guests are told they are talking to an AI, and the uses we do not allow.",
 };
 
 export default function AiTransparencyPage() {

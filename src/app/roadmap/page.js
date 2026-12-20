@@ -5,8 +5,9 @@ import React from "react";
 import RoadmapNextPage from "../components/HeroSection/RoadmapNextPage";
 
 export const metadata = {
-  title: "Roadmap | Sageion",
-  description: "See what we're building next at Sageion.",
+  title: "Sageion roadmap: what we are building next | Sageion",
+  description:
+    "See what Sageion is building next for AI agents inside restaurant and hospitality software, and what has shipped recently.",
 };
 
 export default function RoadmapPage() {

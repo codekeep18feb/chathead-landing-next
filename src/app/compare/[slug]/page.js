@@ -19,7 +19,10 @@ export async function generateMetadata({ params }) {
   }
   const c = getComparison(slug);
   if (!c) return {};
-  return { title: `${c.title} | Sageion`, description: c.metaDescription };
+  // Bing flags titles under ~35 characters; short ones get the audience added.
+  const base = c.title.length < 40 ? `${c.title} for restaurant software` : c.title;
+  const title = base.length <= 55 ? `${base} | Sageion` : base;
+  return { title, description: c.metaDescription };
 }
 
 export default async function ComparisonPage({ params }) {

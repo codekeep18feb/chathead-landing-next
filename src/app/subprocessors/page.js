@@ -3,8 +3,9 @@ import LegalPage, { V } from "../legal/LegalPage";
 import { LEGAL } from "../legal/entity";
 
 export const metadata = {
-  title: "Subprocessors | Sageion",
-  description: "The providers that process personal data for Sageion, what for, and where.",
+  title: "Sageion subprocessors and where data is processed | Sageion",
+  description:
+    "The third parties Sageion uses to run its service, what each one processes, and where, including the language model providers your agents can use.",
 };
 
 // Keep in step with the platform: every provider that can receive guest or customer personal data.
