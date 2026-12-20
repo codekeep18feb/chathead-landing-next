@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-17.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-21.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -41,5 +41,15 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-15 sitemap.xml and robots.txt (none before), listing public pages and every compare page (2026-12-20)
 - [x] LAND-16 SEO pass: titles 30-70 and descriptions under 160 characters on every page, canonical URLs,
   Open Graph, Organization/SoftwareApplication JSON-LD, IndexNow ping after each deploy (2026-12-20)
+- [ ] LAND-17 List Sageion on G2 (free vendor profile)   (after prod is tested end to end)
+      Claude drafts the copy from the site and fills the forms in the browser; the user signs in with an
+      @sageion.com email, enters codes, accepts terms and approves the final submit. G2 reviews it (days to weeks).
+- [ ] LAND-18 List Sageion on Capterra (Gartner Digital Markets, free listing)   (after prod is tested end to end)
+      Same split as LAND-17. One listing also feeds GetApp and Software Advice.
+- [ ] LAND-19 Plan a Product Hunt launch   (after prod is tested end to end)
+      A launch day, not a listing: pick a weekday, prepare tagline, gallery, maker's first comment, and a few
+      people ready to try it and comment on the day. Claude prepares assets; the user posts from their account.
+- [ ] LAND-20 Ask pilot customers and partners for honest G2/Capterra reviews   (needs LAND-17, LAND-18)
+      Claude drafts the request email only; never writes or posts reviews.
 - [ ] LAND-12 Replace the illustrative numbers with real ones from the first production customer
       (setup time, operations run, approval turnaround) and add a case study with their permission.
