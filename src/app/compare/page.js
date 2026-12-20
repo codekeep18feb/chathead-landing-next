@@ -6,9 +6,9 @@ import Matrix from "./Matrix";
 import Cta from "./Cta";
 
 export const metadata = {
-  title: "Compare Sageion with n8n, LangGraph, Temporal, Composio and CopilotKit | Sageion",
+  title: "Sageion alternatives compared: n8n, LangGraph, Intercom Fin, Voiceflow, Copilot Studio, Sierra and more | Sageion",
   description:
-    "How Sageion compares with agent frameworks, workflow engines, integration platforms and in-app copilot kits for putting AI agents inside restaurant and hospitality software.",
+    "How Sageion compares with building it yourself, agent frameworks, workflow engines, integration platforms, chat kits, bot builders and customer-service AI agents for putting AI agents inside restaurant and hospitality software.",
 };
 
 export default function ComparePage() {
@@ -22,8 +22,9 @@ export default function ComparePage() {
         <p className={styles.lead}>
           Putting AI agents inside your product usually means combining an agent framework, a
           workflow engine, an integrations layer and a chat front end, then building the glue and
-          multi-tenancy yourself. Each of those tools is excellent at its own job. Here is an honest
-          look at what each covers, and what Sageion covers on its own.
+          multi-tenancy yourself. Customer-service AI and bot builders cover part of it for one
+          company's own support. Each of these tools is excellent at its own job. Here is an honest
+          look, from their own documentation, at what each covers and what Sageion covers on its own.
         </p>
       </section>
 
