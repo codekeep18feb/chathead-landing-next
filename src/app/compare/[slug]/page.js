@@ -1,0 +1,95 @@
+// src/app/compare/[slug]/page.js
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import styles from "../compare.module.css";
+import { COMPARISONS, CHECKED, getComparison } from "../data";
+import Matrix from "../Matrix";
+import Cta from "../Cta";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return COMPARISONS.map((c) => ({ slug: c.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const c = getComparison(slug);
+  if (!c) return {};
+  return { title: `${c.title} | Sageion`, description: c.metaDescription };
+}
+
+export default async function ComparisonPage({ params }) {
+  const { slug } = await params;
+  const c = getComparison(slug);
+  if (!c) notFound();
+
+  return (
+    <div className={styles.page}>
+      <Link href="/compare/" className={styles.back}>← All comparisons</Link>
+
+      <section className={styles.hero}>
+        <span className={styles.badge}>Compare</span>
+        <h1 className={styles.title}>
+          Sageion vs <span className={styles.highlight}>{c.name}</span>
+        </h1>
+        <p className={styles.lead}>{c.intro}</p>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.twoCol}>
+          <div className={styles.panel}>
+            <h2>What {c.name} does well</h2>
+            <ul>{c.strengths.map((s) => <li key={s}>{s}</li>)}</ul>
+          </div>
+          <div className={`${styles.panel} ${styles.panelUs}`}>
+            <h2>Where Sageion is different</h2>
+            <ul>{c.difference.map((s) => <li key={s}>{s}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.together}>
+          <h2>Using both</h2>
+          <p>{c.together}</p>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>Which fits you</h2>
+        <div className={styles.pick}>
+          <div>
+            <h3>Choose {c.name} if</h3>
+            <p>{c.pickThem}</p>
+          </div>
+          <div>
+            <h3>Choose Sageion if</h3>
+            <p>{c.pickUs}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>At a glance</h2>
+        <Matrix only={[c.slug]} />
+      </section>
+
+      {c.sources.length > 0 && (
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Sources</h2>
+          <p className={styles.sectionSub}>Their own documentation, checked in {CHECKED}.</p>
+          <ul className={styles.sources}>
+            {c.sources.map((s) => (
+              <li key={s.href}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer nofollow">{s.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <Cta />
+    </div>
+  );
+}

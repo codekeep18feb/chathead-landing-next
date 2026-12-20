@@ -154,6 +154,12 @@ const Footer = () => {
 
             <ul className={styles.linkList}>
               <li>
+                <Link href="/compare">
+                  Compare Sageion
+                </Link>
+              </li>
+
+              <li>
                 <Link href="/why-runtime">
                   Runtime vs Framework
                 </Link>

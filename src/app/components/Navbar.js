@@ -365,9 +365,9 @@ const Navbar = () => {
               <Link href="/deployment">Deployment</Link>
             </li>
 
-            {/* Why Runtime (New direct link) */}
+            {/* Compare (the engineer-level "why runtime" page is linked from the home page and footer) */}
             <li className={styles.links} style={{ display: "flex" }}>
-              <Link href="/why-runtime">Why Runtime</Link>
+              <Link href="/compare">Compare</Link>
             </li>
 
             {/* Why Sageion */}
