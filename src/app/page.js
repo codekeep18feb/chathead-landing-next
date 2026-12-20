@@ -76,7 +76,7 @@ const ALL_IN_ONE = [
   {
     icon: "⏳",
     title: "Multi-step operations",
-    body: "Check stock, raise a purchase order, wait for the manager's approval, then carry on, even when the approval comes hours later.",
+    body: "Check stock, raise a purchase order, wait for the manager's approval or your back end, then carry on in the same chat. You set how long each step may wait.",
     otherwise: "a workflow engine",
   },
   {
