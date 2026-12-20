@@ -7,7 +7,7 @@ export const solutionList = {
       icon: "Asset/icons/marketplace.svg",
       iconType: "svg",
       subHeading: "Restaurant CRMs",
-      text: "Plug deterministic AI agents into Petpooja, Posist, Rista and similar platforms. Turn existing POS, inventory, and payment APIs into intelligent workflows with auto-generated UI — without rewriting your backend.",
+      text: "Give your restaurant CRM or POS deterministic AI agents. Turn existing POS, inventory, and payment APIs into intelligent workflows with auto-generated UI — without rewriting your backend.",
     },
     {
       slug: "franchise-management",

@@ -34,7 +34,7 @@ const options = [
     title: "Sageion On-Prem",
     subtitle: "The whole platform, on your servers.",
     status: { label: "New", cls: styles.new },
-    text: "The same backend services that power Sageion Cloud, packaged as a single Docker Compose stack. Your data, users and credentials never leave your network.",
+    text: "The same backend services that power Sageion Cloud, packaged as a single Docker Compose stack. Your data, users and credentials stay on your network; point it at your own AI endpoints and nothing needs to leave it.",
     points: [
       "One compose file: API gateway, Lambda runtime, MongoDB, queue (ElasticMQ), object storage (MinIO) and mail",
       "Your own domain for the API, admin panel and real-time sockets",

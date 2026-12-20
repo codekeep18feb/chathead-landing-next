@@ -141,8 +141,9 @@ export default function WhyRuntimePage() {
   <h3>Metering, Not Custody</h3>
   <p>
     Every execution carries app_name and uid. That's the entire billing surface.
-    You build the invoice, not the pipeline. The runtime never holds PII, order
-    history, or pricing — only a reference you can resolve.
+    You build the invoice, not the pipeline. The runtime does not keep your
+    customer profiles, order history or pricing: they pass through to answer a request, and
+    billing uses only a reference you can resolve.
   </p>
   <p className={styles.cardNote}>
     In a framework, you build both the metering and the custody layer. Every

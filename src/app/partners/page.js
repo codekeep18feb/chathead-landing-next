@@ -307,7 +307,7 @@ export default function PartnersPage() {
               <textarea
                 className={styles.textarea}
                 rows={5}
-                placeholder="We're a Petpooja-tier CRM with 500 restaurant clients. We want to ship an AI agent to our top 50 franchise customers. Looking for a white-label runtime layer..."
+                placeholder="We're a restaurant CRM with 500 restaurant clients. We want to ship an AI agent to our top 50 franchise customers. Looking for a white-label runtime layer..."
                 value={formData.message}
                 onChange={handleChange("message")}
               />

@@ -42,7 +42,7 @@ export default function BillingPage() {
     {
       question: "How much of my customers' data do you hold?",
       answer:
-        "Almost none. We hold an opaque uid — a reference that only you can resolve. Your customer profiles, order history, menu, and pricing never leave your database.",
+        "Almost none. We hold an opaque uid — a reference that only you can resolve. Your customer profiles, order history, menu and pricing stay in your database; they pass through only to answer a request.",
     },
     {
       question: "What if I want to build my own billing later?",
@@ -62,7 +62,7 @@ export default function BillingPage() {
       <section className={styles.hero}>
         <div className={styles.heroBadge}>💰 Billing & Metering</div>
         <h1 className={styles.heroTitle}>
-          Bill 70,000 Restaurants.
+          Bill Every Restaurant Separately.
           <br />
           <span className={styles.highlight}>Hold Nothing.</span>
         </h1>

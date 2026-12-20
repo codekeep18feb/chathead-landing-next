@@ -54,14 +54,14 @@ export default function SecurityPage() {
   const compliance = [
     {
       name: "GDPR",
-      status: "Compliant",
-      kind: "met",
+      status: "Aligned",
+      kind: "self",
       text: "Data processing agreement, published subprocessor list, guest data export and erasure on request, and retention limits that delete data on a schedule.",
     },
     {
       name: "India DPDP Act",
-      status: "Compliant",
-      kind: "met",
+      status: "Aligned",
+      kind: "self",
       text: "A grievance officer, erasure on request, data kept only as long as needed, and breach notice to the Data Protection Board and customers.",
     },
     {
@@ -72,9 +72,9 @@ export default function SecurityPage() {
     },
     {
       name: "EU AI Act",
-      status: "Compliant",
-      kind: "met",
-      text: "Guests are told they are talking to an AI, and our AI transparency page explains how the agent works and its limits.",
+      status: "Aligned",
+      kind: "self",
+      text: "Guests are told they are talking to an AI (rolling out to every install), and our AI transparency page explains how the agent works and its limits.",
     },
     {
       name: "PCI DSS",
@@ -90,9 +90,9 @@ export default function SecurityPage() {
     },
     {
       name: "OWASP Top 10 and LLM Top 10",
-      status: "Tested",
+      status: "Reviewed",
       kind: "self",
-      text: "Tested against the web and LLM application risk lists, including prompt injection and excessive agency (skills that change data ask for confirmation).",
+      text: "Every change is reviewed against the OWASP web, API and LLM risk lists, including prompt injection and excessive agency, with static analysis on every push.",
     },
     {
       name: "CIS Docker Benchmark",
@@ -102,9 +102,9 @@ export default function SecurityPage() {
     },
     {
       name: "CSA STAR Level 1",
-      status: "CAIQ v4",
-      kind: "self",
-      text: "Every control of the Cloud Controls Matrix answered in the CAIQ v4 questionnaire, available on request.",
+      status: "In progress",
+      kind: "planned",
+      text: "Every control of the Cloud Controls Matrix answered in a CAIQ v4 self-assessment, available on request. Submission to the STAR Registry is in progress.",
     },
     {
       name: "NIST AI RMF",
@@ -116,13 +116,13 @@ export default function SecurityPage() {
       name: "SOC 2",
       status: "In progress",
       kind: "planned",
-      text: "Controls for security, availability, confidentiality and privacy are designed, documented and in place.",
+      text: "Controls for security, availability, confidentiality and privacy are designed and documented. The audit is planned; we are not SOC 2 certified yet.",
     },
     {
       name: "ISO/IEC 27001 and 42001",
       status: "Aligned",
       kind: "planned",
-      text: "Our information security and AI management policies and controls follow both standards.",
+      text: "Our information security and AI management policies are written to follow both standards. We are not certified.",
     },
   ];
 

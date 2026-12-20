@@ -60,7 +60,7 @@ const DEPLOY = [
     featured: true,
     status: ["New", styles.new],
     title: "Sageion On-Prem",
-    tag: "Guest and payment data never leaves your servers.",
+    tag: "Guest and payment data stays on your servers.",
     points: [
       "One Docker Compose stack — gateway, services, database, queue, storage",
       "Your own domain, SMTP, MongoDB and AI endpoints",
@@ -156,7 +156,8 @@ export function DeployAnywhereSection() {
         <p className={page.storySubtitle}>
           Same agents, same API configs, same chains — managed by us in the cloud,
           or installed on your own servers so guest, order and payment data
-          never leaves your network.
+          stays in your own databases. Point it at your own AI endpoints and
+          nothing needs to leave your network.
         </p>
       </div>
 

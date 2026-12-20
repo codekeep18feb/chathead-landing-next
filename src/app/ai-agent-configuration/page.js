@@ -131,29 +131,7 @@ const BENEFITS = [
     icon: "🔄",
     title: "Auth‑Ready",
     description:
-      "Supports API keys, Bearer tokens, JWT, custom headers, and in-chat OTP flows. Never worry about auth again.",
-  },
-];
-
-// ─── Social Proof ──────────────────────────────────────────────────
-const SOCIAL_PROOF = [
-  {
-    quote:
-      "We connected our entire booking API in under 10 minutes using the cURL importer. Our AI bot went from 'I don't understand' to booking rooms instantly.",
-    role: "CTO",
-    industry: "Hospitality Platform",
-  },
-  {
-    quote:
-      "I'm not a developer, but I was able to connect our order management API and set up a complete transactional workflow in the same afternoon. This is a game-changer.",
-    role: "Product Manager",
-    industry: "E‑commerce",
-  },
-  {
-    quote:
-      "The ability to reuse a single API config across multiple intents saved us months of work. We'll never go back to building separate integrations.",
-    role: "Senior Engineer",
-    industry: "SaaS",
+      "Supports API keys, Bearer tokens, JWT, custom headers, and in-chat OTP flows. Your auth stays as it is.",
   },
 ];
 

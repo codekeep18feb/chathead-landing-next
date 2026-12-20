@@ -116,7 +116,7 @@ function Pricing() {
           </div>
           <div className={styles.valueProp}>
             <span className={styles.valueIcon}>⚡</span>
-            <span>No LLM token costs</span>
+            <span>No per-token AI bills</span>
           </div>
           <div className={styles.valueProp}>
             <span className={styles.valueIcon}>🌍</span>

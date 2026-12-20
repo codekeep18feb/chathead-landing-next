@@ -58,7 +58,7 @@ const ConnectorsPage = () => {
         "The admin renders the parameter form from the schema",
         "Scope checks run before the vendor API ever gets called",
         "Adding a new provider is a code change, not a UI rebuild",
-        "Zero downtime when new operations ship",
+        "New operations ship without redeploying your agents",
       ],
       proof: "The catalog grows without touching the admin.",
       color: "#F59E0B",
