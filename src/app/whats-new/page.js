@@ -4,7 +4,7 @@ import Link from "next/link";
 import styles from "../components/shared/Updates.module.css";
 
 export const metadata = {
-  title: "What's New | Sageion",
+  title: "What's new in Sageion: latest releases | Sageion",
   description:
     "Recent Sageion releases: on-prem installs, copy an app, bulk cURL and OpenAPI import, run & test, and new connectors.",
 };

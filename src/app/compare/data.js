@@ -203,7 +203,7 @@ export const COMPARISONS = [
     name: "Building it yourself",
     title: "Sageion vs building it yourself with LLM function calling",
     metaDescription:
-      "Why not wire your POS and CRM APIs to OpenAI, Claude or Gemini with function calling yourself? What the providers' own docs say you must build, and when Sageion saves the work.",
+      "Should you wire your POS and CRM APIs to OpenAI, Claude or Gemini yourself? What the providers' own docs say you must build, and when Sageion saves the work.",
     intro:
       "The most common alternative is not another product: it is your own team connecting your APIs to OpenAI, Claude or Gemini with function calling. It is a real option, and for some teams the right one. Here is what the model providers' own documentation says you will build and own on the way from a demo to something every one of your customers uses.",
     strengths: [
@@ -249,7 +249,7 @@ export const COMPARISONS = [
     name: "n8n",
     title: "Sageion vs n8n",
     metaDescription:
-      "n8n vs Sageion for AI agents inside a restaurant or hospitality software product: the embedded chat, approvals, waiting operations, forms and per-customer setup.",
+      "n8n vs Sageion for AI agents inside restaurant software: the embedded chat, approvals, operations that wait, in-chat forms and per-customer setup.",
     intro:
       "n8n is an excellent workflow automation tool, with AI agents, hundreds of integrations and a strong self-hosting story. It was built for automating work. Sageion was built for one job: an AI assistant inside the product you sell, used by all of your customers. Here is where that difference shows, using n8n's own documentation.",
     strengths: [
@@ -330,7 +330,7 @@ export const COMPARISONS = [
     name: "CopilotKit and OpenAI ChatKit",
     title: "Sageion vs CopilotKit and OpenAI ChatKit",
     metaDescription:
-      "CopilotKit and OpenAI ChatKit vs Sageion for AI agents inside restaurant and hospitality software: toolkits you build with, or a finished assistant on your APIs.",
+      "CopilotKit and OpenAI ChatKit vs Sageion for AI agents inside restaurant software: toolkits you build with, or a finished assistant on your APIs.",
     intro:
       "CopilotKit and OpenAI's ChatKit are the closest in shape to Sageion: both put an AI assistant inside your app, and both are very good developer toolkits. With a toolkit your team still writes the agent, the tools, the screens, the sign-in and the per-customer setup. Sageion is that finished, from your APIs to your users' screens. Here is the difference, using their own documentation.",
     strengths: [
@@ -371,7 +371,7 @@ export const COMPARISONS = [
     name: "Microsoft Copilot Studio and Google Dialogflow CX",
     title: "Sageion vs Microsoft Copilot Studio and Google Dialogflow CX",
     metaDescription:
-      "Copilot Studio and Dialogflow CX (Conversational Agents) vs Sageion for AI agents inside restaurant and hospitality software: time limits, sign-in, handover and embedding.",
+      "Copilot Studio and Dialogflow CX vs Sageion for AI agents inside restaurant software: time limits, user sign-in, human handover and embedding.",
     intro:
       "Microsoft Copilot Studio and Google's Conversational Agents (Dialogflow CX) are the big-cloud bot builders. They are strong for a company's own internal assistants and contact centres. Putting an agent inside the product you sell, for every one of your customers, is a different job. Here is where that shows, using Microsoft's and Google's own documentation.",
     strengths: [
@@ -413,7 +413,7 @@ export const COMPARISONS = [
     name: "Intercom Fin, Zendesk AI agents and Ada",
     title: "Sageion vs Intercom Fin, Zendesk AI agents and Ada",
     metaDescription:
-      "Customer-service AI agents vs Sageion: per-resolution pricing, API timeouts and support-desk focus, or AI agents that run operations inside the software you sell.",
+      "Intercom Fin, Zendesk and Ada vs Sageion: per-resolution pricing and support-desk focus, or AI agents that run operations inside the software you sell.",
     intro:
       "Intercom Fin, Zendesk's AI agents and Ada are mature customer-service AI: they answer questions, resolve tickets and hand over to human agents. Sageion is built for a different job: AI agents that run operations (checking stock, raising purchase orders, booking, approving) inside the software you sell to restaurants. Here is where that shows, using their own documentation.",
     strengths: [
@@ -452,7 +452,7 @@ export const COMPARISONS = [
     name: "Voiceflow and Botpress",
     title: "Sageion vs Voiceflow and Botpress",
     metaDescription:
-      "Voiceflow and Botpress vs Sageion for AI agents inside restaurant and hospitality software: resuming on your back end, signed-in users, in-chat forms and per-customer setup.",
+      "Voiceflow and Botpress vs Sageion for AI agents inside restaurant software: resuming on your back end, signed-in users, in-chat forms, per-customer setup.",
     intro:
       "Voiceflow and Botpress are popular agent builders with visual editors, LLM steps and embeddable web chat. They are the closest no-code tools to Sageion. The difference shows when an agent has to run real operations inside the software you sell, for many customers. Here it is, using their own documentation.",
     strengths: [
@@ -492,7 +492,7 @@ export const COMPARISONS = [
     name: "Vercel AI SDK",
     title: "Sageion vs Vercel AI SDK",
     metaDescription:
-      "Vercel AI SDK vs Sageion for AI agents inside restaurant and hospitality software: a TypeScript toolkit you build with, or a finished agent platform with a widget, async steps and per-customer setup.",
+      "Vercel AI SDK vs Sageion: a TypeScript toolkit you build with, or a finished agent platform with a widget, waiting steps and per-customer setup.",
     intro:
       "The Vercel AI SDK is the most popular TypeScript toolkit for adding AI to an app: one API across model providers, streaming, typed tools and chat hooks. It is a toolkit, so everything around it is yours to build. Here is what that means for agents inside the software you sell, using Vercel's own documentation.",
     strengths: [
@@ -532,7 +532,7 @@ export const COMPARISONS = [
     name: "Rasa",
     title: "Sageion vs Rasa",
     metaDescription:
-      "Rasa vs Sageion for AI agents inside restaurant and hospitality software: a conversational AI framework you code and host, or configured agents on your APIs with per-customer setup.",
+      "Rasa vs Sageion for AI agents inside restaurant software: a framework you code and host, or configured agents on your APIs with per-customer setup.",
     intro:
       "Rasa is a well-known conversational AI framework, now the Rasa Platform with CALM and a no-code flow builder, and it is a common choice when everything must run on your own servers. It is a framework you build a product with. Here is what that means for agents inside the software you sell, using Rasa's own documentation.",
     strengths: [
@@ -573,7 +573,7 @@ export const COMPARISONS = [
     name: "Salesforce Agentforce",
     title: "Sageion vs Salesforce Agentforce",
     metaDescription:
-      "Salesforce Agentforce vs Sageion for AI agents inside restaurant and hospitality software: Salesforce org, Data 360 and metered credits, or agents on your own APIs with a flat monthly price.",
+      "Salesforce Agentforce vs Sageion: a Salesforce org, Data 360 and metered credits, or agents on your own APIs with a flat monthly price.",
     intro:
       "Salesforce Agentforce puts AI agents on top of Salesforce: CRM data, Service Cloud and a mature contact-centre stack. If your business already runs on Salesforce, it is a natural choice. If you build restaurant software on your own stack, the agent has to live on your APIs and inside your product. Here is the difference, using Salesforce's own documentation.",
     strengths: [
@@ -613,7 +613,7 @@ export const COMPARISONS = [
     name: "Kore.ai and Cognigy",
     title: "Sageion vs Kore.ai and Cognigy",
     metaDescription:
-      "Kore.ai and NiCE Cognigy vs Sageion for AI agents inside restaurant and hospitality software: enterprise contact-centre platforms, or agents inside the product you sell with published plans.",
+      "Kore.ai and Cognigy vs Sageion: enterprise contact-centre platforms, or AI agents inside the restaurant software you sell, with published plans.",
     intro:
       "Kore.ai and Cognigy (now part of NiCE) are capable enterprise conversational AI platforms, strongest in large contact centres and voice. They can wait for outside systems and show rich messages, so the difference is less about features and more about who they are built for. Here it is, using their own documentation.",
     strengths: [

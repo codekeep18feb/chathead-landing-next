@@ -6,9 +6,9 @@ import Matrix from "./Matrix";
 import Cta from "./Cta";
 
 export const metadata = {
-  title: "Sageion alternatives compared: n8n, Intercom Fin, Voiceflow, Copilot Studio, Agentforce, Rasa and more | Sageion",
+  title: "Sageion vs n8n, Intercom Fin, Agentforce, Rasa and more | Sageion",
   description:
-    "How Sageion compares with building it yourself, agent frameworks, workflow engines, integration platforms, chat kits, bot builders and customer-service AI agents for putting AI agents inside restaurant and hospitality software.",
+    "Honest comparisons of Sageion with building it yourself, agent frameworks, bot builders and customer-service AI, from each product's own documentation.",
 };
 
 export default function ComparePage() {
