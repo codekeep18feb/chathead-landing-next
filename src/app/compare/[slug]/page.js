@@ -2,18 +2,21 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import styles from "../compare.module.css";
-import { COMPARISONS, CHECKED, getComparison } from "../data";
+import { COMPARISONS, CHECKED, RETIRED, getComparison } from "../data";
 import Matrix from "../Matrix";
 import Cta from "../Cta";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return COMPARISONS.map((c) => ({ slug: c.slug }));
+  return [...COMPARISONS.map((c) => c.slug), ...Object.keys(RETIRED)].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
+  if (RETIRED[slug]) {
+    return { title: "Moved | Sageion", robots: { index: false }, alternates: { canonical: RETIRED[slug] } };
+  }
   const c = getComparison(slug);
   if (!c) return {};
   return { title: `${c.title} | Sageion`, description: c.metaDescription };
@@ -21,6 +24,17 @@ export async function generateMetadata({ params }) {
 
 export default async function ComparisonPage({ params }) {
   const { slug } = await params;
+  if (RETIRED[slug]) {
+    // Static export has no server redirects, so the old address refreshes to the new one.
+    return (
+      <div className={styles.page}>
+        <meta httpEquiv="refresh" content={`0;url=${RETIRED[slug]}`} />
+        <p>
+          This comparison has moved: <Link href={RETIRED[slug]}>continue here</Link>.
+        </p>
+      </div>
+    );
+  }
   const c = getComparison(slug);
   if (!c) notFound();
 

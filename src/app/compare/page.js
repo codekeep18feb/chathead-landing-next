@@ -6,7 +6,7 @@ import Matrix from "./Matrix";
 import Cta from "./Cta";
 
 export const metadata = {
-  title: "Sageion alternatives compared: n8n, LangGraph, Intercom Fin, Voiceflow, Copilot Studio, Sierra and more | Sageion",
+  title: "Sageion alternatives compared: n8n, LangGraph, Intercom Fin, Voiceflow, Copilot Studio, Vercel AI SDK and more | Sageion",
   description:
     "How Sageion compares with building it yourself, agent frameworks, workflow engines, integration platforms, chat kits, bot builders and customer-service AI agents for putting AI agents inside restaurant and hospitality software.",
 };

@@ -83,34 +83,6 @@ export const MATRIX = [
     },
   },
   {
-    name: "Temporal and Inngest",
-    slug: "temporal",
-    cells: {
-      agent: ["partly", "Agent loop in code (OpenAI Agents SDK, AgentKit)"],
-      apis: ["partly", "You write each call as an activity or step"],
-      steps: ["yes", "Durable execution is their core; approvals are code you write"],
-      widget: ["no", "Back-end only"],
-      ui: ["no", "Back-end only"],
-      tenants: ["build", "A pattern you build (task queues, fairness keys)"],
-      onprem: ["yes", "Self-host: you run the server and databases"],
-      vertical: ["no", "General purpose"],
-    },
-  },
-  {
-    name: "Composio, Pipedream, Paragon, Zapier",
-    slug: "composio",
-    cells: {
-      agent: ["no", "You bring the agent"],
-      apis: ["partly", "Your own API: code (experimental) or your own MCP server"],
-      steps: ["no", "No wait, resume or approval steps"],
-      widget: ["no", "Not their focus"],
-      ui: ["no", "Not their focus"],
-      tenants: ["yes", "Per-user connected accounts"],
-      onprem: ["partly", "Enterprise plans only"],
-      vertical: ["no", "Horizontal"],
-    },
-  },
-  {
     name: "CopilotKit and OpenAI ChatKit",
     slug: "copilotkit",
     cells: {
@@ -167,20 +139,6 @@ export const MATRIX = [
     },
   },
   {
-    name: "Sierra",
-    slug: "sierra",
-    cells: {
-      agent: ["yes", "Agent Studio and Agent SDK"],
-      apis: ["yes", "Connects to your systems, often with Sierra's engineers"],
-      steps: ["partly", "Not publicly documented"],
-      widget: ["yes", "Chat, voice, SMS, WhatsApp, email"],
-      ui: ["partly", "Not publicly documented"],
-      tenants: ["no", "Each brand buys its own agent"],
-      onprem: ["no", "Hosted on AWS; no self-host documented"],
-      vertical: ["partly", "Consumer brands, including hospitality"],
-    },
-  },
-  {
     name: "Vercel AI SDK",
     slug: "vercel-ai-sdk",
     cells: {
@@ -216,6 +174,7 @@ export const COMPARISONS = [
       "Waiting is yours to run. Providers now offer approval hooks and, at Anthropic, async tool results, but your application still holds the conversation state, enforces the waits and approvals, and makes repeated calls safe. In Sageion, any step can wait for your back end and resume in the same chat, without repeating the call that started the wait.",
       "Security controls are yours to build. OWASP's LLM Top 10 asks for least privilege, actions run as the signed-in user, authorisation enforced in your systems rather than by the model, and a person approving high-impact actions, and says there may be no fool-proof defence against prompt injection. Sageion runs every action as your signed-in user against your own APIs, and any step can pause until someone approves it in your system. Your APIs stay the final check.",
       "The platform keeps moving. OpenAI shut down its Assistants API on 26 August 2026 and Agent Builder on 30 November 2026, and all three providers retire models on a regular cycle (Anthropic gives at least 60 days' notice). Each change is work for your team; on Sageion, keeping up with models and APIs is our job.",
+      "And the pieces you would assemble. A durable workflow engine such as Temporal or Inngest makes waiting reliable, but every workflow is deterministic code, approvals are signal handlers you write, multi-tenancy is a pattern you build, and self-hosting means running the server, its database and your workers. A tool platform such as Composio, Pipedream or Paragon connects agents to other companies' apps, but adding your own API is code (Composio labels custom tools experimental) and it brings no agent, chat or multi-step flow. Composio switched off its v1 and v2 APIs in December 2025, Pipedream is retiring its Workflows product, and Zapier Chatbots stops on 15 March 2027. Sageion is the agent, the workflow, your APIs and the chat, in one.",
       "Then the product around it. Your customers need a widget inside your app that knows who is signed in, forms and tables built from your data, replies in the guest's language and handover to a person, and you need an app, keys and usage records for every brand you serve, in the cloud or on their servers. That is Sageion out of the box.",
     ],
     together:
@@ -233,6 +192,13 @@ export const COMPARISONS = [
       { label: "OWASP LLM01:2025 Prompt Injection", href: "https://genai.owasp.org/llmrisk/llm01-prompt-injection/" },
       { label: "OpenAI deprecations", href: "https://developers.openai.com/api/docs/deprecations" },
       { label: "Anthropic model deprecations", href: "https://platform.claude.com/docs/en/about-claude/model-deprecations" },
+      { label: "Temporal: workflow determinism", href: "https://docs.temporal.io/workflow-definition" },
+      { label: "Temporal: message passing (signals and updates)", href: "https://docs.temporal.io/encyclopedia/workflow-message-passing" },
+      { label: "Composio: custom tools", href: "https://docs.composio.dev/docs/extending-sessions/custom-tools-and-toolkits.md" },
+      { label: "Pipedream Workflows retirement", href: "https://pipedream.com/docs/workflows" },
+      { label: "Temporal: multi-tenant patterns", href: "https://docs.temporal.io/production-deployment/multi-tenant-patterns" },
+      { label: "Composio: new SDK migration (v1/v2 off)", href: "https://docs.composio.dev/docs/migration-guide/new-sdk" },
+      { label: "Zapier Chatbots shutdown", href: "https://help.zapier.com/hc/en-us/articles/50639840256013" },
       { label: "Gartner: over 40% of agentic AI projects cancelled by 2027 (prediction)", href: "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" },
     ],
   },
@@ -315,87 +281,6 @@ export const COMPARISONS = [
       { label: "ToolNode error handling", href: "https://reference.langchain.com/python/langgraph.prebuilt/tool_node/ToolNode" },
       { label: "Google ADK web UI (not for production)", href: "https://adk.dev/runtime/web-interface/" },
       { label: "OpenAI ChatKit (Agent Builder shut down)", href: "https://developers.openai.com/api/docs/guides/chatkit" },
-    ],
-  },
-  {
-    slug: "temporal",
-    name: "Temporal and Inngest",
-    title: "Sageion vs Temporal and Inngest",
-    metaDescription:
-      "Temporal and Inngest vs Sageion for AI agents inside restaurant and hospitality software: durable workflow engines you code and run, or a ready assistant on your APIs.",
-    intro:
-      "Temporal and Inngest make long-running code reliable: it survives crashes, retries and waits for events. If your question is how to run durable workflows in code, they are among the best answers. An AI assistant inside the product you sell needs durability and several layers on top of it. Here is the difference, using their own documentation.",
-    strengths: [
-      "Temporal: proven durable execution at very large scale, an MIT-licensed server, SDKs in many languages, timers that can wait for years, and Temporal Cloud with up to 24/7 support.",
-      "Temporal: strong isolation with namespaces, plus fairness keys and per-key rate limits, and an OpenAI Agents SDK integration (generally available for Python).",
-      "Inngest: fast for TypeScript and serverless teams, with steps, sleeps and waiting for events built in, AgentKit for agents, self-hosting and a generous free tier.",
-    ],
-    difference: [
-      "Code versus configuration. In Temporal every workflow is code that must be deterministic so it can be replayed, every API call is an activity you write, and changing a workflow that is already running needs versioning or patching. In Sageion you import your APIs from cURL or OpenAPI and chain them in a dashboard, branching on each API's answer.",
-      "Approvals and callbacks. Both can wait, but the approval is code you write: signal or update handlers in Temporal, an event you send for Inngest's waitForEvent, plus your own UI that sends it. In Sageion, any step can be marked async: your back end calls back with resumeChain or finishChain, and the user sees the result in the same chat.",
-      "No user-facing layer. Temporal's agent integration runs the agent loop inside a workflow and calls the model as an activity; it provides no intent detection, chat widget or end-user screens. Sageion includes the language understanding and a widget that knows the signed-in user, shows forms and tables from your data, replies in the guest's language and hands over to a person.",
-      "Every customer set up. Temporal's multi-tenant guide is a pattern you build (task queues or fairness keys, routing, onboarding, per-tenant limits and monitoring), and one namespace per tenant suits only a few dozen tenants. Sageion gives each brand, outlet group or franchise its own app, keys and usage records.",
-      "What you run. Self-hosting Temporal means running the server, its database, separate visibility storage and your workers, with careful upgrades of server and schema. Inngest's server is under the SSPL, not an open-source licence, and self-hosted installs get no guaranteed support. Sageion runs in our cloud, or on your servers on the Dedicated plan as one Docker Compose stack.",
-      "Cost and limits you design around. Temporal Cloud bills per action plus storage, and Inngest bills per execution, counting every step of a run. Both have fixed limits on history, payload size and messages that your workflow design has to respect.",
-    ],
-    together:
-      "If parts of your back end already run on Temporal or Inngest, keep them: Sageion calls your APIs, and your workflows can report back with resumeChain when they finish, so the result appears in the guest's chat.",
-    pickThem:
-      "You need durable, code-first workflows across your whole back end, with or without AI, and engineers to write and run them.",
-    pickUs:
-      "You need an AI assistant in your product whose operations can wait and resume, without building the engine, the AI layer, the per-customer setup and the UI yourself.",
-    sources: [
-      { label: "Temporal workflow definition (determinism, versioning)", href: "https://docs.temporal.io/workflow-definition" },
-      { label: "Temporal message passing (signals, updates)", href: "https://docs.temporal.io/encyclopedia/workflow-message-passing" },
-      { label: "Temporal + OpenAI Agents SDK", href: "https://docs.temporal.io/develop/python/integrations/openai-agents" },
-      { label: "Temporal multi-tenant patterns", href: "https://docs.temporal.io/production-deployment/multi-tenant-patterns" },
-      { label: "Temporal self-hosted guide", href: "https://docs.temporal.io/self-hosted-guide" },
-      { label: "Temporal Cloud limits", href: "https://docs.temporal.io/cloud/limits" },
-      { label: "Temporal pricing", href: "https://temporal.io/pricing" },
-      { label: "Inngest pricing", href: "https://www.inngest.com/pricing" },
-      { label: "Inngest usage limits", href: "https://www.inngest.com/docs/usage-limits/inngest" },
-      { label: "Inngest self-hosting", href: "https://www.inngest.com/docs/self-hosting" },
-      { label: "AgentKit human-in-the-loop", href: "https://agentkit.inngest.com/advanced-patterns/human-in-the-loop" },
-    ],
-  },
-  {
-    slug: "composio",
-    name: "Composio, Pipedream, Paragon and Zapier",
-    title: "Sageion vs Composio, Pipedream, Paragon and Zapier",
-    metaDescription:
-      "Composio and other tool platforms vs Sageion: connecting agents to other companies' apps, or AI agents built on your own product's APIs with UI and approvals.",
-    intro:
-      "Composio, Pipedream Connect, Paragon and Zapier connect AI agents to other companies' apps, such as Slack, Gmail, Salesforce or HubSpot, and manage each user's sign-in to them. They do that well. Your restaurant customers mainly need your own features (orders, stock, reservations, purchase orders) to work through AI. That is a different job, and it is Sageion's. Here is the difference, using Composio's own documentation.",
-    strengths: [
-      "Composio: a very large catalogue of ready-made toolkits with managed OAuth and token storage, usable from any agent framework or MCP client.",
-      "Composio: triggers with signed webhooks and retries, optional Zero Data Retention, and SOC 2 Type II and ISO 27001 (per its pricing page).",
-      "Pipedream Connect and Paragon: managed sign-in to thousands of APIs, and embedded account-connection screens. Zapier: Zapier MCP and Agents across thousands of apps.",
-    ],
-    difference: [
-      "Your own API. In Composio, adding your own API means writing a tool in code through a feature its docs label experimental, or hosting your own MCP server and registering it. Sageion is built around your APIs: import them from cURL or OpenAPI, keep your own authentication headers, and set them up in a dashboard.",
-      "The agent and the screens. Composio supplies tools; its docs say to pass them to your agent or LLM framework, so you still build the agent, the prompts and the chat. Sageion includes the agent logic and the widget your users see, with forms, tables and buttons built from your data, languages and handover to a person.",
-      "Operations that take more than one call. Composio documents no multi-step workflows, waits, resumes or approvals; triggers deliver an event to a public webhook and you write the handler. Sageion chains your API calls, branches on each answer, waits for approvals or your back end, and resumes in the same chat.",
-      "Data. Unless Zero Data Retention is on (a paid option, per project, from the day it is switched on), Composio keeps each tool call's inputs and outputs in its logs for up to a year. Sageion does not store API request or response bodies unless you turn capture on for that API.",
-      "Where it runs. Composio's bring-your-own-cloud, VPC and self-hosting are Enterprise-only; otherwise every call goes through Composio's cloud. Paragon's on-premise option is also Enterprise-only. Sageion runs in our cloud, or entirely on your servers on the Dedicated plan.",
-      "Stability. Composio's v1 and v2 APIs were switched off in December 2025 after a rename of its core concepts. Pipedream's own docs say its Workflows product is being retired, and Zapier has announced that Zapier Chatbots stops working on 15 March 2027.",
-    ],
-    together:
-      "They complement each other. If your assistant also needs to post to Slack or update a CRM your customers use, a connector platform can sit behind one of your APIs, and Sageion calls that API as an action.",
-    pickThem:
-      "Your agent mainly needs to act in many third-party apps on behalf of each user, and you are building the agent and its UI yourself.",
-    pickUs:
-      "Your agent mainly needs to run your own product's operations for your customers, with real screens, approvals and per-customer setup, ready-made.",
-    sources: [
-      { label: "Composio custom tools and toolkits", href: "https://docs.composio.dev/docs/extending-sessions/custom-tools-and-toolkits.md" },
-      { label: "Composio remote custom toolkits (MCP)", href: "https://docs.composio.dev/reference/api-reference/toolkits/postCustomToolkits.md" },
-      { label: "Composio triggers", href: "https://docs.composio.dev/docs/triggers.md" },
-      { label: "Composio data retention", href: "https://docs.composio.dev/docs/security/data-retention" },
-      { label: "Composio pricing", href: "https://composio.dev/pricing" },
-      { label: "Composio SDK migration (v3)", href: "https://docs.composio.dev/docs/migration-guide/new-sdk" },
-      { label: "Pipedream Workflows", href: "https://pipedream.com/docs/workflows" },
-      { label: "Workday to acquire Pipedream", href: "https://newsroom.workday.com/2025-11-19-Workday-Signs-Definitive-Agreement-to-Acquire-Pipedream" },
-      { label: "Paragon on-premise (Enterprise)", href: "https://docs.useparagon.com/on-premise/hosting-paragon-on-premise" },
-      { label: "Zapier Chatbots shutdown", href: "https://help.zapier.com/hc/en-us/articles/50639840256013" },
     ],
   },
   {
@@ -561,41 +446,6 @@ export const COMPARISONS = [
     ],
   },
   {
-    slug: "sierra",
-    name: "Sierra",
-    title: "Sageion vs Sierra",
-    metaDescription:
-      "Sierra vs Sageion: enterprise customer-experience agents for one brand, or AI agents inside the software you sell to many restaurants, with published plans and on-prem.",
-    intro:
-      "Sierra is one of the best-funded AI agent companies, building customer-experience agents for large consumer brands, often with its own engineers alongside the customer's team. Sageion serves a different buyer: the software company that wants agents inside the product it sells to many restaurants. Here is the difference, using Sierra's own pages.",
-    strengths: [
-      "A serious enterprise customer base (including Hyatt, Gap, Singapore Airlines and Wayfair) and very large funding, so big buyers see it as a safe choice.",
-      "One agent across chat, voice, SMS, WhatsApp, email and ChatGPT, built without code in Agent Studio or in code with the Agent SDK, with hands-on agent engineers.",
-      "Release discipline (snapshots, regression tests, A/B tests) and a broad set of certifications, including SOC 2, ISO 27001 and HIPAA. It also serves hospitality: Woodside Collection's hotels use a Sierra agent to book restaurant tables.",
-    ],
-    difference: [
-      "Who it is built for. Sierra sells to a brand for that brand's own customers. We found no Sierra programme for software companies that put agents inside their product for many customers. Sageion is built for exactly that: each restaurant, outlet group or franchise on your software gets its own app, keys and usage records from one install.",
-      "How you buy and build. Sierra is sales-led, with agent engineers who design and build agents with you, and we found no public sign-up. Sageion publishes its plans, offers a free trial, and lets your team import its APIs and set up actions in a dashboard the same day.",
-      "Price you can plan. Sierra uses outcome-based pricing (and consumption pricing for some conversations) and publishes no prices. Sageion is a flat monthly price with included AI messages.",
-      "Where it runs. Sierra hosts its platform on AWS, and we found no self-hosted option. Sageion runs in our cloud, or on your servers on the Dedicated plan, so guest and payment data can stay with you.",
-      "Operations and screens, documented. Sageion's async steps that wait for your back end and resume in the same chat, and forms and tables built from your API responses, are documented in our docs. Sierra does not publicly document these in detail.",
-    ],
-    together:
-      "A large hotel or restaurant brand might use Sierra for its own guests. The software that brand runs on can use Sageion to give every one of its customers agents inside the product.",
-    pickThem:
-      "You are a large consumer brand that wants a hands-on partner to build customer-experience agents across every channel.",
-    pickUs:
-      "You build restaurant or hospitality software and want agents inside it for all your customers, self-serve, with published plans and the option to run on your servers.",
-    sources: [
-      { label: "Sierra", href: "https://sierra.ai/" },
-      { label: "Sierra: agent engineers", href: "https://sierra.ai/blog/meet-the-ai-agent-engineer" },
-      { label: "Sierra: outcome-based pricing", href: "https://sierra.ai/blog/outcome-based-pricing-for-ai-agents" },
-      { label: "Sierra Agent SDK", href: "https://sierra.ai/product/agent-sdk" },
-      { label: "Sierra: Woodside Collection", href: "https://sierra.ai/customers/woodside-collection" },
-      { label: "Sierra: travel and hospitality", href: "https://sierra.ai/industries/travel-transportation-hospitality" },
-    ],
-  },
-  {
     slug: "vercel-ai-sdk",
     name: "Vercel AI SDK",
     title: "Sageion vs Vercel AI SDK",
@@ -636,6 +486,13 @@ export const COMPARISONS = [
     ],
   },
 ];
+
+// Pages we retired, and where their old addresses now send visitors.
+export const RETIRED = {
+  temporal: "/compare/build-it-yourself/",
+  composio: "/compare/build-it-yourself/",
+  sierra: "/compare/",
+};
 
 export function getComparison(slug) {
   return COMPARISONS.find((c) => c.slug === slug);
