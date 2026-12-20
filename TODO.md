@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-10.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-13.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -22,5 +22,17 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
   security@sageion.com if you want a separate inbox, and update both.
 - LAND-7 `Expires:` in security.txt is 2027-12-18: renew it before then (RFC 9116 wants under a year).
 - LAND-8 Decide whether to promise an acknowledgement time for reports (for example 3 working days).
-- [ ] LAND-9 The home page and /security show GDPR, DPDP, CCPA and EU AI Act as "Compliant": keep
-      that true by deploying the backend and switching on the checks (see COMP-12, COMP-55, COMP-56).
+- [ ] LAND-9 GDPR, DPDP and EU AI Act now show "Aligned" (2026-12-20), because the checks behind them
+      (retention, AI disclosure, COMP-12/55/56) are not live in production yet. Switch them back to
+      "Compliant" once they are. CSA STAR Level 1 shows "In progress" until the registry submission
+      (COMP-24/49) is accepted.
+
+## Positioning and comparisons
+- [x] LAND-10 Home page names the buyer (companies building restaurant and hospitality software), shows
+      "one setup instead of five projects", and moves technical detail to /platform and /why-runtime;
+      new /compare hub and six comparison pages; every claim on the site checked against the code
+      and reworded where it could not be backed (feat/positioning-compare, 2026-12-20).
+- [ ] LAND-11 Re-check /compare facts (src/app/compare/data.js) every quarter and before big launches:
+      these products change fast (renames, shutdowns, acquisitions). Next check: March 2027.
+- [ ] LAND-12 Replace the illustrative numbers with real ones from the first production customer
+      (setup time, operations run, approval turnaround) and add a case study with their permission.
