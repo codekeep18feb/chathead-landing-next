@@ -87,6 +87,7 @@
 }
 
 .heading {
+  margin-top: 0;
   color: #ffffff;
   font-size: 16px;
   font-weight: 600;
@@ -130,7 +131,7 @@
 }
 
 .copyright {
-  color: #71717a;
+  color: #a1a1aa;
   font-size: 14px;
 }
 

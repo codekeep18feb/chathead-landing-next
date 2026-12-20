@@ -119,7 +119,7 @@
 
 /* Body Styles */
 body {
-  /* font-family: "Lexend", sans-serif; */
+  /* font-family: var(--font-lexend), sans-serif; */
   font-family: Arial, sans-serif;
   background-color: var(--background-color);
   overflow-x: hidden;
@@ -221,7 +221,7 @@ body {
   border: none;
   padding: 10px 20px;
   font-size: 18px;
-  font-family: "Lexend", sans-serif;
+  font-family: var(--font-lexend), sans-serif;
   display: flex;
   align-items: center;
   border-radius: 5px;
@@ -396,4 +396,17 @@ body {
   .body_contnet_section {
     padding: 0rem;
   }
+}
+
+/* Visible to screen readers only: keeps the heading outline in order without changing the design. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

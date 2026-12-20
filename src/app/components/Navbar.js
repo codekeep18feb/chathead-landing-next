@@ -250,18 +250,18 @@ const Navbar = () => {
           onClick={toggleMenu}
         ></div>
 
-        <ul
+        <div
           className={`${styles["nav-links"]} ${menuOpen ? styles.active : ""}`}
           id="nav-links"
         >
-          <div className={styles.navList}>
+          <ul className={styles.navList}>
             {/* Features / Platform */}
-            <div
+            <li
               className={styles.hoverWrapper}
               onMouseEnter={() => handleMouseEnter("platform")}
               onMouseLeave={handleMouseLeave}
             >
-              <li
+              <div
                 className={`${styles.links} ${isMobile && hoveredContentKey === "platform" ? styles.activeLink : ""}`}
                 onClick={(e) => handleNavItemClick("platform", e)}
               >
@@ -282,16 +282,16 @@ const Navbar = () => {
                     <Platform onCloseMenu={closeMenu} />
                   </div>
                 )}
-              </li>
-            </div>
+              </div>
+            </li>
 
             {/* Solutions */}
-            <div
+            <li
               className={styles.hoverWrapper}
               onMouseEnter={() => handleMouseEnter("solutions")}
               onMouseLeave={handleMouseLeave}
             >
-              <li
+              <div
                 className={`${styles.links} ${isMobile && hoveredContentKey === "solutions" ? styles.activeLink : ""}`}
                 onClick={(e) => handleNavItemClick("solutions", e)}
               >
@@ -315,16 +315,16 @@ const Navbar = () => {
                     />
                   </div>
                 )}
-              </li>
-            </div>
+              </div>
+            </li>
 
             {/* Developers */}
-            <div
+            <li
               className={styles.hoverWrapper}
               onMouseEnter={() => handleMouseEnter("developers")}
               onMouseLeave={handleMouseLeave}
             >
-              <li
+              <div
                 className={`${styles.links} ${isMobile && hoveredContentKey === "developers" ? styles.activeLink : ""}`}
                 onClick={(e) => handleNavItemClick("developers", e)}
               >
@@ -348,8 +348,8 @@ const Navbar = () => {
                     />
                   </div>
                 )}
-              </li>
-            </div>
+              </div>
+            </li>
 
             {/* Pricing */}
             <li
@@ -378,7 +378,7 @@ const Navbar = () => {
           >
             <Link href="/WhyWeAreSpecial">Why Sageion</Link>
           </li> */}
-          </div>
+          </ul>
 
           {/* Mobile Auth Buttons */}
           <div className={`${styles["mobile-auth-buttons"]}`}>
@@ -389,7 +389,7 @@ const Navbar = () => {
               <button className={styles.signup}>Sign up</button>
             </a>
           </div>
-        </ul>
+        </div>
 
         {/* Desktop Auth Buttons */}
         <div

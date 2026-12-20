@@ -662,7 +662,7 @@ const ListItem = ({ item, listType, collapsable, fcNonCollapsable, depth }) => {
         >
           {item.sub_items[0]?.tag_type === "li" ? (
             <ul className={styles["content-list"]}>
-              <ContentRenderer content={item.sub_items} />
+              <ContentRenderer content={item.sub_items} bare />
             </ul>
           ) : (
             <ContentRenderer content={item.sub_items} />
@@ -743,7 +743,7 @@ const ContentListItem = ({ item, index, renderLink }) => {
         >
           {item.sub_items[0]?.tag_type === "li" ? (
             <ul className={styles["content-list"]}>
-              <ContentRenderer content={item.sub_items} />
+              <ContentRenderer content={item.sub_items} bare />
             </ul>
           ) : (
             <ContentRenderer content={item.sub_items} />
@@ -757,7 +757,8 @@ const ContentListItem = ({ item, index, renderLink }) => {
 // ============================================================
 // CONTENT RENDERER
 // ============================================================
-const ContentRenderer = ({ content, groupSections = false }) => {
+// `bare` drops the wrapping <div>, for use directly inside a <ul>/<ol> where only <li> may appear.
+const ContentRenderer = ({ content, groupSections = false, bare = false }) => {
   const onLinkClick = useContext(SidebarLinkContext);
 
   if (!content) return null;
@@ -837,8 +838,8 @@ const ContentRenderer = ({ content, groupSections = false }) => {
     );
   };
 
-  return (
-    <div className={`${styles.contents} ${styles.sidebarContentclass}`}>
+  const rendered = (
+    <>
       {content?.map((item, index) => {
         const Tag = supportedTags.includes(item.tag_type)
           ? item.tag_type
@@ -1081,8 +1082,10 @@ const ContentRenderer = ({ content, groupSections = false }) => {
             );
         }
       })}
-    </div>
+    </>
   );
+  if (bare) return rendered;
+  return <div className={`${styles.contents} ${styles.sidebarContentclass}`}>{rendered}</div>;
 };
 
 export default ContentRenderer;

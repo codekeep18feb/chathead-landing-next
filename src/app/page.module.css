@@ -50,7 +50,7 @@
   margin: 20px 0;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--secondaryy-color);
+  color: #92400e;
   letter-spacing: 0.5px;
   background: var(--secondaryy-bg);
   border: 1px solid var(--secondaryy-border-col);
@@ -949,7 +949,7 @@ a.secondary {
   padding: 20px 22px 22px;
 }
 
-.videoTileBody h4 {
+.videoTileBody h3 {
   font-size: 15.5px;
   font-weight: 700;
   line-height: 1.35;
@@ -1072,7 +1072,7 @@ a.secondary {
   padding: 14px 26px;
   font-size: 15px;
   font-weight: 600;
-  color: var(--secondaryy-color);
+  color: #b45309;
   background: transparent;
   border: 1px dashed var(--secondaryy-color);
   border-radius: 10px;
@@ -1406,7 +1406,7 @@ a.secondary {
     padding: 16px 18px 18px;
   }
 
-  .videoTileBody h4 {
+  .videoTileBody h3 {
     font-size: 14.5px;
   }
 
@@ -1639,7 +1639,7 @@ a.secondary {
     padding: 14px 16px 16px;
   }
 
-  .videoTileBody h4 {
+  .videoTileBody h3 {
     font-size: 14px;
   }
 
@@ -1771,7 +1771,7 @@ a.secondary {
     font-size: 15px;
   }
 
-  .videoTileBody h4 {
+  .videoTileBody h3 {
     font-size: 13.5px;
   }
 
@@ -1878,7 +1878,7 @@ a.secondary {
     padding: 12px 14px 14px;
   }
 
-  .videoTileBody h4 {
+  .videoTileBody h3 {
     font-size: 13px;
   }
 

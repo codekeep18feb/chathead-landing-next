@@ -395,11 +395,11 @@
   border-radius: 8px;
 }
 .sageText {
-  color: #ff9a00;
+  color: #b45309;
 }
 
 .ionText {
-  color: #41ab5d;
+  color: #15803d;
 }
 
 .trustPills {
@@ -676,4 +676,11 @@
     margin: 0px;
     padding: 0px;
   }
+}
+
+/* The nav items are a real list now (ul > li); keep it looking exactly as before. */
+.navList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }

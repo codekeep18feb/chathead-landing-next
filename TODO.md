@@ -51,5 +51,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       people ready to try it and comment on the day. Claude prepares assets; the user posts from their account.
 - [ ] LAND-20 Ask pilot customers and partners for honest G2/Capterra reviews   (needs LAND-17, LAND-18)
       Claude drafts the request email only; never writes or posts reviews.
+- [x] LAND-21 Lighthouse pass: accessibility 100 on 35 of 36 pages (docs 98: heading order in doc content),
+  self-hosted Lexend and Font Awesome (no CDN stylesheets), hero videos 14 MB -> 1.8 MB with a poster,
+  Platform screenshots PNG -> WebP (2.7 MB -> 0.7 MB), contrast, heading order, nav list, labels (2026-12-20)
 - [ ] LAND-12 Replace the illustrative numbers with real ones from the first production customer
       (setup time, operations run, approval turnaround) and add a case study with their permission.

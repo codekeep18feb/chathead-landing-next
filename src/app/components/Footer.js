@@ -33,7 +33,7 @@ const Footer = () => {
 
           {/* Column 2: Platform */}
           <div className={styles.linkColumn}>
-            <h4 className={styles.heading}>Platform</h4>
+            <h2 className={styles.heading}>Platform</h2>
 
             <ul className={styles.linkList}>
               <li>
@@ -76,7 +76,7 @@ const Footer = () => {
 
           {/* Column 3: Solutions */}
           <div className={styles.linkColumn}>
-            <h4 className={styles.heading}>Solutions</h4>
+            <h2 className={styles.heading}>Solutions</h2>
 
             <ul className={styles.linkList}>
               <li>
@@ -113,7 +113,7 @@ const Footer = () => {
 
           {/* Column 4: Developers */}
           <div className={styles.linkColumn}>
-            <h4 className={styles.heading}>Developers</h4>
+            <h2 className={styles.heading}>Developers</h2>
 
             <ul className={styles.linkList}>
               <li>
@@ -150,7 +150,7 @@ const Footer = () => {
 
           {/* Column 5: Learn / Resources */}
           <div className={styles.linkColumn}>
-            <h4 className={styles.heading}>Learn</h4>
+            <h2 className={styles.heading}>Learn</h2>
 
             <ul className={styles.linkList}>
               <li>

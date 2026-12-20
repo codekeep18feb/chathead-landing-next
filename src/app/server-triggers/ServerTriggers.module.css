@@ -36,7 +36,7 @@
 .codeBlock { background: #0f172a; border-radius: 12px; overflow: hidden; max-width: 800px; margin: 0 auto; }
 .codeHeader { display: flex; justify-content: space-between; padding: 12px 20px; background: #1e293b; border-bottom: 1px solid #334155; }
 .codeLang { font-size: 12px; color: #94a3b8; font-weight: 600; }
-.codeFile { font-size: 12px; color: #64748b; font-family: monospace; }
+.codeFile { font-size: 12px; color: #94a3b8; font-family: monospace; }
 .codePre { padding: 24px; color: #e2e8f0; font-family: "SF Mono", Monaco, monospace; font-size: 13px; line-height: 1.7; margin: 0; overflow-x: auto; }
 .interfaceNote { max-width: 800px; margin: 24px auto 0; padding: 20px; background: #f8fafc; border-left: 4px solid #4f46e5; border-radius: 8px; font-size: 14px; color: #475569; line-height: 1.6; }
 .interfaceNote strong { color: #0f172a; }
@@ -50,7 +50,7 @@
 .useCaseLabel { font-weight: 600; color: #64748b; flex-shrink: 0; }
 .useCaseRow code { font-family: monospace; background: #e0e7ff; color: #3730a3; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
 .useCaseRow span { color: #334155; line-height: 1.5; }
-.useCaseOutcome { margin-top: 16px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 13px; color: #16a34a; display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; }
+.useCaseOutcome { margin-top: 16px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 13px; color: #15803d; display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; }
 
 /* ─── GUARANTEES ─── */
 .guaranteesGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 900px; margin: 0 auto; }
