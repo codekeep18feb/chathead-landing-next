@@ -1,7 +1,16 @@
 // src/app/layout.js
 
+// Only the icon sets the site uses (solid and brands), not Font Awesome's full bundle.
+import "@fortawesome/fontawesome-free/css/fontawesome.min.css";
+import "@fortawesome/fontawesome-free/css/solid.min.css";
+import "@fortawesome/fontawesome-free/css/brands.min.css";
 import "./globals.css";
+import { Lexend } from "next/font/google";
 import ClientLayout from "./ClientLayout";
+
+// Lexend is downloaded at build time and served from our own domain, so the page no longer
+// waits for fonts.googleapis.com before rendering.
+const lexend = Lexend({ subsets: ["latin"], display: "swap", variable: "--font-lexend" });
 
 export const metadata = {
   title: "Sageion: AI agents for restaurant and hospitality software",
@@ -46,29 +55,8 @@ const JSON_LD = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={lexend.variable}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-
-        <link
-          href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap"
-          rel="stylesheet"
-        />
-
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-        />
-
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}

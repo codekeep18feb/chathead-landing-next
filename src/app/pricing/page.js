@@ -166,7 +166,7 @@ function Pricing() {
 
               <div className={styles.cardHeader}>
                 <div className={styles.planIcon}>{plan.icon}</div>
-                <h3 className={styles.planName}>{plan.type}</h3>
+                <h2 className={styles.planName}>{plan.type}</h2>
                 <div className={styles.planPrice}>
                   {plan.free ? (
                     <span className={styles.freePrice}>Free</span>

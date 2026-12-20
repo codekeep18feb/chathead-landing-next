@@ -30,7 +30,7 @@ const ImageSlider = ({ images, onClose,}) => {
           onClick={onClose}
           style={{ cursor: "pointer", textAlign: "right" }}
         >
-          <i className="bi bi-x" style={{ fontSize: "24px" }}></i>
+          <i className="fa-solid fa-xmark" style={{ fontSize: "24px" }} aria-hidden="true"></i>
         </div> */}
 
         {/* <img src={images[0]} alt="addChat" /> */}

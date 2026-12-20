@@ -348,7 +348,7 @@ export default function Home() {
                 </div>
 
                 <div className={styles.videoTileBody}>
-                  <h4>{tile.label}</h4>
+                  <h3>{tile.label}</h3>
 
                   <p>{tile.blurb}</p>
 

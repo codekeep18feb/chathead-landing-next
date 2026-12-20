@@ -24,7 +24,7 @@
   padding: 0.3rem 0.9rem;
   border-radius: 999px;
   background: rgba(75, 207, 158, 0.12);
-  color: #2b9b7a;
+  color: #047857;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -355,7 +355,7 @@
 
 .primaryBtn {
   background: #4bcf9e;
-  color: #fff;
+  color: #053b2b; /* dark text on the mint button: white failed contrast (1.95:1) */
 }
 
 .secondaryBtn {

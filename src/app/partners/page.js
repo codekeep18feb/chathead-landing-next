@@ -259,8 +259,9 @@ export default function PartnersPage() {
             {/* Row 4: Company Size, Region, Revenue */}
             <div className={styles.formRowThree}>
               <div className={styles.formGroup}>
-                <label className={styles.label}>Company Size</label>
+                <label className={styles.label} htmlFor="partner-companySize">Company Size</label>
                 <select
+                  id="partner-companySize"
                   className={styles.select}
                   value={formData.companySize}
                   onChange={handleChange("companySize")}
@@ -272,8 +273,9 @@ export default function PartnersPage() {
                 </select>
               </div>
               <div className={styles.formGroup}>
-                <label className={styles.label}>Region</label>
+                <label className={styles.label} htmlFor="partner-region">Region</label>
                 <select
+                  id="partner-region"
                   className={styles.select}
                   value={formData.region}
                   onChange={handleChange("region")}
@@ -285,8 +287,9 @@ export default function PartnersPage() {
                 </select>
               </div>
               <div className={styles.formGroup}>
-                <label className={styles.label}>Revenue Range</label>
+                <label className={styles.label} htmlFor="partner-revenueRange">Revenue Range</label>
                 <select
+                  id="partner-revenueRange"
                   className={styles.select}
                   value={formData.revenue}
                   onChange={handleChange("revenue")}

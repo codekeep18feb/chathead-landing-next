@@ -147,7 +147,7 @@
   border: none;
   padding: 10px 20px;
   font-size: 18px;
-  font-family: "Lexend", sans-serif;
+  font-family: var(--font-lexend), sans-serif;
   display: flex;
   align-items: center;
   border-radius: 5px;

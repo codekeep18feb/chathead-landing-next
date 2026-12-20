@@ -56,6 +56,8 @@ const HeroSection = () => {
           autoPlay
           muted
           playsInline
+          // Shown at once while the video loads, so the hero is not blank on slow connections.
+          poster="/video/video1-poster.webp"
           onEnded={() =>
             setCurrentVideo((prev) => (prev + 1) % videos.length)
           }

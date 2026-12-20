@@ -436,13 +436,13 @@ color: transparent; */
 
 .statusBadge.upcoming {
   background: rgba(245, 158, 11, 0.1);
-  color: #d97706;
+  color: #92400e;
   border: 1px solid rgba(245, 158, 11, 0.2);
 }
 
 .statusBadge.in-progress {
   background: rgba(75, 207, 158, 0.1);
-  color: #2b9b7a;
+  color: #047857;
   border: 1px solid rgba(75, 207, 158, 0.2);
   animation: statusPulse 2s ease infinite;
 }

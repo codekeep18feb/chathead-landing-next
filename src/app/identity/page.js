@@ -21,6 +21,7 @@ export default function IdentityPage() {
       </section>
 
       <section className={styles.section}>
+        <h2 className="visually-hidden">How sign-in works</h2>
         <div className={styles.grid}>
           <div className={styles.card}>
             <div className={styles.icon}>👤</div>

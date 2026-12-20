@@ -142,6 +142,7 @@ export default function SecurityPage() {
       </section>
 
       <section className={styles.section}>
+        <h2 className="visually-hidden">Security principles</h2>
         <div className={styles.principlesGrid}>
           {principles.map((p, i) => (
             <div key={i} className={styles.principleCard}>

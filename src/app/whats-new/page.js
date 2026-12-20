@@ -136,6 +136,7 @@ export default function WhatsNewPage() {
 
       {releases.map((r) => (
         <section key={`${r.date}-${r.tag}`} className={styles.release}>
+          <h2 className="visually-hidden">{`${r.date}: ${r.tag}`}</h2>
           <div className={styles.releaseMeta}>
             <div className={styles.releaseDate}>{r.date}</div>
             <div className={styles.releaseTag}>{r.tag}</div>
