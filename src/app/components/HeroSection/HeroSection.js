@@ -80,9 +80,13 @@ const HeroSection = () => {
             {/* HEADLINE */}
             <div>
               <p className={styles.category}>
-                <span className={styles.categoryName}>
+                <a
+                  href="/crm-controlled-agent-runtime/"
+                  className={styles.categoryName}
+                  title="What is a CRM-Controlled Agent Runtime?"
+                >
                   The CRM-Controlled Agent Runtime
-                </span>
+                </a>
                 <span className={styles.categoryFor}>
                   for vertical SaaS and CRM teams
                 </span>

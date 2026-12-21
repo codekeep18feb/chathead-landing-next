@@ -160,6 +160,12 @@ const Footer = () => {
               </li>
 
               <li>
+                <Link href="/crm-controlled-agent-runtime">
+                  What is a CRM-Controlled Agent Runtime?
+                </Link>
+              </li>
+
+              <li>
                 <Link href="/why-runtime">
                   Runtime vs Framework
                 </Link>

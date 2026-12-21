@@ -83,6 +83,10 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
       rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
       (feat/home-trap-names, 2026-12-21)
+- [x] LAND-41 /crm-controlled-agent-runtime: definition page for the category (what the product controls, how it
+      differs from chatbot builders / frameworks / workflow engines in general terms, what it is not, FAQ,
+      DefinedTerm + FAQPage JSON-LD, canonical); linked from the hero badge, home definition line, footer, sitemap
+      at 0.9 (feat/category-page, 2026-12-21)
 - [x] LAND-40 Chapter 5 adds hand-coding a screen per API, per error, again on every API change; rescue adds
       "Reusable screen templates and form components" (Preview Tester generates the first template from a sample;
       saved templates can be picked and reused; per-app UI field component library) (feat/horror-dynamic-ui, 2026-12-21)
