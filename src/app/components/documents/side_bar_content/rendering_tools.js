@@ -1,66 +1,32 @@
 // src/app/components/documents/side_bar_content/rendering_tools.js
+//
+// Renders doc content (the JSON in documentation/payload and the sidebar items) to React.
+// No React state here, so the docs page renders this on the server and ships it as HTML.
+// The few interactive pieces (copy buttons, accordions, tabs, list toggles, scroll links) are in
+// rendering_interactive.js; they receive their inner content already rendered from here.
 
-"use client";
-
-import React, {
-  useState,
-  useEffect,
-  Suspense,
-  createContext,
-  useContext,
-} from "react";
+import React from "react";
 import styles from "./renderingToolSty.module.css";
 import YouTubeEmbed from "../../YouTubeVideo";
-import { FaLink } from "react-icons/fa";
-import { IoIosArrowDown } from "react-icons/io";
 import "./style_globle.css";
+import { applyMarkers, stripMarkers, MarkedText } from "./markers";
+import {
+  InternalLinkButton,
+  CondRadioRender,
+  Tabs,
+  Tooltip,
+  SideNav,
+  DocSearch,
+  MermaidDiagram,
+  Pagination,
+  CodeWithCopy,
+  Accordion,
+  ListItem,
+  ContentListItem,
+} from "./rendering_interactive";
 
-// ============================================================
-// MARKER HIGHLIGHTING HELPERS
-// ============================================================
-const escapeHtml = (s) =>
-  String(s)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-
-export const stripMarkers = (raw) => {
-  if (raw == null) return "";
-  return String(raw)
-    .replace(/\[\[\[([\s\S]*?)\]\]\]/g, "$1")
-    .replace(/\[\[(.+?)\]\]/g, "$1");
-};
-
-export const applyMarkers = (raw) => {
-  if (raw == null) return "";
-
-  const blocks = [];
-  const withoutBlocks = String(raw).replace(
-    /\[\[\[([\s\S]*?)\]\]\]/g,
-    (_, inner) => {
-      blocks.push(inner);
-      return `\u0000BLOCK${blocks.length - 1}\u0000`;
-    }
-  );
-
-  let out = escapeHtml(withoutBlocks).replace(
-    /\[\[(.+?)\]\]/g,
-    '<span class="ph">$1</span>'
-  );
-
-  out = out.replace(/\u0000BLOCK(\d+)\u0000/g, (_, idx) => {
-    const inner = escapeHtml(blocks[Number(idx)]);
-    return `<span class="ph-block">${inner}</span>`;
-  });
-
-  return out;
-};
-
-const MarkedText = ({ children }) => (
-  <span dangerouslySetInnerHTML={{ __html: applyMarkers(children) }} />
-);
-
-export const SidebarLinkContext = createContext(null);
+export { stripMarkers, applyMarkers } from "./markers";
+export { SidebarLinkContext } from "./rendering_interactive";
 
 const supportedTags = [
   "h1", "h2", "h3", "h4", "p", "div", "img", "a", "blockquote",
@@ -182,66 +148,6 @@ const renderTextWithElements = (text, linkParts) => {
   return parts;
 };
 
-const CondRadioRender = ({ r_options }) => {
-  const [selectedOption, setSelectedOption] = useState(r_options[0]?.text);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  const handleOptionChange = (optionText) => {
-    setSelectedOption(optionText);
-  };
-
-  const selectedDescription = r_options.find(
-    (option) => option.text === selectedOption
-  )?.description;
-
-  return (
-    <div className={styles.setup}>
-      {isMobile ? (
-        <div className={styles.dropdown}>
-          <select
-            value={selectedOption || ""}
-            onChange={(e) => handleOptionChange(e.target.value)}
-            className={styles["dropdown-select"]}
-          >
-            {r_options.map((option, index) => (
-              <option key={index} value={option.text}>
-                {option.text}
-              </option>
-            ))}
-          </select>
-        </div>
-      ) : (
-        <div className={styles.tabs}>
-          {r_options.map((option, index) => (
-            <button
-              key={index}
-              className={`${styles["tab-button"]} ${
-                selectedOption === option.text ? styles["active"] : ""
-              }`}
-              onClick={() => handleOptionChange(option.text)}
-            >
-              <MarkedText>{option.text}</MarkedText>
-            </button>
-          ))}
-        </div>
-      )}
-
-      <div className={styles.description}>
-        <ContentRenderer content={selectedDescription} />
-      </div>
-    </div>
-  );
-};
-
 const Callout = ({ type = "info", title, children }) => {
   return (
     <div className={`${styles.callout} ${styles[`callout-${type}`]}`}>
@@ -296,111 +202,6 @@ const Steps = ({ items }) => {
   );
 };
 
-const Tabs = ({ items }) => {
-  const [activeTab, setActiveTab] = useState(0);
-  return (
-    <div className={styles["tabs-container"]}>
-      <div className={styles["tab-buttons"]}>
-        {items.map((tab, index) => (
-          <button
-            key={index}
-            className={`${styles["tab-button"]} ${
-              index === activeTab ? styles["active"] : ""
-            }`}
-            onClick={() => setActiveTab(index)}
-          >
-            <MarkedText>{tab.label}</MarkedText>
-          </button>
-        ))}
-      </div>
-      <div className={styles["tab-content"]}>
-        <ContentRenderer content={items[activeTab].content} />
-      </div>
-    </div>
-  );
-};
-
-const Tooltip = ({ content, children }) => {
-  const [isVisible, setIsVisible] = useState(false);
-  return (
-    <div
-      className="tooltip-wrapper"
-      onMouseEnter={() => setIsVisible(true)}
-      onMouseLeave={() => setIsVisible(false)}
-    >
-      <ContentRenderer content={[children]} />
-      {isVisible && (
-        <div className="tooltip">
-          <ContentRenderer content={content} />
-        </div>
-      )}
-    </div>
-  );
-};
-
-const SideNav = ({ items }) => {
-  const [isOpen, setIsOpen] = useState(true);
-  return (
-    <div className={`side-nav ${isOpen ? "open" : "collapsed"}`}>
-      <button className="nav-toggle" onClick={() => setIsOpen(!isOpen)}>
-        {isOpen ? "◀" : "▶"}
-      </button>
-      {isOpen && (
-        <nav>
-          {items.map((item) => (
-            <a href={`#${item.id}`} key={item.id} className="nav-item">
-              {item.label}
-            </a>
-          ))}
-        </nav>
-      )}
-    </div>
-  );
-};
-
-const DocSearch = () => {
-  const [query, setQuery] = useState("");
-  return (
-    <div className="doc-search">
-      <input
-        type="text"
-        placeholder="Search documentation..."
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
-      <button className="search-button">🔍</button>
-    </div>
-  );
-};
-
-const MermaidDiagram = ({ code }) => {
-  useEffect(() => {
-    window.mermaid?.initialize({ startOnLoad: true });
-    window.mermaid?.init();
-  }, [code]);
-  return <div className="mermaid">{code}</div>;
-};
-
-const Pagination = ({ currentPage, totalPages }) => {
-  const [page, setPage] = useState(currentPage);
-  const handlePageChange = (newPage) => {
-    setPage(newPage);
-  };
-  return (
-    <div className="pagination">
-      {Array.from({ length: totalPages }, (_, i) => (
-        <button
-          key={i}
-          className={`page-number ${i + 1 === page ? "active" : ""}`}
-          onClick={() => handlePageChange(i + 1)}
-        >
-          {i + 1}
-        </button>
-      ))}
-    </div>
-  );
-};
-
 const Kbd = ({ keys }) => {
   return (
     <span className="kbd-container">
@@ -411,46 +212,6 @@ const Kbd = ({ keys }) => {
         </React.Fragment>
       ))}
     </span>
-  );
-};
-
-const CodeWithCopy = ({ code, language }) => {
-  const [copied, setCopied] = useState(false);
-  const plainCode = stripMarkers(code);
-  const highlighted = applyMarkers(code);
-
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(plainCode).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
-  };
-
-  return (
-    <div className={styles["code-with-copy"]}>
-      <pre className={styles.script_code}>
-        <code dangerouslySetInnerHTML={{ __html: highlighted }} />
-      </pre>
-      <button onClick={copyToClipboard} className={styles["copy-button"]}>
-        {copied ? "✓ Copied" : "📋 Copy"}
-      </button>
-    </div>
-  );
-};
-
-const Accordion = ({ title, children }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <div className={styles.accordion}>
-      <button
-        className={`${styles.accordionHeader} ${isOpen ? styles.open : ""}`}
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        <MarkedText>{title}</MarkedText>
-        <span className="accordion-icon">{isOpen ? "▼" : "▶"}</span>
-      </button>
-      {isOpen && <div className={styles["accordion-content"]}>{children}</div>}
-    </div>
   );
 };
 
@@ -504,175 +265,6 @@ const Breadcrumbs = ({ items }) => {
   );
 };
 
-const List = ({ items, listType, collapsable, fcNonCollapsable, depth = 0 }) => {
-  return listType === "ol" ? (
-    <ol className={`${styles["content-list"]} ${styles.ordered}`}>
-      {items.map((item, index) => (
-        <ListItem
-          key={index}
-          item={item}
-          listType={listType}
-          collapsable={collapsable}
-          fcNonCollapsable={fcNonCollapsable}
-          depth={depth}
-        />
-      ))}
-    </ol>
-  ) : (
-    <ul className={styles["content-list"]}>
-      {items.map((item, index) => (
-        <ListItem
-          key={index}
-          item={item}
-          listType={listType}
-          collapsable={collapsable}
-          fcNonCollapsable={fcNonCollapsable}
-          depth={depth}
-        />
-      ))}
-    </ul>
-  );
-};
-
-const ListItem = ({ item, listType, collapsable, fcNonCollapsable, depth }) => {
-  const onLinkClick = useContext(SidebarLinkContext);
-
-  const [expanded, setExpanded] = useState(
-    item.default_expanded !== undefined ? item.default_expanded : depth < 1
-  );
-  const hasSubItems = item.sub_items && item.sub_items.length > 0;
-  const isCollapsible = collapsable && hasSubItems && depth >= 1;
-  const childCollapsable = depth === 0 ? fcNonCollapsable : collapsable;
-  const shouldShowDownIcon = hasSubItems && depth === 0;
-
-  const handleScroll = (selector) => {
-    if (!selector) return;
-    const element = document.getElementById(selector);
-    if (element) {
-      const yOffset = -100;
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
-    } else {
-      console.warn(`Element with ID "${selector}" not found`);
-    }
-    if (onLinkClick) onLinkClick();
-  };
-
-  const handleClick = (e) => {
-    e.stopPropagation();
-    if (isCollapsible || shouldShowDownIcon) {
-      setExpanded(!expanded);
-    }
-  };
-
-  const renderLink = () => {
-    if (!item.link_configuration?.show) return null;
-    const config = item.link_configuration;
-
-    if (config.type === "internal") {
-      return (
-        <button
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            handleScroll(config.selector_uid);
-          }}
-          className={`${styles["content-link"]} ${styles.internal}`}
-          title="Scroll to section"
-          type="button"
-        >
-          <FaLink size={16} />
-        </button>
-      );
-    }
-
-    return (
-      <a
-        href={config.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${styles["content-link"]} ${styles.external}`}
-        title="Open in new tab"
-      >
-        🔗
-      </a>
-    );
-  };
-
-  return (
-    <li
-      style={{
-        cursor: isCollapsible || shouldShowDownIcon ? "pointer" : "default",
-        listStyleType: "none",
-        position: "relative",
-      }}
-    >
-      {isCollapsible && (
-        <span
-          onClick={handleClick}
-          className={`${styles.collapseIcon} ${
-            expanded ? styles.collapseIconExpanded : ""
-          }`}
-        >
-          <IoIosArrowDown size={16} />
-        </span>
-      )}
-
-      <div>
-        {typeof item === "string" ? (
-          <span dangerouslySetInnerHTML={{ __html: applyMarkers(item) }} />
-        ) : (
-          <div>
-            <div className={styles.contentHeaderWrap}>
-              {item.text && (
-                <div>
-                  <span>
-                    {renderTextWithElements(item.text, item.link_parts)}
-                  </span>
-                </div>
-              )}
-              {(isCollapsible || shouldShowDownIcon) && (
-                <span
-                  onClick={handleClick}
-                  className={`${styles.downIcon} ${
-                    expanded ? styles.downIconExpanded : ""
-                  }`}
-                >
-                  <IoIosArrowDown size={16} />
-                </span>
-              )}
-              {renderLink()}
-            </div>
-            {item.code && (
-              <pre className={styles["script_code"]}>
-                <code>{item.code}</code>
-              </pre>
-            )}
-          </div>
-        )}
-      </div>
-
-      {hasSubItems && (
-        <div
-          style={{
-            display: expanded ? "block" : "none",
-            margin: "5px",
-          }}
-          className={styles.liSubItems}
-        >
-          {item.sub_items[0]?.tag_type === "li" ? (
-            <ul className={styles["content-list"]}>
-              <ContentRenderer content={item.sub_items} bare />
-            </ul>
-          ) : (
-            <ContentRenderer content={item.sub_items} />
-          )}
-        </div>
-      )}
-    </li>
-  );
-};
-
 const APIReferenceTable = ({ properties }) => (
   <table className="api-table">
     <thead>
@@ -708,49 +300,66 @@ const APIReferenceTable = ({ properties }) => (
   </table>
 );
 
-const ContentListItem = ({ item, index, renderLink }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const hasSubItems = item.sub_items && item.sub_items.length > 0;
+
+// ul / ol blocks. Each <li> is a small client component that only toggles its sub-items; the
+// text, links and sub-items are rendered here on the server.
+const renderLink = (config) => {
+  if (!config?.show) return null;
+  if (config.type === "internal") {
+    return <InternalLinkButton selectorUid={config.selector_uid} />;
+  }
+  return (
+    <a
+      href={config.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${styles["content-link"]} ${styles.external}`}
+      title="Open in new tab"
+    >
+      🔗
+    </a>
+  );
+};
+
+const renderSubItems = (subItems) =>
+  subItems[0]?.tag_type === "li" ? (
+    <ul className={styles["content-list"]}>
+      <ContentRenderer content={subItems} bare />
+    </ul>
+  ) : (
+    <ContentRenderer content={subItems} />
+  );
+
+const List = ({ items, listType, collapsable, fcNonCollapsable, depth = 0 }) => {
+  const ListTag = listType === "ol" ? "ol" : "ul";
+  const className =
+    listType === "ol"
+      ? `${styles["content-list"]} ${styles.ordered}`
+      : styles["content-list"];
 
   return (
-    <li key={index} className={styles["content-list-item"]}>
-      <div className={styles.sidebarLi}>
-        {item.text && <MarkedText>{item.text}</MarkedText>}
-
-        {hasSubItems && (
-          <span
-            onClick={() => setIsExpanded(!isExpanded)}
-            className={`${styles["expand-icon"]} ${
-              isExpanded ? styles["expanded"] : styles["collapsed"]
-            }`}
-          >
-            <IoIosArrowDown size={16} />
-          </span>
-        )}
-        {item.link_configuration && renderLink(item)}
-      </div>
-
-      {item.code && (
-        <pre className="script_code">
-          <code>{item.code}</code>
-        </pre>
-      )}
-
-      {hasSubItems && (
-        <div
-          className={styles.li_subLi}
-          style={{ display: isExpanded ? "block" : "none" }}
-        >
-          {item.sub_items[0]?.tag_type === "li" ? (
-            <ul className={styles["content-list"]}>
-              <ContentRenderer content={item.sub_items} bare />
-            </ul>
-          ) : (
-            <ContentRenderer content={item.sub_items} />
-          )}
-        </div>
-      )}
-    </li>
+    <ListTag className={className}>
+      {items.map((item, index) => {
+        if (typeof item === "string") {
+          return <ListItem key={index} stringHtml={applyMarkers(item)} initialExpanded={depth < 1} />;
+        }
+        const hasSubItems = item.sub_items && item.sub_items.length > 0;
+        return (
+          <ListItem
+            key={index}
+            text={item.text ? renderTextWithElements(item.text, item.link_parts) : null}
+            code={item.code}
+            link={renderLink(item.link_configuration)}
+            isCollapsible={Boolean(collapsable && hasSubItems && depth >= 1)}
+            shouldShowDownIcon={Boolean(hasSubItems && depth === 0)}
+            initialExpanded={
+              item.default_expanded !== undefined ? item.default_expanded : depth < 1
+            }
+            subContent={hasSubItems ? renderSubItems(item.sub_items) : null}
+          />
+        );
+      })}
+    </ListTag>
   );
 };
 
@@ -759,8 +368,6 @@ const ContentListItem = ({ item, index, renderLink }) => {
 // ============================================================
 // `bare` drops the wrapping <div>, for use directly inside a <ul>/<ol> where only <li> may appear.
 const ContentRenderer = ({ content, groupSections = false, bare = false }) => {
-  const onLinkClick = useContext(SidebarLinkContext);
-
   if (!content) return null;
 
   // ⭐ Handles the dropdown grouping for the main page sections
@@ -792,51 +399,6 @@ const ContentRenderer = ({ content, groupSections = false, bare = false }) => {
       </div>
     );
   }
-
-  const renderLink = (item) => {
-    if (!item.link_configuration?.show) return null;
-    const config = item.link_configuration;
-
-    if (config.type === "internal") {
-      return (
-        <button
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            const element = document.getElementById(config.selector_uid);
-            if (element) {
-              const yOffset = -100;
-              const y =
-                element.getBoundingClientRect().top +
-                window.pageYOffset +
-                yOffset;
-              window.scrollTo({ top: y, behavior: "smooth" });
-            } else {
-              console.warn(`Element with ID "${config.selector_uid}" not found`);
-            }
-            if (onLinkClick) onLinkClick();
-          }}
-          className={`${styles["content-link"]} ${styles.internal}`}
-          title="Scroll to section"
-          type="button"
-        >
-          <FaLink size={16} />
-        </button>
-      );
-    }
-
-    return (
-      <a
-        href={config.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${styles["content-link"]} ${styles.external}`}
-        title="Open in new tab"
-      >
-        🔗
-      </a>
-    );
-  };
 
   const rendered = (
     <>
@@ -920,7 +482,16 @@ const ContentRenderer = ({ content, groupSections = false, bare = false }) => {
             return <APIReferenceTable key={index} properties={item.properties} />;
 
           case "feature_options":
-            return <CondRadioRender r_options={item.options} key={index} />;
+            return (
+              <CondRadioRender
+                key={index}
+                options={(item.options || []).map((o) => ({
+                  text: o.text,
+                  label: <MarkedText>{o.text}</MarkedText>,
+                  description: <ContentRenderer content={o.description} />,
+                }))}
+              />
+            );
 
           case "callout":
             return (
@@ -940,11 +511,21 @@ const ContentRenderer = ({ content, groupSections = false, bare = false }) => {
             return <Steps key={index} items={item.items} />;
 
           case "tabs":
-            return <Tabs key={index} items={item.items} />;
+            return (
+              <Tabs
+                key={index}
+                labels={item.items.map((tab, i) => (
+                  <MarkedText key={i}>{tab.label}</MarkedText>
+                ))}
+                panels={item.items.map((tab, i) => (
+                  <ContentRenderer key={i} content={tab.content} />
+                ))}
+              />
+            );
 
           case "tooltip":
             return (
-              <Tooltip key={index} content={item.content}>
+              <Tooltip key={index} tip={<ContentRenderer content={item.content} />}>
                 <ContentRenderer content={item.children} />
               </Tooltip>
             );
@@ -1016,7 +597,7 @@ const ContentRenderer = ({ content, groupSections = false, bare = false }) => {
 
           case "accordion":
             return (
-              <Accordion key={index} title={item.title}>
+              <Accordion key={index} title={<MarkedText>{item.title}</MarkedText>}>
                 <ContentRenderer content={item.children} />
               </Accordion>
             );
@@ -1026,20 +607,12 @@ const ContentRenderer = ({ content, groupSections = false, bare = false }) => {
 
           case "code_with_copy":
             return (
-              <CodeWithCopy
-                key={index}
-                code={item.code}
-                language={item.language}
-              />
+              <CodeWithCopy key={index} code={item.code} />
             );
 
           case "code":
             return item.show_copy ? (
-              <CodeWithCopy
-                key={index}
-                code={item.text}
-                language={item.language}
-              />
+              <CodeWithCopy key={index} code={item.text} />
             ) : (
               <pre key={index} className={styles["content-code"]}>
                 <code>{item.text}</code>
@@ -1050,9 +623,14 @@ const ContentRenderer = ({ content, groupSections = false, bare = false }) => {
             return (
               <ContentListItem
                 key={index}
-                item={item}
-                index={index}
-                renderLink={renderLink}
+                text={item.text ? <MarkedText>{item.text}</MarkedText> : null}
+                link={item.link_configuration ? renderLink(item.link_configuration) : null}
+                code={item.code}
+                subContent={
+                  item.sub_items && item.sub_items.length > 0
+                    ? renderSubItems(item.sub_items)
+                    : null
+                }
               />
             );
 

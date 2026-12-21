@@ -63,5 +63,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
   site-wide), numbered list overlap on phones fixed (2026-12-21)
 - [x] LAND-25 Docs accessibility now that the sidebar is in the HTML: collapse button no longer crowds the
   first link button, placeholder text contrast (2026-12-21)
+- [x] LAND-26 Docs rendered on the server: static content as HTML, only the frame and small widgets
+  (copy, accordion, tabs, list toggles, scroll links) run in the browser; content identical to before
+  (text and structure hashes match live) (2026-12-21)
 - [ ] LAND-12 Replace the illustrative numbers with real ones from the first production customer
       (setup time, operations run, approval turnaround) and add a case study with their permission.
