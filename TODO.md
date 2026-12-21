@@ -74,5 +74,7 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
   sidebar links shown again (2026-12-21)
 - [x] LAND-29 Fact-check of all served docs against the code (client_p2a, @sageion/node 0.2.10,
   qchat_fe, autoBotHandler, AuthHandler, AIAgentHF_Query): ~40 wrong statements fixed (2026-12-21)
+- [ ] LAND-30 Docs "Inviting a support user": say the link expires after 7 days, once AUTH-54 is on prod
+      (needs AUTH-54 on master/AWS prod; today the page only says the link works once)
 - [ ] LAND-12 Replace the illustrative numbers with real ones from the first production customer
       (setup time, operations run, approval turnaround) and add a case study with their permission.
