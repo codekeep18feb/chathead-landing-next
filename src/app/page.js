@@ -70,8 +70,8 @@ const NIGHTMARE = [
   {
     icon: "🖼️",
     title: "A message is not enough",
-    body: "Users do not want a paragraph about their stock. They want the table. So you design HTML, CSS and JavaScript templates, store them somewhere, fill them with live data, and work out how to show them inside a chat box.",
-    stat: "A front end inside a chat",
+    body: "Users do not want a paragraph about their stock. They want the table. So you hand-code a screen for this API, another for that one, another for every error. HTML, CSS and JavaScript, stored somewhere, filled with live data, squeezed into a chat box. Then an API adds a field, and you code it all again.",
+    stat: "A screen per API, forever",
   },
   {
     icon: "👆",
@@ -113,6 +113,7 @@ const RESCUE = [
   "Per-customer setups",
   "Every run recorded per app and user",
   "Screens drawn from your data, no front-end code",
+  "Reusable screen templates and form components",
   "Buttons that start another API, chain or skill",
   "Answers in your users' languages",
   "Nothing to host, etc.",
@@ -396,8 +397,10 @@ export default function Home() {
             <span className={styles.rescueKicker}>Then the knight arrives</span>
             <h3>Sageion: the hard chapters, already handled, in one package.</h3>
             <p>
-              The table is drawn from your own API response. The button on each
-              row already knows its next move: another API, another chain,
+              The table is drawn from your own API response: the first screen
+              is designed for you from a sample, and a saved screen can be
+              reused by the next skill. The button on each row already knows
+              its next move: another API, another chain,
               another skill, carrying that row with it. Unpack it in a day,
               shape it from a dashboard, and change, switch off or remove any
               agent later without touching your code.
