@@ -89,9 +89,18 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       the one region picked at creation (fix/docs-region, 2026-12-21)
 - [x] LAND-46 Deleted unused leftovers: pricing/page copy.js, SolveSectioncopy.js, HowDiffrentMagicChat.js
       and its CSS (nothing imported them) (chore/dead-files, 2026-12-21)
-- [ ] LAND-45 Remove Branding back on /pricing (Runtime and Dedicated) now that CC-15 is fixed. Merged into main;
-      deploy the site only after appsHandler dev (65fe877) is on prod and the widget (client_core dev 6cf1882) is
-      released, or the page promises what prod cannot do yet (feat/pricing-remove-branding, 2026-12-21)
+- [ ] LAND-45 Remove Branding on /pricing (Runtime and Dedicated) matches prod   (needs appsHandler 65fe877 on prod,
+      client_core 6cf1882 released)
+      The page went live 2026-12-21 before the backend and widget, so until both are on prod a Runtime app
+      that hides the badge still shows it (feat/pricing-remove-branding).
+      Check after prod, then tick:
+      - Runtime (or Dedicated) test app: Branding tab, switch "Powered by" off, save. The widget on a page
+        listed in its whitelabel domains shows no "Powered by Sageion"; the settings gear is still there.
+      - Pilot test account: saving with "Powered by" off is refused (403, "available on the Runtime and
+        Dedicated plans").
+      - Downgrade: move the Runtime test app's account to Pilot; within 5 minutes (plan cache) the widget shows
+        the badge again without a re-save. Move it back afterwards.
+      - If any of these fail: take Remove Branding off /pricing again until fixed.
 - [x] LAND-44 /pricing feature tiers checked in code. Intent config, response designer, analytics and
       connectors are the same on every plan (no Basic/Full/Enterprise); RBAC is one system, plans differ only in
       seats (Pilot: owner only); "Set Up Like Another App" not on Pilot (1 app). Removed: Remove Branding (the
