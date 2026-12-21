@@ -2,7 +2,8 @@
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPublishedPosts, getPostBySlug, formatDate } from "../../components/blogs_items/blog/blogPosts";
+import blogPosts, { getPublishedPosts, getPostBySlug, formatDate } from "../../components/blogs_items/blog/blogPosts";
+import RetiredPage, { retiredMetadata } from "../../_retired/RetiredPage";
 import ArticleBody from "./ArticleBody";
 import styles from "./ArticlePage.module.css";
 
@@ -11,12 +12,19 @@ import styles from "./ArticlePage.module.css";
 // Only the paths generateStaticParams lists exist; anything else is a 404 (static export).
 export const dynamicParams = false;
 
+// Withdrawn posts keep their URL: it forwards to a current page and is kept out of search.
+const withdrawnPost = (slug) => blogPosts.find((p) => p.slug === slug && p.withdrawn) || null;
+
 export async function generateStaticParams() {
-  return getPublishedPosts().map((post) => ({ slug: post.slug }));
+  return [
+    ...getPublishedPosts().map((post) => ({ slug: post.slug })),
+    ...blogPosts.filter((p) => p.withdrawn).map((p) => ({ slug: p.slug })),
+  ];
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
+  if (withdrawnPost(slug)) return retiredMetadata("Page moved");
   const post = getPostBySlug(slug);
   if (!post) return { title: "Not Found | Sageion Blog" };
   return {
@@ -32,6 +40,9 @@ export async function generateMetadata({ params }) {
 
 export default async function BlogArticlePage({ params }) {
   const { slug } = await params;
+  if (withdrawnPost(slug)) {
+    return <RetiredPage to="/billing/" label="usage and data custody" />;
+  }
   const post = getPostBySlug(slug);
 
   if (!post) notFound();

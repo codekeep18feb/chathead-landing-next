@@ -68,7 +68,7 @@ const Footer = () => {
 
               <li>
                 <Link href="/billing">
-                  Billing & Metering
+                  Usage & Data Custody
                 </Link>
               </li>
             </ul>

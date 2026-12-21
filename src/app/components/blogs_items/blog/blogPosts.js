@@ -87,6 +87,9 @@ const blogPosts = [
   {
     id: 6,
     slug: "billing-attribution-without-holding-data",
+    // Withdrawn (LAND-38): it describes a per-restaurant metering export and invoice that
+    // Sageion does not have. Bring it back only once per-customer usage reports ship.
+    withdrawn: true,
     title:
       "How to Bill 70,000 Restaurants for AI Usage Without Building a Billing System (or Holding Their Data)",
     excerpt:
@@ -105,6 +108,7 @@ const blogPosts = [
 // isPublished: true if publishedAt is a valid date <= now
 export const isPublished = (post, now = new Date()) => {
   if (!post?.publishedAt) return false;
+  if (post.withdrawn) return false;
   const ts = new Date(post.publishedAt).getTime();
   if (Number.isNaN(ts)) return false;
   return ts <= now.getTime();

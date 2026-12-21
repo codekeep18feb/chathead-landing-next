@@ -366,8 +366,8 @@ export default function PartnersPage() {
             <div className={styles.reasonIcon}>📈</div>
             <h3>Aligned economics</h3>
             <p>
-              Per-execution metering means every workflow you help build compounds
-              into recurring revenue — for you and for Sageion.
+              Every agent you help a customer launch keeps running on their
+              Sageion plan: recurring value for you and for Sageion.
             </p>
           </div>
           <div className={styles.reasonCard}>
