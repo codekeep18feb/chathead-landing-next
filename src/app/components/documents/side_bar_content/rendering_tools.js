@@ -10,7 +10,6 @@ import React, {
   useContext,
 } from "react";
 import styles from "./renderingToolSty.module.css";
-import { useSearchParams } from "next/navigation";
 import YouTubeEmbed from "../../YouTubeVideo";
 import { FaLink } from "react-icons/fa";
 import { IoIosArrowDown } from "react-icons/io";

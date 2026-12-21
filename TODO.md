@@ -58,5 +58,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
   deploy now waits until the key file is live before pinging (2026-12-21)
 - [x] LAND-23 Documentation heading order: no skipped levels, callout titles no longer headings, empty
   sidebar headings removed; accessibility 100 on all 36 pages, looks unchanged (2026-12-21)
+- [x] LAND-24 Docs performance: docs prerendered into the HTML (was client-only behind useSearchParams),
+  no Suspense swap, sidebars and navbar pills chosen by CSS not JS (layout shift 0.8 -> 0 on phones,
+  site-wide), numbered list overlap on phones fixed (2026-12-21)
 - [ ] LAND-12 Replace the illustrative numbers with real ones from the first production customer
       (setup time, operations run, approval turnaround) and add a case study with their permission.

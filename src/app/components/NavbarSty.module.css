@@ -684,3 +684,10 @@
   margin: 0;
   padding: 0;
 }
+
+/* Trust pills only on wide screens (same 990px breakpoint as the burger menu). */
+@media (max-width: 990px) {
+  .trustPills {
+    display: none;
+  }
+}

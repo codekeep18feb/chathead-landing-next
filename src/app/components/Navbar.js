@@ -424,7 +424,8 @@ const Navbar = () => {
         )}
       </nav>
 
-      {!isMobile && (
+      {/* Hidden on narrow screens by CSS, not JS: hiding it after load shifted every page on phones. */}
+      {(
         <div className={styles.trustPills}>
           <span className={styles.pill}>
             <span className={styles.pillDot} /> Runtime, not framework

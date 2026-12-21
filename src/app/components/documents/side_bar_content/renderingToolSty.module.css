@@ -1180,7 +1180,7 @@
   }
 
   .content-list.ordered > li {
-    padding-left: 0px;
+    padding-left: 28px; /* was 0: the number badge (20px) covered the first letters */
     font-size: 14px;
   }
 
