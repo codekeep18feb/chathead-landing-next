@@ -83,6 +83,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
       rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
       (feat/home-trap-names, 2026-12-21)
+- [x] LAND-48 /blog title and description speak to vertical SaaS, hospitality as the first example
+      (fix/blog-vertical, 2026-12-21)
 - [ ] LAND-45 Remove Branding back on /pricing (Runtime and Dedicated) now that CC-15 is fixed. Merged into main;
       deploy the site only after appsHandler dev (65fe877) is on prod and the widget (client_core dev 6cf1882) is
       released, or the page promises what prod cannot do yet (feat/pricing-remove-branding, 2026-12-21)
