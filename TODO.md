@@ -83,6 +83,12 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
       rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
       (feat/home-trap-names, 2026-12-21)
+- [x] LAND-43 /pricing checked against PlanHandler constants.py, AuthHandler staff limits and LicenceIssuer tiers: all
+      numbers and prices match. Fixed: knowledge base is account storage (not per agent, not monthly); top-up
+      pack sizes spelled out; "Unlimited" -> "No cap"/"No app limit"; "Custom API Rate Limits" removed (roadmap
+      only); header and plan blurbs for vertical SaaS (fix/pricing-limits, 2026-12-21). Not verified in code: the
+      per-plan feature tiers (Basic/Full designer, RBAC, analytics, Remove Branding, own AI keys gating, Audit
+      Logs on Dedicated only), "Global edge", and service promises (24/7 support, account manager, SLA).
 - [x] LAND-42 /solutions speaks to vertical SaaS: "CRM-Controlled Agent Runtime for Vertical SaaS", patterns for any
       vertical, hospitality as worked examples. Removed unbacked claims (runtime-enforced menu flags, Swiggy/Zomato,
       golden workflows, white-labelled UI per brand). Solutions menu cards all led to 404s (URLs built from titles,

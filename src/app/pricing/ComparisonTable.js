@@ -11,7 +11,7 @@ const featureDescriptions = {
   "Monthly Active Users": "Unique end-users who interact with your AI agents in a month. Allowances renew each month on your billing date.",
   "AI Messages / month": "User messages your AI agents understand and route to a skill. There are no hidden LLM token costs.",
   "Invocations / month": "Times your agents run an API config or a chain step, including chain test runs from the dashboard.",
-  "Knowledge Base per Agent": "Maximum amount of training data (text, docs, URLs) allowed per AI agent.",
+  "Knowledge Base Storage": "Total storage for your agents' knowledge (text, docs, URLs) across your account. It is storage, so it does not reset each month.",
   "Apps": "Separate apps under one tenant — typically one per brand, outlet group or franchisee.",
   "API Configs, Chains & Skills": "Not capped on any plan (fair use). You pay for what your agents run, not for what you configure.",
   "Webhooks": "Webhook and manual-approval steps in chains. Not capped on any plan (fair use).",
@@ -24,7 +24,7 @@ const featureDescriptions = {
   "AI Bot Type": "Level of AI sophistication, reasoning, and context window available for your agents.",
   "RBAC (Role-Based Access Control)": "Granular permission control for teams. Assign specific roles and scopes per app.",
   "Team Members": "People besides the owner who can sign in to manage your apps (admins and developers).",
-  "Top-up Packs": "Extra AI messages, invocations or monthly active users in ₹1,500 packs, kept until used.",
+  "Top-up Packs": "₹1,500 a pack: 750 AI messages, 5,000 invocations, 125 monthly active users or 250 MB of knowledge base. Buy up to 10 packs at once; they are kept until used.",
   "Analytics": "Insights and reporting on agent usage, intent detection, and API execution success.",
   "Remove Branding": "Remove 'Powered by Sageion' from your AI agent interface.",
   "Priority Support": "Get faster help from our support team.",
@@ -32,7 +32,6 @@ const featureDescriptions = {
   "24/7 Priority Support": "Round-the-clock premium support availability.",
   "SLA": "Service Level Agreement for uptime and reliability.",
   "On-Prem Deployment": "Run the full Sageion platform on your own servers with a signed licence.",
-  "Custom API Rate Limits": "Tailored API rate limits for your specific needs.",
   "Multi-region Hosting": "Data hosting across multiple geographic regions (US, IN).",
   "Custom AI Training": "Train AI models specifically for your domain or proprietary data.",
   "Audit Logs": "Comprehensive logs for security and compliance.",
@@ -56,13 +55,13 @@ const groupedFeatures = {
     { label: "Monthly Active Users", values: ["25", "5,000", "Sized to you"] },
     { label: "AI Messages / month", values: ["50", "7,500", "Sized to you"] },
     { label: "Invocations / month", values: ["100", "25,000", "Sized to you"] },
-    { label: "Knowledge Base per Agent", flag: "faqQna", values: ["5 MB", "250 MB", "Custom"] },
+    { label: "Knowledge Base Storage", flag: "faqQna", values: ["5 MB", "250 MB", "Custom"] },
     { label: "Top-up Packs", values: ["❌", "✅ From ₹1,500", "✅ In your contract"] },
   ],
   "Build": [
     { label: "Apps", values: ["1 app", "25 apps", "Custom"] },
-    { label: "API Configs, Chains & Skills", values: ["Unlimited*", "Unlimited*", "Unlimited*"] },
-    { label: "Webhooks", values: ["Unlimited*", "Unlimited*", "Unlimited*"] },
+    { label: "API Configs, Chains & Skills", values: ["No cap*", "No cap*", "No cap*"] },
+    { label: "Webhooks", values: ["No cap*", "No cap*", "No cap*"] },
     { label: "Bulk Import (cURL & OpenAPI)", values: ["✅", "✅", "✅"] },
     { label: "Set Up Like Another App", values: ["✅", "✅", "✅"] },
     { label: "Copy an App for Each Client", values: ["❌", "✅", "✅"] },
@@ -93,7 +92,6 @@ const groupedFeatures = {
   ],
   "Dedicated": [
     { label: "On-Prem Deployment", values: ["❌", "❌", "✅"] },
-    { label: "Custom API Rate Limits", values: ["❌", "❌", "✅"] },
     { label: "Multi-region Hosting", values: ["❌", "❌", "✅"] },
     { label: "Custom AI Training", flag: "faqQna", values: ["❌", "❌", "✅"] },
     { label: "Audit Logs", values: ["❌", "❌", "✅"] },
@@ -227,7 +225,7 @@ const ComparisonTable = () => {
           <div className={styles.summaryCard}>
             <span className={styles.summaryIcon}>🧪</span>
             <h4>Pilot</h4>
-            <p>Free forever • Try it on one venue</p>
+            <p>Free forever • Try it on one app</p>
             <ul>
               <li>25 Monthly Active Users</li>
               <li>50 AI Messages / month</li>
