@@ -40,14 +40,14 @@ export const clientIntegration = [
           {
             tag_type: "ol",
             items: [
-              { tag_type: "li", text: "Load the Socket.IO and Sageion bundle scripts once, in your app's HTML shell. Order matters: Socket.IO first, Sageion bundle second." },
+              { tag_type: "li", text: "Load the Sageion bundle script once, in your app's HTML shell. It includes its own Socket.IO client." },
               { tag_type: "li", text: "Call [[mount(...)]] exactly once, in your app's bootstrap. It handles [[setUp()]] and [[initialize()]] internally, in the right order, with the right state." },
               { tag_type: "li", text: "When the current user changes, call [[handle.updateUid(uid)]]. Never call [[mount()]] again — one mount per page load." },
             ],
           },
           {
             tag_type: "p",
-            text: "Follow these three rules and Sageion handles every transition — login, logout, user-switch, token refresh, route change — without a page reload. [[updateUid()]] is idempotent: calling it twice with the same uid is a safe no-op. [[mount()]] is not idempotent in the same way — a second call logs a warning and only the last call's config wins.",
+            text: "Follow these three rules and Sageion handles every transition — login, logout, user-switch, route change — without a page reload. [[updateUid()]] is idempotent: calling it twice with the same uid is a safe no-op. [[mount()]] is not: a second call logs a warning and replaces the stored config, but a widget that is already starting or live keeps the first call's credentials. Call it once.",
           },
         ],
       },
@@ -59,7 +59,7 @@ export const clientIntegration = [
           {
             tag_type: "ol",
             items: [
-              { tag_type: "li", text: "Load the Socket.IO and Sageion bundle [[<script>]] tags once, in your app's HTML shell." },
+              { tag_type: "li", text: "Load the Sageion bundle [[<script>]] tag once, in your app's HTML shell." },
               { tag_type: "li", text: "Call [[const handle = mount({...})]] once, in your app bootstrap, with your credentials and a route matcher." },
               { tag_type: "li", text: "The SDK calls [[setUp()]] internally. On success it calls [[initialize()]] with the current uid (or anonymous if none)." },
               { tag_type: "li", text: "When the current user changes, call [[handle.updateUid(newUid)]] or [[handle.updateUid(null)]] for logout. The SDK re-runs [[initialize()]] with the new payload." },
@@ -80,11 +80,11 @@ export const clientIntegration = [
         children: [
           {
             tag_type: "p",
-            text: "[[mount()]] is the recommended path for 99% of integrations. It is route-aware, idempotent, and handles every lifecycle transition for you.",
+            text: "[[mount()]] is the recommended path for 99% of integrations. It is route-aware and handles every lifecycle transition for you.",
           },
           {
             tag_type: "p",
-            text: "Use the underlying [[setUp()]] + [[initialize()]] methods directly only if you are building your own route supervisor, or if you have a single-route app (no client-side routing) and want the smallest possible bundle surface. Both paths use the exact same SDK internals.",
+            text: "Use the underlying [[setUp()]] + [[initialize()]] methods directly only if you are building your own route supervisor, or if you have a single-route app (no client-side routing) and want direct control over when [[setUp()]] and [[initialize()]] run. Both paths load the same bundle.",
           },
         ],
       },
@@ -104,7 +104,7 @@ export const clientIntegration = [
             tag_type: "code_with_copy",
             code: `const handle = window.sageion_os.mount({
   appId: "your_app_id",
-  apiKey: "YOUR_API_KEY",
+  apiKey: "YOUR_AUTH_KEY",
   region: "US",              // "US" or "IN"
   rootId: "sageion-chat-root", // optional: id of a DOM element to mount into
   match: "/support",         // route matcher (see below)
@@ -125,8 +125,7 @@ handle.updateUid(user ? String(user.id) : null);`,
                 rows: [
                   ["\"/\"", "Matches the entire site (any path)."],
                   ["\"/support\"", "Matches /support AND everything under /support/*"],
-                  ["\"/foo/*\"", "Matches exactly one path segment after /foo"],
-                  ["\"/foo/**\"", "Matches /foo AND any depth under it"],
+                  ["\"/foo/*\"", "Matches exactly one path segment after /foo (for /foo and any depth under it, use the bare prefix \"/foo\")"],
                   ["RegExp", "Tested directly against pathname (e.g. /^\\/orders\\/\\d+$/)"],
                   ["Function", "Called with window.location; return true to match"],
                 ],
@@ -192,7 +191,7 @@ handle.updateUid(user ? String(user.id) : null);`,
             tag_type: "code_with_copy",
             code: `await window.sageion_os.setUp(
   "your_app_id",
-  "YOUR_API_KEY",
+  "YOUR_AUTH_KEY",
   "US",
   "sageion-chat-root" // optional
 );
@@ -209,7 +208,7 @@ await window.sageion_os.initialize({});`,
             headers: ["Current state", "Call", "What happens"],
             rows: [
               ["Anonymous", "initialize({ uid: \"Alice's id\" })", "Chat opens as Alice."],
-              ["Logged in as Alice", "initialize({})", "Alice is logged out; chat stays mounted as anonymous."],
+              ["Logged in as Alice", "initialize({})", "Alice is logged out; chat stays mounted as anonymous (unless the app is set to hide the chat when logged out)."],
               ["Logged in as Alice", "initialize({ uid: \"Alice's id\" })", "Safe no-op — nothing changes."],
               ["Logged in as Alice", "initialize({ uid: \"Bob's id\" })", "Chat switches to Bob."],
               ["Anonymous", "initialize({})", "Safe no-op."],
@@ -223,9 +222,9 @@ await window.sageion_os.initialize({});`,
               {
                 tag_type: "ul",
                 items: [
-                  { tag_type: "li", text: "You must call [[setUp()]] once, awaited, before any [[initialize()]]." },
+                  { tag_type: "li", text: "Call [[setUp()]] once and await it before any [[initialize()]]." },
                   { tag_type: "li", text: "You must call [[initialize()]] from exactly one place, gated on your auth layer having settled." },
-                  { tag_type: "li", text: "You must handle route changes yourself — the SDK does not do it on this path." },
+                  { tag_type: "li", text: "The SDK still hides the widget on the paths excluded in your app settings, but there is no [[match]] scoping: call [[teardown()]] and [[setUp()]] yourself if you need it." },
                   { tag_type: "li", text: "You must call [[teardown()]] on route unmount, if your app needs that." },
                 ],
               },
@@ -243,12 +242,11 @@ await window.sageion_os.initialize({});`,
       },
       {
         tag_type: "p",
-        text: "Locate your app's root HTML shell (usually [[index.html]] or a base layout template) and insert the following scripts. Socket.IO must load before the Sageion bundle.",
+        text: "Locate your app's root HTML shell (usually [[index.html]] or a base layout template) and insert the Sageion bundle. It includes its own Socket.IO client, so you do not need a separate Socket.IO script.",
       },
       {
         tag_type: "code_with_copy",
-        code: `<script src="https://cdn.socket.io/4.1.2/socket.io.min.js"></script>
-<script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js"></script>`,
+        code: `<script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js"></script>`,
         language: "html",
       },
       {
@@ -311,15 +309,14 @@ await window.sageion_os.initialize({});`,
             content: [
               {
                 tag_type: "code_with_copy",
-                code: `<script src="https://cdn.socket.io/4.1.2/socket.io.min.js"></script>
-<script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js"></script>
+                code: `<script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js"></script>
 
 <script>
   (async () => {
     try {
       const handle = window.sageion_os.mount({
         appId: "your_app_id",
-        apiKey: "YOUR_API_KEY",
+        apiKey: "YOUR_AUTH_KEY",
         region: "US",
         match: "/",
       });
@@ -364,7 +361,7 @@ function App() {
       try {
         handleRef.current = window.sageion_os.mount({
           appId: "your_app_id",
-          apiKey: "YOUR_API_KEY",
+          apiKey: "YOUR_AUTH_KEY",
           region: "US",
           match: "/",
         });
@@ -396,7 +393,7 @@ function useSageionUserSync(handleRef) {
               },
               {
                 tag_type: "p",
-                text: "**Gotcha:** the [[bootedRef]] guard is optional — [[mount()]] itself warns and refuses a second config. Keep it if you use StrictMode (React 18 dev) so the mount is genuinely called once, not twice.",
+                text: "**Gotcha:** the [[bootedRef]] guard is optional — [[mount()]] itself only warns on a second call, it does not block it. Keep it if you use StrictMode (React 18 dev) so the mount is genuinely called once, not twice.",
               },
             ],
           },
@@ -409,8 +406,8 @@ function useSageionUserSync(handleRef) {
                 tag_type: "code_with_copy",
                 code: `// app/layout.jsx
 import Script from "next/script";
-import { AuthProvider, useAuth } from "@/context/AuthContext";
-import { useEffect, useRef } from "react";
+import { AuthProvider } from "@/context/AuthContext";
+import SageionMount from "./SageionMount";
 
 export default function RootLayout({ children }) {
   return (
@@ -420,14 +417,18 @@ export default function RootLayout({ children }) {
           <SageionMount />
           {children}
         </AuthProvider>
-        <Script src="https://cdn.socket.io/4.1.2/socket.io.min.js" strategy="beforeInteractive" />
         <Script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js" strategy="beforeInteractive" />
       </body>
     </html>
   );
 }
 
-function SageionMount() {
+// app/SageionMount.jsx
+"use client";
+import { useEffect, useRef } from "react";
+import { useAuth } from "@/context/AuthContext";
+
+export default function SageionMount() {
   const handleRef = useRef(null);
   const bootedRef = useRef(false);
   const { user, loading } = useAuth();
@@ -440,7 +441,7 @@ function SageionMount() {
     try {
       handleRef.current = window.sageion_os.mount({
         appId: "your_app_id",
-        apiKey: "YOUR_API_KEY",
+        apiKey: "YOUR_AUTH_KEY",
         region: "US",
         match: "/",
       });
@@ -461,7 +462,7 @@ function SageionMount() {
               },
               {
                 tag_type: "p",
-                text: "**Gotcha:** the [[SageionMount]] component must be a client component. If you extract it into its own file, add [[\"use client\"]] at the top. If your app has both a public and an authenticated layout group, mount here in the root layout once — do not mount in each group, or [[mount()]] will warn and only the last call will win.",
+                text: "**Gotcha:** [[SageionMount]] uses hooks, so it lives in its own file with [[\"use client\"]] at the top; the root layout stays a server component and just renders it. If your app has both a public and an authenticated layout group, mount here in the root layout once — do not mount in each group, or [[mount()]] will warn and the result depends on timing.",
               },
             ],
           },
@@ -480,34 +481,33 @@ import { useAuthStore } from "./stores/auth";
 const auth = useAuthStore();
 let handle = null;
 
-onMounted(async () => {
+function syncUser() {
+  if (!handle || auth.loading) return;
+  handle.updateUid(auth.user ? String(auth.user.id) : null);
+}
+
+onMounted(() => {
   try {
     handle = window.sageion_os.mount({
       appId: "your_app_id",
-      apiKey: "YOUR_API_KEY",
+      apiKey: "YOUR_AUTH_KEY",
       region: "US",
       match: "/",
     });
   } catch (err) {
     console.error("[Sageion] mount failed:", err);
   }
+  syncUser(); // a user who is already signed in
 });
 
-watch(
-  () => [auth.user, auth.loading],
-  ([user, loading]) => {
-    if (loading) return;
-    if (!handle) return;
-    handle.updateUid(user ? String(user.id) : null);
-  }
-);
+watch(() => [auth.user, auth.loading], syncUser);
 </script>
 <template><router-view /></template>`,
                 language: "javascript",
               },
               {
                 tag_type: "p",
-                text: "**Gotcha:** [[let handle]] at the top of [[<script setup>]] is intentional — [[handle]] must survive component re-renders, so it cannot be [[ref()]] that gets reset by hot reload. If you use Pinia, you can also stash it on a store, but a plain module-scoped [[let]] is sufficient.",
+                text: "**Gotcha:** [[handle]] is a plain variable, not a [[ref()]]: nothing in the template depends on it, so it does not need to be reactive. [[syncUser()]] runs once after mount (for a user who is already signed in) and again on every auth change.",
               },
             ],
           },
@@ -519,7 +519,6 @@ watch(
               {
                 tag_type: "code_with_copy",
                 code: `<!-- templates/base.html -->
-<script src="https://cdn.socket.io/4.1.2/socket.io.min.js"></script>
 <script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js"></script>
 
 <script>
@@ -527,7 +526,7 @@ watch(
     try {
       const handle = window.sageion_os.mount({
         appId: "your_app_id",
-        apiKey: "YOUR_API_KEY",
+        apiKey: "YOUR_AUTH_KEY",
         region: "US",
         match: "/",
       });
@@ -557,7 +556,6 @@ watch(
               {
                 tag_type: "code_with_copy",
                 code: `<!-- app/views/layouts/application.html.erb -->
-<script src="https://cdn.socket.io/4.1.2/socket.io.min.js"></script>
 <script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js"></script>
 
 <script>
@@ -565,7 +563,7 @@ watch(
     try {
       const handle = window.sageion_os.mount({
         appId: "your_app_id",
-        apiKey: "YOUR_API_KEY",
+        apiKey: "YOUR_AUTH_KEY",
         region: "US",
         match: "/",
       });
@@ -594,7 +592,6 @@ watch(
               {
                 tag_type: "code_with_copy",
                 code: `{{-- resources/views/layouts/app.blade.php --}}
-<script src="https://cdn.socket.io/4.1.2/socket.io.min.js"></script>
 <script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js"></script>
 
 <script>
@@ -602,7 +599,7 @@ watch(
     try {
       const handle = window.sageion_os.mount({
         appId: "your_app_id",
-        apiKey: "YOUR_API_KEY",
+        apiKey: "YOUR_AUTH_KEY",
         region: "US",
         match: "/",
       });
@@ -647,7 +644,7 @@ watch(
           },
           {
             tag_type: "p",
-            text: "**Fix:** Double-check both values against your app's settings, then click Reset Settings in the popup and reload.",
+            text: "**Fix:** Double-check both values against your app's Credentials tab, then click **Reset Settings** in the popup (it clears the SDK's cached settings and reloads the page).",
           },
         ],
       },
@@ -661,7 +658,7 @@ watch(
           },
           {
             tag_type: "p",
-            text: "**Fix:** Ask your Sageion admin to add the domain, then reload.",
+            text: "**Fix:** Add the domain in your app's **Whitelabel Domains** tab (or ask whoever manages the app), then reload.",
           },
         ],
       },
@@ -685,11 +682,11 @@ watch(
         children: [
           {
             tag_type: "p",
-            text: "**Cause:** [[mount()]] threw an error and the widget was never created, or the scripts never loaded, or your route matcher does not match the current path.",
+            text: "**Cause:** setup failed (look for [[[sageion:mount] bringLive failed]] in the console, often a missing [[region]]), the app is still a draft (not live yet), the scripts never loaded, or your route matcher does not match the current path.",
           },
           {
             tag_type: "p",
-            text: "**Fix:** Check the console for errors. Confirm both script tags are present. Confirm your [[match]] value matches [[window.location.pathname]] (remember: [[\"/\"]] matches everything).",
+            text: "**Fix:** Check the console for errors. Confirm the bundle script tag is present and the app is live. Confirm your [[match]] value matches [[window.location.pathname]] (remember: [[\"/\"]] matches everything).",
           },
         ],
       },
@@ -727,7 +724,7 @@ watch(
         children: [
           {
             tag_type: "p",
-            text: "**Cause:** You called [[mount()]] more than once on the same page load. The SDK warns about this because only one app can be mounted per page load — the last call wins.",
+            text: "**Cause:** You called [[mount()]] more than once on the same page load. The SDK warns about this because only one app can be mounted per page load. The widget that is already starting or live keeps the first call's credentials, so do not rely on either call winning.",
           },
           {
             tag_type: "p",

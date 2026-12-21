@@ -34,32 +34,33 @@ const platformPayload = [
       "\"Check order status\" or \"Book a table\". Each agent is wired to " +
       "either a single API config or a full API chain. When a user triggers the agent " +
       "in chat, the runtime classifies the intent, picks the matching API or chain, " +
-      "renders the required input fields as a UI screen, executes the API deterministically, " +
+      "pulls the field values it can from the message and asks for the rest on a UI " +
+      "screen, executes the API deterministically, " +
       "and renders the response using the template you designed.",
   },
   {
     tag_type: "h3",
-    text: "The three layers",
+    text: "How the pieces fit",
     selector_uid: "v2_ai_chat_layers",
   },
   {
     tag_type: "table",
-    headers: ["Layer", "What it does", "Who configures it"],
+    headers: ["Piece", "What it does", "Where you configure it"],
     rows: [
       [
         "Presentation",
-        "Renders forms, tables, approval cards, and text templates from the API's declared response shape.",
-        "Developer via Visual Response Designer",
+        "Renders cards, tables, lists and text answers from the API's actual response, one design per status code.",
+        "Preview Tester (Visual Response Designer), opened from an API Config",
       ],
       [
         "Orchestration",
-        "Maps intent → API/Chain, handles field extraction, branch logic, async pauses, and human-in-the-loop stops.",
-        "Developer via Skill Workflow",
+        "Maps intent → API/Chain, runs branch logic on status codes, async pauses and manual (human) steps. The LLM only detects the intent and extracts field values.",
+        "App Skills and API Chains",
       ],
       [
         "Integration",
-        "Handles auth (Bearer, API key, OAuth2, JWT), request signing, webhook callbacks, and outbound validation.",
-        "Developer via API Config & Auth Integration",
+        "Calls your APIs with the signed-in user's token, third-party accounts through Connectors, webhook callbacks, and outbound URL checks.",
+        "API Config, Auth Integration and Connectors",
       ],
     ],
   },
@@ -71,12 +72,12 @@ const platformPayload = [
   {
     tag_type: "p",
     text:
-      "The architecture is designed to support two distinct tiers of users inside " +
-      "a single tenant without interference:",
+      "One tenant can serve two very different groups of users. For example, a " +
+      "restaurant CRM might have:",
   },
   {
     tag_type: "table",
-    headers: ["User tier", "Count", "What they do"],
+    headers: ["User tier", "Example size", "What they do"],
     rows: [
       [
         "Base users",
@@ -118,14 +119,14 @@ const platformPayload = [
       [
         "Tenant",
         "The root account (e.g. your Restaurant CRM)",
-        "Every app on the account",
-        "Tenant admins only",
+        "Every app that attaches it",
+        "The account owner, and support users with the Manager or Developer role",
       ],
       [
         "App",
         "A single app (e.g. one restaurant or franchise)",
         "That app only",
-        "App developers and managers on that app",
+        "Developers on that app (Connectors: Managers too)",
       ],
     ],
   },
@@ -150,9 +151,10 @@ const platformPayload = [
       {
         tag_type: "p",
         text:
-          "If a tenant admin tries to delete or modify a resource that is still " +
-          "attached to an app, the platform refuses the action and names the " +
-          "blocking apps. Nothing is silently broken.",
+          "If a tenant admin tries to delete or change a resource that is still " +
+          "attached to an app, the platform refuses and names the blocking apps. " +
+          "Deletes stay blocked until every app detaches; a change can be forced, " +
+          "and the admin is told which apps it will affect. Nothing is silently broken.",
       },
     ],
   },
@@ -164,10 +166,10 @@ const platformPayload = [
   {
     tag_type: "p",
     text:
-      "If an app needs to deviate from the tenant default — different pricing, " +
-      "different auth, a custom chain — the app developer creates an app-scoped " +
-      "version of that resource. The app-scoped version shadows the tenant one " +
-      "for that app only.",
+      "An app can keep its own app-scoped API configs, chains and skills alongside " +
+      "the shared ones it attaches. For auth, an app can attach the tenant's login " +
+      "server with its own client secret, or define its own app-level auth config, " +
+      "which takes precedence for that app.",
   },
   {
     tag_type: "h3",
@@ -177,10 +179,10 @@ const platformPayload = [
   {
     tag_type: "p",
     text:
-      "The tenant tier is where 90% of the work happens. The tenant admin defines " +
-      "the golden API configs, golden auth server, and golden workflows once. " +
-      "Each of the ~70,000 restaurants is one app on that tenant — it inherits " +
-      "everything by attaching, without duplicating infrastructure.",
+      "Most of the work happens at the tenant tier. The tenant admin defines the " +
+      "shared API configs, auth server, chains and skills once in Global Level " +
+      "Settings. Each restaurant is one app on that tenant and attaches the shared " +
+      "resources it needs, without duplicating them.",
   },
 
   // ============================================================
@@ -195,8 +197,8 @@ const platformPayload = [
     tag_type: "p",
     text:
       "Sageion supports multiple administrative users per tenant with role-based " +
-      "access control. This is what allows a Restaurant CRM with 70,000 downstream " +
-      "restaurants to delegate safely.",
+      "access control, so a CRM serving many restaurants can delegate work safely. " +
+      "Turn on Multi Admin first, then invite support users.",
   },
   {
     tag_type: "h3",
@@ -208,19 +210,19 @@ const platformPayload = [
     headers: ["Role", "Scope", "Can do"],
     rows: [
       [
-        "Super Admin",
+        "Account owner",
         "Tenant-wide",
-        "Manage tenant settings, invite admins, publish shared resources",
+        "Manage tenant settings, turn on Multi Admin, invite support users",
       ],
       [
-        "App Developer",
-        "App-scoped",
-        "Attach shared resources, author skills, build chains",
+        "Manager",
+        "The apps chosen in the invite",
+        "App users, privacy requests, app settings, branding, connectors",
       ],
       [
-        "Support Executive",
-        "App-scoped (view)",
-        "View app chats and failed AI messages",
+        "Developer",
+        "The apps chosen in the invite, plus shared resources",
+        "Auth integration, API configs, chains, capture rules and skills; attach shared resources",
       ],
     ],
   },
@@ -232,8 +234,10 @@ const platformPayload = [
   {
     tag_type: "p",
     text:
-      "From Global Level Settings, the admin selects the role and scope (tenant or specific app). " +
-      "An invitation is sent with a signed link that expires in 7 days.",
+      "From Global Level Settings → Invite Support User, the account owner enters " +
+      "the email, picks one or more roles, and selects the apps (or All Apps) with " +
+      "Read, Delete or Manage permission for each. The invitee receives a sign-up " +
+      "link that works once.",
   },
   {
     tag_type: "h3",
@@ -243,9 +247,9 @@ const platformPayload = [
   {
     tag_type: "p",
     text:
-      "App developers and app managers are scoped to a specific app_name. They " +
-      "can only see resources, workflows, and metering for that app. Their blast " +
-      "radius is one restaurant.",
+      "Support users only reach the apps they were invited to, with the permissions " +
+      "chosen for each app. Give a restaurant's staff access to that restaurant's " +
+      "app only and their reach is one restaurant.",
   },
 
   // ============================================================
@@ -268,8 +272,9 @@ const platformPayload = [
     text:
       "The Visual Response Designer is where you tell the AI Agent what to " +
       "render after an API call. Instead of returning raw JSON or a chat message, " +
-      "you design a structured screen — a card, a table, an approval dialog, a " +
-      "form — from the API's actual response shape.",
+      "you design a structured screen — cards, a table or a list — from the API's " +
+      "actual response, for each status code. In the admin app it is called the " +
+      "Preview Tester.",
   },
   {
     tag_type: "h3",
@@ -319,10 +324,8 @@ const platformPayload = [
   {
     tag_type: "p",
     text:
-      "The platform is designed to be invisible to the end restaurant. Every " +
-      "domain, every screen, and every metered event can be attributed to a " +
-      "specific app — which means the CRM vendor can bill each restaurant " +
-      "individually.",
+      "The widget runs on your own domains under your brand, and every agent run is " +
+      "recorded against the app and user it ran for.",
   },
   {
     tag_type: "h3",
@@ -332,8 +335,9 @@ const platformPayload = [
   {
     tag_type: "p",
     text:
-      "A tenant can register custom domains that serve the AI Agent interface " +
-      "under the tenant's own brand.",
+      "Each app has a Whitelabel Domains list (for example app.yourbrand.com). When " +
+      "the list is set, the widget only runs on those domains and their subdomains; " +
+      "anywhere else it shows a \"domain is not authorized\" error.",
   },
   {
     tag_type: "h3",
@@ -343,9 +347,9 @@ const platformPayload = [
   {
     tag_type: "p",
     text:
-      "Every execution the agent runs is stamped with app_name and user_identity. " +
-      "These two tags are the entire billing surface. A CRM vendor takes the " +
-      "metering export and produces a per-restaurant invoice directly.",
+      "Every skill run is recorded in execution history with its app_id and user_id, " +
+      "so activity can be traced to each restaurant and each user. Plan usage (AI " +
+      "messages) is metered per tenant.",
   },
 ];
 

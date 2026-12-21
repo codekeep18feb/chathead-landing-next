@@ -14,7 +14,7 @@ export const backendIntegration = [
       },
       {
         tag_type: "p",
-        text: "This guide covers the **only 6 SDK functions** you will ever need to touch. We split them into two buckets: **One-Time Setup** (write once, forget forever) and **Per-Workflow Logic** (only touch the specific APIs that need background processing or human approval).",
+        text: "This guide covers the SDK functions you will use. We split them into two buckets: **One-Time Setup** (write once, forget forever) and **Per-Workflow Logic** (only touch the specific APIs that need background processing or human approval).",
       },
 
       // ============================================================
@@ -32,16 +32,15 @@ export const backendIntegration = [
       },
       {
         tag_type: "p",
-        text: "The SDK reads configuration directly from your environment variables at runtime. Add these to your `.env` file:",
+        text: "The SDK reads its configuration from environment variables at runtime. Add these to your `.env` file (every function also accepts the same values as options):",
       },
       {
         tag_type: "code_with_copy",
-        code: `SAGEION_APP_ID="APP-mw5bc7im-h5xvwm"
-SAGEION_REST_API_KEY="your_rest_api_key"
-SAGEION_CLIENT_SECRET="your_client_secret"
-SAGEION_APP_NAME="your_app_name"      # Used as client_id for auth
-SAGEION_REGION="us"                   # Defaults to 'us'
-SAGEION_PUBLIC_KEY_PATH="/etc/sageion/sageion-public.pem"`,
+        code: `SAGEION_APP_ID="APP-mw5bc7im-h5xvwm"   # Your app ID; sent with chain callbacks
+SAGEION_REST_API_KEY="your_rest_api_key" # Server-side only: onboarding, signIdentity, chain callbacks
+SAGEION_REGION="us"                      # Defaults to 'us'
+SAGEION_PUBLIC_KEY_PATH="/etc/sageion/sageion-public.pem"
+# or put the key itself in SAGEION_PUBLIC_KEY_PEM instead of a path`,
         language: "bash",
       },
 
@@ -64,8 +63,9 @@ SAGEION_PUBLIC_KEY_PATH="/etc/sageion/sageion-public.pem"`,
         rows: [
           ["[[onboardUser()]]", "Once, at signup", "Tells Sageion a new user exists in your system."],
           ["[[encryptToken()]]", "Once, in agent auth", "Hybrid-encrypts your internal JWT so Sageion can call your APIs securely."],
+          ["[[signIdentity(uid)]]", "Once, when you show the widget to a signed-in user", "Signs the user's ID with your REST API key (HMAC-SHA256) so Sageion can trust the ID the page passes to the widget. Run it on your server only."],
           ["[[getCorrelationId(req)]]", "Per Workflow (Async only)", "Extracts the 'Ticket' (Correlation ID) from the incoming Sageion request so your backend can hold onto it."],
-          ["[[resumeChain()]]", "Per Workflow (Async only)", "Tells Sageion the task is done and the Chain should move to the **next node** (as defined by the Admin UI)."],
+          ["[[resumeChain()]]", "Per Workflow (Async only)", "Tells Sageion the task is done and the Chain should move to the **next node** (as defined by the Admin UI). [[resumeChainBlocking()]] does the same but returns a Promise you can await."],
           ["[[finishChain()]]", "Per Workflow (Async only)", "Tells Sageion to **kill the Chain immediately**. It does not move to the next node. It renders the final response."],
         ]
       },
@@ -73,7 +73,7 @@ SAGEION_PUBLIC_KEY_PATH="/etc/sageion/sageion-public.pem"`,
       // resumeChain
       {
         tag_type: "h4",
-        text: "resumeChain(correlationId, statusCode, data)",
+        text: "resumeChain(correlationId, statusCode, data, options)",
       },
       {
         tag_type: "p",
@@ -84,9 +84,14 @@ SAGEION_PUBLIC_KEY_PATH="/etc/sageion/sageion-public.pem"`,
         headers: ["Parameter", "Type", "Description"],
         rows: [
           ["correlationId", "String", "The Ticket extracted from the incoming request."],
-          ["statusCode", "Number", "The HTTP status Sageion should treat this completion as (usually 200)."],
-          ["data", "Object", "The payload. **Crucial:** Whatever you pass here becomes `response_data`. The next node in the chain can map these values into its own API request or UI template."]
+          ["statusCode", "Number", "The HTTP status Sageion should treat this completion as (usually 200). It also picks which branch of the chain runs next."],
+          ["data", "Object", "The payload. **Crucial:** Whatever you pass here becomes `response_data`. The next node in the chain can map these values into its own API request or UI template."],
+          ["options", "Object", "Optional. `{ appId, apiKey, region, webhookUrl }`; each defaults to the matching environment variable."]
         ]
+      },
+      {
+        tag_type: "p",
+        text: "`resumeChain` returns immediately and never throws: the callback is sent in the background and a failure is only logged. Use `await resumeChainBlocking(...)` (same arguments) if you need to wait for it. Both do nothing when `correlationId` is empty."
       },
       {
         tag_type: "code_with_copy",
@@ -117,9 +122,9 @@ SAGEION_PUBLIC_KEY_PATH="/etc/sageion/sageion-public.pem"`,
         headers: ["Parameter", "Type", "Description"],
         rows: [
           ["correlationId", "String", "The Ticket extracted from the incoming request."],
-          ["statusCode", "Number", "The HTTP status to return."],
-          ["data", "Object", "The final payload returned to the user."],
-          ["options.path", "Array<String>", "Optional. An array of status codes representing a path down the Chain. Sageion uses the final status code in this array to find and render the specific UI template."]
+          ["statusCode", "Number", "The HTTP status to return; an integer from 100 to 599, otherwise `finishChain` throws."],
+          ["data", "Object", "The final payload returned to the user (a plain object)."],
+          ["options.path", "Array<String>", "Optional. Branch keys (3-digit status codes as strings, e.g. `['201']` or `['201', '200']`) to follow from the paused node. Sageion finishes on the node it lands on and renders that node's template for `statusCode`."]
         ]
       },
       {
@@ -128,7 +133,7 @@ SAGEION_PUBLIC_KEY_PATH="/etc/sageion/sageion-public.pem"`,
 finishChain(correlation_id, 200, { 
   message: "Already up to date, no action needed" 
 }, { 
-  path: ['201'] // Look for the template associated with status 201
+  path: ['201'] // Move to the paused node's '201' branch and render that node's template
 });`,
         language: "javascript",
       },
@@ -139,15 +144,15 @@ finishChain(correlation_id, 200, {
         children: [
           {
             tag_type: "p",
-            text: "When you pass `{ path: ['201'] }`, Sageion does not walk down the chain's default path. Instead, it tries to find a template on the **current node** (where the cursor is paused) that matches the status code `201`."
+            text: "When you pass `{ path: ['201'] }`, Sageion does not follow the chain's default path. It moves from the node where the chain is paused to that node's `201` branch, and renders **that** node's template for the `statusCode` you passed (200 in the example above)."
           },
           {
             tag_type: "p",
-            text: "If the `path` array has multiple items (e.g., `['201', '200']`), Sageion uses the first item to find the template on the current node. If it finds it, it walks further down the array, jumping to the next node and looking for its template, and so on."
+            text: "If the `path` array has several items (e.g., `['201', '200']`), Sageion follows each branch in turn: `201` from the paused node, then `200` from the node it reached. It renders the template of the last node."
           },
           {
             tag_type: "p",
-            text: "**Fallback:** If the requested template is not found on the current node (or any node in the path), Sageion will not render a UI screen. Instead, it returns a **default message to the user** based on the `statusCode` you passed (e.g., a generic success or failure message)."
+            text: "**Errors and fallback:** If an item in `path` is not a branch of the node above it, Sageion rejects the callback. If the node it lands on has no template for `statusCode`, Sageion does not render a UI screen; it returns a **default message to the user** based on the `statusCode`."
           }
         ]
       },
@@ -181,7 +186,7 @@ finishChain(correlation_id, 200, {
       },
       {
         tag_type: "p",
-        text: "Call this right after a user signs up in your system. It tells Sageion that the user exists so they can start chatting with the agent. It is fire-and-forget: your signup flow succeeds even if Sageion is temporarily down.",
+        text: "Call this right after a user signs up in your system. It tells Sageion that the user exists. It returns a Promise and **throws** if Sageion rejects the request or cannot be reached, so wrap it in `try/catch` (as below) to keep your signup working when Sageion is down.",
       },
       {
         tag_type: "code_with_copy",
@@ -215,17 +220,20 @@ router.post('/register', async (req, res) => {
       },
       {
         tag_type: "p",
-        text: "If your APIs are protected by JWT, Sageion needs a way to get a valid token to act on behalf of a specific user. You must expose a `/client-user-token` endpoint. Sageion rejects plaintext JWTs for security, so you must use the SDK to encrypt it.",
+        text: "If your APIs are protected by JWT, Sageion needs a way to get a valid token to act on behalf of a specific user. You must expose a POST login endpoint (for example `/auth/client-user-token`) and register its URL in the Admin UI as your Primary Authentication (see Auth Servers). It must be a public URL without query parameters. Sageion rejects plaintext JWTs for security, so you must use the SDK to encrypt the token.",
       },
       {
         tag_type: "code_with_copy",
         code: `const { encryptToken } = require('@sageion/node');
 
-router.post('/client-user-token', async (req, res) => {
+router.post('/auth/client-user-token', async (req, res) => {
+  // Sageion sends client_id (your app ID), client_secret, user_id (a string)
+  // and session_id (may be empty)
   const { client_id, client_secret, user_id } = req.body;
 
-  // 1. Verify Sageion is the caller
-  if (client_id !== process.env.SAGEION_APP_NAME || client_secret !== process.env.SAGEION_CLIENT_SECRET) {
+  // 1. Verify Sageion is the caller. SAGEION_CLIENT_SECRET is your own variable:
+  // the secret you entered for this login server in the Admin UI.
+  if (client_id !== process.env.SAGEION_APP_ID || client_secret !== process.env.SAGEION_CLIENT_SECRET) {
     return res.status(401).json({ error: 'Invalid credentials' });
   }
 
@@ -235,12 +243,7 @@ router.post('/client-user-token', async (req, res) => {
   // 3. Encrypt it (RSA-OAEP + AES-GCM) before returning
   const encryptedToken = encryptToken(plaintextToken);
 
-  res.json({ 
-    token: encryptedToken, 
-    expires_in: 3600, 
-    scope: [], 
-    user_id 
-  });
+  res.status(200).json({ token: encryptedToken });
 });`,
         language: "javascript",
       },
@@ -251,7 +254,7 @@ router.post('/client-user-token', async (req, res) => {
         children: [
           {
             tag_type: "p",
-            text: "If you are writing your backend in a language other than Node.js, you must implement the `encryptToken` logic manually. You must return exactly `{ token, expires_in, scope, user_id }`. Do not wrap this in a `data` object."
+            text: "Return HTTP **200** (any other status, even 201, counts as a failure) with a top-level `token` field holding the encrypted token. Other fields are ignored. Do not wrap it in a `data` object. In a language other than Node.js, implement the `encryptToken` format yourself: base64(RSA-OAEP-SHA256 encrypted AES key) + \".\" + base64(12-byte nonce) + \".\" + base64(AES-256-GCM ciphertext with its tag)."
           }
         ]
       },
@@ -265,7 +268,7 @@ router.post('/client-user-token', async (req, res) => {
       },
       {
         tag_type: "p",
-        text: "Optional. If configured in the Admin UI, Sageion will trigger these endpoints to verify a user's identity via a one-time password (e.g., confirming a refund). Implement these once and every workflow can use them.",
+        text: "Optional. If configured in the Admin UI, Sageion will trigger these endpoints to verify a user's identity via a one-time password (e.g., confirming a refund). Implement these once and every workflow can use them. The paths are up to you: Sageion calls the URLs you register for Step 1 and Step 2 under Auth Servers, with POST.",
       },
       {
         tag_type: "code_with_copy",
@@ -273,7 +276,7 @@ router.post('/client-user-token', async (req, res) => {
 router.post('/send-otp', async (req, res) => {
   const { email } = req.body;
   // Generate, save to DB, and email the code
-  res.json({ success: true });
+  res.json({ success: true, message: 'OTP sent' });
 });
 
 // 2. Verify OTP
@@ -283,7 +286,7 @@ router.post('/verify-otp', async (req, res) => {
   
   res.json({
     success: true,
-    user_id: "12345", // MUST be returned as a string
+    user_id: "12345", // required
   });
 });`,
         language: "javascript",
@@ -375,7 +378,7 @@ router.get('/menu', async (req, res) => {
                 children: [
                   {
                     tag_type: "p",
-                    text: "Use this when your API kicks off a background job or needs time to process. You accept the Ticket, return `202 Accepted`, and call a webhook when the job is done.",
+                    text: "Use this when your API kicks off a background job or needs time to process. You accept the Ticket, reply right away (`202 Accepted` is the convention; the chain pauses because the node is marked async in the Admin UI, whatever status you return), and call `resumeChain` or `finishChain` when the job is done.",
                   },
                 ],
               },
@@ -395,7 +398,7 @@ router.get('/inventory/:material_id', async (req, res) => {
   if (material.current_qty >= material.low_threshold) {
     // EARLY EXIT: Stock is healthy. Override the Admin UI flow.
     // Do not proceed to the Manual Node (approval).
-    // { path: ['201'] } tells Sageion to traverse down the chain to find the node ID '201' and render its UI template.
+    // { path: ['201'] } moves to the paused node's '201' branch and renders that node's template.
     finishChain(correlation_id, 200, { 
       message: 'Stock is healthy. No need to reorder.', 
       material 
@@ -415,7 +418,7 @@ router.get('/inventory/:material_id', async (req, res) => {
               },
               {
                 tag_type: "code_with_copy",
-                code: `const { getCorrelationId, finishChain } = require('@sageion/node');
+                code: `const { finishChain } = require('@sageion/node');
 
 // Note: Sageion does NOT call this route. 
 // This route is called by your own frontend/email link when the human approves.
@@ -423,14 +426,14 @@ router.patch('/approve-request/:id', async (req, res) => {
   // 1. Do your normal business logic
   const request = await approveRequest(req.params.id);
   
-  // 2. Look up the correlation ID saved in your DB
-  const headerCorrelationId = getCorrelationId(req);
-  const effectiveCorrelationId = headerCorrelationId || request.correlation_id;
+  // 2. Use the correlation ID you saved in your DB when the chain paused
+  // (Sageion does not call this route, so there is no correlation header here)
+  const effectiveCorrelationId = request.correlation_id;
 
   res.json({ success: true });
 
-  // 3. Resume the chain. In this case, we use finishChain to end the 
-  // paused Manual node and render the "201" success template.
+  // 3. End the chain: move to the paused node's '201' branch and render
+  // that node's template.
   if (effectiveCorrelationId) {
     finishChain(effectiveCorrelationId, 200, { 
       success: true, 
@@ -501,7 +504,7 @@ router.post('/purchase-orders', async (req, res) => {
         children: [
           {
             tag_type: "p",
-            text: "Sageion's cloud needs to send webhooks back to your backend. You **cannot** use `localhost` or a local LAN IP (like `192.168.x.x`).",
+            text: "Sageion's cloud needs to call your APIs (login, OTP and chain endpoints). You **cannot** use `localhost` or a local LAN IP (like `192.168.x.x`); Sageion refuses them.",
           },
           {
             tag_type: "p",
@@ -514,7 +517,7 @@ router.post('/purchase-orders', async (req, res) => {
           },
           {
             tag_type: "p",
-            text: "Update your Base URL in the Sageion Admin UI to the `https://...ngrok-free.dev` URL so the webhooks can find you."
+            text: "Use the `https://...ngrok-free.dev` URL in your API Configs and Auth Server setups in the Sageion Admin UI so Sageion can reach you."
           }
         ],
       }

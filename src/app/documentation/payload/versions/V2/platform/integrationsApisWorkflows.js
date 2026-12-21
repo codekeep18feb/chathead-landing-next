@@ -15,7 +15,7 @@ const integrationsApisWorkflowsPayload = [  {
   {
     tag_type: "p",
     text:
-      "Here is a real-world example: a restaurant manager asks the AI Agent to " +
+      "For example, a restaurant manager asks the AI Agent to " +
       "\"Check if we need to order rice and handle the approval.\" The runtime " +
       "executes a 3-step chain:",
   },
@@ -55,9 +55,10 @@ const integrationsApisWorkflowsPayload = [  {
   {
     tag_type: "p",
     text:
-      "Because the quantity is low, the chain automatically triggers the next " +
-      "API. Notice how it takes the {{ material_id }} from Step 1 and injects it " +
-      "directly into the payload for Step 2.",
+      "Branches follow HTTP status codes, so the inventory API returns 200 when stock " +
+      "is low and the chain follows the 200 branch to the next API. In the chain's " +
+      "step mapping, Step 2's [[{{ material_id }}]] is mapped to " +
+      "[[{{ response_data.material_id }}]] from Step 1.",
   },
   {
     tag_type: "code_with_copy",
@@ -67,7 +68,7 @@ const integrationsApisWorkflowsPayload = [  {
   -H "Content-Type: application/json" \\
   -d '{
     "supplier": "FreshMeat", 
-    "material_id": "{{ response_data.material_id }}", 
+    "material_id": "{{ material_id }}", 
     "qty": 5, 
     "unit": "kg"
   }'
@@ -88,14 +89,16 @@ const integrationsApisWorkflowsPayload = [  {
   {
     tag_type: "p",
     text:
-      "For critical actions, the chain can pause for human-in-the-loop approval. " +
-      "Once approved, it takes the {{ po_id }} from Step 2, injects it into the URL, " +
-      "and finalizes the order.",
+      "For actions that need a person's sign-off, mark the step as Manual. Sageion " +
+      "does not call that step's API by itself: the chain pauses until your system " +
+      "(for example an approval screen) reports the outcome with the SDK's " +
+      "[[resumeChain()]] or [[finishChain()]], then continues down the matching " +
+      "branch. [[{{ po_id }}]] is mapped from Step 2's response the same way.",
   },
   {
     tag_type: "code_with_copy",
     language: "bash",
-    code: `curl -s -X PATCH http://api.yourcrm.com/purchase-orders/{{ response_data.po_id }}/approve \\
+    code: `curl -s -X PATCH http://api.yourcrm.com/purchase-orders/{{ po_id }}/approve \\
   -H "Authorization: Bearer {{ token }}" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -119,10 +122,10 @@ const integrationsApisWorkflowsPayload = [  {
       {
         tag_type: "p",
         text:
-          "This entire 3-step workflow — including payload transformation, branch " +
-          "logic, and auth headers — is configured visually in the CanvasView " +
-          "editor. The LLM only detects the initial intent (\"Order rice\"). The " +
-          "runtime handles the rest deterministically.",
+          "Payload mapping and branch logic for this whole workflow are configured " +
+          "visually in the chain's Canvas View; auth comes from your Auth Server. The " +
+          "LLM only detects the intent (\"Order rice\") and pulls field values from " +
+          "the message. The runtime runs the chain deterministically.",
       },
     ],
   }]

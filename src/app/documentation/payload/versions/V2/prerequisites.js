@@ -16,12 +16,16 @@ export const prerequisites = [
           },
           {
             tag_type: "li",
-            text: "Create a New App and select Version V2 during setup.",
+            text: "Click **Create App**, enter an App Name and pick a Region. All new apps use V2, and they start as drafts.",
           },
         
           {
             tag_type: "li",
-            text: "Open the App Details page and note your: App Name, API Key, and Region (US or IN).",
+            text: "Open your app (its **Credentials** tab opens first) and note your **App ID**, **Auth Key** and **Region** (US or IN). The REST API Key on the same tab is a server-side secret: never put it in the browser.",
+          },
+          {
+            tag_type: "li",
+            text: "When your bot is set up, click **Go Live** on the Credentials tab. A draft app never shows the widget.",
           },
         ],
       },
@@ -32,7 +36,7 @@ export const prerequisites = [
         children: [
           {
             tag_type: "p",
-            text: "Bots, settings, and theme are all editable from the App Details page after creation. Pick whatever makes sense to start with.",
+            text: "Bots, settings, and theme are all editable from your app's tabs after creation. Pick whatever makes sense to start with.",
           },
         ],
       },
