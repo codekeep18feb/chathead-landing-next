@@ -2,10 +2,9 @@
 
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, useEffect } from "react";
 import "./test.css";
 import styles from "./docPageSty.module.css";
-import { useSearchParams } from "next/navigation";
 import payload from "./payload/index.js";
 import TopFilterComp from "../components/documents/TopFilterComp";
 import Sidebar from "../components/documents/side_bar_content/Sidebar";
@@ -19,7 +18,6 @@ const Document = () => {
     version_type: "V2",
   });
 
-  const searchParams = useSearchParams();
   const [selectedKey, setSelectedKey] = useState(Object.keys(payload)["V2"]);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -89,8 +87,10 @@ const Document = () => {
   return (
     <div className={styles["document-container"]}>
       <div className={styles.doc_core_wrapper}>
+        {/* Both layouts are always rendered; CSS media queries pick one. Choosing in JS after
+            load made phones reflow the prerendered desktop layout (large layout shift). */}
         {/* ===== DESKTOP SIDEBAR ===== */}
-        {!isMobile && (
+        {(
           <div
             className={`${styles.doc_sidebar} ${
               isSidebarOpen ? styles.sidebar_open : styles.sidebar_closed
@@ -106,7 +106,7 @@ const Document = () => {
               selectedFilter={selectedFilter}
             />
 
-            {!isMobile && (
+            {(
               <button
                 className={styles.sidebar_toggle_btn}
                 onClick={toggleSidebar}
@@ -124,7 +124,7 @@ const Document = () => {
         )}
 
         {/* ===== MOBILE SIDEBAR (DRAWER + OVERLAY) ===== */}
-        {isMobile && (
+        {(
           <>
             <div
               className={`${styles.mobileOverlay} ${
@@ -160,7 +160,7 @@ const Document = () => {
           }`}
         >
           {/* ===== MOBILE BURGER BUTTON ===== */}
-          {isMobile && (
+          {(
             <button
               className={styles.mobileBurgerBtn}
               onClick={toggleMobileSidebar}
@@ -210,10 +210,6 @@ const Document = () => {
   );
 };
 
-const DocumentWithSuspense = () => (
-  <Suspense fallback={<div>Loading...</div>}>
-    <Document />
-  </Suspense>
-);
-
-export default DocumentWithSuspense;
+// No Suspense wrapper: it made the static HTML show a "Loading..." fallback first and swap the
+// docs in afterwards, which pushed the footer down (layout shift).
+export default Document;

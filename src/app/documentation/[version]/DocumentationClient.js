@@ -63,8 +63,10 @@ export default function DocumentationClient({ version }) {
   return (
     <div className={styles["documentation-page"]}>
       <div className={styles.doc_core_wrapper}>
-        {!isMobile && (
-          <div className={styles.doc_sidebar}>
+        {/* Both sidebars are always rendered; CSS (1024px breakpoint) shows one, so the
+            prerendered HTML does not reflow when the page script loads. */}
+        {(
+          <div className={`${styles.doc_sidebar} ${styles.versionDesktopOnly}`}>
             <Sidebar
               isMobile={isMobile}
               selectedKey={selectedKey}
@@ -84,8 +86,8 @@ export default function DocumentationClient({ version }) {
                 handleSelectVersionType(version_type)
               }
             />
-            {isMobile && (
-              <div className={styles.mobileSidebarWrapper}>
+            {(
+              <div className={`${styles.mobileSidebarWrapper} ${styles.versionMobileOnly}`}>
                 <Sidebar
                   isMobile={isMobile}
                   selectedKey={selectedKey}
