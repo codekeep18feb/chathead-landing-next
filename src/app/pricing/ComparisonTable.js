@@ -28,6 +28,7 @@ const featureDescriptions = {
   "Analytics": "Usage, skills and end users per app, for your whole account. The same on every plan.",
   "Run History": "Every run recorded with its app and user, and a per-step trace. Kept 7 days when it succeeds and 30 days when it fails.",
   "Choose Region": "Pick where each app runs: United States or India.",
+  "Remove Branding": "Hide 'Powered by Sageion' in your chat widget, per app. If you move to Pilot, it shows again.",
   "Priority Support": "Get faster help from our support team.",
   "Dedicated Account Manager": "Single point of contact for support and strategy.",
   "24/7 Priority Support": "Round-the-clock premium support availability.",
@@ -84,7 +85,8 @@ const groupedFeatures = {
     { label: "Analytics", values: ["✅", "✅", "✅"] },
     { label: "Run History", values: ["✅", "✅", "✅"] },
   ],
-  "Support": [
+  "Branding & Support": [
+    { label: "Remove Branding", values: ["❌", "✅", "✅"] },
     { label: "Priority Support", values: ["❌", "✅", "✅"] },
     { label: "Dedicated Account Manager", values: ["❌", "❌", "✅"] },
     { label: "24/7 Priority Support", values: ["❌", "❌", "✅"] },
