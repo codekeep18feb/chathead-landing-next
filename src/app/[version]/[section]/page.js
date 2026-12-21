@@ -231,7 +231,9 @@ export default async function Page(props) {
   const { version, section } = await props.params;
   const content = contentMap[version]?.[section];
   if (!content) notFound();
-  return <DetailContent section={section} content={content} />;
+  // Retired (LAND-32): the layout shows a "page moved" notice and forwards. Rendering the old
+  // content would still ship its text in the page data, so render nothing here.
+  return null;
 }
 
 // Unknown /<version>/<section> paths: notFound() in the page gives the 404 (dynamicParams = false
