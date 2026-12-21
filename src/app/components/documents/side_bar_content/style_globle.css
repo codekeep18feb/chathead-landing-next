@@ -36,7 +36,7 @@
 /* Inline marker:  [[ ... ]]  */
 .ph {
   background: rgba(255, 200, 100, 0.22);
-  color: #b45309;
+  color: #92400e; /* was #b45309: 3.75-4.4:1 on the tinted backgrounds */
   padding: 1px 5px;
   border-radius: 3px;
   font-weight: 500;
