@@ -578,7 +578,7 @@ export const allChat = [
             children: [
               {
                 tag_type: "p",
-                text: "Multi-region support ensures low latency for users in different parts of the world. Users connect to the nearest server for optimal performance.",
+                text: "Each app runs in the region picked when it was created (US or India), and its messages go through that region's servers. Pick the region closest to most of your users for the lowest latency; users anywhere can still reach the app.",
               },
             ],
           },
