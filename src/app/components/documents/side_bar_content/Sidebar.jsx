@@ -172,7 +172,7 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
                       {
                         tag_type: "li",
                         text: "API Configs",
-                        link_configuration: { show: false, type: "internal", selector_uid: "v2_api_configurations" } // no such section in the docs yet
+                        link_configuration: { show: true, type: "internal", selector_uid: "v2_api_configurations" }
                       },
                       {
                         tag_type: "li",
@@ -182,15 +182,15 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
                       {
                         tag_type: "li",
                         text: "Auth Servers",
-                        link_configuration: { show: false, type: "internal", selector_uid: "v2_authentication_configure" } // no such section in the docs yet
+                        link_configuration: { show: true, type: "internal", selector_uid: "v2_authentication_configure" }
                       },
                       {
                         tag_type: "li",
                         text: "Connections & Actions",
-                        link_configuration: { show: false, type: "internal", selector_uid: "v2_connections_actions" } // no such section in the docs yet
+                        link_configuration: { show: true, type: "internal", selector_uid: "v2_connections_actions" }
                       }
                     ],
-                    link_configuration: { show: true, type: "internal", selector_uid: "v2_chain_apis" } // was v2_integrations_apis_workflows, which no section has
+                    link_configuration: { show: true, type: "internal", selector_uid: "v2_integrations_apis_workflows" }
                   },
 
                   // 5. Visual Response Designer

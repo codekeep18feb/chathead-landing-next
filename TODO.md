@@ -69,7 +69,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-27 Docs sidebar link icons open the section and scroll to it (all 28 tested; phone drawer closes),
   Code Example / Platform / APIs & Workflows point at real sections; icons hidden for API Configs,
   Auth Servers, Connections & Actions until those docs exist (2026-12-21)
-- [ ] LAND-28 Write the missing docs sections: API Configs, Auth Servers, Connections & Actions
-      (sidebar entries exist, link icons hidden until the sections are written; facts from qchat_fe code)
+- [x] LAND-28 Docs sections API Configs, Auth Servers, Connections & Actions under a new
+  "APIs & Workflows" heading; every statement checked against qchat_fe AiAgentWorkFlow code;
+  sidebar links shown again (2026-12-21)
 - [ ] LAND-12 Replace the illustrative numbers with real ones from the first production customer
       (setup time, operations run, approval turnaround) and add a case study with their permission.
