@@ -83,6 +83,13 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
       rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
       (feat/home-trap-names, 2026-12-21)
+- [x] LAND-44 /pricing feature tiers checked in code. Intent config, response designer, analytics and
+      connectors are the same on every plan (no Basic/Full/Enterprise); RBAC is one system, plans differ only in
+      seats (Pilot: owner only); "Set Up Like Another App" not on Pilot (1 app). Removed: Remove Branding (the
+      widget always shows "Powered by"; see CC-15), Audit Logs (none; Run History on all plans instead), Custom
+      Connectors (none), Multi-region as Dedicated-only (every plan picks US or India). On-prem is a separate
+      licence. "Global edge" -> "Hosted in the US or India" (fix/pricing-tiers, 2026-12-21). Service promises
+      (Priority/24/7 support, account manager, SLA, QBRs) left as they are: the user's call.
 - [x] LAND-43 /pricing checked against PlanHandler constants.py, AuthHandler staff limits and LicenceIssuer tiers: all
       numbers and prices match. Fixed: knowledge base is account storage (not per agent, not monthly); top-up
       pack sizes spelled out; "Unlimited" -> "No cap"/"No app limit"; "Custom API Rate Limits" removed (roadmap
