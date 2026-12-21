@@ -10,7 +10,7 @@ export default function WhyRuntimePage() {
     { aspect: "Runtime provided", framework: "You build it", sageion: "Built-in", },
     { aspect: "Async + webhooks", framework: "You write retry + resume logic", sageion: "Durable pause/resume primitive", },
     { aspect: "Multi-tenancy", framework: "You own tenant isolation", sageion: "Opt-in attachment model", },
-    { aspect: "Billing & metering", framework: "You own attribution", sageion: "Invoice-shaped per app_name", },
+    { aspect: "Usage attribution", framework: "You own attribution", sageion: "Every run tagged with app and user", },
     { aspect: "Connector execution", framework: "You write Slack/Google code", sageion: "Schema-driven operation registry", },
     { aspect: "Security surface", framework: "You own the secrets layer", sageion: "Isolated stack, per-tenant secrets", },
     { aspect: "Deterministic routing", framework: "Custom — usually LLM-allowed", sageion: "LLM classifies intent only", },
@@ -167,11 +167,11 @@ export default function WhyRuntimePage() {
 
           <div className={styles.card}>
             <div className={styles.cardIcon}>📊</div>
-            <h3>Billing Attribution</h3>
+            <h3>Usage Attribution</h3>
             <p>
-              Every execution carries <code>app_name</code> and <code>user_id</code>.
-              The metering export drops directly onto the CRM's invoice. No
-              reconciliation pipeline.
+              Every run is recorded with its <code>app_id</code> and{" "}
+              <code>user_id</code>, so usage by customer starts from data that
+              already exists. Per-customer usage reports are not built yet.
             </p>
             <p className={styles.cardNote}>
               In a framework, you own the attribution layer. Every dollar of

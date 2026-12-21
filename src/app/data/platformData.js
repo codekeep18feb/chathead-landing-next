@@ -30,7 +30,7 @@ export const platformList = {
       icon: "fa-solid fa-tags",
       subHeading: "Whitelabel & Billing",
       slug: "whitelabel-billing",
-      text: "Custom domains per app. Every execution is metered with app_name and user_identity — invoice-shaped billing at 70k-restaurant granularity.",
+      text: "Custom domains per app. Every agent run is recorded with its app and signed-in user, so you can see who ran what.",
     },
     {
       icon: "fa-solid fa-server",

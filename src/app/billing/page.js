@@ -6,53 +6,56 @@ import Link from "next/link";
 import styles from "./Billing.module.css";
 
 export default function BillingPage() {
+  // Every statement here is checked against the code (LAND-38): executionHistoryHandler
+  // persistence.py (run records, TTLs, opt-in body capture), the admin AnalyticsPanel,
+  // PlanHandler constants.py (plan allowances), and the compliance retention table.
   const primitives = [
     {
       icon: "🏷️",
-      title: "Per-execution metering",
+      title: "A record of every run",
       description:
-        "Every workflow run is stamped with app_name, user_id, and uid. That's the entire billing surface — a two-column join, not a data warehouse.",
+        "Each agent run is saved with the app (which of your customers) and the signed-in user it ran for, plus its steps, timing and status. Successful runs are kept 7 days, failed runs 30 days.",
     },
     {
-      icon: "📋",
-      title: "Invoice-shaped export",
+      icon: "📊",
+      title: "Usage in your admin",
       description:
-        "The metering dashboard exports columns your CFO already uses: app name, restaurant name, executions, async runs, retention days, billing period. It's the same shape as the existing franchise invoice.",
+        "See totals for your account: agent runs, AI messages, run health and failures, a breakdown by skill, and how many signed-in users each app has.",
+    },
+    {
+      icon: "💰",
+      title: "Flat plans, no per-token bills",
+      description:
+        "Each plan has monthly allowances for agent runs, AI messages and users. They are checked as agents run, so a bill never surprises you.",
     },
     {
       icon: "🔒",
       title: "Minimal data custody",
       description:
-        "The runtime works from a reference: the uid is an opaque identifier only the CRM knows how to resolve. Order history, menus and pricing stay in your CRM; what guests type is kept 30 days, then deleted.",
-    },
-    {
-      icon: "🚪",
-      title: "No billing lock-in",
-      description:
-        "The moment the CRM outgrows the built-in attribution, they point their own finance stack at the metering export and stop paying the attribution fee. The runtime is designed to lose that business.",
+        "Agents work from a reference: the uid is an opaque identifier only your product knows how to resolve. Customer profiles, order history, menus and pricing stay in your systems.",
     },
   ];
 
   const objections = [
     {
-      question: "How do I bill my franchisees for this?",
+      question: "Can I bill each of my customers for their usage?",
       answer:
-        "Every execution carries app_name and user_id. The metering export drops directly into your existing franchise invoice. You build an invoice template, not a billing system.",
+        "Not from Sageion yet. Every run already carries the app and user it belongs to, but the admin shows totals for your account, and there is no per-customer usage report or export today. If you need one for invoicing, tell us: it is the next piece we want to build, with you.",
+    },
+    {
+      question: "Can I set limits per customer?",
+      answer:
+        "Not yet. Your plan's allowances are enforced for your whole account. Rate limits and usage caps are on our roadmap; per-customer limits would build on the same checks.",
     },
     {
       question: "How much of my customers' data do you hold?",
       answer:
-        "Almost none. We hold an opaque uid — a reference that only you can resolve. Your customer profiles, order history, menu and pricing stay in your database; they pass through only to answer a request.",
+        "As little as the work needs. Guest messages and form submissions are kept 30 days, run records 7 or 30 days, and API request and response bodies only if you switch capture on for that API. Customer profiles, order history and pricing stay in your database and pass through only to answer a request.",
     },
     {
-      question: "What if I want to build my own billing later?",
+      question: "What happens if I leave Sageion?",
       answer:
-        "Good. The runtime is designed for it. The moment you have your own billing system, point it at the metering export and stop paying the attribution fee. We're not here to own your finance stack.",
-    },
-    {
-      question: "What happens if I leave Sageion tomorrow?",
-      answer:
-        "Nothing to migrate. Your users exist. Your data exists. Your billing system exists. The runtime was routing, not storing. You turn it off.",
+        "Your users, your data and your APIs never moved, so there is nothing to migrate back. What Sageion held expires on the schedule above.",
     },
   ];
 
@@ -60,16 +63,17 @@ export default function BillingPage() {
     <div className={styles.page}>
       {/* ============== HERO ============== */}
       <section className={styles.hero}>
-        <div className={styles.heroBadge}>💰 Billing & Metering</div>
+        <div className={styles.heroBadge}>💰 Usage & Data Custody</div>
         <h1 className={styles.heroTitle}>
-          Bill Every Restaurant Separately.
+          Know Which Customer Ran What.
           <br />
-          <span className={styles.highlight}>Hold Nothing.</span>
+          <span className={styles.highlight}>Hold Almost Nothing.</span>
         </h1>
         <p className={styles.heroSubtitle}>
-          Every Restaurant CRM CFO asks the same two questions in the same meeting:
-          how do I bill my franchisees, and how much of my customers' data do you hold?
-          Both answers come from the same primitive.
+          Your CFO and your CISO ask two questions in the same meeting: what did
+          each customer use, and how much of our customers&apos; data do you hold?
+          Here is what Sageion records today, what it keeps, and what is not
+          built yet.
         </p>
       </section>
 
@@ -78,26 +82,26 @@ export default function BillingPage() {
         <div className={styles.sectionHeader}>
           <span className={styles.sectionBadge}>🔑 The Primitive</span>
           <h2 className={styles.sectionTitle}>
-            Every execution is stamped with{" "}
-            <span className={styles.highlight}>three fields</span>
+            Every run is tagged with{" "}
+            <span className={styles.highlight}>who it was for</span>
           </h2>
           <p className={styles.sectionSubtitle}>
-            That's the entire billing surface. Everything else — the invoice, the
-            reconciliation, the per-franchisee report — is derived from it.
+            Three identifiers travel with every agent run. They are the basis
+            for usage by customer and by user.
           </p>
         </div>
 
         <div className={styles.tupleCard}>
           <div className={styles.tupleRow}>
-            <span className={styles.tupleKey}>app_name</span>
+            <span className={styles.tupleKey}>app_id</span>
             <span className={styles.tupleValue}>
-              which restaurant / brand the action belongs to
+              which of your customers (brand, outlet, etc.) the run belongs to
             </span>
           </div>
           <div className={styles.tupleRow}>
             <span className={styles.tupleKey}>user_id</span>
             <span className={styles.tupleValue}>
-              which logged-in user triggered the workflow
+              which signed-in user the agent acted for
             </span>
           </div>
           <div className={styles.tupleRow}>
@@ -124,7 +128,7 @@ export default function BillingPage() {
         <div className={styles.sectionHeader}>
           <span className={styles.sectionBadge}>🎯 The Four Questions</span>
           <h2 className={styles.sectionTitle}>
-            What your CFO and CISO actually ask
+            Straight answers for your CFO and CISO
           </h2>
         </div>
 
@@ -159,10 +163,10 @@ export default function BillingPage() {
             </div>
             <ul className={styles.custodyList}>
               <li>The opaque <code>uid</code> reference (a mapping only you can resolve)</li>
-              <li>The <code>app_name</code> attribution tag</li>
-              <li>The execution count, timestamp, and duration</li>
-              <li>Async workflow state (encrypted, with TTL)</li>
-              <li>Encrypted auth tokens (never plaintext)</li>
+              <li>Run records: app, user, steps, timing, status (7 days, or 30 if failed)</li>
+              <li>Guest messages and form submissions (30 days)</li>
+              <li>State of runs that are waiting (until they finish or time out)</li>
+              <li>Request and response bodies, only if you turn capture on for an API</li>
             </ul>
           </div>
 
@@ -172,36 +176,35 @@ export default function BillingPage() {
               <h3>What the runtime never holds</h3>
             </div>
             <ul className={`${styles.custodyList} ${styles.custodyListNever}`}>
-              <li>Customer names, emails, or phone numbers</li>
+              <li>Your customer records and profiles</li>
               <li>Order history or menu contents</li>
               <li>Pricing, discounts, or policy data</li>
-              <li>API request or response bodies (default)</li>
-              <li>Plaintext credentials or session tokens</li>
+              <li>API request or response bodies, unless you turn capture on</li>
+              <li>Plaintext credentials (user tokens travel encrypted)</li>
             </ul>
           </div>
         </div>
 
         <div className={styles.custodyNote}>
-          <strong>Default retention:</strong> zero. API requests and responses are
-          not stored unless the CRM explicitly opts in per-API. Session history is
-          opt-in and lives in the CRM's own storage, not Sageion's.
+          <strong>Retention:</strong> everything Sageion keeps expires on its own:
+          run records after 7 days (30 if the run failed), guest messages and form
+          submissions after 30 days. API request and response bodies are not
+          stored unless you turn capture on for that API.
         </div>
       </section>
 
-      {/* ============== NO LOCK-IN ============== */}
+      {/* ============== WHAT IS NEXT ============== */}
       <section className={styles.section}>
         <div className={styles.lockinCard}>
-          <div className={styles.lockinIcon}>🚪</div>
+          <div className={styles.lockinIcon}>🧭</div>
           <h2 className={styles.lockinTitle}>
-            The runtime is designed to lose your billing business
+            Billing your own customers? Shape it with us.
           </h2>
           <p className={styles.lockinText}>
-            The moment your CRM has its own billing system, you should stop paying
-            Sageion for attribution. Point your finance stack at the metering export,
-            and we'll get out of the way. There's no contractual bundling, no data
-            portability puzzle, no migration project. The primitive is designed for
-            exit — because a Restaurant CRM should never be locked into a billing
-            layer they don't want.
+            Per-customer usage reports, exports and limits are not built yet. The
+            records they need are already there: every run knows its app and its
+            user. If you plan to bill your customers for AI agents, tell us what
+            your invoice needs, and we will build it around your case.
           </p>
         </div>
       </section>
@@ -210,12 +213,12 @@ export default function BillingPage() {
       <section className={styles.ctaSection}>
         <div className={styles.ctaCard}>
           <h2 className={styles.ctaTitle}>
-            See the metering export in a live demo
+            Talk to us about usage and billing
           </h2>
           <p className={styles.ctaSubtitle}>
-            Book a 30-minute call and we'll walk your CFO through the exact invoice
-            shape, the custody boundary, and the exit path. No commitment, no
-            procurement cycle.
+            Book a 30-minute call: we will show the run records and usage in the
+            admin, walk through what Sageion keeps and for how long, and hear what
+            your invoicing needs.
           </p>
           <div className={styles.ctaButtons}>
             <Link href="/contact_us" className={styles.primaryBtn}>

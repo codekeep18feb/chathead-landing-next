@@ -83,6 +83,12 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
       rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
       (feat/home-trap-names, 2026-12-21)
+- [x] LAND-38 /billing promised a per-restaurant metering export, invoice-shaped billing, an "attribution fee" and
+      zero retention: none exist. Rewritten as "Usage & Data Custody" from the code (run records per app and user,
+      7/30-day TTL, tenant-wide admin analytics, flat plan allowances, opt-in body capture, 30-day messages), saying
+      plainly that per-customer reports, exports and limits are not built. Same claim fixed on /why-runtime,
+      /partners, /platform; blog post "billing-attribution-without-holding-data" withdrawn (URL forwards to /billing)
+      (fix/billing-claims, 2026-12-21). When per-customer usage reports ship, update /billing and bring the post back.
 - [x] LAND-37 Chapter 4 adds per-customer plans, allowances, limits and metering; rescue adds "Every run recorded
       per app and user" (execution history). Rescue headline "the hard chapters", not "every chapter": tenants
       cannot set plans/limits for their own customers yet (rate limits and usage caps only on the roadmap),
