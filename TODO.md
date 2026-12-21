@@ -72,5 +72,7 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-28 Docs sections API Configs, Auth Servers, Connections & Actions under a new
   "APIs & Workflows" heading; every statement checked against qchat_fe AiAgentWorkFlow code;
   sidebar links shown again (2026-12-21)
+- [x] LAND-29 Fact-check of all served docs against the code (client_p2a, @sageion/node 0.2.10,
+  qchat_fe, autoBotHandler, AuthHandler, AIAgentHF_Query): ~40 wrong statements fixed (2026-12-21)
 - [ ] LAND-12 Replace the illustrative numbers with real ones from the first production customer
       (setup time, operations run, approval turnaround) and add a case study with their permission.
