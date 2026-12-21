@@ -285,6 +285,7 @@ await window.sageion_os.initialize({});`,
       {
         tag_type: "h3",
         text: "2. Pick your framework",
+        selector_uid: "v2_code_example", // sidebar "Code Example"
       },
       {
         tag_type: "p",
