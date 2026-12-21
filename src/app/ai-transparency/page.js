@@ -80,7 +80,8 @@ export default function AiTransparencyPage() {
           review.</li>
         <li>Businesses decide which actions an agent may take, and can review unanswered
           questions and recent action runs in the admin console.</li>
-        <li>Where a business offers live chat, guests can reach a person.</li>
+        <li>The assistant does not hand chats to a person. Guests reach the business through its
+          own contact channels.</li>
         <li>Questions are length-limited and model calls time-limited, and actions run only with
           the access the business grants.</li>
       </ul>
