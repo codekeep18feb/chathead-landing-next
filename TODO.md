@@ -83,6 +83,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
       rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
       (feat/home-trap-names, 2026-12-21)
+- [ ] LAND-34 Category name "CRM-Controlled Agent Runtime": hero, home definition line, titles and
+      descriptions, platform/solutions headings, footer (feat/category-name; waiting for review before deploy)
 - [x] LAND-32 /live-chat-features and industry pages still advertise live chat, which is switched off
       (client_p2a GLOBAL_FEATURE_FLAGS.live_chat=false): retired /live-chat-features, /real-estate, the 17
       accidental /components/... routes and the old /instant-auth-chat, /no-auth-only-chat, etc. pages

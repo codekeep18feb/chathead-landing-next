@@ -13,9 +13,9 @@ import ClientLayout from "./ClientLayout";
 const lexend = Lexend({ subsets: ["latin"], display: "swap", variable: "--font-lexend" });
 
 export const metadata = {
-  title: "Sageion: AI agents that act for your users, inside your SaaS",
+  title: "Sageion: the CRM-Controlled Agent Runtime for vertical SaaS",
   // title: "Hero Section | Sageion",
-  description: "For vertical SaaS and CRM teams: AI agents that do real work as each signed-in user, through the APIs you already have. Live the same day, tailored per customer, in our cloud or on your servers.",
+  description: "The CRM-Controlled Agent Runtime for vertical SaaS and CRM teams: AI agents that do real work as each signed-in user, through the APIs you already have. Live the same day, tailored per customer, in our cloud or on your servers.",
   icons: {
     icon: "/logo/sageion-logo.png",
   },
@@ -48,7 +48,7 @@ const JSON_LD = {
       operatingSystem: "Web",
       url: "https://sageion.com/",
       description:
-        "AI agents inside vertical SaaS and CRM products that act for each signed-in user through the APIs a company already has, in the cloud or on its own servers.",
+        "A CRM-Controlled Agent Runtime: AI agents inside vertical SaaS and CRM products that act for each signed-in user through the APIs a company already has, in the cloud or on its own servers.",
     },
   ],
 };
