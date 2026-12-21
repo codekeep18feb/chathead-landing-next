@@ -79,6 +79,10 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-31 Home speaks to vertical-SaaS / CRM CTOs and founders: not a chatbot, who it is (not) for, the
       maintenance trap, the same workflow built two ways, two pieces of code; person handover removed from
       home and /compare (live chat is off in the widget) (feat/home-vertical-saas, 2026-12-21)
+- [x] LAND-33 Home trap told as a horror story in six chapters (identity and compliance, waiting work,
+      per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
+      rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
+      (feat/home-trap-names, 2026-12-21)
 - [ ] LAND-32 /live-chat-features and industry pages still advertise live chat, which is switched off
       (client_p2a GLOBAL_FEATURE_FLAGS.live_chat=false): hide or reword until it ships
 - [ ] LAND-12 Replace the illustrative numbers with real ones from the first production customer
