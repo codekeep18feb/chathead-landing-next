@@ -35,10 +35,6 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
         className: "sidebar-section",
         children: [
           {
-            tag_type: "h3",
-            className: "sidebar-section-title"
-          },
-          {
             tag_type: "ol",
             items: [
               {
@@ -82,10 +78,6 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
         tag_type: "div",
         className: "sidebar-section",
         children: [
-          {
-            tag_type: "h3",
-            className: "sidebar-section-title"
-          },
           {
             tag_type: "ol",
             items: [

@@ -10,6 +10,7 @@ export const clientIntegration = [
       },
       {
         tag_type: "h4",
+        level: 3, // directly under the "Client Integration" h2
         text: "Client-Side Integration",
       },
       {

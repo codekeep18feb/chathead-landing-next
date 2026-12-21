@@ -4,6 +4,7 @@ export const prerequisites = [
     children: [
       {
         tag_type: "h3",
+        level: 2, // first section after the page's h1
         text: "Prerequisite",
         selector_uid: "v2_prerequisites",
       },
