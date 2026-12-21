@@ -15,8 +15,8 @@ import { stripMarkers, applyMarkers } from "./markers";
 
 export const SidebarLinkContext = createContext(null);
 
-// Smooth-scroll to a section (100px above it, clear of the navbar), then let a parent react
-// (the mobile docs drawer closes itself through SidebarLinkContext).
+// Open the section a link points to (sections are collapsible <details>), smooth-scroll to it,
+// then let a parent react (SidebarLinkContext).
 export const InternalLinkButton = ({ selectorUid }) => {
   const onLinkClick = useContext(SidebarLinkContext);
   return (
@@ -26,8 +26,14 @@ export const InternalLinkButton = ({ selectorUid }) => {
         e.stopPropagation();
         const element = selectorUid && document.getElementById(selectorUid);
         if (element) {
-          const y = element.getBoundingClientRect().top + window.pageYOffset - 100;
-          window.scrollTo({ top: y, behavior: "smooth" });
+          // A target inside a closed section has no position: open every enclosing section first.
+          for (let d = element.closest("details"); d; d = d.parentElement?.closest("details")) {
+            d.open = true;
+          }
+          // scrollIntoView also scrolls the docs' own scroll box (.rightWrap); scrolling only the
+          // window could not reach sections further down. 100px margin keeps it clear of the navbar.
+          element.style.scrollMarginTop = "100px";
+          element.scrollIntoView({ behavior: "smooth", block: "start" });
         } else if (selectorUid) {
           console.warn(`Element with ID "${selectorUid}" not found`);
         }

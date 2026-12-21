@@ -172,7 +172,7 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
                       {
                         tag_type: "li",
                         text: "API Configs",
-                        link_configuration: { show: true, type: "internal", selector_uid: "v2_api_configurations" }
+                        link_configuration: { show: false, type: "internal", selector_uid: "v2_api_configurations" } // no such section in the docs yet
                       },
                       {
                         tag_type: "li",
@@ -182,15 +182,15 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
                       {
                         tag_type: "li",
                         text: "Auth Servers",
-                        link_configuration: { show: true, type: "internal", selector_uid: "v2_authentication_configure" }
+                        link_configuration: { show: false, type: "internal", selector_uid: "v2_authentication_configure" } // no such section in the docs yet
                       },
                       {
                         tag_type: "li",
                         text: "Connections & Actions",
-                        link_configuration: { show: true, type: "internal", selector_uid: "v2_connections_actions" }
+                        link_configuration: { show: false, type: "internal", selector_uid: "v2_connections_actions" } // no such section in the docs yet
                       }
                     ],
-                    link_configuration: { show: true, type: "internal", selector_uid: "v2_integrations_apis_workflows" }
+                    link_configuration: { show: true, type: "internal", selector_uid: "v2_chain_apis" } // was v2_integrations_apis_workflows, which no section has
                   },
 
                   // 5. Visual Response Designer
@@ -240,7 +240,7 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
                 link_configuration: {
                   show: true,
                   type: "internal",
-                  selector_uid: "v2_platform_overview"
+                  selector_uid: "v2_ai_chat" // was v2_platform_overview, which no section has
                 }
               }
             ],
@@ -259,7 +259,9 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
   // ⭐ MODIFICATION: Overriding the default ContentRenderer behavior
   // by passing the sidebar context that uses our manual scroll handler
   return (
-    <SidebarLinkContext.Provider value={() => {}}>
+    // Link buttons call this after scrolling: in the mobile drawer it closes the drawer so the
+    // opened section is visible (the desktop sidebar passes nothing).
+    <SidebarLinkContext.Provider value={onLinkClick || null}>
       <div className={styels.reetusingh}>
         {versionType && ContentByVersion[versionType] ? (
           <div onClick={(e) => {
