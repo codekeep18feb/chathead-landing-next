@@ -1,6 +1,8 @@
 // documentation/payload/versions/V2/platform/index.js
 
 import integrationsApisWorkflows from "./integrationsApisWorkflows.js";
+import apiConfigs from "./apiConfigs.js";
+import authAndConnections from "./authAndConnections.js";
 
 const platformPayload = [
   // ============================================================
@@ -249,7 +251,9 @@ const platformPayload = [
   // ============================================================
   // ⭐ APIS & WORKFLOWS (Sourced from integrationsApisWorkflows.js)
   // ============================================================
+  ...apiConfigs,
   ...integrationsApisWorkflows,
+  ...authAndConnections,
 
   // ============================================================
   // VISUAL RESPONSE DESIGNER
