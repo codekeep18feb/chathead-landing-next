@@ -83,6 +83,9 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
       rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
       (feat/home-trap-names, 2026-12-21)
+- [x] LAND-40 Chapter 5 adds hand-coding a screen per API, per error, again on every API change; rescue adds
+      "Reusable screen templates and form components" (Preview Tester generates the first template from a sample;
+      saved templates can be picked and reused; per-app UI field component library) (feat/horror-dynamic-ui, 2026-12-21)
 - [x] LAND-39 Hero CTAs: "Start free" (admin signup) and "Book a call" (admin /schedule_demo, public booking form);
       demo video kept as a small "or watch a short demo" link; "Break the Demo" dropped (feat/hero-ctas, 2026-12-21)
 - [x] LAND-38 /billing promised a per-restaurant metering export, invoice-shaped billing, an "attribution fee" and
