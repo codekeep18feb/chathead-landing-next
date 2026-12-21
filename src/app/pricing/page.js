@@ -67,6 +67,7 @@ function Pricing() {
         "10 Team Members",
         "Everything in Pilot",
         "Roles & Permissions for Your Team",
+        "Remove \"Powered by Sageion\"",
         "Top-up Packs from ₹1,500",
         "Priority Support",
       ],
