@@ -428,7 +428,7 @@ const Navbar = () => {
       {(
         <div className={styles.trustPills}>
           <span className={styles.pill}>
-            <span className={styles.pillDot} /> Runtime, not framework
+            <span className={styles.pillDot} /> CRM-Controlled Agent Runtime
           </span>
           <span className={styles.pill}>
             <span className={styles.pillDot} /> Minimal data by design
