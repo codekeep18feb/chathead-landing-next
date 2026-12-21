@@ -44,30 +44,58 @@ const NOT_FOR_YOU = [
 
 const NIGHTMARE = [
   {
-    icon: "🔐",
-    title: "Acting as the user",
-    body: "The agent must call your APIs as the signed-in user, never with a shared admin key, and the model must never see or forge a token. That is auth plumbing you write, review and audit.",
-    stat: "Security you own",
+    chapter: "Chapter 1",
+    icon: "🎬",
+    title: "The demo works",
+    body: "One API, one prompt, one happy meeting. Everyone agrees: ship it. Nobody asks who will keep it running.",
+    stat: "The calm before",
   },
   {
+    chapter: "Chapter 2",
+    icon: "🔐",
+    title: "It has to act as the user",
+    body: "Each call must run as the signed-in user, with tokens kept away from the model. Security and compliance reviews now cover every piece you stitched, its logs, its data, its vendors, etc.",
+    stat: "Audits you own",
+  },
+  {
+    chapter: "Chapter 3",
     icon: "⏳",
-    title: "Work that waits",
-    body: "Approvals and slow back-office jobs mean saving a paused run, resuming it when an answer arrives and timing it out when none does. That is a workflow engine you build and run.",
+    title: "The work starts waiting",
+    body: "Approvals and slow back-office jobs need paused runs, callbacks, timeouts, retries, etc. Quietly, you are now building and running a workflow engine.",
     stat: "State you own",
   },
   {
+    chapter: "Chapter 4",
     icon: "🧩",
-    title: "Every customer is different",
-    body: "One customer wants a manager's approval on every order, another wants none. Without a control layer, every difference becomes a code change, a branch or a flag.",
+    title: "Every customer wants it different",
+    body: "One wants a manager's approval on every order, another wants none, a third wants its own wording. Each difference becomes a code change, a branch, a flag, etc.",
     stat: "Forks you maintain",
   },
   {
-    icon: "🔄",
-    title: "Every change ships as code",
-    body: "A new workflow, a new field, an agent to switch off before the weekend: each one is a ticket, a review and a deploy, for as long as the product lives.",
+    chapter: "Chapter 5",
+    icon: "📈",
+    title: "The requests never stop",
+    body: "Refunds, bookings, reports, a workflow nobody has imagined yet, etc. Each one is new code. Or you settle for less: one language, plain text instead of real screens, \"later\".",
     stat: "A backlog that never ends",
   },
+  {
+    chapter: "Chapter 6",
+    icon: "🧱",
+    title: "One wrong piece",
+    body: "A framework changes direction or cannot do what you now need. Migration means rewriting the glue, moving the data and retesting every flow, until the stack can cost more than the feature earns.",
+    stat: "Migrations you fund",
+  },
 ];
+
+const RESCUE = [
+  "Acting as each signed-in user",
+  "Work that waits and resumes",
+  "Per-customer setups",
+  "Real screens from your data",
+  "Answers in your users' languages",
+  "Nothing to host, etc.",
+];
+
 
 /* Same workflow, two ways. Jobs, not brand names. The Sageion steps are
    what the product does today (bulk import, login server, Canvas View,
@@ -77,11 +105,11 @@ const DIY_STEPS = [
   "Pick a model and an agent framework, then describe each API as a tool in code.",
   "Build auth that passes each user's token to every call without showing it to the model.",
   "Chain the three calls, carry fields from one into the next and branch on the answers.",
-  "Save the paused run during approval, build a callback that resumes it, add timeouts and retries.",
+  "Save the paused run during approval, build a callback that resumes it, add timeouts, retries, etc.",
   "Build the approval screen or email and connect it to that callback.",
-  "Build the chat UI: streaming, forms, tables, buttons, languages, mobile.",
+  "Build the chat UI: streaming, forms, tables, buttons, languages, mobile, etc.",
   "Keep separate keys, settings and overrides for every customer.",
-  "Host and run it all: queues, workers, sockets, monitoring, model costs. Then maintain it.",
+  "Host and run it all: queues, workers, sockets, monitoring, model costs, etc. Then maintain it.",
 ];
 
 const SAGEION_STEPS = [
@@ -127,30 +155,45 @@ const ALL_IN_ONE = [
     title: "Agent logic",
     body: "Understands what the user wants and picks the right action from the ones you have set up. The AI never makes up prices, stock or order status.",
     otherwise: "an agent framework",
+    examples: [
+      { name: "LangGraph", href: "/compare/langgraph/" },
+      { name: "CrewAI" },
+      { name: "Vercel AI SDK", href: "/compare/vercel-ai-sdk/" },
+    ],
   },
   {
     icon: "🔗",
     title: "Your APIs as actions",
-    body: "Import your product's APIs from cURL or an OpenAPI spec. Your authentication and business rules stay in your systems.",
+    body: "Import your product's APIs (orders, bookings, inventory, billing, etc.) from cURL or an OpenAPI spec. Your authentication and business rules stay in your systems.",
     otherwise: "a tool-integration layer",
+    examples: [{ name: "Composio", href: "/compare/build-it-yourself/" }, { name: "MCP servers" }],
   },
   {
     icon: "⏳",
     title: "Multi-step operations",
     body: "Run several APIs in order, branch on their answers, wait for a person or your back end, then carry on in the same chat. You set how long each step may wait.",
     otherwise: "a workflow engine",
+    examples: [
+      { name: "n8n", href: "/compare/n8n/" },
+      { name: "Temporal", href: "/compare/build-it-yourself/" },
+    ],
   },
   {
     icon: "💬",
     title: "The assistant your users see",
     body: "A ready-made assistant for your app. It knows who is signed in, asks for missing details in a form, shows results as tables and cards, and answers in your users' languages.",
     otherwise: "a front end you build yourself",
+    examples: [
+      { name: "CopilotKit", href: "/compare/copilotkit/" },
+      { name: "OpenAI ChatKit", href: "/compare/copilotkit/" },
+    ],
   },
   {
     icon: "🏢",
     title: "Ready for all your customers",
     body: "Each customer gets its own app, keys and usage records, and attaches only the shared setups it needs. Run it in our cloud or on your own servers.",
     otherwise: "multi-tenant infrastructure you build",
+    examples: [{ name: "keys, settings and usage per customer" }],
   },
   {
     icon: "🎛️",
@@ -275,27 +318,30 @@ export default function Home() {
         {/* THE PROBLEM */}
 
         <div className={styles.storyHeader}>
-          <span className={styles.storyBadge}>🎯 The Trap</span>
+          <span className={styles.storyBadge}>🕯️ A horror story in six chapters</span>
 
           <h2 className={styles.storyTitle}>
-            Building an Agent Is the Easy Part.
+            Building Your Own Agent Stack.
             <br />
             <span className={styles.storyHighlight}>
-              Keeping It Running Is the Trap.
+              It Starts So Well.
             </span>
           </h2>
 
           <p className={styles.storySubtitle}>
-            A demo that calls one API comes together quickly. A product your
-            customers rely on needs the user's identity, work that waits,
-            screens with real data and a different setup for every customer,
-            and then someone has to keep all of it running.
+            Building an agent is the easy part. Keeping it running, safe and
+            growing is where the story turns.
           </p>
         </div>
 
         <div className={styles.storyGrid}>
           {NIGHTMARE.map((item, i) => (
-            <div key={i} className={styles.storyCard}>
+            <div
+              key={i}
+              className={`${styles.storyCard} ${styles.horrorCard}`}
+              style={{ "--dread": i / (NIGHTMARE.length - 1) }}
+            >
+              <span className={styles.horrorChapter}>{item.chapter}</span>
               <div className={styles.storyIcon}>{item.icon}</div>
 
               <h3>{item.title}</h3>
@@ -305,6 +351,27 @@ export default function Home() {
               <div className={styles.storyStat}>❌ {item.stat}</div>
             </div>
           ))}
+        </div>
+
+        {/* THE RESCUE */}
+
+        <div className={styles.rescueCard}>
+          <div className={styles.rescueShield} aria-hidden="true">
+            🛡️
+          </div>
+          <div className={styles.rescueBody}>
+            <span className={styles.rescueKicker}>Then the knight arrives</span>
+            <h3>Sageion: every chapter, already handled, in one package.</h3>
+            <p>
+              Unpack it in a day, set it up from a dashboard, and change,
+              switch off or remove any agent later without touching your code.
+            </p>
+            <ul>
+              {RESCUE.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         {/* TRANSITION */}
@@ -329,8 +396,8 @@ export default function Home() {
             </span>
           </h2>
           <p className={styles.storySubtitle}>
-            Refunds, bookings, reports and onboarding follow the same pattern.
-            Here is what this one takes.
+            Refunds, bookings, reports, onboarding, etc. follow the same
+            pattern. Here is what this one takes.
           </p>
         </div>
 
@@ -408,9 +475,9 @@ export default function Home() {
 
           <p className={styles.storySubtitle}>
             Putting AI agents into a product usually means an agent framework, a
-            workflow engine, an integrations layer and a chat front end, plus the
-            glue and the upkeep. Sageion does each of those jobs in one platform,
-            set up from a dashboard.
+            workflow engine, an integrations layer, a chat front end, etc., plus
+            the glue and the upkeep. Sageion packs each of those jobs into one
+            platform you set up from a dashboard, and change piece by piece.
           </p>
         </div>
 
@@ -434,6 +501,19 @@ export default function Home() {
               <div className={styles.storyStat}>
                 Instead of {item.otherwise}
               </div>
+
+              {item.examples && (
+                <p className={styles.stitchExamples}>
+                  e.g.{" "}
+                  {item.examples.map((ex, k) => (
+                    <React.Fragment key={ex.name}>
+                      {k > 0 && ", "}
+                      {ex.href ? <Link href={ex.href}>{ex.name}</Link> : ex.name}
+                    </React.Fragment>
+                  ))}
+                  , etc.
+                </p>
+              )}
             </div>
           ))}
         </div>
