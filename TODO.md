@@ -83,9 +83,9 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
       rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
       (feat/home-trap-names, 2026-12-21)
-- [ ] LAND-35 Horror story in ten chapters: screens, interactions, flows that start flows, the slow drain
+- [x] LAND-35 Horror story in ten chapters: screens, interactions, flows that start flows, the slow drain
       (XSS, core business on hold); rescue card names screens and row buttons that start another API,
-      chain or skill (feat/horror-screens; user previews, then deploys by hand)
+      chain or skill (feat/horror-screens, merged b46f63dd, 2026-12-21; deploy by hand)
 - [x] LAND-34 Category name "CRM-Controlled Agent Runtime": hero, home definition line, titles and
       descriptions, platform/solutions headings, footer (feat/category-name, 2026-12-21)
 - [x] LAND-32 /live-chat-features and industry pages still advertise live chat, which is switched off
