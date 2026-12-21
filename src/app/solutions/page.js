@@ -11,7 +11,7 @@ function SolutionsRootPage() {
       {/* Hero / Intro */}
       <div style={{ textAlign: "center", marginBottom: "40px" }}>
         <h1 style={{ fontSize: "32px", fontWeight: 700, marginBottom: "12px" }}>
-          The AI Runtime for Restaurant Tech
+          The CRM-Controlled Agent Runtime for Restaurant Tech
         </h1>
         <p style={{ fontSize: "16px", color: "#6b7280", maxWidth: "640px", margin: "0 auto" }}>
           Built for Restaurant CRMs, franchise platforms, and POS systems with heavy backend APIs.

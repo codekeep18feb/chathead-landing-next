@@ -25,8 +25,8 @@ import VideoModal from "../../shared/VideoModal";
    - Architecture (3 Layers)
 
    Positioning:
-   SageIon is the AI runtime for restaurant CRMs and
-   vertical SaaS providers.
+   Sageion is the CRM-Controlled Agent Runtime for vertical
+   SaaS and CRM providers.
 
    It connects existing business APIs, orchestrates
    AI-powered workflows, and delivers dynamic

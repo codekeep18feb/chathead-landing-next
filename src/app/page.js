@@ -288,6 +288,12 @@ export default function Home() {
               Agents That Get Work Done Inside Your Product.
             </span>
           </h2>
+          <p className={styles.storySubtitle}>
+            We call it a <strong>CRM-Controlled Agent Runtime</strong>: your
+            product decides what each agent may do, as which signed-in user,
+            through which of your APIs. Sageion runs the agents. They can only
+            take the actions you set up, with that user&apos;s own access.
+          </p>
         </div>
 
         <div className={styles.fitGrid}>

@@ -14,11 +14,13 @@ function PlatformRootPage() {
       {/* Hero / Intro */}
       <div style={{ textAlign: "center", marginBottom: "40px" }}>
         <h1 style={{ fontSize: "32px", fontWeight: 700, marginBottom: "12px" }}>
-          The AI Agent Runtime
+          The CRM-Controlled Agent Runtime
         </h1>
         <p style={{ fontSize: "16px", color: "#6b7280", maxWidth: "640px", margin: "0 auto" }}>
-          Turn your existing backend APIs into AI agents that run multi-step operations
-          and show generated forms and tables, for every brand and outlet you serve.
+          Your product decides what each agent may do, as which signed-in user,
+          through which of your APIs. Sageion turns those APIs into AI agents that run
+          multi-step operations and show generated forms and tables, for every
+          customer you serve.
         </p>
       </div>
 
