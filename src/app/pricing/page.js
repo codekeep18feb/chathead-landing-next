@@ -33,7 +33,7 @@ function Pricing() {
       free: true,
       cta: "Start Free",
       href: "https://admin.sageion.com/signup",
-      description: "Try AI agents on one venue or app, free.",
+      description: "Try AI agents on one app, free.",
       badge: null,
       keyFeatures: [
         "25 Monthly Active Users",
@@ -41,7 +41,7 @@ function Pricing() {
         "100 Invocations / month",
         "1 App",
         "1 Team Member",
-        "Unlimited API Configs, Chains & Skills*",
+        "No Cap on API Configs, Chains & Skills*",
         "Bulk cURL & OpenAPI Import",
         "Run & Test from the Dashboard",
         "All Connectors",
@@ -56,7 +56,7 @@ function Pricing() {
       free: false,
       cta: "Choose Runtime",
       href: "https://admin.sageion.com/pricing",
-      description: "AI agents running live for your guests, staff and managers.",
+      description: "AI agents running live for your users, staff and managers.",
       badge: "Most Popular",
       keyFeatures: [
         "5,000 Monthly Active Users",
@@ -83,7 +83,7 @@ function Pricing() {
       free: false,
       cta: "Talk to Us",
       href: "/contact_us/",
-      description: "Chains and groups with their own volumes, contracts or servers.",
+      description: "Larger platforms with their own volumes, contracts or servers.",
       badge: null,
       keyFeatures: [
         "Users, AI Messages & Invocations Sized to You",
@@ -94,7 +94,6 @@ function Pricing() {
         "24/7 Priority Support",
         "Dedicated Account Manager",
         "Audit Logs",
-        "Custom API Rate Limits",
       ],
     },
   ];
@@ -104,8 +103,8 @@ function Pricing() {
       {/* ===== HEADER ===== */}
       <div className={styles.headerSection}>
         <div className={styles.headerContent}>
-          <h1>The AI Agent <span>Platform</span></h1>
-          <p>Turn your POS, reservation and CRM APIs into AI agents for guests, staff and managers. Plans scale with what your agents do, with no hidden LLM token bills.</p>
+          <h1>The CRM-Controlled Agent <span>Runtime</span></h1>
+          <p>Turn your product's APIs into AI agents that act for your users, staff and managers. Plans scale with what your agents do, with no hidden LLM token bills.</p>
         </div>
 
         {/* Value Props */}

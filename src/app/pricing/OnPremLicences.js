@@ -24,7 +24,7 @@ const TIERS = [
     name: "Enterprise",
     price: "From ₹12,00,000",
     period: "per year",
-    rows: ["Brands by contract", "Unlimited apps", "Unlimited team members", "50,000 hosted AI messages a month", "Priority support", "2 free test installs"],
+    rows: ["Brands by contract", "No app limit", "No team member limit", "50,000 hosted AI messages a month", "Priority support", "2 free test installs"],
     cta: "Talk to us",
   },
 ];
