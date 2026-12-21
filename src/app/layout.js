@@ -13,9 +13,9 @@ import ClientLayout from "./ClientLayout";
 const lexend = Lexend({ subsets: ["latin"], display: "swap", variable: "--font-lexend" });
 
 export const metadata = {
-  title: "Sageion: AI agents for restaurant and hospitality software",
+  title: "Sageion: AI agents that act for your users, inside your SaaS",
   // title: "Hero Section | Sageion",
-  description: "Put AI agents inside your restaurant or hospitality software, built on the POS, reservation and CRM APIs you already have. In our cloud or on your servers.",
+  description: "For vertical SaaS and CRM teams: AI agents that do real work as each signed-in user, through the APIs you already have. Live the same day, tailored per customer, in our cloud or on your servers.",
   icons: {
     icon: "/logo/sageion-logo.png",
   },
@@ -48,7 +48,7 @@ const JSON_LD = {
       operatingSystem: "Web",
       url: "https://sageion.com/",
       description:
-        "AI agents inside restaurant and hospitality software, built on the POS, reservation and CRM APIs a company already has, in the cloud or on its own servers.",
+        "AI agents inside vertical SaaS and CRM products that act for each signed-in user through the APIs a company already has, in the cloud or on its own servers.",
     },
   ],
 };

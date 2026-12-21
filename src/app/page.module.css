@@ -1951,3 +1951,139 @@ iframe {
     transform: none !important;
   }
 }
+
+
+/* ============================================================
+   FOR / NOT FOR, SAME WORKFLOW TWO WAYS, TWO PIECES OF CODE
+   ============================================================ */
+.fitGrid,
+.waysGrid,
+.codeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1080px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.fitCol,
+.waysCol {
+  background: #ffffff;
+  border: 1px solid #e6e9f2;
+  border-radius: 18px;
+  padding: 26px 26px 22px;
+}
+
+.fitCol h3,
+.waysCol h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 14px;
+}
+
+.fitCol ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fitCol li {
+  position: relative;
+  padding: 0 0 12px 30px;
+  color: #475569;
+  line-height: 1.55;
+  font-size: 15px;
+}
+
+.fitCol li::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+}
+
+.fitColYes {
+  border-color: #c7d0ff;
+  box-shadow: 0 6px 24px rgba(59, 75, 248, 0.08);
+}
+
+.fitColYes li::before {
+  content: "✓";
+  color: #15803d;
+}
+
+.fitColNo {
+  background: #f8fafc;
+}
+
+.fitColNo li::before {
+  content: "✕";
+  color: #b91c1c;
+}
+
+.waysCol ol {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.waysCol li {
+  color: #475569;
+  line-height: 1.55;
+  font-size: 15px;
+  padding: 0 0 10px 4px;
+}
+
+.waysColGood {
+  border-color: #c7d0ff;
+  box-shadow: 0 6px 24px rgba(59, 75, 248, 0.08);
+}
+
+.waysColGood h3 {
+  color: var(--primary-color, #3b4bf8);
+}
+
+.waysFoot {
+  max-width: 760px;
+  margin: 22px auto 56px;
+  text-align: center;
+  color: #334155;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.codeCard {
+  margin: 0;
+  background: #0f172a;
+  border-radius: 16px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.codeCard figcaption {
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e2e8f0;
+  background: #1e293b;
+}
+
+.codeCard pre {
+  margin: 0;
+  padding: 16px 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
+
+@media (max-width: 860px) {
+  .fitGrid,
+  .waysGrid,
+  .codeGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

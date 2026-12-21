@@ -76,5 +76,10 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
   qchat_fe, autoBotHandler, AuthHandler, AIAgentHF_Query): ~40 wrong statements fixed (2026-12-21)
 - [ ] LAND-30 Docs "Inviting a support user": say the link expires after 7 days, once AUTH-54 is on prod
       (needs AUTH-54 on master/AWS prod; today the page only says the link works once)
+- [ ] LAND-31 Home speaks to vertical-SaaS / CRM CTOs and founders: not a chatbot, who it is (not) for, the
+      maintenance trap, the same workflow built two ways, two pieces of code; person handover removed from
+      home and /compare (live chat is off in the widget) (branch feat/home-vertical-saas)
+- [ ] LAND-32 /live-chat-features and industry pages still advertise live chat, which is switched off
+      (client_p2a GLOBAL_FEATURE_FLAGS.live_chat=false): hide or reword until it ships
 - [ ] LAND-12 Replace the illustrative numbers with real ones from the first production customer
       (setup time, operations run, approval turnaround) and add a case study with their permission.

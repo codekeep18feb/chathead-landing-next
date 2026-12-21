@@ -80,13 +80,13 @@ const HeroSection = () => {
             {/* HEADLINE */}
             <div>
               <p className={styles.eyebrow}>
-                For companies building restaurant &amp; hospitality software
+                For CTOs and founders building vertical SaaS and CRMs
               </p>
               <h1 className={styles.title}>
-                AI agents inside your product,
+                AI agents that act for your users,
                 <br />
                 <span className={styles.highlight}>
-                  built from the APIs you already have.
+                  live in your product the same day.
                 </span>
               </h1>
 
@@ -97,7 +97,7 @@ const HeroSection = () => {
                     fontWeight: 700,
                   }}
                 >
-                  Your users ask. Your backend decides. Sageion runs it.
+                  Not a chatbot. Your users ask, your APIs do the work, Sageion runs it.
                 </span>
                 <span
                   style={{
@@ -108,10 +108,10 @@ const HeroSection = () => {
                     color: "#fff",
                   }}
                 >
-                  Give guests, staff and managers an assistant in your app that
-                  checks stock, raises purchase orders, waits for approval and
-                  shows real forms and tables, without rebuilding your backend
-                  or building an AI stack of your own.
+                  Each signed-in user gets an assistant that does real work as
+                  them, through the APIs you already have. Add as many agents as
+                  you need, tailor them per customer, switch one off in a click,
+                  and host nothing.
                 </span>
               </p>
             </div>

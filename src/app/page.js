@@ -17,43 +17,104 @@ import { TrustBadgesSection } from "./components/TrustBadges";
 /* ============================================================
    THE STORY (kept short on purpose; detail lives on /platform,
    /why-runtime and /compare):
-   PROBLEM → ONE SETUP INSTEAD OF FIVE PROJECTS → HOW IT WORKS → PROOF
+   FOR / NOT FOR → THE TRAP → SAME WORKFLOW, TWO WAYS → TWO PIECES OF
+   CODE → ONE SETUP INSTEAD OF FIVE PROJECTS → HOW IT WORKS → PROOF
 
-   Positioning: AI agents inside restaurant & hospitality software,
-   built from the APIs the software company already has. The buyer
-   is the company that builds the software, not the restaurant.
+   Positioning (decided 2026-12-21): the buyer is the CTO / founder of a
+   vertical SaaS or CRM. Restaurants and hotels are the worked example.
+   Not a chatbot: agents act as the signed-in user, in the product's own
+   assistant. Every claim here is backed by the code (see the docs).
    ============================================================ */
 
 /* ============================================================
    1. THE PROBLEM
    ============================================================ */
 
+const FOR_YOU = [
+  "You build vertical SaaS or a CRM, and your users need work done, not just answers.",
+  "Agents must act as the signed-in user, through your own APIs and permissions.",
+  "You serve many customers, and each one needs its own setup.",
+];
+
+const NOT_FOR_YOU = [
+  "A website FAQ or support chatbot.",
+  "Bots that answer WhatsApp, email or SMS. Your users reach agents in your app's assistant (a backend API is on the way); connectors can still send messages out while an agent runs.",
+  "Letting a model improvise with your data. Every action is one you set up.",
+];
+
 const NIGHTMARE = [
   {
-    icon: "⏰",
-    title: "Months of custom AI development",
-    body: "Building integrations, agent infrastructure, workflow execution, and customer-facing interfaces from scratch. By the time it launches, competitors may already have shipped.",
-    stat: "Slow time to market",
+    icon: "🔐",
+    title: "Acting as the user",
+    body: "The agent must call your APIs as the signed-in user, never with a shared admin key, and the model must never see or forge a token. That is auth plumbing you write, review and audit.",
+    stat: "Security you own",
   },
   {
-    icon: "👥",
-    title: "Chat alone isn't enough",
-    body: "Restaurant workflows need more than text conversations. Managers need to review orders, select inventory, submit requests, and approve actions through interactive interfaces.",
-    stat: "Poor user experience",
+    icon: "⏳",
+    title: "Work that waits",
+    body: "Approvals and slow back-office jobs mean saving a paused run, resuming it when an answer arrives and timing it out when none does. That is a workflow engine you build and run.",
+    stat: "State you own",
   },
   {
-    icon: "🔧",
-    title: "AI can't invent business data",
-    body: "Letting an LLM generate prices, inventory levels, or order statuses creates operational risks. Business decisions need to rely on authoritative backend data.",
-    stat: "Unreliable execution",
+    icon: "🧩",
+    title: "Every customer is different",
+    body: "One customer wants a manager's approval on every order, another wants none. Without a control layer, every difference becomes a code change, a branch or a flag.",
+    stat: "Forks you maintain",
   },
   {
     icon: "🔄",
-    title: "Business workflows don't fit in one request",
-    body: "Inventory updates, purchase orders, reporting, and manager approvals can take minutes or require human intervention. Traditional request-response chat flows aren't enough.",
-    stat: "Limited workflow execution",
+    title: "Every change ships as code",
+    body: "A new workflow, a new field, an agent to switch off before the weekend: each one is a ticket, a review and a deploy, for as long as the product lives.",
+    stat: "A backlog that never ends",
   },
 ];
+
+/* Same workflow, two ways. Jobs, not brand names. The Sageion steps are
+   what the product does today (bulk import, login server, Canvas View,
+   Manual step + resumeChain, Preview Tester, mount/updateUid). */
+
+const DIY_STEPS = [
+  "Pick a model and an agent framework, then describe each API as a tool in code.",
+  "Build auth that passes each user's token to every call without showing it to the model.",
+  "Chain the three calls, carry fields from one into the next and branch on the answers.",
+  "Save the paused run during approval, build a callback that resumes it, add timeouts and retries.",
+  "Build the approval screen or email and connect it to that callback.",
+  "Build the chat UI: streaming, forms, tables, buttons, languages, mobile.",
+  "Keep separate keys, settings and overrides for every customer.",
+  "Host and run it all: queues, workers, sockets, monitoring, model costs. Then maintain it.",
+];
+
+const SAGEION_STEPS = [
+  "Paste your three API calls as cURL, or import an OpenAPI file.",
+  "Register your login endpoint once. It returns an encrypted token for any user.",
+  "Draw the chain in Canvas View: stock check, purchase order, then a Manual approval step.",
+  "Design what users see for each answer in the Preview Tester. No front-end code.",
+  "When the manager approves, your backend calls resumeChain().",
+  "Add the assistant: mount() once, updateUid() when someone signs in.",
+];
+
+const FRONTEND_CODE = `<script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js"></script>
+<script>
+  const sageion = window.sageion_os.mount({
+    appId: "your_app_id",
+    apiKey: "YOUR_AUTH_KEY",
+    region: "US",
+    match: "/",
+  });
+  // whenever the signed-in user changes:
+  sageion.updateUid(user ? user.id : null);
+</script>`;
+
+const BACKEND_CODE = `const { encryptToken } = require("@sageion/node");
+
+// Your login server, registered once in the dashboard.
+// Sageion calls it to act as a user.
+app.post("/auth/client-user-token", (req, res) => {
+  // check client_id and client_secret first
+  const jwt = issueYourJwt(req.body.user_id);
+  res.json({ token: encryptToken(jwt) });
+});`;
+
 
 /* ============================================================
    2. ONE SETUP INSTEAD OF FIVE PROJECTS
@@ -70,26 +131,32 @@ const ALL_IN_ONE = [
   {
     icon: "🔗",
     title: "Your APIs as actions",
-    body: "Import your POS, reservation, CRM and inventory APIs from cURL or an OpenAPI spec. Your authentication and business rules stay in your systems.",
+    body: "Import your product's APIs from cURL or an OpenAPI spec. Your authentication and business rules stay in your systems.",
     otherwise: "a tool-integration layer",
   },
   {
     icon: "⏳",
     title: "Multi-step operations",
-    body: "Check stock, raise a purchase order, wait for the manager's approval or your back end, then carry on in the same chat. You set how long each step may wait.",
+    body: "Run several APIs in order, branch on their answers, wait for a person or your back end, then carry on in the same chat. You set how long each step may wait.",
     otherwise: "a workflow engine",
   },
   {
     icon: "💬",
     title: "The assistant your users see",
-    body: "A ready-made chat widget for your app. It knows who is signed in, shows forms, tables and buttons, replies in the guest's language and hands over to a person when needed.",
+    body: "A ready-made assistant for your app. It knows who is signed in, asks for missing details in a form, shows results as tables and cards, and answers in your users' languages.",
     otherwise: "a front end you build yourself",
   },
   {
     icon: "🏢",
     title: "Ready for all your customers",
-    body: "Each brand, outlet group or franchise gets its own app, keys and usage. Run it in our cloud or on your own servers.",
+    body: "Each customer gets its own app, keys and usage records, and attaches only the shared setups it needs. Run it in our cloud or on your own servers.",
     otherwise: "multi-tenant infrastructure you build",
+  },
+  {
+    icon: "🎛️",
+    title: "Control without a deploy",
+    body: "Switch an agent off, change a step or tailor a customer's setup from the dashboard. Your code stays as it is.",
+    otherwise: "a code change and a release",
   },
 ];
 
@@ -165,6 +232,42 @@ export default function Home() {
       <HeroSectionPage />
 
       {/* ============================================================
+          1b. WHO IT IS FOR, AND WHO IT IS NOT FOR
+          ============================================================ */}
+
+      <section className={styles.storySection}>
+        <div className={styles.storyHeader}>
+          <span className={styles.storyBadge}>Is this for you?</span>
+          <h2 className={styles.storyTitle}>
+            Not a Chatbot.
+            <br />
+            <span className={styles.storyHighlight}>
+              Agents That Get Work Done Inside Your Product.
+            </span>
+          </h2>
+        </div>
+
+        <div className={styles.fitGrid}>
+          <div className={`${styles.fitCol} ${styles.fitColYes}`}>
+            <h3>Sageion is for you if</h3>
+            <ul>
+              {FOR_YOU.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
+          <div className={`${styles.fitCol} ${styles.fitColNo}`}>
+            <h3>Look elsewhere if you want</h3>
+            <ul>
+              {NOT_FOR_YOU.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
           2. THE PROBLEM → THE SOLUTION
           ============================================================ */}
 
@@ -172,20 +275,21 @@ export default function Home() {
         {/* THE PROBLEM */}
 
         <div className={styles.storyHeader}>
-          <span className={styles.storyBadge}>🎯 The Challenge</span>
+          <span className={styles.storyBadge}>🎯 The Trap</span>
 
           <h2 className={styles.storyTitle}>
-            Your Customers Want AI.
+            Building an Agent Is the Easy Part.
             <br />
             <span className={styles.storyHighlight}>
-              Your Backend Wasn't Built for It.
+              Keeping It Running Is the Trap.
             </span>
           </h2>
 
           <p className={styles.storySubtitle}>
-            Your restaurant CRM already manages orders, inventory, payments, and
-            staff. Turning those capabilities into reliable AI-powered customer
-            experiences requires more than connecting an LLM to your APIs.
+            A demo that calls one API comes together quickly. A product your
+            customers rely on needs the user's identity, work that waits,
+            screens with real data and a different setup for every customer,
+            and then someone has to keep all of it running.
           </p>
         </div>
 
@@ -208,9 +312,87 @@ export default function Home() {
         <div className={styles.storyPivot}>
           <span className={styles.storyPivotLine} />
           <span className={styles.storyPivotText}>
-            You don't need to rebuild your product.
+            The same workflow, built two ways.
           </span>
           <span className={styles.storyPivotLine} />
+        </div>
+
+        {/* SAME WORKFLOW, TWO WAYS */}
+
+        <div className={styles.storyHeader}>
+          <span className={styles.storyBadge}>One example of many</span>
+          <h2 className={styles.storyTitle}>
+            Check Stock, Raise a Purchase Order,
+            <br />
+            <span className={styles.storyHighlight}>
+              Wait for the Manager&apos;s Approval.
+            </span>
+          </h2>
+          <p className={styles.storySubtitle}>
+            Refunds, bookings, reports and onboarding follow the same pattern.
+            Here is what this one takes.
+          </p>
+        </div>
+
+        <div className={styles.waysGrid}>
+          <div className={styles.waysCol}>
+            <h3>Stitching it together yourself</h3>
+            <ol>
+              {DIY_STEPS.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ol>
+          </div>
+          <div className={`${styles.waysCol} ${styles.waysColGood}`}>
+            <h3>With Sageion</h3>
+            <ol>
+              {SAGEION_STEPS.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        <p className={styles.waysFoot}>
+          After launch, yours is a codebase to maintain. Ours is a dashboard:
+          change a step, tailor it per customer or switch the agent off,
+          without a deploy.
+        </p>
+
+        {/* TWO PIECES OF CODE */}
+
+        <div className={styles.storyHeader}>
+          <span className={styles.storyBadge}>For your developers</span>
+          <h2 className={styles.storyTitle}>
+            Two Pieces of Code.
+            <br />
+            <span className={styles.storyHighlight}>The Rest Is Setup.</span>
+          </h2>
+          <p className={styles.storySubtitle}>
+            One script tag in your app, one login endpoint on your server.
+            Every agent after that is built in the dashboard.
+          </p>
+        </div>
+
+        <div className={styles.codeGrid}>
+          <figure className={styles.codeCard}>
+            <figcaption>In your app</figcaption>
+            <pre>
+              <code>{FRONTEND_CODE}</code>
+            </pre>
+          </figure>
+          <figure className={styles.codeCard}>
+            <figcaption>On your server</figcaption>
+            <pre>
+              <code>{BACKEND_CODE}</code>
+            </pre>
+          </figure>
+        </div>
+
+        <div className={styles.compareCta}>
+          <Link href="/documentation/" className={styles.compareCtaLink}>
+            Read the integration guide →
+          </Link>
         </div>
 
         {/* ONE SETUP INSTEAD OF FIVE PROJECTS */}
@@ -225,10 +407,10 @@ export default function Home() {
           </h2>
 
           <p className={styles.storySubtitle}>
-            Putting AI agents into a product usually means choosing an agent
-            framework, a workflow engine, an integrations layer and a chat front
-            end, then building the glue and keeping it all running. Sageion does
-            each of those jobs in one platform, set up from a dashboard.
+            Putting AI agents into a product usually means an agent framework, a
+            workflow engine, an integrations layer and a chat front end, plus the
+            glue and the upkeep. Sageion does each of those jobs in one platform,
+            set up from a dashboard.
           </p>
         </div>
 
@@ -454,8 +636,8 @@ export default function Home() {
           </h2>
 
           <p className={styles.storySubtitle}>
-            Keep your backend. Connect your APIs. Ship customer-facing AI agents
-            without spending months rebuilding the infrastructure.
+            Keep your backend. Connect your APIs. Your first agent can be live
+            today, and every agent after it is a dashboard change, not a project.
           </p>
         </div>
 

@@ -217,7 +217,7 @@ export const COMPARISONS = [
       "Security controls are yours to build. OWASP's LLM Top 10 asks for least privilege, actions run as the signed-in user, authorisation enforced in your systems rather than by the model, and a person approving high-impact actions, and says there may be no fool-proof defence against prompt injection. Sageion runs every action as your signed-in user against your own APIs, and any step can pause until someone approves it in your system. Your APIs stay the final check.",
       "The platform keeps moving. OpenAI shut down its Assistants API on 26 August 2026 and Agent Builder on 30 November 2026, and all three providers retire models on a regular cycle (Anthropic gives at least 60 days' notice). Each change is work for your team; on Sageion, keeping up with models and APIs is our job.",
       "And the pieces you would assemble. A durable workflow engine such as Temporal or Inngest makes waiting reliable, but every workflow is deterministic code, approvals are signal handlers you write, multi-tenancy is a pattern you build, and self-hosting means running the server, its database and your workers. A tool platform such as Composio, Pipedream or Paragon connects agents to other companies' apps, but adding your own API is code (Composio labels custom tools experimental) and it brings no agent, chat or multi-step flow. Composio switched off its v1 and v2 APIs in December 2025, Pipedream is retiring its Workflows product, and Zapier Chatbots stops on 15 March 2027. Sageion is the agent, the workflow, your APIs and the chat, in one.",
-      "Then the product around it. Your customers need a widget inside your app that knows who is signed in, forms and tables built from your data, replies in the guest's language and handover to a person, and you need an app, keys and usage records for every brand you serve, in the cloud or on their servers. That is Sageion out of the box.",
+      "Then the product around it. Your customers need a widget inside your app that knows who is signed in, forms and tables built from your data and replies in the guest's language, and you need an app, keys and usage records for every brand you serve, in the cloud or on their servers. That is Sageion out of the box.",
     ],
     together:
       "Sageion calls your existing APIs as they are, so nothing you have built is wasted. Teams often keep their own AI work for internal tools and use Sageion for the assistant their customers see.",
@@ -300,7 +300,7 @@ export const COMPARISONS = [
     difference: [
       "Code versus configuration. With LangGraph your team writes the graph, the state, the prompts and a tool for every API, and maintains them through framework upgrades (version 1.0 moved and deprecated core APIs). In Sageion you import your APIs from cURL or OpenAPI and set up actions in a dashboard.",
       "Waiting for your back end. A LangGraph interrupt resumes when your code calls the graph again with the right thread, and resuming re-runs the whole paused node, so anything it wrote before pausing must be safe to run twice. In Sageion, any API step can be marked async: your back end calls back with resumeChain or finishChain, the operation continues from the next step without repeating the call that started the wait, and the user sees the result in the same chat.",
-      "The assistant your users see. LangChain's Agent Chat UI is a Next.js app you clone, adapt and secure (its default setup does not authenticate callers), and generative UI needs React components deployed through LangSmith. Sageion's widget drops into any web app with a script tag, already shows forms, tables and buttons built from your data, replies in the guest's language and hands over to a person.",
+      "The assistant your users see. LangChain's Agent Chat UI is a Next.js app you clone, adapt and secure (its default setup does not authenticate callers), and generative UI needs React components deployed through LangSmith. Sageion's widget drops into any web app with a script tag, already shows forms, tables and buttons built from your data, and replies in the guest's language.",
       "Who is signed in. In LangGraph you write authentication and access handlers so each end user sees only their own data, and they work only on the hosted Agent Server. Sageion runs as your signed-in user from the start, with an app, keys and usage records for each brand or franchise.",
       "Predictable actions. In a framework the model picks tools and fills in their arguments, and the docs describe catching invalid arguments and letting the model retry. In Sageion the AI picks one of the actions you set up and fills only the fields you defined; the API call itself (address, method, authentication) and the next step come from your configuration and your APIs' answers.",
       "Hosting. Self-hosting LangSmith's Agent Server needs an Enterprise plan and licence key, Postgres and Redis. Sageion runs in our cloud, or on your servers on the Dedicated plan, as one Docker Compose stack.",
@@ -343,7 +343,7 @@ export const COMPARISONS = [
       "Your APIs as actions. In CopilotKit, tools are defined in code (useFrontendTool, with Zod schemas). In Sageion you import your APIs from cURL or OpenAPI and set up actions in a dashboard, keeping your own authentication.",
       "Screens without a release. CopilotKit's generative UI is components your developers write and register in code, and its declarative option draws from a catalogue also built in code. ChatKit widgets use a fixed set of components. In Sageion, forms, tables, cards and buttons come from templates set up in the dashboard and filled from your API responses, so a new screen does not need a front-end release.",
       "Waiting for your back end. CopilotKit's pause-for-approval relies on your agent framework (LangGraph interrupts or Mastra suspend), is unavailable on its built-in agent, and its docs do not cover waiting for a callback from your back end or pushing a late result into the chat. In Sageion, any step can be marked async: your back end calls back with resumeChain or finishChain, and the user sees the result in the same chat.",
-      "Who is signed in, for every customer. In CopilotKit you pass a token, verify it in the runtime and route tenants yourself; its docs say identifying the user is not an authentication gate. Sageion's widget runs as your signed-in user and gives each brand or franchise its own app, keys and usage records. It also replies in the guest's language and hands over to a person, which we did not find built into either toolkit.",
+      "Who is signed in, for every customer. In CopilotKit you pass a token, verify it in the runtime and route tenants yourself; its docs say identifying the user is not an authentication gate. Sageion's widget runs as your signed-in user and gives each brand or franchise its own app, keys and usage records. It also replies in the guest's language, which we did not find built into either toolkit.",
       "Any web app, one script tag. CopilotKit's plain-JavaScript option is a headless client with no UI, and ChatKit's script loads from OpenAI's servers with a domain key per hostname. Sageion's widget has no framework dependency and drops into any web app with a script tag.",
     ],
     together:
@@ -371,7 +371,7 @@ export const COMPARISONS = [
     name: "Microsoft Copilot Studio and Google Dialogflow CX",
     title: "Sageion vs Microsoft Copilot Studio and Google Dialogflow CX",
     metaDescription:
-      "Copilot Studio and Dialogflow CX vs Sageion for AI agents inside restaurant software: time limits, user sign-in, human handover and embedding.",
+      "Copilot Studio and Dialogflow CX vs Sageion for AI agents inside restaurant software: time limits, user sign-in, your APIs and embedding.",
     intro:
       "Microsoft Copilot Studio and Google's Conversational Agents (Dialogflow CX) are the big-cloud bot builders. They are strong for a company's own internal assistants and contact centres. Putting an agent inside the product you sell, for every one of your customers, is a different job. Here is where that shows, using Microsoft's and Google's own documentation.",
     strengths: [
@@ -384,7 +384,6 @@ export const COMPARISONS = [
       "Late replies on your website. Copilot Studio can now send a reply after a long-running flow, but Microsoft says this is fully supported only in Teams; other channels are not formally tested, and if the user types again first, the agent answers that instead. Sageion's late replies arrive in the widget inside your own app.",
       "Your users, signed in. To embed Copilot Studio securely on a website your server must exchange a secret for a token per conversation, and the token does not identify the user; signing users in on your own site needs manual Entra ID or OAuth setup. Dialogflow Messenger is either open to anyone or signed in with Google identities. Sageion's widget runs as the user already signed in to your product.",
       "Your APIs. Copilot Studio's REST API tool is in preview, which Microsoft says is not meant for production, and converts your spec to OpenAPI v2. In Sageion you import APIs from cURL or OpenAPI and keep your own authentication, in a dashboard.",
-      "Handing over to a person. Copilot Studio's built-in handover is to Dynamics 365; elsewhere it needs custom code. Dialogflow only signals a handover and your system does the transfer. Sageion hands over to a person in the same widget.",
       "Every customer, your servers, a predictable bill. Neither documents a way to give each of your restaurant customers its own app, keys and usage, and neither offers a self-hosted option. Copilot Studio credits expire each month and generative answers have per-minute limits. Sageion gives each brand its own setup, runs in our cloud or on your servers, and uses flat monthly plans whose top-up packs are kept until used.",
     ],
     together:
@@ -430,7 +429,7 @@ export const COMPARISONS = [
       "Where data lives. Intercom hosts in the US by default, with EU or Australian hosting only for contract customers on a new workspace, and none of the three documents a self-hosted option. Sageion runs in our cloud, or on your servers on the Dedicated plan.",
     ],
     together:
-      "Keep your support desk. Sageion can hand a conversation to a person, and many teams run Fin, Zendesk or Ada for support questions while Sageion runs the operations inside their product.",
+      "Keep your support desk. Run Fin, Zendesk or Ada for support questions, and Sageion for the operations inside your product.",
     pickThem:
       "You need an AI layer for your own customer-support team and its helpdesk, priced by results.",
     pickUs:
@@ -506,7 +505,7 @@ export const COMPARISONS = [
       "State and waiting are yours. You store chat history in your own database, resuming a dropped stream needs Redis plus your own tracking, and the SDK itself keeps no durable state: waiting on an outside event means adding the Workflow SDK, billed separately on Vercel. Tool approval gives you a signal; your app collects the decision and calls the model again. In Sageion, any step can wait for your back end and resume in the same chat, and your back end can end a waiting step down a chosen branch.",
       "Screens from your data. Generative UI through React Server Components is marked experimental, and everything else is components your team writes. Sageion builds forms, tables and cards from your API responses with templates, without a front-end release.",
       "Upgrades. Major versions have rewritten core pieces (version 5 redesigned streaming and the chat hook; version 7 is ESM-only and needs Node 22). Each one is work for your team. On Sageion, keeping up is our job.",
-      "The product around it. Multilingual replies, handover to a person, and an app, keys and usage records for each restaurant you serve are not in the SDK. In Sageion they are built in.",
+      "The product around it. Multilingual replies and an app, keys and usage records for each restaurant you serve are not in the SDK. In Sageion they are built in.",
     ],
     together:
       "If your team already uses the AI SDK for features in your own app, keep it. Sageion can run the customer-facing agents and operations, calling the same APIs.",
@@ -545,7 +544,7 @@ export const COMPARISONS = [
       "Waiting for your back end. Rasa can inject an event into a live conversation through its HTTP API, but you wire it up in code, and its docs say external events do not reach request-response channels such as REST. In Sageion, any step can wait, your back end calls back with one SDK call, and the result appears in the same chat.",
       "What you run. Self-managing Rasa means Helm on Kubernetes, a Postgres tracker store, a Redis lock store when replicated, model storage, an action server and, for Rasa Pro Services, Kafka. Sageion runs in our cloud, or on your servers on the Dedicated plan as one Docker Compose stack.",
       "Every customer. Rasa's free licence allows one bot per company, and we found no documented way to serve many brands from one install with their own keys and usage. Sageion gives each restaurant, outlet group or franchise its own app, keys and usage records.",
-      "Screens and handover. Rasa's chat widget runs on a channel you host, and the user's identity is something you pass in; its docs do not describe forms or tables built from API data. Its default human-handoff pattern only tells the user the bot cannot help, and connecting a live agent is a custom action. Sageion's widget knows the signed-in user, shows forms and tables from your API responses, and hands over to a person.",
+      "Screens and the signed-in user. Rasa's chat widget runs on a channel you host, and the user's identity is something you pass in; its docs do not describe forms or tables built from API data. Its default human-handoff pattern only tells the user the bot cannot help, and connecting a live agent is a custom action. Sageion's widget knows the signed-in user and shows forms and tables from your API responses.",
       "A price you can see. Rasa's paid plans are quote-only and Open Source is in maintenance mode. Sageion publishes its plans and offers a free trial.",
     ],
     together:
@@ -590,7 +589,7 @@ export const COMPARISONS = [
       "Where it runs. Agentforce runs on Salesforce's Hyperforce public cloud, with no self-hosted option offered. Sageion runs in our cloud, or on your servers on the Dedicated plan.",
     ],
     together:
-      "If your own sales and support teams run on Salesforce, keep Agentforce there. Sageion can run the agents inside the software your restaurant customers use, and can hand over to your support team.",
+      "If your own sales and support teams run on Salesforce, keep Agentforce there. Sageion can run the agents inside the software your restaurant customers use.",
     pickThem:
       "Your business runs on Salesforce, and you want agents on your CRM data and contact centre.",
     pickUs:
