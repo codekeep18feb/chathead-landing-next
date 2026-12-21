@@ -1,7 +1,7 @@
 export const metadata = {
-  title: "Solutions for restaurant and hospitality software | Sageion",
+  title: "Solutions for vertical SaaS and CRM platforms | Sageion",
   description:
-    "How restaurant, hotel and hospitality software companies use Sageion to put AI agents inside their product for every outlet, brand and franchise.",
+    "How vertical SaaS and CRM companies put AI agents inside their product: approvals, bookings, orders, reports and more, starting with worked examples from restaurant and hospitality software.",
 };
 
 export default function Layout({ children }) {

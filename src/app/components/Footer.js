@@ -80,8 +80,8 @@ const Footer = () => {
 
             <ul className={styles.linkList}>
               <li>
-                <Link href="/solutions/restaurant-crms">
-                  Restaurant OS & CRMs
+                <Link href="/solutions/restaurant-os-crm">
+                  Vertical SaaS & CRMs
                 </Link>
               </li>
 
@@ -99,13 +99,13 @@ const Footer = () => {
 
               <li>
                 <Link href="/solutions/enterprise-chains">
-                  Enterprise Chains
+                  Larger Platforms
                 </Link>
               </li>
 
               <li>
                 <Link href="/solutions/startup-saas">
-                  Startup Restaurant SaaS
+                  Startup Vertical SaaS
                 </Link>
               </li>
             </ul>

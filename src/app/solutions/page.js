@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import styles from "../platform/RootPages.module.css";
-import { solutionList } from "../data/solutionList";
+import { solutionList, patterns } from "../data/solutionList";
 
 function SolutionsRootPage() {
   return (
@@ -11,17 +11,38 @@ function SolutionsRootPage() {
       {/* Hero / Intro */}
       <div style={{ textAlign: "center", marginBottom: "40px" }}>
         <h1 style={{ fontSize: "32px", fontWeight: 700, marginBottom: "12px" }}>
-          The CRM-Controlled Agent Runtime for Restaurant Tech
+          The{" "}
+          <Link href="/crm-controlled-agent-runtime/">CRM-Controlled Agent Runtime</Link>{" "}
+          for Vertical SaaS
         </h1>
-        <p style={{ fontSize: "16px", color: "#6b7280", maxWidth: "640px", margin: "0 auto" }}>
-          Built for Restaurant CRMs, franchise platforms, and POS systems with heavy backend APIs.
-          Add a deterministic AI layer without rewriting your backend — or your business.
+        <p style={{ fontSize: "16px", color: "#6b7280", maxWidth: "680px", margin: "0 auto" }}>
+          For companies that build software for one industry: CRMs, POS, property,
+          clinics, logistics, field service, etc. If your product has APIs and
+          signed-in users, its agents can act for those users, without rewriting
+          your backend. We started with restaurants and hotels, so the worked
+          examples below come from hospitality.
         </p>
+      </div>
+
+      {/* Patterns that hold in any vertical */}
+      <div className={styles.section}>
+        <h2 className={styles.heading}>What Agents Do in Any Vertical</h2>
+        <div className={styles.cards}>
+          {patterns.map((item) => (
+            <div className={styles.card} key={item.title}>
+              <div className={styles.icon_wrapper} aria-hidden="true">
+                <span style={{ fontSize: "24px" }}>{item.icon}</span>
+              </div>
+              <h3 className={styles.subHeading}>{item.title}</h3>
+              <p className={styles.text}>{item.text}</p>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Use Cases Section */}
       <div className={styles.section}>
-        <h2 className={styles.heading}>Use Cases</h2>
+        <h2 className={styles.heading}>Worked Examples: Hospitality</h2>
         <div className={styles.cards}>
           {solutionList.useCase.map((item, index) => (
             <Link href={`/solutions/${item.slug}`} key={index} className={styles.card}>
@@ -40,7 +61,7 @@ function SolutionsRootPage() {
       </div>
 
       {/* Company Types Section */}
-      <div className={styles.section}>
+      <div className={styles.section} id="who-we-serve">
         <h2 className={styles.heading}>Who We Serve</h2>
         <div className={styles.cards}>
           {solutionList.company_type.map((item, index) => (

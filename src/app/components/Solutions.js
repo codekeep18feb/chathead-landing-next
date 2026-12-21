@@ -3,89 +3,70 @@
 import { useRouter } from "next/navigation";
 import styles from "./CommonDropdown.module.css";
 
-// ============================================================
-// RESTAURANT PORTAL USE CASES (API-Heavy, High-Value)
-// ============================================================
-const RESTAURANT_USE_CASES = [
+// Each card links to a real page under /solutions (slugs from data/solutionList.js).
+// These used to build URLs from the titles, which all led to 404s (LAND-42).
+const USE_CASES = [
   {
-    subHeading: "Owner & Franchise Portal",
-    text: "Give owners an AI assistant to query multi-store sales, approve refunds, and manage high-level inventory workflows across locations.",
-    icon: "🏢", 
+    slug: "refunds-payment-approvals",
+    subHeading: "Approvals",
+    text: "Refunds, discounts, purchase orders, etc.: the agent gathers the details and waits for the right person.",
+    icon: "✅",
   },
   {
-    subHeading: "Inventory & Supply Chain",
-    text: "Allow managers to update stock via natural language or generated forms. Map directly to existing supply chain APIs.",
+    slug: "reservations-bookings",
+    subHeading: "Bookings & Scheduling",
+    text: "Check availability, hold a slot and confirm, across several of your APIs.",
+    icon: "📅",
+  },
+  {
+    slug: "inventory-supply-chain",
+    subHeading: "Orders & Inventory",
+    text: "Look up stock and raise orders as the signed-in user, with results as tables and forms.",
     icon: "📦",
   },
   {
-    subHeading: "Customer Storefront & Kiosk",
-    text: "Generate dynamic, interactive UI screens for ordering, table reservations, and upselling without building custom frontends.",
-    icon: "🍽️",
-  },
-  {
-    subHeading: "Counter & POS Specialist",
-    text: "Provide staff with a lightning-fast AI interface to check order status, process returns, and apply complex discounts via API chains.",
-    icon: "💳",
-  },
-  {
-    subHeading: "Kitchen Display System (KDS)",
-    text: "Enable chefs to trigger inventory depletion, flag out-of-stock items, or request substitutions through a zero-touch AI workflow.",
-    icon: "👨‍🍳",
-  },
-  {
-    subHeading: "Corporate HR & Staffing",
-    text: "Let managers generate shift swaps, request time-off, and view payroll summaries by chaining directly to your HR backend APIs.",
+    slug: "staff-shift-management",
+    subHeading: "Staff & Scheduling",
+    text: "Shift swaps and rosters in plain words, through your existing HR API.",
     icon: "👥",
+  },
+  {
+    slug: "franchise-management",
+    subHeading: "Many Locations or Brands",
+    text: "One setup, many customers: each gets its own app and keys and only the setups it needs.",
+    icon: "🏢",
   },
 ];
 
-// ============================================================
-// COMPANY TYPES (Who are we selling to?)
-// ============================================================
 const COMPANY_TYPES = [
   {
-    subHeading: "Restaurant OS / CRM Platforms",
-    text: "White-label the Sageion AI layer. Give your high-stake clients an enterprise AI add-on with zero data duplication.",
+    slug: "restaurant-os-crm",
+    subHeading: "Vertical SaaS & CRM Platforms",
+    text: "Offer AI agents inside your product as your own feature. Your users, sign-in and APIs stay yours.",
     icon: "fa-solid fa-server",
   },
   {
-    subHeading: "Franchise Networks",
-    text: "Manage hundreds of locations. Provide store managers with AI agents that respect per-item rules and require manual approvals for high-value actions.",
-    icon: "fa-solid fa-store",
+    slug: "startup-saas",
+    subHeading: "Startup Vertical SaaS",
+    text: "Ship a real agent in days. Start free, upgrade when your first customers roll it out.",
+    icon: "fa-solid fa-rocket",
+  },
+  {
+    slug: "agencies-integrators",
+    subHeading: "Agencies & Integrators",
+    text: "Build agents for several clients from one dashboard, and attach shared setups to each.",
+    icon: "fa-solid fa-diagram-project",
   },
 ];
 
 const Solutions = ({ onCloseModal, onCloseMenu }) => {
   const router = useRouter();
 
-  const handleCardClick = (subHeading) => {
+  const go = (slug) => {
     // Close both the modal and the mobile menu
     if (onCloseModal) onCloseModal();
     if (onCloseMenu) onCloseMenu();
-
-    const slug = subHeading
-      .toLowerCase()
-      .trim()
-      .replace(/\s+/g, "-")
-      .replace(/&/g, "and")
-      .replace(/[^\w\-]/g, "");
-
-    router.push(`/solutions/${slug}`);
-  };
-
-  const handleCompanyTypeClick = (subHeading) => {
-    // Close both the modal and the mobile menu
-    if (onCloseModal) onCloseModal();
-    if (onCloseMenu) onCloseMenu();
-    
-    const slug = subHeading
-      .toLowerCase()
-      .trim()
-      .replace(/\s+/g, "-")
-      .replace(/&/g, "and")
-      .replace(/[^\w\-]/g, "");
-
-    router.push(`/solutions/company/${slug}`);
+    router.push(`/solutions/${slug}/`);
   };
 
   return (
@@ -99,8 +80,8 @@ const Solutions = ({ onCloseModal, onCloseMenu }) => {
             className={styles.platformImage}
           />
           <div className={styles.imageOverlay}>
-            <h3>AI for Every Portal</h3>
-            <p>Power your highest-value workflows</p>
+            <h3>Agents for any vertical</h3>
+            <p>Worked examples from hospitality</p>
           </div>
         </div>
       </div>
@@ -111,13 +92,16 @@ const Solutions = ({ onCloseModal, onCloseMenu }) => {
           
           {/* By Use Case Section */}
           <div className={styles.platformSection}>
-            <h2 className={styles.sectionTitle}>By Portal Type</h2>
+            <h2 className={styles.sectionTitle}>What agents do</h2>
             <div className={styles.cardList}>
-              {RESTAURANT_USE_CASES.map((item, index) => (
+              {USE_CASES.map((item) => (
                 <div
                   className={styles.card}
-                  key={index}
-                  onClick={() => handleCardClick(item.subHeading)}
+                  key={item.slug}
+                  role="link"
+                  tabIndex={0}
+                  onClick={() => go(item.slug)}
+                  onKeyDown={(e) => e.key === "Enter" && go(item.slug)}
                 >
                   <div className={styles.cardHeader}>
                     <div className={styles.iconWrapper}>
@@ -135,11 +119,14 @@ const Solutions = ({ onCloseModal, onCloseMenu }) => {
           <div className={styles.platformSection}>
             <h2 className={styles.sectionTitle}>Who is building?</h2>
             <div className={styles.cardList}>
-              {COMPANY_TYPES.map((item, index) => (
+              {COMPANY_TYPES.map((item) => (
                 <div
                   className={styles.card}
-                  key={index}
-                  onClick={() => handleCompanyTypeClick(item.subHeading)}
+                  key={item.slug}
+                  role="link"
+                  tabIndex={0}
+                  onClick={() => go(item.slug)}
+                  onKeyDown={(e) => e.key === "Enter" && go(item.slug)}
                 >
                   <div className={styles.cardHeader}>
                     <div className={styles.iconWrapper}>
