@@ -537,7 +537,9 @@
   background-color: transparent;
 }
 
-.content-area h3 {
+/* By look, not tag: a heading whose level was changed for the outline keeps its own style. */
+.content-area h3:not([data-look]),
+.content-area [data-look="h3"] {
   font-size: 18px;
   padding: 10px 0px;
   padding-bottom: 0px;

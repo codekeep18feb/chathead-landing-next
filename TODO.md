@@ -56,5 +56,7 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
   Platform screenshots PNG -> WebP (2.7 MB -> 0.7 MB), contrast, heading order, nav list, labels (2026-12-20)
 - [x] LAND-22 IndexNow: Bing refused the first key (pinged before Pages served the file); new key, and the
   deploy now waits until the key file is live before pinging (2026-12-21)
+- [x] LAND-23 Documentation heading order: no skipped levels, callout titles no longer headings, empty
+  sidebar headings removed; accessibility 100 on all 36 pages, looks unchanged (2026-12-21)
 - [ ] LAND-12 Replace the illustrative numbers with real ones from the first production customer
       (setup time, operations run, approval turnaround) and add a case study with their permission.

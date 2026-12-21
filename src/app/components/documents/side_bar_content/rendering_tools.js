@@ -248,9 +248,10 @@ const Callout = ({ type = "info", title, children }) => {
     <div className={`${styles.callout} ${styles[`callout-${type}`]}`}>
       <div className={styles["callout-header"]}>
         {title && (
-          <h4 className={styles["callout-title"]}>
+          // A label for the box, not a section heading: kept out of the page's heading outline.
+          <p className={styles["callout-title"]}>
             <MarkedText>{title}</MarkedText>
-          </h4>
+          </p>
         )}
       </div>
       <div className={styles["callout-content"]}>{children}</div>
@@ -877,27 +878,35 @@ const ContentRenderer = ({ content, groupSections = false, bare = false }) => {
               </h2>
             );
 
-          case "h3":
+          // `level` (optional) sets the HTML heading level while keeping this tag's look and its
+          // place in the section grouping, so the outline never skips a level (h1 -> h3).
+          case "h3": {
+            const H3 = item.level ? `h${item.level}` : "h3";
             return (
-              <h3
+              <H3
                 key={index}
                 className={styles.second_subheading}
                 id={item.selector_uid}
+                data-look={item.level ? "h3" : undefined}
               >
                 <MarkedText>{item.text}</MarkedText>
-              </h3>
+              </H3>
             );
+          }
 
-          case "h4":
+          case "h4": {
+            const H4 = item.level ? `h${item.level}` : "h4";
             return (
-              <h4
+              <H4
                 key={index}
                 className={styles["content-inner-heading"]}
                 id={item.selector_uid}
+                data-look={item.level ? "h4" : undefined}
               >
                 <MarkedText>{item.text}</MarkedText>
-              </h4>
+              </H4>
             );
+          }
 
           case "side_nav":
             return <SideNav key={index} items={item.items} />;
