@@ -83,6 +83,10 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
       rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
       (feat/home-trap-names, 2026-12-21)
+- [x] LAND-37 Chapter 4 adds per-customer plans, allowances, limits and metering; rescue adds "Every run recorded
+      per app and user" (execution history). Rescue headline "the hard chapters", not "every chapter": tenants
+      cannot set plans/limits for their own customers yet (rate limits and usage caps only on the roadmap),
+      so never claim it until that ships (feat/horror-billing, 2026-12-21)
 - [x] LAND-36 "The CRM-Controlled Agent Runtime" leads the hero as a large gradient badge above the headline,
       and replaces "Runtime, not framework" in the site-wide pill bar (feat/category-prominent, 2026-12-21)
 - [x] LAND-35 Horror story in ten chapters: screens, interactions, flows that start flows, the slow drain

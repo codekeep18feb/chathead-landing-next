@@ -64,8 +64,8 @@ const NIGHTMARE = [
   {
     icon: "🧩",
     title: "Every customer wants it different",
-    body: "One wants an approval on every order. Another wants none. A third wants its own wording. Each difference becomes a code change, a branch, a flag, etc.",
-    stat: "Forks you maintain",
+    body: "One wants an approval on every order. Another wants none. A third wants its own wording. Then each wants its own plan, allowance and limit, and someone must meter every run, enforce every cap and explain every bill. Each difference becomes a code change, a branch, a flag, etc.",
+    stat: "Forks and meters you maintain",
   },
   {
     icon: "🖼️",
@@ -111,6 +111,7 @@ const RESCUE = [
   "Acting as each signed-in user",
   "Work that waits and resumes",
   "Per-customer setups",
+  "Every run recorded per app and user",
   "Screens drawn from your data, no front-end code",
   "Buttons that start another API, chain or skill",
   "Answers in your users' languages",
@@ -393,7 +394,7 @@ export default function Home() {
           </div>
           <div className={styles.rescueBody}>
             <span className={styles.rescueKicker}>Then the knight arrives</span>
-            <h3>Sageion: every chapter, already handled, in one package.</h3>
+            <h3>Sageion: the hard chapters, already handled, in one package.</h3>
             <p>
               The table is drawn from your own API response. The button on each
               row already knows its next move: another API, another chain,
