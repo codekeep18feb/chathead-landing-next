@@ -952,3 +952,13 @@
 .demoLink:hover {
   color: #ffffff;
 }
+
+a.categoryName {
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+a.categoryName:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 32px rgba(59, 75, 248, 0.6);
+}
