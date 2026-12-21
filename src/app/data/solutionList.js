@@ -1,69 +1,108 @@
 // src/app/data/solutionList.js
+//
+// /solutions and /solutions/<slug>. Slugs are URLs: keep them stable.
+// Every statement is checked against the code (LAND-42). Do not add vendor integrations,
+// enforcement or features here that the product does not have.
 
+// Patterns that hold in any vertical (no subpages).
+export const patterns = [
+  {
+    icon: "✅",
+    title: "Approvals",
+    text: "Refunds, discounts, purchase orders, leave, etc. The agent gathers the details, waits for the right person, then carries on.",
+  },
+  {
+    icon: "📅",
+    title: "Bookings and scheduling",
+    text: "Tables, rooms, appointments, viewings, deliveries, etc. Check availability, hold a slot and confirm, across several of your APIs.",
+  },
+  {
+    icon: "📦",
+    title: "Orders and inventory",
+    text: "Look up stock, raise orders, update records, etc., as the signed-in user, with results shown as tables and forms.",
+  },
+  {
+    icon: "📊",
+    title: "Reports and lookups",
+    text: "\"How did last week compare?\" The agent calls the APIs behind your reports and shows the answer as a table or card.",
+  },
+  {
+    icon: "📝",
+    title: "Data entry and onboarding",
+    text: "Missing details are asked for in a form, checked, and sent to your API. No new screens to build in your product.",
+  },
+  {
+    icon: "⏳",
+    title: "Back-office work that waits",
+    text: "Slow suppliers, payment providers, partner systems, etc. The run pauses and resumes when your server says the work is done.",
+  },
+];
+
+// Worked examples from hospitality, the first vertical we serve (each has a subpage).
 export const solutionList = {
   useCase: [
     {
       slug: "restaurant-crms",
       icon: "Asset/icons/marketplace.svg",
       iconType: "svg",
-      subHeading: "Restaurant CRMs",
-      text: "Give your restaurant CRM or POS deterministic AI agents. Turn existing POS, inventory, and payment APIs into intelligent workflows with auto-generated UI — without rewriting your backend.",
+      subHeading: "Restaurant CRMs and POS",
+      text: "Turn the POS, inventory and payment APIs a restaurant CRM already has into AI agents: multi-step workflows with screens built from your data, without rewriting your backend.",
     },
     {
       slug: "franchise-management",
       icon: "Asset/icons/on_demand.svg",
       iconType: "svg",
       subHeading: "Franchise Management",
-      text: "Multi-tenant AI agents across hundreds of locations. Granular RBAC, per-store async workflows, and audit trails — all scoped through the opt-in attachment model so no store ever crosses another store's boundary.",
+      text: "One setup, many locations. Each franchise gets its own app and keys and attaches only the shared setups it needs; roles decide who can change what, and every run is recorded with its app and user.",
     },
     {
       slug: "pos-order-workflows",
       icon: "Asset/icons/e_commerce.svg",
       iconType: "svg",
       subHeading: "POS & Order Workflows",
-      text: "Deterministic order status, refunds, and inventory updates. Each workflow chains multiple POS endpoints with fallback branches — so a 409 from inventory never blocks a refund approval.",
+      text: "Order status, refunds and stock updates that chain several POS calls. Each step can branch on the status code it gets back, so one failed call takes the path you chose instead of stopping the run.",
     },
     {
       slug: "menu-item-rules",
       icon: "Asset/icons/grocery.svg",
       iconType: "svg",
       subHeading: "Menu & Item Rules",
-      text: "Per-item product flags (ignore-discount, order-type, day-of-week, ignore-tax) are enforced by the runtime before any AI action. A water bottle flagged ignore-discount is skipped when the agent applies a discount — every time, with no hallucination.",
+      text: "Your menu rules stay in your API. The agent changes prices or applies discounts only by calling the endpoints you set up, so every rule your API enforces applies to the agent too.",
     },
     {
       slug: "staff-shift-management",
       icon: "Asset/icons/online_education.svg",
       iconType: "svg",
       subHeading: "Staff & Shift Management",
-      text: "Managers swap shifts and update rosters via natural language. The AI generates a form with available staff, then triggers your existing HR API. Human-in-the-loop pauses handle conflict approvals.",
+      text: "Managers ask to swap a shift in plain words. The agent shows a form with the details, calls your existing HR API, and can wait for an approval when there is a conflict.",
     },
     {
       slug: "inventory-supply-chain",
       icon: "Asset/icons/grocery.svg",
       iconType: "svg",
       subHeading: "Inventory & Supply Chain",
-      text: "Store staff update stock via chat or forms. Long-running supplier syncs run through async webhooks — no 30-second timeouts, no silent failures, no dropped inventory events.",
+      text: "Staff update stock through chat and forms. Slow supplier syncs run as steps that wait and resume when your server reports back, instead of timing out the chat.",
     },
     {
       slug: "refunds-payment-approvals",
       icon: "Asset/icons/financial.svg",
       iconType: "svg",
       subHeading: "Refunds & Payment Approvals",
-      text: "AI detects refund intent, extracts the amount, and pauses the workflow for a Manager approval before hitting the payment gateway. Every step is audit-logged and role-gated.",
+      text: "The agent recognises a refund request, collects the order and amount, and pauses for a manager's approval before your payment API is called. Every run is recorded.",
     },
     {
       slug: "reservations-bookings",
       icon: "Asset/icons/travel.svg",
       iconType: "svg",
       subHeading: "Reservations & Bookings",
-      text: "Multi-step API chaining checks availability, holds the table, and confirms payment. Async webhooks handle slow POS responses without timing out the user session.",
+      text: "Check availability, hold the table and confirm, across several APIs in one chain. Slow responses wait and resume instead of ending the chat.",
     },
     {
       slug: "multi-brand-operations",
       icon: "Asset/icons/healthcare.svg",
       iconType: "svg",
       subHeading: "Multi-Brand Operations",
-      text: "Manage multiple restaurant brands from one runtime. Each brand gets its own attachment model, RBAC hierarchy, and white-labeled UI — while sharing a single operations backbone.",
+      text: "Run several brands from one account. Each brand is its own app with its own keys, allowed website domains and attached setups, while the shared workflows are built once.",
     },
   ],
   company_type: [
@@ -71,43 +110,43 @@ export const solutionList = {
       slug: "restaurant-os-crm",
       icon: "Asset/icons/marketplace.svg",
       iconType: "svg",
-      subHeading: "Restaurant OS / CRM Platforms",
-      text: "White-label the Sageion runtime as your own AI add-on. Offer it to your premium franchise clients without building a single line of AI infrastructure — while keeping your users, your auth, and your brand.",
+      subHeading: "Vertical SaaS and CRM Platforms",
+      text: "Offer AI agents inside your product as your own feature. Your users, your sign-in and your APIs stay yours; Sageion runs the agents.",
     },
     {
       slug: "enterprise-chains",
       icon: "Asset/icons/on_demand.svg",
       iconType: "svg",
-      subHeading: "Enterprise Restaurant Chains",
-      text: "Multi-brand, multi-country deployments with dedicated SLAs, BYO storage, and custom data residency. Enterprise Activation includes hands-on API mapping and workflow implementation with your team.",
+      subHeading: "Larger Platforms and Chains",
+      text: "Many brands or regions, with limits agreed per contract on the Dedicated plan, and the option to run Sageion on your own servers.",
     },
     {
       slug: "startup-saas",
       icon: "Asset/icons/financial.svg",
       iconType: "svg",
-      subHeading: "Startup Restaurant SaaS",
-      text: "Ship a real AI agent in days, not months. Start free with a working pilot, upgrade to Runtime when you're rolling out to your first paying restaurants — no sales call, no procurement cycle.",
+      subHeading: "Startup Vertical SaaS",
+      text: "Ship a real AI agent in days, not months. Start free with a pilot, and move to a paid plan when your first customers roll it out.",
     },
     {
       slug: "agencies-integrators",
       icon: "Asset/icons/legal.svg",
       iconType: "svg",
       subHeading: "Agencies & Integrators",
-      text: "Build AI layers for multiple restaurant clients from one dashboard. Attachment model lets you define golden workflows once and explicitly share them across client apps — with fail-hard guards on cross-tenant changes.",
+      text: "Build agents for several clients from one dashboard. Set up an API or workflow once and attach it to each client app that needs it.",
     },
     {
       slug: "pos-vendor-integrators",
       icon: "Asset/icons/realEstate.svg",
       iconType: "svg",
       subHeading: "POS & Vendor Integrators",
-      text: "Connect POS, delivery, and payment vendors into one AI layer. Each vendor integration is a first-class node in your workflows — with deterministic fallback and async support for slow endpoints.",
+      text: "Bring the APIs of POS, payment and other vendors into one workflow. Each vendor call is a step that can branch on its result and wait for slow endpoints.",
     },
     {
       slug: "delivery-platforms",
       icon: "Asset/icons/e_commerce.svg",
       iconType: "svg",
-      subHeading: "Delivery & Aggregator Platforms",
-      text: "Bring Swiggy, Zomato, and direct-order channels under one AI orchestration layer. Aggregate order status from multiple sources into a single deterministic response.",
+      subHeading: "Delivery & Ordering Platforms",
+      text: "Pull order status from the APIs of each ordering channel you already integrate with, and answer the user with one combined result.",
     },
   ],
 };
