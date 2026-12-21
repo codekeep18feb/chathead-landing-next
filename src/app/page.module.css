@@ -2201,3 +2201,37 @@ iframe {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* The last chapter spans the row and turns dark */
+.horrorFinale {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #1f0a0a 0%, #3b0d0d 100%);
+  border-color: #7f1d1d;
+}
+
+.horrorFinale h3,
+.horrorFinale p {
+  color: #fde8e8;
+}
+
+.horrorFinale p {
+  max-width: 760px;
+}
+
+.horrorFinale .horrorChapter {
+  color: #fca5a5;
+}
+
+.rescueBody .rescueRare {
+  font-size: 15px;
+  font-style: italic;
+  color: #fde68a;
+}
+
+.rescueRare a {
+  color: #ffffff;
+  font-style: normal;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -44,57 +44,79 @@ const NOT_FOR_YOU = [
 
 const NIGHTMARE = [
   {
-    chapter: "Chapter 1",
     icon: "🎬",
     title: "The demo works",
-    body: "One API, one prompt, one happy meeting. Everyone agrees: ship it. Nobody asks who will keep it running.",
+    body: "One API. One prompt. One happy meeting. Everyone agrees: ship it. Nobody asks who will keep it alive.",
     stat: "The calm before",
   },
   {
-    chapter: "Chapter 2",
     icon: "🔐",
     title: "It has to act as the user",
-    body: "Each call must run as the signed-in user, with tokens kept away from the model. Security and compliance reviews now cover every piece you stitched, its logs, its data, its vendors, etc.",
+    body: "Every call must run as the person signed in, and the model must never hold their token. Now security and compliance reviews reach every piece you stitched: its logs, its data, its vendors, etc.",
     stat: "Audits you own",
   },
   {
-    chapter: "Chapter 3",
     icon: "⏳",
     title: "The work starts waiting",
-    body: "Approvals and slow back-office jobs need paused runs, callbacks, timeouts, retries, etc. Quietly, you are now building and running a workflow engine.",
+    body: "A manager has to approve. A back office takes its time. So you save the paused run, wait, wake it, time it out, retry, etc. Quietly, you are now running a workflow engine.",
     stat: "State you own",
   },
   {
-    chapter: "Chapter 4",
     icon: "🧩",
     title: "Every customer wants it different",
-    body: "One wants a manager's approval on every order, another wants none, a third wants its own wording. Each difference becomes a code change, a branch, a flag, etc.",
+    body: "One wants an approval on every order. Another wants none. A third wants its own wording. Each difference becomes a code change, a branch, a flag, etc.",
     stat: "Forks you maintain",
   },
   {
-    chapter: "Chapter 5",
-    icon: "📈",
-    title: "The requests never stop",
-    body: "Refunds, bookings, reports, a workflow nobody has imagined yet, etc. Each one is new code. Or you settle for less: one language, plain text instead of real screens, \"later\".",
-    stat: "A backlog that never ends",
+    icon: "🖼️",
+    title: "A message is not enough",
+    body: "Users do not want a paragraph about their stock. They want the table. So you design HTML, CSS and JavaScript templates, store them somewhere, fill them with live data, and work out how to show them inside a chat box.",
+    stat: "A front end inside a chat",
   },
   {
-    chapter: "Chapter 6",
+    icon: "👆",
+    title: "Then the screens must answer back",
+    body: "Pick a row. Fill a field. Press approve. Every screen now needs inputs, checks, loading and error states, and a way to send the answer back to the exact run that is waiting for it.",
+    stat: "Interactions you wire",
+  },
+  {
+    icon: "🔀",
+    title: "Then a button must start another flow",
+    body: "\"Reorder\" should start a purchase. \"Refund\" should start a refund. Now a control in one flow must launch another, carry the data across, and still act as the same user.",
+    stat: "Flows calling flows",
+  },
+  {
+    icon: "📈",
+    title: "The requests never stop",
+    body: "Refunds, bookings, reports, a workflow nobody has imagined yet, etc. Each one is new code. Or you settle for less: one language, plain text, \"later\".",
+    stat: "A backlog without end",
+  },
+  {
     icon: "🧱",
     title: "One wrong piece",
-    body: "A framework changes direction or cannot do what you now need. Migration means rewriting the glue, moving the data and retesting every flow, until the stack can cost more than the feature earns.",
+    body: "A framework changes direction, or cannot do what you now need. Migration means rewriting the glue, moving the data and testing every flow again, until the stack costs more than the feature earns.",
     stat: "Migrations you fund",
   },
+  {
+    icon: "🕳️",
+    title: "The slow drain",
+    body: "Some scenarios you never support. The rest you patch. Every template that pours live data into HTML is one missed escape away from a cross-site scripting hole. The work never ends, and the product your customers actually pay for waits in the next room.",
+    stat: "Your core business, on hold",
+    finale: true,
+  },
 ];
+
 
 const RESCUE = [
   "Acting as each signed-in user",
   "Work that waits and resumes",
   "Per-customer setups",
-  "Real screens from your data",
+  "Screens drawn from your data, no front-end code",
+  "Buttons that start another API, chain or skill",
   "Answers in your users' languages",
   "Nothing to host, etc.",
 ];
+
 
 
 /* Same workflow, two ways. Jobs, not brand names. The Sageion steps are
@@ -324,7 +346,7 @@ export default function Home() {
         {/* THE PROBLEM */}
 
         <div className={styles.storyHeader}>
-          <span className={styles.storyBadge}>🕯️ A horror story in six chapters</span>
+          <span className={styles.storyBadge}>🕯️ A horror story in ten chapters</span>
 
           <h2 className={styles.storyTitle}>
             Building Your Own Agent Stack.
@@ -344,10 +366,14 @@ export default function Home() {
           {NIGHTMARE.map((item, i) => (
             <div
               key={i}
-              className={`${styles.storyCard} ${styles.horrorCard}`}
+              className={`${styles.storyCard} ${styles.horrorCard} ${
+                item.finale ? styles.horrorFinale : ""
+              }`}
               style={{ "--dread": i / (NIGHTMARE.length - 1) }}
             >
-              <span className={styles.horrorChapter}>{item.chapter}</span>
+              <span className={styles.horrorChapter}>
+                {item.finale ? "The end" : `Chapter ${i + 1}`}
+              </span>
               <div className={styles.storyIcon}>{item.icon}</div>
 
               <h3>{item.title}</h3>
@@ -369,8 +395,16 @@ export default function Home() {
             <span className={styles.rescueKicker}>Then the knight arrives</span>
             <h3>Sageion: every chapter, already handled, in one package.</h3>
             <p>
-              Unpack it in a day, set it up from a dashboard, and change,
-              switch off or remove any agent later without touching your code.
+              The table is drawn from your own API response. The button on each
+              row already knows its next move: another API, another chain,
+              another skill, carrying that row with it. Unpack it in a day,
+              shape it from a dashboard, and change, switch off or remove any
+              agent later without touching your code.
+            </p>
+            <p className={styles.rescueRare}>
+              Screens, actions, flows that start flows, identity, languages,
+              etc., all in one place: rarely built in anywhere.{" "}
+              <Link href="/compare/">See how the alternatives compare →</Link>
             </p>
             <ul>
               {RESCUE.map((t) => (
