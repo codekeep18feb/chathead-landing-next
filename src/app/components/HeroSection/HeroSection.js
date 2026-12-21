@@ -182,37 +182,30 @@ const HeroSection = () => {
                   })()}
                 </p>
 
-                {/* THREE CTAs */}
+                {/* TWO CTAs: try it yourself, or talk to us */}
                 <div className={styles.bannerActions}>
-                  <button
+                  <a
+                    href="https://admin.sageion.com/signup"
                     className={`${styles.learnMoreBtn} ${styles.primaryButton}`}
-                    onClick={() =>
-                      (window.location.href = "/pricing")
-                    }
                   >
-                    Start Free Trial →
-                  </button>
+                    Start free →
+                  </a>
 
-                  <button
+                  <a
+                    href="https://admin.sageion.com/schedule_demo"
                     className={`${styles.learnMoreBtn} ${styles.secondaryButton}`}
-                    onClick={() => openVideoModal("api-chaining")}
                   >
-                    ▶ Watch Demo
-                  </button>
-
-                  <button
-                    className={`${styles.learnMoreBtn} ${styles.tryMe}`}
-                    onClick={() =>
-                      window.open(
-                        "https://demo.sageion.com/",
-                        "_blank",
-                        "noopener,noreferrer"
-                      )
-                    }
-                  >
-                    Break the Demo →
-                  </button>
+                    Book a call
+                  </a>
                 </div>
+
+                <button
+                  type="button"
+                  className={styles.demoLink}
+                  onClick={() => openVideoModal("api-chaining")}
+                >
+                  ▶ or watch a short demo
+                </button>
               </div>
 
               <div className={styles.chatPart}>

@@ -926,3 +926,29 @@
     letter-spacing: 0.02em;
   }
 }
+
+/* Hero CTAs are links now: keep them looking like the buttons they were */
+.bannerActions a.learnMoreBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.demoLink {
+  display: block;
+  margin: 14px auto 0;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.demoLink:hover {
+  color: #ffffff;
+}

@@ -83,6 +83,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
       rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
       (feat/home-trap-names, 2026-12-21)
+- [x] LAND-39 Hero CTAs: "Start free" (admin signup) and "Book a call" (admin /schedule_demo, public booking form);
+      demo video kept as a small "or watch a short demo" link; "Break the Demo" dropped (feat/hero-ctas, 2026-12-21)
 - [x] LAND-38 /billing promised a per-restaurant metering export, invoice-shaped billing, an "attribution fee" and
       zero retention: none exist. Rewritten as "Usage & Data Custody" from the code (run records per app and user,
       7/30-day TTL, tenant-wide admin analytics, flat plan allowances, opt-in body capture, 30-day messages), saying
