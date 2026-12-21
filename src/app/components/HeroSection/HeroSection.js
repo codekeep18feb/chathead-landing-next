@@ -79,9 +79,13 @@ const HeroSection = () => {
 
             {/* HEADLINE */}
             <div>
-              <p className={styles.eyebrow}>
-                <strong>CRM-Controlled Agent Runtime</strong> · for vertical SaaS
-                and CRM teams
+              <p className={styles.category}>
+                <span className={styles.categoryName}>
+                  The CRM-Controlled Agent Runtime
+                </span>
+                <span className={styles.categoryFor}>
+                  for vertical SaaS and CRM teams
+                </span>
               </p>
               <h1 className={styles.title}>
                 AI agents that act for your users,
