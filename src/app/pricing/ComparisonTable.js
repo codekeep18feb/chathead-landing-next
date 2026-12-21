@@ -16,27 +16,26 @@ const featureDescriptions = {
   "API Configs, Chains & Skills": "Not capped on any plan (fair use). You pay for what your agents run, not for what you configure.",
   "Webhooks": "Webhook and manual-approval steps in chains. Not capped on any plan (fair use).",
   "Bulk Import (cURL & OpenAPI)": "Create many API configs at once from pasted cURLs or an OpenAPI / Swagger spec.",
-  "Set Up Like Another App": "Start a new app from an existing one with a guided walk-through that copies its setup.",
+  "Set Up Like Another App": "Start a new app from an existing one with a guided walk-through that copies its setup. Needs room for a second app, so not on Pilot.",
   "Run & Test": "Run any API config or chain from the dashboard and see the response and a per-step trace.",
   "Connectors": "Slack, Microsoft Teams, Google Sheets, Gmail, Calendar and Drive, WhatsApp, Telegram, Twilio and Stripe.",
-  "Custom Intent Configuration": "Define custom intents, extract fields, and map them to APIs.",
-  "Visual Response Designer": "No-code designer for deterministic UI cards, forms and tables in agent responses.",
+  "Custom Intent Configuration": "Define custom intents, extract fields, and map them to APIs. The same on every plan.",
+  "Visual Response Designer": "No-code designer for UI cards, forms and tables in agent responses, with reusable templates. The same on every plan.",
   "AI Bot Type": "Level of AI sophistication, reasoning, and context window available for your agents.",
-  "RBAC (Role-Based Access Control)": "Granular permission control for teams. Assign specific roles and scopes per app.",
+  "Roles & Permissions": "Give each team member a role and the apps they may manage. The same permission system on every plan; plans differ in how many team members you can add.",
   "Team Members": "People besides the owner who can sign in to manage your apps (admins and developers).",
   "Top-up Packs": "₹1,500 a pack: 750 AI messages, 5,000 invocations, 125 monthly active users or 250 MB of knowledge base. Buy up to 10 packs at once; they are kept until used.",
-  "Analytics": "Insights and reporting on agent usage, intent detection, and API execution success.",
-  "Remove Branding": "Remove 'Powered by Sageion' from your AI agent interface.",
+  "Analytics": "Usage, skills and end users per app, for your whole account. The same on every plan.",
+  "Run History": "Every run recorded with its app and user, and a per-step trace. Kept 7 days when it succeeds and 30 days when it fails.",
+  "Choose Region": "Pick where each app runs: United States or India.",
   "Priority Support": "Get faster help from our support team.",
   "Dedicated Account Manager": "Single point of contact for support and strategy.",
   "24/7 Priority Support": "Round-the-clock premium support availability.",
   "SLA": "Service Level Agreement for uptime and reliability.",
-  "On-Prem Deployment": "Run the full Sageion platform on your own servers with a signed licence.",
-  "Multi-region Hosting": "Data hosting across multiple geographic regions (US, IN).",
+  "On-Prem Deployment": "Run Sageion on your own servers. Sold as a separate yearly licence, with a free 30-day evaluation: see On-prem licences below.",
   "Custom AI Training": "Train AI models specifically for your domain or proprietary data.",
-  "Audit Logs": "Comprehensive logs for security and compliance.",
   "Quarterly Business Reviews": "Regular strategy sessions to optimize AI agent usage.",
-  "Copy an App for Each Client": "Make a ready copy of an app, with its knowledge, bot content and settings, for each new client or brand.",
+  "Copy an App for Each Client": "Make a ready copy of an app, with its knowledge, bot content and settings, for each new client or brand. Limited by your plan's app count.",
   "Your Own AI Provider & Keys": "Answer your guests with your own OpenAI, Anthropic, Gemini, Groq, Mistral or private model, on your own keys.",
   "Backup AI Model": "If your chosen model fails or is busy, a backup model answers instead, so guests are not left waiting.",
   "Compare Models Before Switching": "Ask several models the same questions on your own knowledge and compare answers, speed and cost.",
@@ -63,12 +62,13 @@ const groupedFeatures = {
     { label: "API Configs, Chains & Skills", values: ["No cap*", "No cap*", "No cap*"] },
     { label: "Webhooks", values: ["No cap*", "No cap*", "No cap*"] },
     { label: "Bulk Import (cURL & OpenAPI)", values: ["✅", "✅", "✅"] },
-    { label: "Set Up Like Another App", values: ["✅", "✅", "✅"] },
+    { label: "Set Up Like Another App", values: ["❌", "✅", "✅"] },
     { label: "Copy an App for Each Client", values: ["❌", "✅", "✅"] },
     { label: "Run & Test", values: ["✅", "✅", "✅"] },
-    { label: "Connectors", values: ["✅ All", "✅ All", "✅ All + Custom"] },
-    { label: "Custom Intent Configuration", values: ["✅ Basic", "✅ Full", "✅ Full + Custom"] },
-    { label: "Visual Response Designer", values: ["✅ Basic", "✅ Full + Advanced", "✅ Full + Enterprise"] },
+    { label: "Connectors", values: ["✅ All", "✅ All", "✅ All"] },
+    { label: "Custom Intent Configuration", values: ["✅", "✅", "✅"] },
+    { label: "Visual Response Designer", values: ["✅", "✅", "✅"] },
+    { label: "Choose Region", values: ["✅ US or India", "✅ US or India", "✅ US or India"] },
     { label: "AI Bot Type", flag: "faqQna", values: ["Basic AI Bot", "Advanced AI", "Custom AI"] },
   ],
   "AI Models": [
@@ -80,21 +80,19 @@ const groupedFeatures = {
   ],
   "Team & Analytics": [
     { label: "Team Members", values: ["1", "10", "Up to 50"] },
-    { label: "RBAC (Role-Based Access Control)", values: ["✅ Basic", "✅ Full", "✅ Full + Custom"] },
-    { label: "Analytics", values: ["Basic", "Advanced", "Enterprise"] },
+    { label: "Roles & Permissions", values: ["Owner only", "✅", "✅"] },
+    { label: "Analytics", values: ["✅", "✅", "✅"] },
+    { label: "Run History", values: ["✅", "✅", "✅"] },
   ],
-  "Branding & Support": [
-    { label: "Remove Branding", values: ["❌", "✅", "✅"] },
+  "Support": [
     { label: "Priority Support", values: ["❌", "✅", "✅"] },
     { label: "Dedicated Account Manager", values: ["❌", "❌", "✅"] },
     { label: "24/7 Priority Support", values: ["❌", "❌", "✅"] },
     { label: "SLA", values: ["❌", "❌", "✅ Custom"] },
   ],
-  "Dedicated": [
-    { label: "On-Prem Deployment", values: ["❌", "❌", "✅"] },
-    { label: "Multi-region Hosting", values: ["❌", "❌", "✅"] },
+  "Contracts & On-Prem": [
+    { label: "On-Prem Deployment", values: ["Separate licence", "Separate licence", "Separate licence"] },
     { label: "Custom AI Training", flag: "faqQna", values: ["❌", "❌", "✅"] },
-    { label: "Audit Logs", values: ["❌", "❌", "✅"] },
     { label: "Quarterly Business Reviews", values: ["❌", "❌", "✅"] },
   ],
 };
@@ -251,12 +249,10 @@ const ComparisonTable = () => {
           <div className={styles.summaryCard}>
             <span className={styles.summaryIcon}>🏢</span>
             <h4>Dedicated</h4>
-            <p>Annual contract • Cloud or on-prem</p>
+            <p>Annual contract • Sized to you</p>
             <ul>
               <li>Users, AI Messages & Invocations Sized to You</li>
-              <li>On-Prem Deployment Option</li>
               <li>Up to 50 Team Members</li>
-              <li>Custom Connectors</li>
               <li>Custom SLA</li>
               <li>24/7 Priority Support</li>
             </ul>

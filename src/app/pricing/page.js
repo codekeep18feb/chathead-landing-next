@@ -66,11 +66,8 @@ function Pricing() {
         "Your Own AI Keys & a Backup Model",
         "10 Team Members",
         "Everything in Pilot",
-        "Full Visual Response Designer",
-        "Full RBAC",
-        "Advanced Analytics",
+        "Roles & Permissions for Your Team",
         "Top-up Packs from ₹1,500",
-        "Remove Branding",
         "Priority Support",
       ],
     },
@@ -87,13 +84,10 @@ function Pricing() {
       badge: null,
       keyFeatures: [
         "Users, AI Messages & Invocations Sized to You",
-        "On-Prem Deployment Option",
         "Up to 50 Team Members",
-        "Custom Connectors",
         "Custom SLA",
         "24/7 Priority Support",
         "Dedicated Account Manager",
-        "Audit Logs",
       ],
     },
   ];
@@ -119,7 +113,7 @@ function Pricing() {
           </div>
           <div className={styles.valueProp}>
             <span className={styles.valueIcon}>🌍</span>
-            <span>Global edge. Low latency.</span>
+            <span>Hosted in the US or India.</span>
           </div>
         </div>
       </div>
