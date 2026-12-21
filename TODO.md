@@ -83,6 +83,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
       rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
       (feat/home-trap-names, 2026-12-21)
+- [x] LAND-48 /blog title and description speak to vertical SaaS, hospitality as the first example
+      (fix/blog-vertical, 2026-12-21)
 - [x] LAND-47 Docs (All Chats, Why Multi-Region): "users connect to the nearest server" was wrong; an app runs in
       the one region picked at creation (fix/docs-region, 2026-12-21)
 - [x] LAND-46 Deleted unused leftovers: pricing/page copy.js, SolveSectioncopy.js, HowDiffrentMagicChat.js
