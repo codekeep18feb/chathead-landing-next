@@ -12,7 +12,7 @@ export const metadata = {
 const CORE = [
   ["Amazon Web Services, Inc.", "Hosting: serverless functions, databases, queues, secrets, logs", "Guest data, admin accounts", "United States (us-east-1) and India (ap-south-1)"],
   ["Hugging Face, Inc.", "Hosting of the AI answer and website-reading services", "Conversations, website content", "[Region: confirm]"],
-  ["[Execution history database host]", "Database for execution history", "Execution history", "[Region]"],
+  ["MongoDB, Inc. (MongoDB Atlas)", "Database for execution history", "Execution history", "[Region: confirm]"],
   ["OpenAI, L.L.C.", "Language models: understanding questions, writing answers", "Conversation text", "United States"],
   ["Groq, Inc.", "Language models, when an agent is set to use them", "Conversation text", "United States"],
   ["Google LLC (Gmail)", "Sending email: sign-in codes, notifications, contact-form messages", "Email addresses, message content", "United States"],

@@ -11,6 +11,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [ ] LAND-2 `src/app/subprocessors/page.js`: Hugging Face region, and the execution-history database host
       and region (still highlighted on the page). Prod email is listed as Gmail (EmailHandler's
       default SMTP server): change it if prod uses ZeptoMail.
+      2026-12-22: the execution-history host is MongoDB Atlas (executionHistoryHandler site_config), now named on
+      the page. Still to confirm: the Atlas cluster region, the Hugging Face Spaces region, prod SMTP (Gmail or ZeptoMail).
 - [ ] LAND-3 Before promising "within 90 days", switch on AuthHandler's account purge in prod
       (`ACCOUNT_PURGE_APPLY=true` after a dry run).
 - [ ] LAND-4 Decide whether to name a person as grievance officer (DPDP Rules ask for contact details of
