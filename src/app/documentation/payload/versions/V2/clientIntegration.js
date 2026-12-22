@@ -110,9 +110,25 @@ export const clientIntegration = [
   match: "/support",         // route matcher (see below)
 });
 
-// Later, when the user changes:
-handle.updateUid(user ? String(user.id) : null);`,
+// Later, when the user changes. userHash comes from your server: signIdentity(user.id)
+// from @sageion/node (see Backend Integration).
+handle.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_hash } : undefined);`,
             language: "javascript",
+          },
+          {
+            tag_type: "callout",
+            type: "warning",
+            title: "Sign the uid on your server, never in the page",
+            children: [
+              {
+                tag_type: "ul",
+                items: [
+                  { tag_type: "li", text: "A visitor can change any uid your page passes to the widget. Pass [[{ userHash }]] with it, made on your server by [[signIdentity(uid)]] (@sageion/node 0.2.9 or later), so Sageion acts only for users you vouched for." },
+                  { tag_type: "li", text: "Never put your REST API key or a client secret in page JavaScript. Anyone can read them there and act as any of your users." },
+                  { tag_type: "li", text: "[[userHash]] is HMAC-SHA256 of the uid with your REST API key. Apps with identity verification turned on reject a uid without a valid hash." },
+                ],
+              },
+            ],
           },
           {
             tag_type: "callout",

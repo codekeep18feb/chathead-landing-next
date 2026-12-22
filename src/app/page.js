@@ -153,8 +153,8 @@ const FRONTEND_CODE = `<script src="https://magicchat-core.github.io/prod-ssc-cl
     region: "US",
     match: "/",
   });
-  // whenever the signed-in user changes:
-  sageion.updateUid(user ? user.id : null);
+  // whenever the signed-in user changes (user_hash: signIdentity(user.id) on your server):
+  sageion.updateUid(user ? user.id : null, user ? { userHash: user.user_hash } : undefined);
 </script>`;
 
 const BACKEND_CODE = `const { encryptToken } = require("@sageion/node");
