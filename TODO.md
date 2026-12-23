@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-53.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-56.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -85,6 +85,13 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
       rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
       (feat/home-trap-names, 2026-12-21)
+- [x] LAND-54 Docs match dev, written as if dev is live (publish with or after the prod release): signed ids in every
+      framework example and what is refused by default, PATCH / DELETE, file uploads, confirm before running, Failed AI
+      Intents, Connectors name and account choice (feat/land-53-docs-redesign, 2026-12-24)
+- [ ] LAND-55 Docs: how a customer turns on "require signed ids" themselves   (needs ABS-51)
+- [x] LAND-53 Docs page redesigned: a welcome with two ways in (decision makers, developers), + / − on every
+      section and menu row, a one-line description per section, whole menu rows clickable, calmer tables, code and
+      notes; a shared #section link opens its section (feat/land-53-docs-redesign, 2026-12-24)
 - [x] LAND-52 Strip under the menu: "Acts as your signed-in user" and "Our cloud or your servers" replace "Minimal data
       by design" and "No per-token AI bills" (cost before the reader knows the product, and untrue with own AI keys);
       the billing line stays on /pricing (fix/land-52-top-strip, 2026-12-24)

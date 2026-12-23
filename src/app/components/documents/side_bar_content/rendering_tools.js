@@ -10,8 +10,11 @@ import styles from "./renderingToolSty.module.css";
 import YouTubeEmbed from "../../YouTubeVideo";
 import "./style_globle.css";
 import { applyMarkers, stripMarkers, MarkedText } from "./markers";
+import { PlusMinus } from "./PlusMinus";
 import {
   InternalLinkButton,
+  SectionLink,
+  OpenLinkedSection,
   CondRadioRender,
   Tabs,
   Tooltip,
@@ -79,12 +82,18 @@ const groupContentByH2 = (content) => {
   return groups;
 };
 
-const CollapsibleSection = ({ title, children, defaultOpen = false }) => {
+const CollapsibleSection = ({ heading, children, defaultOpen = false }) => {
   return (
-    <details open={defaultOpen} className={styles.collapsibleSection}>
+    // The browser opens the section of a #link before React starts; that difference is expected.
+    <details open={defaultOpen} suppressHydrationWarning className={styles.collapsibleSection}>
       <summary className={styles.collapsibleSummary}>
-        <span>{title}</span>
-        <span className={styles.collapsibleIcon}>▼</span>
+        <div>
+          <h2 className={styles.collapsibleTitle} id={heading.selector_uid}>
+            {stripMarkers(heading.text)}
+          </h2>
+          {heading.summary && <p className={styles.collapsibleLead}>{heading.summary}</p>}
+        </div>
+        <PlusMinus />
       </summary>
       <div className={styles.collapsibleContent}>
         {children}
@@ -92,6 +101,20 @@ const CollapsibleSection = ({ title, children, defaultOpen = false }) => {
     </details>
   );
 };
+
+// The page's opening: where to start, by reader.
+const StartCards = ({ items }) => (
+  <div className={styles.startCards}>
+    {items.map((card) => (
+      <SectionLink key={card.to} to={card.to} className={styles.startCard}>
+        <span className={styles.startFor}>{card.audience}</span>
+        <span className={styles.startTitle}>{card.title}</span>
+        <span className={styles.startText}>{card.text}</span>
+        <span className={styles.startGo}>{card.action} →</span>
+      </SectionLink>
+    ))}
+  </div>
+);
 
 // ============================================================
 // EXISTING COMPONENTS
@@ -396,6 +419,7 @@ const ContentRenderer = ({ content, groupSections = false, bare = false }) => {
           if (index === 0) {
             return (
               <div key={index} style={{ marginBottom: "2rem" }}>
+                <OpenLinkedSection />
                 <ContentRenderer content={group.items} />
               </div>
             );
@@ -405,10 +429,10 @@ const ContentRenderer = ({ content, groupSections = false, bare = false }) => {
           return (
             <CollapsibleSection
               key={index}
-              title={group.title}
+              heading={group.items[0]}
               defaultOpen={index === 1} // The first section starts open
             >
-              <ContentRenderer content={group.items} />
+              <ContentRenderer content={group.items.slice(1)} />
             </CollapsibleSection>
           );
         })}
@@ -522,6 +546,9 @@ const ContentRenderer = ({ content, groupSections = false, bare = false }) => {
                 <ContentRenderer content={item.children} />
               </MessageTip>
             );
+
+          case "start_cards":
+            return <StartCards key={index} items={item.items} />;
 
           case "flow":
             return <Flow key={index} items={item.items} label={item.label} />;

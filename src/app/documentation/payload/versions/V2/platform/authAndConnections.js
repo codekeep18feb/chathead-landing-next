@@ -104,7 +104,7 @@ const authAndConnectionsPayload = [
   // ============================================================
   {
     tag_type: "h3",
-    text: "Connections & Actions",
+    text: "Connectors",
     selector_uid: "v2_connections_actions",
   },
   {
@@ -172,7 +172,7 @@ const authAndConnectionsPayload = [
           {
             tag_type: "p",
             text:
-              "Give the action a name and fill in its parameters. Any value can be fixed or " +
+              "Give the action a name, choose the account it runs as, and fill in its parameters. Any value can be fixed or " +
               "a placeholder from the conversation, for example [[{{ email }}]]; list " +
               "parameters take comma-separated values.",
           },

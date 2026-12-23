@@ -4,6 +4,7 @@ export const architecture = [
   {
     tag_type: "h2",
     text: "How Sageion Works: One Order, Start to Finish",
+    summary: "The whole system in one short story.",
     selector_uid: "v2_architecture",
   },
   {
@@ -28,7 +29,7 @@ export const architecture = [
     items: [
       {
         title: "The widget knows it's Maya",
-        content: [{ tag_type: "p", text: "Your page tells the widget who is signed in, and your server signs her ID so nobody can pretend to be her. Sageion has no passwords and no user list to copy." }],
+        content: [{ tag_type: "p", text: "Your page tells the widget who is signed in, and your server signs her ID. Ask us to require that signature, and an ID nobody signed is refused. Sageion has no passwords and no user list to copy." }],
       },
       {
         title: "The AI chooses. It doesn't improvise.",

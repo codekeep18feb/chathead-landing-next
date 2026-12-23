@@ -11,6 +11,7 @@ const platformPayload = [
   {
     tag_type: "h2",
     text: "AI Agent Overview",
+    summary: "What an agent is, and what the AI does and doesn't decide.",
     selector_uid: "v2_ai_chat",
   },
   {
@@ -66,6 +67,30 @@ const platformPayload = [
   },
   {
     tag_type: "h3",
+    text: "Ask before it acts",
+    selector_uid: "v2_ai_chat_confirm",
+  },
+  {
+    tag_type: "p",
+    text:
+      "For a skill that changes data, tick \"Ask the guest to confirm before running\". " +
+      "The user sees the values and taps Confirm before anything is sent. You can add " +
+      "your own warning and show the steps the skill will run.",
+  },
+  {
+    tag_type: "h3",
+    text: "When the AI isn't sure",
+    selector_uid: "v2_ai_chat_unsure",
+  },
+  {
+    tag_type: "p",
+    text:
+      "Questions where the AI could not tell which skill to start are listed under " +
+      "Failed AI Intents. Say what was right, and an example or a rule teaches it for " +
+      "next time. You can also let visitors give a thumbs up or down when a skill starts.",
+  },
+  {
+    tag_type: "h3",
     text: "Built for enterprise scale",
     selector_uid: "v2_ai_chat_scale",
   },
@@ -98,6 +123,7 @@ const platformPayload = [
   {
     tag_type: "h2",
     text: "Tenant vs App Scope",
+    summary: "Build once, share it, and change it for a single customer.",
     selector_uid: "v2_global_tenant_settings",
   },
   {
@@ -191,6 +217,7 @@ const platformPayload = [
   {
     tag_type: "h2",
     text: "Multi-Admin & RBAC",
+    summary: "Give your team the right access.",
     selector_uid: "v2_invite_support",
   },
   {
@@ -265,6 +292,7 @@ const platformPayload = [
   {
     tag_type: "h2",
     text: "Visual Response Designer",
+    summary: "Turn an API answer into a table, a card or a form.",
     selector_uid: "v2_visual_response_designer",
   },
   {
@@ -319,6 +347,7 @@ const platformPayload = [
   {
     tag_type: "h2",
     text: "Whitelabel & Billing",
+    summary: "Your brand, your domain, and usage per customer.",
     selector_uid: "v2_whitelabel_domains",
   },
   {

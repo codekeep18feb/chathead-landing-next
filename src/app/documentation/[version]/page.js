@@ -32,12 +32,11 @@ export default async function DocumentationPage({ params }) {
             <ContentRenderer content={content} />
           </div>
           <div className={styles.integration_successful}>
-            <p>Congratulations! Your integration should now be successful!</p>
+            <p>You made it to the end. Stuck, or missing something?</p>
             <p>
-              Your users can now sign up and seamlessly chat with the Admin Team, enabling two-way
-              communication.
+              Write to <a href="mailto:support@sageion.com">support@sageion.com</a> or{" "}
+              <a href="/contact_us/">talk to us</a>. A person will answer.
             </p>
-            <p>Please contact our Support Team if you encounter any issues. Thank you!</p>
           </div>
         </>
       ) : (

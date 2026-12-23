@@ -230,7 +230,7 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
                       },
                       {
                         tag_type: "li",
-                        text: "Connections & Actions",
+                        text: "Connectors",
                         link_configuration: { show: true, type: "internal", selector_uid: "v2_connections_actions" }
                       }
                     ],

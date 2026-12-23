@@ -10,10 +10,49 @@
 import React, { useState, useEffect, createContext, useContext } from "react";
 import styles from "./renderingToolSty.module.css";
 import { FaLink } from "react-icons/fa";
-import { IoIosArrowDown } from "react-icons/io";
+import { PlusMinus } from "./PlusMinus";
 import { stripMarkers, applyMarkers } from "./markers";
 
 export const SidebarLinkContext = createContext(null);
+
+const openAndScroll = (selectorUid) => {
+  const element = selectorUid && document.getElementById(selectorUid);
+  if (!element) {
+    if (selectorUid) console.warn(`Element with ID "${selectorUid}" not found`);
+    return;
+  }
+  // A target inside a closed section has no position: open every enclosing section first.
+  for (let d = element.closest("details"); d; d = d.parentElement?.closest("details")) {
+    d.open = true;
+  }
+  // scrollIntoView also scrolls the docs' own scroll box (.rightWrap); scrolling only the
+  // window could not reach sections further down. 100px margin keeps it clear of the navbar.
+  element.style.scrollMarginTop = "100px";
+  element.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
+// A plain #link that also opens the section it points to.
+export const SectionLink = ({ to, className, children }) => (
+  <a
+    href={`#${to}`}
+    className={className}
+    onClick={(e) => {
+      e.preventDefault();
+      openAndScroll(to);
+      window.history.replaceState(null, "", `#${to}`);
+    }}
+  >
+    {children}
+  </a>
+);
+
+// Someone arriving on a shared /documentation/#section link gets that section opened.
+export const OpenLinkedSection = () => {
+  useEffect(() => {
+    if (window.location.hash) openAndScroll(decodeURIComponent(window.location.hash.slice(1)));
+  }, []);
+  return null;
+};
 
 // Open the section a link points to (sections are collapsible <details>), smooth-scroll to it,
 // then let a parent react (SidebarLinkContext).
@@ -24,19 +63,7 @@ export const InternalLinkButton = ({ selectorUid }) => {
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
-        const element = selectorUid && document.getElementById(selectorUid);
-        if (element) {
-          // A target inside a closed section has no position: open every enclosing section first.
-          for (let d = element.closest("details"); d; d = d.parentElement?.closest("details")) {
-            d.open = true;
-          }
-          // scrollIntoView also scrolls the docs' own scroll box (.rightWrap); scrolling only the
-          // window could not reach sections further down. 100px margin keeps it clear of the navbar.
-          element.style.scrollMarginTop = "100px";
-          element.scrollIntoView({ behavior: "smooth", block: "start" });
-        } else if (selectorUid) {
-          console.warn(`Element with ID "${selectorUid}" not found`);
-        }
+        openAndScroll(selectorUid);
         if (onLinkClick) onLinkClick();
       }}
       className={`${styles["content-link"]} ${styles.internal}`}
@@ -228,7 +255,7 @@ export const Accordion = ({ title, children }) => {
         onClick={() => setIsOpen(!isOpen)}
       >
         {title}
-        <span className="accordion-icon">{isOpen ? "▼" : "▶"}</span>
+        <PlusMinus open={isOpen} />
       </button>
       {isOpen && <div className={styles["accordion-content"]}>{children}</div>}
     </div>
@@ -269,7 +296,7 @@ export const ListItem = ({
             expanded ? styles.collapseIconExpanded : ""
           }`}
         >
-          <IoIosArrowDown size={16} />
+          <PlusMinus open={expanded} />
         </span>
       )}
 
@@ -291,7 +318,7 @@ export const ListItem = ({
                     expanded ? styles.downIconExpanded : ""
                   }`}
                 >
-                  <IoIosArrowDown size={16} />
+                  <PlusMinus open={expanded} />
                 </span>
               )}
               {link}
@@ -332,7 +359,7 @@ export const ContentListItem = ({ text, link, code, subContent }) => {
               isExpanded ? styles["expanded"] : styles["collapsed"]
             }`}
           >
-            <IoIosArrowDown size={16} />
+            <PlusMinus open={isExpanded} />
           </span>
         )}
         {link}

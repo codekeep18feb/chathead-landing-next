@@ -6,6 +6,7 @@ export const clientIntegration = [
       {
         tag_type: "h2",
         text: "Client Integration",
+        summary: "Add the assistant to your page with one script tag.",
         selector_uid: "v2_client_integration",
       },
       {
@@ -125,7 +126,7 @@ handle.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_has
                 items: [
                   { tag_type: "li", text: "A visitor can change any uid your page passes to the widget. Pass [[{ userHash }]] with it, made on your server by [[signIdentity(uid)]] (@sageion/node 0.2.9 or later), so Sageion acts only for users you vouched for." },
                   { tag_type: "li", text: "Never put your REST API key or a client secret in page JavaScript. Anyone can read them there and act as any of your users." },
-                  { tag_type: "li", text: "[[userHash]] is HMAC-SHA256 of the uid with your REST API key. Apps with identity verification turned on reject a uid without a valid hash." },
+                  { tag_type: "li", text: "[[userHash]] is HMAC-SHA256 of the uid with your REST API key. Send it from day one: by default an unsigned uid is still accepted and only recorded. Once you send hashes, write to support@sageion.com to have your app refuse unsigned ones." },
                 ],
               },
             ],
@@ -340,7 +341,7 @@ await window.sageion_os.initialize({});`,
       // window.onAuthChanged is your own global, not an SDK method.
       // Call it from wherever your app already tracks the current user.
       window.onAuthChanged = (user) => {
-        handle.updateUid(user ? String(user.id) : null);
+        handle.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_hash } : undefined);
       };
     } catch (err) {
       console.error("[Sageion] mount failed:", err);
@@ -399,7 +400,7 @@ function useSageionUserSync(handleRef) {
     const handle = handleRef.current;
     if (!handle) return;
     try {
-      handle.updateUid(user ? String(user.id) : null);
+      handle.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_hash } : undefined);
     } catch (err) {
       console.error("[Sageion] updateUid failed:", err);
     }
@@ -469,7 +470,7 @@ export default function SageionMount() {
   useEffect(() => {
     if (loading) return;
     if (!handleRef.current) return;
-    handleRef.current.updateUid(user ? String(user.id) : null);
+    handleRef.current.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_hash } : undefined);
   }, [user, loading]);
 
   return null;
@@ -499,7 +500,7 @@ let handle = null;
 
 function syncUser() {
   if (!handle || auth.loading) return;
-  handle.updateUid(auth.user ? String(auth.user.id) : null);
+  handle.updateUid(auth.user ? String(auth.user.id) : null, auth.user ? { userHash: auth.user.user_hash } : undefined);
 }
 
 onMounted(() => {
@@ -549,7 +550,7 @@ watch(() => [auth.user, auth.loading], syncUser);
 
       // window.onAuthChanged is your own global, not an SDK method.
       window.onAuthChanged = (user) => {
-        handle.updateUid(user ? String(user.id) : null);
+        handle.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_hash } : undefined);
       };
     } catch (err) {
       console.error("[Sageion] mount failed:", err);
@@ -585,7 +586,7 @@ watch(() => [auth.user, auth.loading], syncUser);
       });
 
       window.onAuthChanged = (user) => {
-        handle.updateUid(user ? String(user.id) : null);
+        handle.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_hash } : undefined);
       };
     } catch (err) {
       console.error("[Sageion] mount failed:", err);
@@ -621,7 +622,7 @@ watch(() => [auth.user, auth.loading], syncUser);
       });
 
       window.onAuthChanged = (user) => {
-        handle.updateUid(user ? String(user.id) : null);
+        handle.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_hash } : undefined);
       };
     } catch (err) {
       console.error("[Sageion] mount failed:", err);

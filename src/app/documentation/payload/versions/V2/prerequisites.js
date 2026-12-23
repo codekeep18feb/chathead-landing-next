@@ -5,6 +5,7 @@ export const prerequisites = [
       {
         tag_type: "h2",
         text: "Prerequisite",
+        summary: "Create your app and note its keys.",
         selector_uid: "v2_prerequisites",
       },
       {
