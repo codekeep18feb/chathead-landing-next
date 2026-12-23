@@ -12,16 +12,16 @@
 export const CHECKED = "December 2026";
 
 // The jobs a buyer needs done to put AI agents inside their own product.
-// Same five jobs as the home page, plus where it runs and industry focus.
+// The home page's jobs, plus whose access an action runs with and where it runs.
 export const JOBS = [
   { key: "agent", label: "Agent logic" },
   { key: "apis", label: "Your own APIs as actions" },
+  { key: "identity", label: "Runs with the signed-in user's own access" },
   { key: "steps", label: "Multi-step work that waits for approval" },
   { key: "widget", label: "Chat widget your users see" },
   { key: "ui", label: "Forms and tables from your data" },
-  { key: "tenants", label: "Ready for all your customers" },
+  { key: "tenants", label: "Made for software companies serving many customers" },
   { key: "onprem", label: "Runs on your own servers" },
-  { key: "vertical", label: "Built for restaurants and hospitality" },
 ];
 
 // Matrix rows. Each cell: [level, short note]. level: yes | partly | no | build
@@ -32,12 +32,12 @@ export const MATRIX = [
     cells: {
       agent: ["yes", "Picks from the actions you set up"],
       apis: ["yes", "Import from cURL or OpenAPI"],
+      identity: ["yes", "Your API sees the real user, each with their own token"],
       steps: ["yes", "Pauses, then resumes on your webhook"],
       widget: ["yes", "Ready-made, knows the signed-in user"],
       ui: ["yes", "Built from your API responses"],
       tenants: ["yes", "App, keys and usage per brand"],
-      onprem: ["yes", "Cloud, or on-prem on the Dedicated plan"],
-      vertical: ["yes", "Restaurants first, then hospitality"],
+      onprem: ["yes", "Cloud, or your servers with an on-prem licence"],
     },
   },
   {
@@ -46,12 +46,12 @@ export const MATRIX = [
     cells: {
       agent: ["build", "LLM function calling"],
       apis: ["build", "Write and maintain each tool"],
+      identity: ["build", "Pass each user's token yourself"],
       steps: ["build", "State, retries, resume"],
       widget: ["build", "Design and build the UI"],
       ui: ["build", "Per screen"],
       tenants: ["build", "Isolation, keys, metering"],
       onprem: ["build", "Your own packaging"],
-      vertical: ["build", "Your own know-how"],
     },
   },
   {
@@ -60,12 +60,12 @@ export const MATRIX = [
     cells: {
       agent: ["yes", "AI Agent node with tools"],
       apis: ["yes", "HTTP Request node"],
+      identity: ["partly", "One saved account for everyone by default; per-user is Enterprise preview, not in embedded chat"],
       steps: ["yes", "Wait node; approval buttons not in embedded chat"],
       widget: ["partly", "Embedded chat can't tell which of your users is signed in"],
       ui: ["partly", "Forms open as separate hosted pages"],
       tenants: ["partly", "Per-user credentials: Enterprise, in preview"],
       onprem: ["yes", "Self-host (Sustainable Use License)"],
-      vertical: ["no", "General automation"],
     },
   },
   {
@@ -74,12 +74,12 @@ export const MATRIX = [
     cells: {
       agent: ["yes", "Their core strength"],
       apis: ["partly", "You write each tool in code"],
+      identity: ["build", "Auth and access handlers you write"],
       steps: ["yes", "Interrupts; resuming from your back end is code you write"],
       widget: ["partly", "Agent Chat UI: a Next.js app you adapt and secure"],
       ui: ["partly", "Generative UI: React, on LangSmith"],
       tenants: ["build", "Auth and access handlers you write"],
       onprem: ["yes", "Library: yes. Hosted server: Enterprise licence"],
-      vertical: ["no", "General purpose"],
     },
   },
   {
@@ -88,12 +88,12 @@ export const MATRIX = [
     cells: {
       agent: ["partly", "Built-in agent, or bring your own; you host the runtime"],
       apis: ["partly", "Tools defined in code"],
+      identity: ["build", "You verify and pass the token"],
       steps: ["partly", "Approval UI; long waits depend on your agent back end"],
       widget: ["yes", "Their core strength (React, Vue, Angular)"],
       ui: ["partly", "Components you write in code"],
       tenants: ["build", "Auth and tenant routing you write"],
       onprem: ["yes", "MIT framework; Intelligence offline on Annual plan"],
-      vertical: ["no", "General purpose"],
     },
   },
   {
@@ -102,12 +102,12 @@ export const MATRIX = [
     cells: {
       agent: ["yes", "Generative agents and classic flows"],
       apis: ["partly", "REST API tool in preview; Dialogflow webhooks up to 30 s"],
+      identity: ["partly", "Copilot Studio: manual Entra ID or OAuth setup"],
       steps: ["partly", "Late replies fully supported in Teams only"],
       widget: ["partly", "Web chat; token server and sign-in are extra setup"],
       ui: ["partly", "Adaptive Cards; custom payloads you render"],
       tenants: ["build", "Per end customer not documented"],
       onprem: ["no", "Cloud only (no documented self-host)"],
-      vertical: ["no", "General purpose"],
     },
   },
   {
@@ -116,12 +116,12 @@ export const MATRIX = [
     cells: {
       agent: ["yes", "Support-focused AI agents"],
       apis: ["partly", "API calls with short timeouts (Zendesk 9–10 s, Fin 30 s)"],
+      identity: ["partly", "Ada: per-user tokens; Fin signs users into the chat"],
       steps: ["partly", "Fin waits for webhooks inside Procedures; others not documented"],
       widget: ["yes", "Their own messenger, with user sign-in"],
       ui: ["partly", "Limited cards and carousels"],
       tenants: ["no", "Built for one company's own support"],
       onprem: ["no", "No self-hosted option documented"],
-      vertical: ["no", "Customer support, any industry"],
     },
   },
   {
@@ -130,12 +130,12 @@ export const MATRIX = [
     cells: {
       agent: ["yes", "Visual builders with LLM steps"],
       apis: ["partly", "Voiceflow API steps (20 s default); Botpress API calls in code"],
+      identity: ["partly", "Botpress: signed user keys; Voiceflow's user ID is not proof"],
       steps: ["partly", "No documented resume of the same chat on your callback"],
       widget: ["yes", "Web chat widgets"],
       ui: ["partly", "Custom forms and cards need JavaScript"],
       tenants: ["partly", "Agency workspaces; per-customer keys and usage not documented"],
       onprem: ["partly", "Voiceflow private cloud on Enterprise; Botpress self-host ended"],
-      vertical: ["no", "General purpose"],
     },
   },
   {
@@ -144,12 +144,12 @@ export const MATRIX = [
     cells: {
       agent: ["build", "Agent loop in TypeScript code"],
       apis: ["build", "Tools written in code"],
+      identity: ["build", "Yours to build"],
       steps: ["partly", "Durable waits through a separate Workflow product"],
       widget: ["build", "Framework hooks; no script-tag widget"],
       ui: ["build", "Components you write; RSC generative UI experimental"],
       tenants: ["build", "Yours to build"],
       onprem: ["yes", "Open-source library, runs anywhere"],
-      vertical: ["no", "General purpose"],
     },
   },
   {
@@ -158,12 +158,12 @@ export const MATRIX = [
     cells: {
       agent: ["yes", "CALM: LLM understanding plus set flows"],
       apis: ["build", "Custom actions in Python"],
+      identity: ["build", "Identity is something you pass in"],
       steps: ["partly", "External events API; wiring is code"],
       widget: ["partly", "Chat widget on a channel you host"],
       ui: ["build", "Rich components not documented"],
       tenants: ["build", "One bot per company on the free tier; multi-tenancy not documented"],
       onprem: ["yes", "Self-managed on your Kubernetes"],
-      vertical: ["no", "General purpose"],
     },
   },
   {
@@ -172,12 +172,12 @@ export const MATRIX = [
     cells: {
       agent: ["yes", "Agents with topics and actions"],
       apis: ["partly", "Apex, Flow, External Services or MuleSoft"],
+      identity: ["partly", "Service agents run as the agent; your code checks access"],
       steps: ["partly", "Callouts capped at 120 s; resume on callback not documented"],
       widget: ["partly", "Enhanced Chat on Service Cloud messaging; JWT setup"],
       ui: ["partly", "Custom Lightning Types: Apex and LWC code"],
       tenants: ["partly", "Built around Salesforce orgs and AppExchange"],
       onprem: ["no", "Hyperforce public cloud"],
-      vertical: ["no", "CRM-centred, any industry"],
     },
   },
   {
@@ -186,12 +186,12 @@ export const MATRIX = [
     cells: {
       agent: ["yes", "Enterprise conversational AI platforms"],
       apis: ["partly", "Service and HTTP nodes; 15–60 s timeouts"],
+      identity: ["partly", "Shared API credentials documented; Kore.ai signs users into the chat"],
       steps: ["yes", "Callback and inject APIs"],
       widget: ["yes", "Web SDKs; Kore.ai signs users with JWT"],
       ui: ["yes", "Message templates and gallery outputs"],
       tenants: ["partly", "Organisations; per-brand packaging not documented"],
       onprem: ["partly", "Kore.ai Enterprise only; Cognigy closed to new customers"],
-      vertical: ["no", "Enterprise contact centres"],
     },
   },
 ];
@@ -260,6 +260,7 @@ export const COMPARISONS = [
     ],
     difference: [
       "Who is asking. n8n's embedded chat can be open, behind one shared login, or behind n8n accounts; it has no way to know which of your users is signed in. Sageion's widget runs as your signed-in user, so every answer and action is about their restaurant, their orders and their permissions.",
+      "Whose access an action uses. In n8n, a saved credential is one account shared by everyone who runs the workflow, by default. If that account can see every customer's orders, the workflow must filter them correctly each time. In Sageion each user has their own token, so your API sees the real person and applies the permissions you already have.",
       "Approvals in the conversation. n8n's Chat node, which provides approval buttons and \"send and wait\", is not supported when the chat is embedded. In Sageion, the step waits and the user sees the result in the same chat, inside your app.",
       "Results that arrive later. n8n documents no way to push a delayed result into an open chat. On n8n Cloud, a webhook that does not answer within 100 seconds fails, and n8n's advice is to poll. In Sageion, any API step can be marked async: the chat shows progress, your backend calls back with resumeChain (or finishChain to end early down a chosen branch), and the conversation carries on. You set how long each step may wait.",
       "Screens inside the chat. n8n forms open as separate hosted pages and can only be pre-filled through the URL. Sageion shows forms, tables, cards and buttons inside the conversation, built and pre-filled from your API responses.",
@@ -303,7 +304,7 @@ export const COMPARISONS = [
       "The assistant your users see. LangChain's Agent Chat UI is a Next.js app you clone, adapt and secure (its default setup does not authenticate callers), and generative UI needs React components deployed through LangSmith. Sageion's widget drops into any web app with a script tag, already shows forms, tables and buttons built from your data, and replies in the guest's language.",
       "Who is signed in. In LangGraph you write authentication and access handlers so each end user sees only their own data, and they work only on the hosted Agent Server. Sageion runs as your signed-in user from the start, with an app, keys and usage records for each brand or franchise.",
       "Predictable actions. In a framework the model picks tools and fills in their arguments, and the docs describe catching invalid arguments and letting the model retry. In Sageion the AI picks one of the actions you set up and fills only the fields you defined; the API call itself (address, method, authentication) and the next step come from your configuration and your APIs' answers.",
-      "Hosting. Self-hosting LangSmith's Agent Server needs an Enterprise plan and licence key, Postgres and Redis. Sageion runs in our cloud, or on your servers on the Dedicated plan, as one Docker Compose stack.",
+      "Hosting. Self-hosting LangSmith's Agent Server needs an Enterprise plan and licence key, Postgres and Redis. Sageion runs in our cloud, or on your servers with an on-prem licence, as one Docker Compose stack.",
     ],
     together:
       "If you already have agent logic in a framework, put it behind your own API and Sageion can call it as one action, giving it a user-facing widget, approvals and per-customer setup.",
@@ -426,7 +427,7 @@ export const COMPARISONS = [
       "Waiting with options. Fin's wait-for-webhook works only inside Procedures, and if the wait runs out it always hands off to a person. In Sageion, your back end can resume the operation or end it down a chosen branch, and each step branches on the status code your API returns.",
       "Screens from your data. Fin moved to conversational replies and removed quick-reply buttons, and Zendesk carousels hold up to 10 cards. Sageion shows forms, tables, cards and buttons built and pre-filled from your API responses.",
       "Inside the product you sell. These tools are built around one company's own support desk. Sageion is built for a software company serving many restaurants: each brand, outlet group or franchise gets its own app, keys and usage records from one install.",
-      "Where data lives. Intercom hosts in the US by default, with EU or Australian hosting only for contract customers on a new workspace, and none of the three documents a self-hosted option. Sageion runs in our cloud, or on your servers on the Dedicated plan.",
+      "Where data lives. Intercom hosts in the US by default, with EU or Australian hosting only for contract customers on a new workspace, and none of the three documents a self-hosted option. Sageion runs in our cloud, or on your servers with an on-prem licence.",
     ],
     together:
       "Keep your support desk. Run Fin, Zendesk or Ada for support questions, and Sageion for the operations inside your product.",
@@ -464,7 +465,7 @@ export const COMPARISONS = [
       "Time limits. Voiceflow API and function steps time out after 20 seconds by default (up to 150 seconds on Pro and Business). Sageion turns slow operations into async steps instead.",
       "Who is signed in. Voiceflow's widget user ID is set by the browser, and Voiceflow says it is not proof of who the user is. Sageion verifies each user with an encrypted token from your own login server, so actions run as that user.",
       "Your APIs and your screens. In Botpress, outside API calls are JavaScript in code cards, and in Voiceflow, custom forms and cards in the chat are JavaScript extensions you register. In Sageion you import APIs from cURL or OpenAPI, and forms, tables and cards come from templates filled with your API responses, without code.",
-      "Every customer, every server. Neither documents per-customer keys and usage for a software company's own customers. Botpress has ended self-hosting for new deployments, and Voiceflow's private cloud is Enterprise-only. Sageion gives each brand its own app, keys and usage records and runs on your servers on the Dedicated plan.",
+      "Every customer, every server. Neither documents per-customer keys and usage for a software company's own customers. Botpress has ended self-hosting for new deployments, and Voiceflow's private cloud is Enterprise-only. Sageion gives each brand its own app, keys and usage records and runs on your servers with an on-prem licence.",
       "Predictable bills. Botpress prices by conversation, and its pricing page says auto-recharge of overage packs cannot be turned off. Sageion's top-up packs are bought when you choose and kept until used.",
     ],
     together:
@@ -542,7 +543,7 @@ export const COMPARISONS = [
     difference: [
       "Your APIs without code. In Rasa, calling your API is a custom action written in Python with the Rasa SDK, and even Studio's custom action step needs a connected action server. In Sageion you import your APIs from cURL or OpenAPI and chain them in a dashboard, branching on each API's answer.",
       "Waiting for your back end. Rasa can inject an event into a live conversation through its HTTP API, but you wire it up in code, and its docs say external events do not reach request-response channels such as REST. In Sageion, any step can wait, your back end calls back with one SDK call, and the result appears in the same chat.",
-      "What you run. Self-managing Rasa means Helm on Kubernetes, a Postgres tracker store, a Redis lock store when replicated, model storage, an action server and, for Rasa Pro Services, Kafka. Sageion runs in our cloud, or on your servers on the Dedicated plan as one Docker Compose stack.",
+      "What you run. Self-managing Rasa means Helm on Kubernetes, a Postgres tracker store, a Redis lock store when replicated, model storage, an action server and, for Rasa Pro Services, Kafka. Sageion runs in our cloud, or on your servers with an on-prem licence as one Docker Compose stack.",
       "Every customer. Rasa's free licence allows one bot per company, and we found no documented way to serve many brands from one install with their own keys and usage. Sageion gives each restaurant, outlet group or franchise its own app, keys and usage records.",
       "Screens and the signed-in user. Rasa's chat widget runs on a channel you host, and the user's identity is something you pass in; its docs do not describe forms or tables built from API data. Its default human-handoff pattern only tells the user the bot cannot help, and connecting a live agent is a custom action. Sageion's widget knows the signed-in user and shows forms and tables from your API responses.",
       "A price you can see. Rasa's paid plans are quote-only and Open Source is in maintenance mode. Sageion publishes its plans and offers a free trial.",
@@ -586,7 +587,7 @@ export const COMPARISONS = [
       "Screens from your data. Rich output in Agentforce chat means Custom Lightning Types: an Apex class plus a Lightning Web Component. Sageion builds forms, tables and cards from your API responses with templates, without code.",
       "Inside your product, for every customer. Signing in your own users needs a JSON Web Key setup on the messaging channel, and software partners package agents as Salesforce components installed into Salesforce orgs. Sageion is one script tag in your web app, and each restaurant, outlet group or franchise gets its own app, keys and usage records from one install.",
       "A price you can plan. Agentforce is metered: Flex Credits ($500 per 100,000, with each action 20 credits), or $2 per conversation, plus per-user add-ons from $150 a month, and credits do not roll over. Sageion is a flat monthly price with included AI messages, and top-up packs are kept until used.",
-      "Where it runs. Agentforce runs on Salesforce's Hyperforce public cloud, with no self-hosted option offered. Sageion runs in our cloud, or on your servers on the Dedicated plan.",
+      "Where it runs. Agentforce runs on Salesforce's Hyperforce public cloud, with no self-hosted option offered. Sageion runs in our cloud, or on your servers with an on-prem licence.",
     ],
     together:
       "If your own sales and support teams run on Salesforce, keep Agentforce there. Sageion can run the agents inside the software your restaurant customers use.",
@@ -623,7 +624,7 @@ export const COMPARISONS = [
     difference: [
       "Price you can see before a sales call. Kore.ai's plan list gives no prices, and Cognigy is quote-only, billed per conversation (its public AWS Marketplace listing starts at $43,080 a year for 60,000 conversations). Sageion publishes its plans and offers a free trial.",
       "Time limits on your APIs. Cognigy's HTTP Request node times out after 15 seconds on shared SaaS (8 seconds on dedicated and on-premises), and Kore.ai's Service node allows at most 60 seconds. In Sageion, a slow operation is a step that waits for your back end, as long as you allow per API.",
-      "Your servers. Cognigy's docs say on-premises installations are no longer offered to new customers, and Kore.ai's self-hosted option is on Enterprise plans. Sageion runs on your servers on the Dedicated plan as one Docker Compose stack.",
+      "Your servers. Cognigy's docs say on-premises installations are no longer offered to new customers, and Kore.ai's self-hosted option is on Enterprise plans. Sageion runs on your servers with an on-prem licence as one Docker Compose stack.",
       "Built for the software you sell. Both platforms centre on a company's own contact centre, and neither documents packaging for a software company that serves many brands. Sageion gives each restaurant, outlet group or franchise its own app, keys and usage records from one install, and drops into your web app with one script tag.",
       "Time to first agent. Both run certification programmes for builders, and Kore.ai's trial lasts 14 days, after which apps stop responding. In Sageion your team imports its APIs from cURL or OpenAPI and sets up actions in a dashboard the same day.",
     ],

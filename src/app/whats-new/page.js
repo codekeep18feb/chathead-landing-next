@@ -56,7 +56,7 @@ const releases = [
       {
         title: "Sageion On-Prem",
         pills: ["Deployment"],
-        text: "The full platform now runs on your own servers as one Docker Compose stack — API gateway, service runtime, MongoDB, queue, object storage and mail included.",
+        text: "The full platform now runs on your own servers as one Docker Compose stack — admin panel, AI services, databases, queue and file storage included.",
         points: [
           "Your own domain, SMTP account, MongoDB and AI endpoints, set in one env file",
           "Signed licence keys issued from Sageion Cloud, bound to your admin domain",

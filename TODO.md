@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-21.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-51.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -85,6 +85,9 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
       rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
       (feat/home-trap-names, 2026-12-21)
+- [x] LAND-49 On-prem facts match the 0.1.0-rc2 install (local model, no-data-leaves setting, install.sh, ARM, IP
+      address, honest AI speed); on-prem is a yearly licence, not part of Dedicated; /compare gains "runs with the
+      signed-in user's own access" and drops the restaurants-only row (docs/land-49-onprem-compare, 2026-12-24)
 - [x] LAND-48 /blog title and description speak to vertical SaaS, hospitality as the first example
       (fix/blog-vertical, 2026-12-21)
 - [x] LAND-47 Docs (All Chats, Why Multi-Region): "users connect to the nearest server" was wrong; an app runs in

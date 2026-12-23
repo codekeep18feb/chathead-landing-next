@@ -6,7 +6,7 @@ import styles from "../components/shared/Updates.module.css";
 export const metadata = {
   title: "Deployment Options — Sageion Cloud, On-Prem & Hybrid | Sageion",
   description:
-    "Run Sageion as a managed cloud service, install it on your own servers with Docker Compose, or mix the two.",
+    "Run Sageion in our cloud, or install the whole platform on your own server, with a local AI model and a setting that keeps data on your network.",
 };
 
 const options = [
@@ -34,12 +34,13 @@ const options = [
     title: "Sageion On-Prem",
     subtitle: "The whole platform, on your servers.",
     status: { label: "New", cls: styles.new },
-    text: "The same backend services that power Sageion Cloud, packaged as a single Docker Compose stack. Your data, users and credentials stay on your network; point it at your own AI endpoints and nothing needs to leave it.",
+    text: "The same backend services that power Sageion Cloud, packaged as a single Docker Compose stack. Your data, users and credentials stay on your network. With a local AI model, your users' questions stay there too.",
     points: [
-      "One compose file: API gateway, Lambda runtime, MongoDB, queue (ElasticMQ), object storage (MinIO) and mail",
-      "Your own domain for the API, admin panel and real-time sockets",
-      "Your own SMTP / mail identity and your own MongoDB",
-      "Point the AI query and ingest services at your own GPU server",
+      "Everything in one stack: admin panel, API gateway, AI services, real-time server, databases, queue and file storage",
+      "Runs on Intel/AMD and ARM servers, at your own domain or just the server's IP address",
+      "Your own mail server, and your own Postgres if you have one",
+      "AI your way: a local model, your own model server (vLLM, Ollama) or a provider with your key, chosen per job",
+      "\"No data leaves this network\" setting: AI steps stay inside, and each cloud connector stays off until you turn it on",
       "Signed licence key: the first signup with a valid licence owns the install",
       "Install owner controls the signup policy and invites new admins",
     ],
@@ -65,8 +66,8 @@ const options = [
 const comparison = [
   ["Who runs the servers", "Sageion", "You (Docker Compose)", "Shared"],
   ["Where your data lives", "Sageion Cloud", "Your network", "Your network"],
-  ["Domain", "sageion.com", "Your own domain", "Your own domain"],
-  ["AI query / ingest", "Hosted", "Your GPU server or hosted", "Your choice per service"],
+  ["Address", "sageion.com", "Your own domain or IP", "Your own domain"],
+  ["AI model", "Hosted", "Local model, your own model server, or a provider with your key", "Your choice per service"],
   ["Email delivery", "Sageion", "Your SMTP account", "Your SMTP account"],
   ["Sign-up", "Open sign-up", "Licence owner + invite / signup policy", "Licence owner + invite / signup policy"],
   ["Upgrades", "Automatic", "Pull new images", "Coordinated"],
@@ -111,9 +112,9 @@ export default function DeploymentPage() {
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>How an on-prem install works</h2>
         <p className={styles.sectionLead}>
-          Every backend service reads its hosts, mail identity, database and secrets
-          from one environment file. Leave a value blank and it behaves exactly as it
-          does on Sageion Cloud.
+          One installer asks a few questions and writes the settings for every
+          service. You need a Linux server with Docker, at least 4 CPU cores, 8 GB of
+          memory and 30 GB of disk.
         </p>
         <ol className={styles.steps}>
           <li>
@@ -121,12 +122,12 @@ export default function DeploymentPage() {
             Sageion issues a signed licence key, bound to your admin domain.
           </li>
           <li>
-            <strong>Fill in site.env</strong>
-            Your API domain, SMTP account, MongoDB URI and secrets.
+            <strong>Run install.sh</strong>
+            It asks for your address and AI model, then creates the passwords, keys and certificate.
           </li>
           <li>
             <strong>docker compose up</strong>
-            Gateway, runtime, database, queue, storage and every service start together.
+            Every service starts together, on your server.
           </li>
           <li>
             <strong>First signup owns it</strong>
@@ -137,6 +138,14 @@ export default function DeploymentPage() {
             Set the signup policy and approve or invite admins — no waitlist.
           </li>
         </ol>
+        <p className={styles.sectionLead}>
+          <strong>Plan for the AI.</strong> The bundled local model runs on the processor:
+          good for a trial, too slow for a busy production chat (our test took 43 seconds
+          for a first reply on a desktop Intel i5). For production, use a model server with
+          a GPU or your own provider key. Forms, API calls and the admin panel don&apos;t
+          use the model and stay fast. No internet on the server at all?{" "}
+          <Link href="/contact_us">Talk to us first</Link>.
+        </p>
       </section>
 
       <section className={styles.section}>
