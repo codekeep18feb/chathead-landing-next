@@ -202,6 +202,22 @@ const Steps = ({ items }) => {
   );
 };
 
+// A left-to-right path of parts. `yours: true` marks the customer's own systems.
+const Flow = ({ items, label }) => (
+  <div className={styles.flowWrap}>
+    <ol className={styles.flow} aria-label={label}>
+      {items.map((part) => (
+        <li key={part.label} className={`${styles.flowPart} ${part.yours ? styles.flowYours : ""}`}>
+          {part.label}
+        </li>
+      ))}
+    </ol>
+    <p className={styles.flowLegend}>
+      <span className={styles.flowYours}>Yours</span> <span>Sageion</span>
+    </p>
+  </div>
+);
+
 const Kbd = ({ keys }) => {
   return (
     <span className="kbd-container">
@@ -390,7 +406,7 @@ const ContentRenderer = ({ content, groupSections = false, bare = false }) => {
             <CollapsibleSection
               key={index}
               title={group.title}
-              defaultOpen={group.title === "Prerequisite"} // Auto-open the first actionable section
+              defaultOpen={index === 1} // The first section starts open
             >
               <ContentRenderer content={group.items} />
             </CollapsibleSection>
@@ -506,6 +522,9 @@ const ContentRenderer = ({ content, groupSections = false, bare = false }) => {
                 <ContentRenderer content={item.children} />
               </MessageTip>
             );
+
+          case "flow":
+            return <Flow key={index} items={item.items} label={item.label} />;
 
           case "steps":
             return <Steps key={index} items={item.items} />;

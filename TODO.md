@@ -85,6 +85,9 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
       rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
       (feat/home-trap-names, 2026-12-21)
+- [x] LAND-50 Docs open with "How Sageion Works: One Order, Start to Finish": the architecture as one short story, a
+      path diagram and a who-does-what table. Docs text now renders **bold** and `code` instead of showing the marks
+      (docs/land-50-architecture-story, 2026-12-24)
 - [x] LAND-49 On-prem facts match the 0.1.0-rc2 install (local model, no-data-leaves setting, install.sh, ARM, IP
       address, honest AI speed); on-prem is a yearly licence, not part of Dedicated; /compare gains "runs with the
       signed-in user's own access" and drops the restaurants-only row (docs/land-49-onprem-compare, 2026-12-24)

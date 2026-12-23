@@ -28,6 +28,50 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
   const ContentByVersion = {
     V2: [
       // ============================================================
+      // HOW IT WORKS
+      // ============================================================
+      {
+        tag_type: "div",
+        className: "sidebar-section",
+        children: [
+          {
+            tag_type: "ol",
+            items: [
+              {
+                tag_type: "li",
+                text: "How It Works",
+                default_expanded: true,
+                sub_items: [
+                  {
+                    tag_type: "li",
+                    text: "One order, start to finish",
+                    link_configuration: { show: true, type: "internal", selector_uid: "v2_architecture" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "Who does what",
+                    link_configuration: { show: true, type: "internal", selector_uid: "v2_architecture_parts" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "One setup, many customers",
+                    link_configuration: { show: true, type: "internal", selector_uid: "v2_architecture_tenants" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "Cloud or your server",
+                    link_configuration: { show: true, type: "internal", selector_uid: "v2_architecture_hosting" }
+                  }
+                ],
+                link_configuration: { show: true, type: "internal", selector_uid: "v2_architecture" }
+              }
+            ],
+            property: { collapse: { collapsable: true, fc_non_collapsable: true } }
+          }
+        ]
+      },
+
+      // ============================================================
       // INTEGRATION TAB
       // ============================================================
       {
