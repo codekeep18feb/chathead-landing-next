@@ -19,6 +19,8 @@ const useCountUp = (end, duration = 1800, startCounting = false) => {
   return count;
 };
 
+const NO_STATS = []; // pass only figures we can back
+
 const HeroSection = ({
   // Customizable props with defaults
   badge = "⚡ Intent‑Driven Infrastructure",
@@ -29,12 +31,7 @@ const HeroSection = ({
   secondaryButtonText = "Book a Demo",
   onPrimaryClick = () => {},
   onSecondaryClick = () => {},
-  stats = [
-    { value: 25, suffix: "+", label: "Industries" },
-    { value: 200, suffix: "+", label: "Pre‑built Intents" },
-    { value: 500, suffix: "+", label: "API Calls Supported" },
-    { value: 3, suffix: " min", label: "Avg. Config Time" },
-  ],
+  stats = NO_STATS,
   showShapes = true,
   showButtons = true, // New prop to control button visibility
   customClass = "",
@@ -101,7 +98,7 @@ const HeroSection = ({
       </div>
 
       {/* Stats */}
-      <div ref={statsRef} className={styles.statsContainer}>
+      {stats.length > 0 && <div ref={statsRef} className={styles.statsContainer}>
         {animatedStats.map((stat) => (
           <div key={stat.label} className={styles.statItem}>
             <div className={styles.statValue}>
@@ -111,7 +108,7 @@ const HeroSection = ({
             <div className={styles.statLabel}>{stat.label}</div>
           </div>
         ))}
-      </div>
+      </div>}
     </section>
   );
 };

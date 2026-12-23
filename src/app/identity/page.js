@@ -28,7 +28,7 @@ export default function IdentityPage() {
             <h3>The user lives in your system</h3>
             <p>
               Your CRM creates the user. Your CRM manages their password, their 
-              session, their permissions. Sageion never sees any of that.
+              session, their permissions. Sageion never sees a password.
             </p>
           </div>
           <div className={styles.card}>
@@ -36,8 +36,8 @@ export default function IdentityPage() {
             <h3>You mint the token</h3>
             <p>
               Your login server mints the JWT. You encrypt it with the RSA public 
-              key Sageion gives you. Only you know who your user is — Sageion 
-              only sees an opaque, encrypted token.
+              key Sageion gives you. The runtime opens it only to call your APIs 
+              as that user, and the AI model never sees it.
             </p>
           </div>
           <div className={styles.card}>
@@ -45,8 +45,8 @@ export default function IdentityPage() {
             <h3>Plaintext is rejected</h3>
             <p>
               If your server ever sends an unencrypted JWT, the runtime refuses 
-              it. We don't accept tokens we can read — the architectural 
-              guarantee that only you hold the keys.
+              it. A token is never readable on its way to us, and our stored 
+              copy is deleted after 24 hours.
             </p>
           </div>
           <div className={styles.card}>
@@ -54,8 +54,8 @@ export default function IdentityPage() {
             <h3>Nothing to migrate if you leave</h3>
             <p>
               If you stop using Sageion tomorrow, your users still exist. Their 
-              passwords still work. There is no migration — because there's nothing 
-              on our side to move.
+              passwords still work. There is no user list to migrate: it was 
+              always yours.
             </p>
           </div>
         </div>
@@ -70,14 +70,15 @@ export default function IdentityPage() {
           </p>
           <p>
             The answer is no. The identity of every customer stays in the 
-            Restaurant CRM's own identity server. Sageion never becomes a 
-            controller of user data — it's a router that operates on already-
-            authenticated requests.
+            Restaurant CRM's own identity server. For the data that passes 
+            through, Sageion acts as your processor: only on your instructions, 
+            kept for a short, set time.
           </p>
           <p>
-            This is why Restaurant CRMs choose Sageion for their premium franchise 
-            tiers: the identity story is clean enough that they can ship it to 
-            their most compliance-heavy customers without any additional DPA.
+            Your server can also sign each user's ID, so the runtime can tell a 
+            real user from someone typing another person's ID into the page. The
+            terms are ready to sign: see our{" "}
+            <Link href="/dpa">data processing terms</Link>.
           </p>
         </div>
       </section>

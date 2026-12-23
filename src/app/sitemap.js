@@ -9,7 +9,7 @@ const SITE = "https://sageion.com";
 const PAGES = [
   "", "crm-controlled-agent-runtime", "platform", "pricing", "deployment", "security", "compare", "why-runtime",
   "restaurant-operations", "solutions", "ai-agent-configuration",
-  "server-triggers", "identity", "billing", "documentation", "blog", "resources",
+  "server-triggers", "identity", "billing", "documentation", "blog",
   "partners", "roadmap", "whats-new", "contact_us", "ai-transparency", "subprocessors",
   "dpa", "privacy",
 ];

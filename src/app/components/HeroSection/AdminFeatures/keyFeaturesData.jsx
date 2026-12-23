@@ -168,7 +168,7 @@ export const KEY_FEATURES = [
     iconColor: "#10B981",
     iconBg: "#10B98120",
     title: "Encrypted Tokens, Never Plaintext",
-    subtitle: "Hybrid RSA-OAEP + AES-256-GCM. We only ever see ciphertext.",
+    subtitle: "Hybrid RSA-OAEP + AES-256-GCM. The AI model never sees a token.",
     items: [
       "RSA-2048 keypair generated on demand; private half stays in Secrets Manager",
       "Login server encrypts JWT with our public key (AES-256-GCM)",

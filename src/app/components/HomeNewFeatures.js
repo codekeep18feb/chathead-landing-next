@@ -216,7 +216,7 @@ export function GuestLanguagesSection() {
   return (
     <section className={styles.section}>
       <div className={page.storyHeader}>
-        <span className={page.storyBadge}>🌐 Rolling out: Multilingual guests</span>
+        <span className={page.storyBadge}>🌐 Multilingual guests</span>
         <h2 className={page.storyTitle}>
           Every Guest,
           <span className={page.storyHighlight}> In Their Own Language</span>
@@ -242,7 +242,6 @@ export function GuestLanguagesSection() {
       <div className={`${styles.grid} ${styles.grid3}`}>
         {LANGUAGE_POINTS.map((f) => (
           <div key={f.title} className={styles.card}>
-            <span className={styles.newTag}>ROLLING OUT</span>
             <div className={styles.icon}>
               <i className={f.icon} />
             </div>

@@ -24,7 +24,7 @@ const ConnectorsPage = () => {
         "Tenant-scoped definitions published by the admin",
         "Per-app attachment — nothing auto-inherits",
         "Survives chain deletion — the definition stays",
-        "Versioned, auditable, and CRUD-managed",
+        "Choose which connected account each action runs as",
         "Fail-hard guards prevent deletion while apps use it",
       ],
       proof: "Definitions outlive the chains that reference them.",
@@ -35,7 +35,7 @@ const ConnectorsPage = () => {
       title: "Enterprise OAuth Flow",
       subtitle: "Tenant-owned accounts. Zero shared credentials.",
       description:
-        "Each tenant brings their own Google Workspace, Slack, or HubSpot account. Sageion never sees a password — only an OAuth token, encrypted per-tenant, in its own Secrets Manager namespace.",
+        "Each tenant brings their own Google Workspace, Slack or Teams account. Sageion never sees a password — only an OAuth token, encrypted per-tenant, in its own Secrets Manager namespace.",
       details: [
         "PKCE + state + audience + issuer verification",
         "Refresh-token rotation with race-condition detection",
@@ -52,7 +52,7 @@ const ConnectorsPage = () => {
       title: "Schema-Driven Operation Registry",
       subtitle: "New connectors ship without any UI changes.",
       description:
-        "Every operation describes its own parameter schema. The admin's post-trigger editor generates the form from that schema. When we ship Slack or Stripe tomorrow, they appear instantly — no frontend deploy required.",
+        "Every operation describes its own parameter schema. The admin's post-trigger editor generates the form from that schema. When we add a provider, it appears in your admin with no frontend deploy.",
       details: [
         "Each operation declares its required scopes for pre-flight",
         "The admin renders the parameter form from the schema",
@@ -114,6 +114,7 @@ const ConnectorsPage = () => {
       icon: "🗂️",
       operations: [
         { name: "create_folder", label: "Create folder" },
+        { name: "upload_file", label: "Upload a file" },
         { name: "share_file", label: "Share a file" },
       ],
       status: "live",
@@ -208,7 +209,7 @@ const ConnectorsPage = () => {
 
           <p className={styles.heroSubtitle}>
             A reusable library of tenant-owned OAuth connections. Fire Slack, email,
-            calendar, Sheets, or any future integration — in parallel with your AI agent
+            calendar, Sheets and more — in parallel with your AI agent
             workflows, with zero shared credentials and zero UI rebuilds.
           </p>
           <div style={{
@@ -224,13 +225,13 @@ const ConnectorsPage = () => {
             textAlign: 'center',
           }}>
             <strong>The catalog grows without any UI change.</strong>{" "}
-            Every new connector ships as a schema-driven operation — when Slack arrives,
-            your admin sees it instantly.
+            Every new connector is a schema-driven operation, so your admin sees it as soon
+            as it ships.
           </div>
 
           <div className={styles.heroStats}>
             <div className={styles.heroStat}>
-              <span className={styles.heroStatNumber}>3</span>
+              <span className={styles.heroStatNumber}>7</span>
               <span className={styles.heroStatLabel}>Providers live today</span>
             </div>
             <div className={styles.heroStat}>
@@ -324,7 +325,7 @@ const ConnectorsPage = () => {
         <div className={styles.sectionHeader}>
           <span className={styles.sectionBadge}>📦 Operations Catalog</span>
           <h2 className={styles.sectionTitle}>
-            <span className={styles.highlight}>Live Now</span> — and Grown Every Week
+            <span className={styles.highlight}>Live Now</span>
           </h2>
           <p className={styles.sectionSubtitle}>
             Every provider below is a first-class operation. The admin's post-trigger
@@ -518,7 +519,7 @@ const ConnectorsPage = () => {
           <p className={styles.ctaSubtitle}>
             Every connector is a schema-driven operation — adding a new one never
             requires an admin UI change. Tell us which provider you need, and it
-            ships in the next release.
+            we will tell you when we can add it.
           </p>
           <div className={styles.ctaButtons}>
             <Link href="/contact_us" className={styles.primaryBtn}>

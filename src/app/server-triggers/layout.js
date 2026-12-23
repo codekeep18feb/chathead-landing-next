@@ -1,7 +1,7 @@
 export const metadata = {
-  title: "Server triggers: scheduled and event-driven agents | Sageion",
+  title: "Start agents from your backend (planned) | Sageion",
   description:
-    "Run Sageion workflows on a schedule or when your systems raise an event, so agents can act and notify users without waiting for a chat message.",
+    "Planned: start Sageion agents from your own server, on a schedule or on an event. See what your backend can already do today with @sageion/node.",
 };
 
 export default function Layout({ children }) {

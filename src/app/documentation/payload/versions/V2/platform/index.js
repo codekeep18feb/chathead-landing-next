@@ -73,8 +73,9 @@ const platformPayload = [
   {
     tag_type: "p",
     text:
-      "For a skill that changes data, tick \"Ask the guest to confirm before running\". " +
-      "The user sees the values and taps Confirm before anything is sent. You can add " +
+      "A skill that changes data can ask first: the user sees the values and taps Confirm " +
+      "before anything is sent. \"Ask the guest to confirm before running\" is on by " +
+      "default for new skills of this kind. You can add " +
       "your own warning and show the steps the skill will run.",
   },
   {

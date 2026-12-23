@@ -74,7 +74,7 @@ export default function SecurityPage() {
       name: "EU AI Act",
       status: "Aligned",
       kind: "self",
-      text: "Guests are told they are talking to an AI (rolling out to every install), and our AI transparency page explains how the agent works and its limits.",
+      text: "Guests are told they are talking to an AI, and our AI transparency page explains how the agent works and its limits.",
     },
     {
       name: "PCI DSS",
@@ -175,6 +175,10 @@ export default function SecurityPage() {
           <div className={styles.auditItem}>
             <strong>Encrypted tokens, always</strong>
             <p>Plaintext JWTs are rejected outright. Only RSA-OAEP + AES-256-GCM ciphertext is ever accepted by the runtime.</p>
+          </div>
+          <div className={styles.auditItem}>
+            <strong>Signed user IDs</strong>
+            <p>Your server can sign each user&apos;s ID. When you ask us to require it, an unsigned or wrongly signed ID gets no access to that user&apos;s account.</p>
           </div>
           <div className={styles.auditItem}>
             <strong>Two-step sign-in for admins</strong>

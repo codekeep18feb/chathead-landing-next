@@ -39,7 +39,7 @@ function PlatformRootPage() {
           {platformList.features.map((feature, index) => (
             <Link
               key={index}
-              href={feature.href || `/platform/${feature.slug || feature.subHeading.toLowerCase().replace(/\s+/g, "-")}`}
+              href={feature.href}
               className={styles.card}
             >
              <div className={styles.icon_wrapper}>
@@ -59,7 +59,7 @@ function PlatformRootPage() {
           {platformList.integration.map((item, index) => (
             <Link
               key={index}
-              href={item.href || `/platform/${item.slug || item.subHeading.toLowerCase().replace(/\s+/g, "-")}`}
+              href={item.href}
               className={styles.card}
             >
               <div className={styles.icon_wrapper}>

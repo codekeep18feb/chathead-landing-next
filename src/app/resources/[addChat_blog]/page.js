@@ -1,29 +1,13 @@
-import React from "react";
-import Blog from "@/app/components/blogs_items/blog/page";
+import RetiredPage, { retiredMetadata } from "../../_retired/RetiredPage";
 
-// Only the paths generateStaticParams lists exist; anything else is a 404 (static export).
+// An old copy of the blog list (LAND-56). Only this path exists; anything else is a 404.
 export const dynamicParams = false;
+export const metadata = retiredMetadata("Page moved");
 
-export async function generateStaticParams() {
-  const addChat_blog = [
-    "blog",
-
-
-  ];
-  return addChat_blog.map((addChat_blog) => ({ addChat_blog }));
+export function generateStaticParams() {
+  return [{ addChat_blog: "blog" }];
 }
 
-export default async function AddChatBlogPage({ params }) {
-  const resolvedParams = await Promise.resolve(params);
-  const { addChat_blog } = resolvedParams;
-
-  const featureComponents = {
-    "blog": <Blog />,
-
-  };
-
-  const Component = featureComponents[addChat_blog];
-  if (!Component) return <h1>Feature not found</h1>;
-
-  return Component;
+export default function Page() {
+  return <RetiredPage to="/blog/" label="the blog" />;
 }

@@ -141,7 +141,7 @@ const Footer = () => {
               </li>
 
               <li>
-                <Link href="/changelog">
+                <Link href="/whats-new">
                   Changelog
                 </Link>
               </li>

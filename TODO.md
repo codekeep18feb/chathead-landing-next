@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-56.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-58.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -85,6 +85,11 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
       rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
       (feat/home-trap-names, 2026-12-21)
+- [x] LAND-56 Every other public page checked against dev: starting agents from a server shown as planned (the SDK on
+      that page never existed), identity and DPA wording on tokens and signed ids, connectors list, languages no longer
+      "rolling out", placeholder figures and dead buttons removed, nine dead links fixed, what's new and roadmap brought up to date, seven old
+      chat-product pages forward to current ones (fix/land-56-outdated-pages, 2026-12-24)
+- [ ] LAND-57 Blog: two listed articles (attachment model, human in the loop) only say "full content is coming soon": write them or take them off the list
 - [x] LAND-54 Docs match dev, written as if dev is live (publish with or after the prod release): signed ids in every
       framework example and what is refused by default, PATCH / DELETE, file uploads, confirm before running, Failed AI
       Intents, Connectors name and account choice (feat/land-53-docs-redesign, 2026-12-24)
