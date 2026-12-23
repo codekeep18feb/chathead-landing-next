@@ -62,7 +62,7 @@ export const MATRIX = [
       apis: ["yes", "HTTP Request node"],
       identity: ["partly", "One saved account for everyone by default; per-user is Enterprise preview, not in embedded chat"],
       steps: ["yes", "Wait node; approval buttons not in embedded chat"],
-      widget: ["partly", "Embedded chat can't tell which of your users is signed in"],
+      widget: ["partly", "Embedded chat; a user ID your page adds isn't checked by n8n"],
       ui: ["partly", "Forms open as separate hosted pages"],
       tenants: ["partly", "Per-user credentials: Enterprise, in preview"],
       onprem: ["yes", "Self-host (Sustainable Use License)"],
@@ -259,7 +259,7 @@ export const COMPARISONS = [
       "Hosted or embedded chat with streaming and memory, hosted form pages, and self-hosting with a big community.",
     ],
     difference: [
-      "Who is asking. n8n's embedded chat can be open, behind one shared login, or behind n8n accounts; it has no way to know which of your users is signed in. Sageion's widget runs as your signed-in user, so every answer and action is about their restaurant, their orders and their permissions.",
+      "Who is asking. n8n's embedded chat can be open, behind one shared login, or behind n8n accounts; your page can attach a user ID, but n8n documents no check that it is genuine, so your workflow has to do that. Sageion's widget runs as your signed-in user, so every answer and action is about their restaurant, their orders and their permissions.",
       "Whose access an action uses. In n8n, a saved credential is one account shared by everyone who runs the workflow, by default. If that account can see every customer's orders, the workflow must filter them correctly each time. In Sageion each user has their own token, so your API sees the real person and applies the permissions you already have.",
       "Approvals in the conversation. n8n's Chat node, which provides approval buttons and \"send and wait\", is not supported when the chat is embedded. In Sageion, the step waits and the user sees the result in the same chat, inside your app.",
       "Results that arrive later. n8n documents no way to push a delayed result into an open chat. On n8n Cloud, a webhook that does not answer within 100 seconds fails, and n8n's advice is to poll. In Sageion, any API step can be marked async: the chat shows progress, your backend calls back with resumeChain (or finishChain to end early down a chosen branch), and the conversation carries on. You set how long each step may wait.",
@@ -267,6 +267,19 @@ export const COMPARISONS = [
       "Predictable actions. n8n's AI Agent chooses its tools at run time and the model can fill in tool inputs. In Sageion the AI picks one of the actions you set up and fills only the fields you defined; the API call itself (address, method, authentication) and the next step come from your configuration and your APIs' answers.",
       "Every customer set up. Sageion gives each brand, outlet group or franchise its own app, keys and usage records, and replies in each guest's language. In n8n, per-user credentials are Enterprise only, in preview and not recommended for production, and the embedded chat widget's interface is English only.",
     ],
+    // The same job in both, step by step. n8n column: only what its docs say.
+    sameJob: {
+      title: "The same job, two ways",
+      intro: "\"Raise a purchase order, wait for the manager, show the result\", offered to every customer of your product.",
+      rows: [
+        ["Bring in your APIs", "One HTTP Request node per call, filled in by hand or from one cURL command at a time", "Import many cURLs at once, or a whole OpenAPI file"],
+        ["Call them as the right person", "The credential saved in the workflow, shared by everyone, unless you build your own way around it", "The signed-in user's own token, on every call"],
+        ["Handle 200, 404 and 422 differently", "Any other answer than 2xx is an error by default; switch on the status code and branch on it yourself", "One branch and one screen per status code"],
+        ["Wait for the manager", "A Wait node pauses the workflow behind the scenes. Approval buttons don't work in the embedded chat, and no way to push the late result into it is documented, so that part is yours to build", "Your back end calls resumeChain() and the same chat carries on"],
+        ["Give it to 100 customers", "n8n's guide for vendors: duplicate the workflow for each customer, or send each customer's credentials in with every call", "Build it once, attach it to each customer's app, override only what differs"],
+        ["Let customers adjust it themselves", "Showing them n8n's editor inside your product needs a separate commercial agreement with n8n", "Each customer has its own app with its own settings; you decide who in your team or theirs may change them"],
+      ],
+    },
     together:
       "Many teams use n8n for internal automations (reports, back-office syncs) and Sageion for the assistant their customers see. n8n can even sit behind one of your APIs, and Sageion calls it like any other action.",
     pickThem:
@@ -274,6 +287,10 @@ export const COMPARISONS = [
     pickUs:
       "You want AI agents inside the software you sell to restaurants or hotels: one assistant that knows each signed-in user, runs your operations, waits for approvals in the chat and shows real screens, for every customer.",
     sources: [
+      { label: "n8n for vendors: licence for embedding the editor", href: "https://docs.n8n.io/deploy/host-n8n/deploy-as-an-oem-integration/" },
+      { label: "n8n for vendors: managing workflows per customer", href: "https://docs.n8n.io/deploy/host-n8n/deploy-as-an-oem-integration/manage-workflows/" },
+      { label: "n8n HTTP Request node (cURL import, status codes)", href: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/" },
+      { label: "n8n community: identifying the signed-in user in chat", href: "https://community.n8n.io/t/user-identification-via-chat-ui/276836" },
       { label: "n8n Chat Trigger (embedded chat, authentication)", href: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.chattrigger/" },
       { label: "n8n Chat node (not supported in embedded mode)", href: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.chat/" },
       { label: "n8n webhook 100-second limit on Cloud", href: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/common-issues/" },

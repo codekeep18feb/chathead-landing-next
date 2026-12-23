@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-51.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-52.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -85,6 +85,9 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
       rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
       (feat/home-trap-names, 2026-12-21)
+- [x] LAND-51 /compare/n8n: "The same job, two ways", six steps from n8n's own docs next to ours
+      A page can attach a user ID to n8n's chat; the old "no way to know who is signed in" was too strong
+      (docs/land-51-n8n-same-job, 2026-12-24)
 - [x] LAND-50 Docs open with "How Sageion Works: One Order, Start to Finish": the architecture as one short story, a
       path diagram and a who-does-what table. Docs text now renders **bold** and `code` instead of showing the marks
       (docs/land-50-architecture-story, 2026-12-24)
