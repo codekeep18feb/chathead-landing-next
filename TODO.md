@@ -89,7 +89,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       that page never existed), identity and DPA wording on tokens and signed ids, connectors list, languages no longer
       "rolling out", placeholder figures and dead buttons removed, nine dead links fixed, what's new and roadmap brought up to date, seven old
       chat-product pages forward to current ones (fix/land-56-outdated-pages, 2026-12-24)
-- [ ] LAND-57 Blog: two listed articles (attachment model, human in the loop) only say "full content is coming soon": write them or take them off the list
+- [x] LAND-57 Blog: the two unwritten articles (attachment model, human in the loop) are off the list; their old links go
+      to the blog (fix/land-57-blog-list, 2026-12-24)
 - [x] LAND-54 Docs match dev, written as if dev is live (publish with or after the prod release): signed ids in every
       framework example and what is refused by default, PATCH / DELETE, file uploads, confirm before running, Failed AI
       Intents, Connectors name and account choice (feat/land-53-docs-redesign, 2026-12-24)

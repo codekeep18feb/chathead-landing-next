@@ -55,6 +55,9 @@ const blogPosts = [
   {
     id: 4,
     slug: "attachment-model-70000-restaurants",
+    // Withdrawn (LAND-57): never written. Remove these two lines once ArticleBody.js has the text.
+    withdrawn: true,
+    forward: { to: "/blog/", label: "the blog", text: "This article isn't published. Our other articles are on the blog." },
     title:
       "The Attachment Model: How to Sell AI to 70,000 Restaurants Without Breaking Multi-Tenancy",
     excerpt:
@@ -70,6 +73,9 @@ const blogPosts = [
   {
     id: 5,
     slug: "human-in-the-loop-not-a-feature",
+    // Withdrawn (LAND-57): never written. Remove these two lines once ArticleBody.js has the text.
+    withdrawn: true,
+    forward: { to: "/blog/", label: "the blog", text: "This article isn't published. Our other articles are on the blog." },
     title:
       "Human-in-the-Loop Is Not a Feature — It's the Difference Between AI You Can Sell and AI That Sues You",
     excerpt:
