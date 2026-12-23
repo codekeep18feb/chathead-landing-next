@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-52.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-53.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -85,6 +85,9 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
       rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
       (feat/home-trap-names, 2026-12-21)
+- [x] LAND-52 Strip under the menu: "Acts as your signed-in user" and "Our cloud or your servers" replace "Minimal data
+      by design" and "No per-token AI bills" (cost before the reader knows the product, and untrue with own AI keys);
+      the billing line stays on /pricing (fix/land-52-top-strip, 2026-12-24)
 - [x] LAND-51 /compare/n8n: "The same job, two ways", six steps from n8n's own docs next to ours
       A page can attach a user ID to n8n's chat; the old "no way to know who is signed in" was too strong
       (docs/land-51-n8n-same-job, 2026-12-24)

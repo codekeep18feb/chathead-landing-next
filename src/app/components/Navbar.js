@@ -431,10 +431,10 @@ const Navbar = () => {
             <span className={styles.pillDot} /> CRM-Controlled Agent Runtime
           </span>
           <span className={styles.pill}>
-            <span className={styles.pillDot} /> Minimal data by design
+            <span className={styles.pillDot} /> Acts as your signed-in user
           </span>
           <span className={styles.pill}>
-            <span className={styles.pillDot} /> No per-token AI bills
+            <span className={styles.pillDot} /> Our cloud or your servers
           </span>
         </div>
       )}
