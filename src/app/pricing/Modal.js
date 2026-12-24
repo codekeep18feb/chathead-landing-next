@@ -1,4 +1,5 @@
 import React from "react";
+import { FiX } from "react-icons/fi";
 import styles from "./Modal.module.css";
 
 const Modal = ({ title, children, onClose }) => {
@@ -7,8 +8,8 @@ const Modal = ({ title, children, onClose }) => {
       <div className={styles.modal}>
         <div className={styles.header}>
           <h2>{title}</h2>
-          <button onClick={onClose} className={styles.closeBtn}>
-            ✖️
+          <button type="button" onClick={onClose} className={styles.closeBtn} aria-label="Close">
+            <FiX aria-hidden="true" />
           </button>
         </div>
         <div className={styles.content}>{children}</div>

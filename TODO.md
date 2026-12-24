@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-59.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-60.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -89,6 +89,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       that page never existed), identity and DPA wording on tokens and signed ids, connectors list, languages no longer
       "rolling out", placeholder figures and dead buttons removed, nine dead links fixed, what's new and roadmap brought up to date, seven old
       chat-product pages forward to current ones (fix/land-56-outdated-pages, 2026-12-24)
+- [x] LAND-59 Pricing comparison table redesigned: one icon set with a fitting icon per feature, check marks and dashes
+      instead of emoji, Runtime highlighted, plan names stay in view, fits a phone (feat/land-59-comparison-table, 2026-12-24)
 - [x] LAND-58 Pricing: on-prem Enterprise says "Apps by contract" (was no app limit) and Dedicated says 24/7 support is
       for urgent problems (was everything) and its limits are "sized to you", agreed in the contract (fix/land-58-enterprise-promises, 2026-12-24)
 - [x] LAND-57 Blog: the two unwritten articles (attachment model, human in the loop) are off the list; their old links go
