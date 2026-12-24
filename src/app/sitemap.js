@@ -1,5 +1,7 @@
 // src/app/sitemap.js — static sitemap for search engines (built into out/sitemap.xml).
 import { COMPARISONS } from "./compare/data";
+import { solutionList } from "./data/solutionList";
+import { getPublishedPosts } from "./components/blogs_items/blog/blogPosts";
 
 export const dynamic = "force-static";
 
@@ -25,5 +27,17 @@ export default function sitemap() {
     changeFrequency: "monthly",
     priority: 0.8,
   }));
-  return [...pages, ...compares];
+  // Every solution page and published post, so a new one is listed by itself (LAND-62)
+  const solutions = [...solutionList.useCase, ...solutionList.company_type].map((s) => ({
+    url: `${SITE}/solutions/${s.slug}/`,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+  const posts = getPublishedPosts().map((p) => ({
+    url: `${SITE}/blog/${p.slug}/`,
+    lastModified: p.updatedAt || p.publishedAt,
+    changeFrequency: "yearly",
+    priority: 0.6,
+  }));
+  return [...pages, ...compares, ...solutions, ...posts];
 }

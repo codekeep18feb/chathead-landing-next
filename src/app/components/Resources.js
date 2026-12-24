@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Icon from "./shared/Icon";
 import { resourcesList } from "../data/resourcesList";
 
 const Resources = () => {
@@ -32,7 +33,7 @@ const Resources = () => {
               >
                 <div className="card-header">
                   <div className="icon_wrapper">
-                    <i className={`card-icon ${item.icon}`}></i>
+                    <Icon icon={item.icon} className="card-icon" />
                   </div>
                   <h3>{item.subHeading}</h3>
                 </div>
@@ -50,7 +51,7 @@ const Resources = () => {
               <div className="card" key={index}>
                 <div className="card-header">
                   <div className="icon_wrapper">
-                    <i className={`card-icon ${item.icon}`}></i>
+                    <Icon icon={item.icon} className="card-icon" />
                   </div>
                   <h3>{item.subHeading}</h3>
                 </div>

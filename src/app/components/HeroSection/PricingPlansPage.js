@@ -50,7 +50,7 @@ const PricingPlansPage = () => {
               <th>BEST FOR</th>
               <th>MONTHLY PRICE</th>
               <th>KEY HIGHLIGHTS</th>
-              <th></th>
+              <th><span style={{ position: "absolute", clipPath: "inset(50%)" }}>GET STARTED</span></th>
             </tr>
           </thead>
 

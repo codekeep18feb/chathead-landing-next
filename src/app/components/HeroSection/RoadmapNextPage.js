@@ -77,7 +77,7 @@ export default function RoadmapNextPage() {
 
       <div className={styles.header}>
         <span className={styles.badge}>🚀 ROADMAP</span>
-        <h2 className={styles.mainTitle}>What's next for Sageion?</h2>
+        <h1 className={styles.mainTitle}>What&apos;s next for Sageion?</h1>
         <p className={styles.subtitle}>
           Pushing the boundaries of what an AI agent layer can do for restaurant operations
         </p>

@@ -215,6 +215,7 @@
 
 @media (max-width: 480px) {
   .grid {
-    grid-template-columns: 1fr;
+    gap: 28px 20px;
+    margin-bottom: 36px;
   }
 }

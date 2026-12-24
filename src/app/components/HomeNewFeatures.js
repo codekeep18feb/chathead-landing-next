@@ -2,6 +2,8 @@
 // Home-page sections for recently shipped features.
 import React from "react";
 import Link from "next/link";
+import Icon from "./shared/Icon";
+import SlideRow from "./shared/SlideRow";
 import page from "../page.module.css";
 import styles from "./HomeNewFeatures.module.css";
 
@@ -114,7 +116,7 @@ export function BuildFasterSection() {
           <Link key={f.title} href="/whats-new" className={styles.card}>
             <span className={styles.newTag}>NEW</span>
             <div className={styles.icon}>
-              <i className={f.icon} />
+              <Icon icon={f.icon} />
             </div>
             <h3>{f.title}</h3>
             <p>{f.body}</p>
@@ -132,7 +134,7 @@ export function BuildFasterSection() {
         <div className={styles.chips}>
           {CONNECTORS.map((c) => (
             <span key={c.name} className={styles.chip}>
-              <i className={c.icon} /> {c.name}
+              <Icon icon={c.icon} /> {c.name}
             </span>
           ))}
         </div>
@@ -161,7 +163,7 @@ export function DeployAnywhereSection() {
         </p>
       </div>
 
-      <div className={styles.deployGrid}>
+      <SlideRow label="Where Sageion runs" fit unit="options">
         {DEPLOY.map((d) => (
           <Link
             key={d.key}
@@ -181,7 +183,7 @@ export function DeployAnywhereSection() {
             <span className={styles.deployLink}>Learn more →</span>
           </Link>
         ))}
-      </div>
+      </SlideRow>
     </section>
   );
 }
@@ -239,18 +241,18 @@ export function GuestLanguagesSection() {
         <span className={styles.flowStep}>“Order ho gaya!”</span>
       </div>
 
-      <div className={`${styles.grid} ${styles.grid3}`}>
+      <SlideRow label="Guest languages" fit unit="cards">
         {LANGUAGE_POINTS.map((f) => (
           <div key={f.title} className={styles.card}>
             <div className={styles.icon}>
-              <i className={f.icon} />
+              <Icon icon={f.icon} />
             </div>
             <h3>{f.title}</h3>
             <p>{f.body}</p>
             <span className={styles.proof}>✓ {f.proof}</span>
           </div>
         ))}
-      </div>
+      </SlideRow>
 
       <div className={styles.connectors}>
         <div className={styles.connectorsLabel}>Languages</div>
@@ -261,7 +263,7 @@ export function GuestLanguagesSection() {
         <div className={styles.chips}>
           {LANGUAGES.tested.map((l) => (
             <span key={l} className={styles.chip}>
-              <i className="fa-solid fa-check" /> {l}
+              <Icon icon="fa-solid fa-check" /> {l}
             </span>
           ))}
           {LANGUAGES.beta.map((l) => (
@@ -328,7 +330,7 @@ export function HospitalityPathSection() {
         </p>
       </div>
 
-      <div className={styles.deployGrid}>
+      <SlideRow label="Where we are headed" fit unit="stages">
         {HOSPITALITY_PATH.map((d) => (
           <div
             key={d.key}
@@ -346,7 +348,7 @@ export function HospitalityPathSection() {
             </ul>
           </div>
         ))}
-      </div>
+      </SlideRow>
 
       <div className={styles.centerLink}>
         <Link href="/contact_us">Running a hotel or venue? Talk to us about early access →</Link>

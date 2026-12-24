@@ -1,0 +1,126 @@
+.panels {
+  gap: 12px;
+  container-type: inline-size;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px;
+  background: #fbfefc;
+  border: 1px solid #d8f0e4;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+.icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-size: 24px;
+  background: #e2e4ff;
+  border-radius: 14px;
+}
+
+.name {
+  display: none;
+}
+
+.body h3 {
+  margin: 14px 0 8px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #0f172a;
+}
+
+.body p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+@media (min-width: 861px) {
+  .panels > .panel {
+    flex: 1 1 0;
+    height: 340px;
+    cursor: pointer;
+    transition: flex-grow 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, border-color 0.3s ease;
+  }
+
+  .panels > .panel[data-open] {
+    flex-grow: 4.4;
+    cursor: default;
+    background: linear-gradient(150deg, #ffffff 0%, #eef0ff 100%);
+    border-color: #c7d0ff;
+  }
+
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .name {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #0f172a;
+  }
+
+  .panel[data-open] .head {
+    height: auto;
+  }
+
+  .panel[data-open] .name {
+    display: none;
+  }
+
+  /* Fixed width, so the text does not re-wrap while the panel opens */
+  .body {
+    width: calc((100cqw - 336px) * 0.468); /* the open panel: 4.4 of 9.4 shares, less paddings and gaps */
+    visibility: hidden;
+    position: absolute;
+    top: 76px;
+    left: 22px;
+    opacity: 0;
+  }
+
+  .panel[data-open] .body {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.3s ease 0.16s;
+  }
+
+  .body h3 {
+    font-size: 22px;
+  }
+
+  .body p {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panels > .panel,
+  .panel[data-open] .body {
+    transition: none;
+  }
+}

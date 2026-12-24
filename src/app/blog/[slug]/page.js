@@ -12,6 +12,14 @@ import styles from "./ArticlePage.module.css";
 // Only the paths generateStaticParams lists exist; anything else is a 404 (static export).
 export const dynamicParams = false;
 
+// Cut at a sentence or word, never inside one
+const summary = (text = "") => {
+  if (text.length <= 158) return text;
+  const cut = text.slice(0, 157);
+  const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "));
+  return end > 90 ? cut.slice(0, end + 1) : `${cut.slice(0, cut.lastIndexOf(" "))}…`;
+};
+
 // Withdrawn posts keep their URL: it forwards to a current page and is kept out of search.
 const withdrawnPost = (slug) => blogPosts.find((p) => p.slug === slug && p.withdrawn) || null;
 
@@ -29,8 +37,10 @@ export async function generateMetadata({ params }) {
   if (!post) return { title: "Not Found | Sageion Blog" };
   return {
     title: `${post.title} | Sageion Blog`,
-    description: post.excerpt?.slice(0, 160) || "",
+    description: summary(post.excerpt),
     openGraph: {
+      type: "article",
+      publishedTime: post.publishedAt,
       title: post.title,
       description: post.excerpt,
       images: [post.image],
@@ -48,8 +58,25 @@ export default async function BlogArticlePage({ params }) {
 
   if (!post) notFound();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: summary(post.excerpt),
+    image: post.image,
+    datePublished: post.publishedAt,
+    author: { "@type": "Organization", name: post.author, url: "https://sageion.com/" },
+    publisher: {
+      "@type": "Organization",
+      name: "Sageion",
+      logo: { "@type": "ImageObject", url: "https://sageion.com/logo/sageion-logo.png" },
+    },
+    mainEntityOfPage: `https://sageion.com/blog/${post.slug}/`,
+  };
+
   return (
     <article className={styles.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className={styles.container}>
         <Link href="/blog" className={styles.backLink}>
           ← Back to Blog
