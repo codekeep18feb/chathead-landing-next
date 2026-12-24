@@ -126,8 +126,28 @@ handle.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_has
                 items: [
                   { tag_type: "li", text: "A visitor can change any uid your page passes to the widget. Pass [[{ userHash }]] with it, made on your server by [[signIdentity(uid)]] (@sageion/node 0.2.9 or later), so Sageion acts only for users you vouched for." },
                   { tag_type: "li", text: "Never put your REST API key or a client secret in page JavaScript. Anyone can read them there and act as any of your users." },
-                  { tag_type: "li", text: "[[userHash]] is HMAC-SHA256 of the uid with your REST API key. Send it from day one: by default an unsigned uid is still accepted and only recorded. Once you send hashes, write to support@sageion.com to have your app refuse unsigned ones." },
+                  { tag_type: "li", text: "[[userHash]] is HMAC-SHA256 of the uid with your REST API key. Send it from day one: by default an unsigned uid is still accepted and only recorded. Once you send hashes, turn on [[Only signed user ids]] in the admin (below)." },
                 ],
+              },
+            ],
+          },
+          {
+            tag_type: "callout",
+            type: "info",
+            title: "Require signed user ids",
+            children: [
+              {
+                tag_type: "ol",
+                items: [
+                  { tag_type: "li", text: "On your server, sign the id when a user signs in: [[signIdentity(uid)]] from @sageion/node, or HMAC-SHA256 of the uid with your REST API key, as lowercase hex." },
+                  { tag_type: "li", text: "In the page, pass it along: [[handle.updateUid(uid, { userHash })]]." },
+                  { tag_type: "li", text: "In the admin, open your app's Credentials page. [[Only signed user ids]] shows how many visitors came signed and unsigned in the last 7 days." },
+                  { tag_type: "li", text: "When none come unsigned any more, turn it on. It takes up to 5 minutes. From then on an unsigned or wrongly signed user is asked to sign in again." },
+                ],
+              },
+              {
+                tag_type: "p",
+                text: "Only the account owner can turn it on or off. Guests are not affected, and a user who proves who they are with a one-time code needs no signature for that session.",
               },
             ],
           },

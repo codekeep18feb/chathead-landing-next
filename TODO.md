@@ -98,7 +98,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-54 Docs match dev, written as if dev is live (publish with or after the prod release): signed ids in every
       framework example and what is refused by default, PATCH / DELETE, file uploads, confirm before running, Failed AI
       Intents, Connectors name and account choice (feat/land-53-docs-redesign, 2026-12-24)
-- [ ] LAND-55 Docs: how a customer turns on "require signed ids" themselves   (needs ABS-51)
+- [x] LAND-55 Docs: how a customer turns on "require signed ids" themselves (feat/land-55-signed-ids, 2026-12-24; publish
+      only after the admin with ADM-112 is released)
 - [x] LAND-53 Docs page redesigned: a welcome with two ways in (decision makers, developers), + / − on every
       section and menu row, a one-line description per section, whole menu rows clickable, calmer tables, code and
       notes; a shared #section link opens its section (feat/land-53-docs-redesign, 2026-12-24)
