@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-65.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-67.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -196,5 +196,9 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-63 Search: the 15 solution pages have their own titles, an example, what to bring and questions with FAQ data
       (`data/solutionDetails.js`); solution pages and published posts are in the sitemap; BlogPosting data on articles;
       one h1 on /roadmap and /contact_us; shorter descriptions; contrast and heading-order fixes (2026-12-24)
+- [x] LAND-65 Docs: an on-prem guide (needs, install, first owner, licence, settings, backup, update, common problems), linked
+      from the docs start cards and /deployment. When RUN-61 lands, replace the access token step (2026-12-25)
+- [ ] LAND-66 Phones: the closed Navbar menu waits off screen to the right and makes /documentation 750 px wide at 375, so the
+      page can slide sideways. Check the other pages too (found 2026-12-25)
 - [ ] LAND-64 Count visits and sign-up clicks. Needs the owner's choice of tool: a new vendor means a compliance check
       (sub-processor list, privacy policy) first.

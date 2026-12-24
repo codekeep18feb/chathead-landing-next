@@ -24,6 +24,13 @@ export const header = [
         action: "Start the setup",
         to: "v2_prerequisites",
       },
+      {
+        audience: "For IT teams",
+        title: "Run it on your server",
+        text: "What the server needs, the install steps, and how to back it up and update it.",
+        action: "Read the install guide",
+        to: "v2_on_prem",
+      },
     ],
   },
 ];

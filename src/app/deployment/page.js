@@ -140,6 +140,10 @@ export default function DeploymentPage() {
           </li>
         </ol>
         <p className={styles.sectionLead}>
+          Every command, plus backups and updates, is in the{" "}
+          <Link href="/documentation#v2_on_prem">on-prem install guide</Link>.
+        </p>
+        <p className={styles.sectionLead}>
           <strong>Plan for the AI.</strong> The bundled local model runs on the processor:
           good for a trial, too slow for a busy production chat (our test took 43 seconds
           for a first reply on a desktop Intel i5). For production, use a model server with

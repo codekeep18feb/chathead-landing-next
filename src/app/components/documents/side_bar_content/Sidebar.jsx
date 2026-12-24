@@ -296,6 +296,65 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
             }
           }
         ]
+      },
+
+      // ============================================================
+      // ON YOUR OWN SERVER
+      // ============================================================
+      {
+        tag_type: "div",
+        className: "sidebar-section",
+        children: [
+          {
+            tag_type: "ol",
+            items: [
+              {
+                tag_type: "li",
+                text: "On Your Own Server",
+                default_expanded: true,
+                sub_items: [
+                  {
+                    tag_type: "li",
+                    text: "What you need",
+                    link_configuration: { show: true, type: "internal", selector_uid: "v2_on_prem_needs" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "Install it",
+                    link_configuration: { show: true, type: "internal", selector_uid: "v2_on_prem_install" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "Change the licence",
+                    link_configuration: { show: true, type: "internal", selector_uid: "v2_on_prem_licence" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "Change a setting",
+                    link_configuration: { show: true, type: "internal", selector_uid: "v2_on_prem_settings" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "Back it up",
+                    link_configuration: { show: true, type: "internal", selector_uid: "v2_on_prem_backup" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "Update to a new version",
+                    link_configuration: { show: true, type: "internal", selector_uid: "v2_on_prem_update" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "If something isn't right",
+                    link_configuration: { show: true, type: "internal", selector_uid: "v2_on_prem_help" }
+                  }
+                ],
+                link_configuration: { show: true, type: "internal", selector_uid: "v2_on_prem" }
+              }
+            ],
+            property: { collapse: { collapsable: true, fc_non_collapsable: true } }
+          }
+        ]
       }
     ]
   };
