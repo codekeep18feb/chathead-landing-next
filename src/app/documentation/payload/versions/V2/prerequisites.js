@@ -3,9 +3,9 @@ export const prerequisites = [
     tag_type: "div",
     children: [
       {
-        tag_type: "h3",
-        level: 2, // first section after the page's h1
+        tag_type: "h2",
         text: "Prerequisite",
+        summary: "Create your app and note its keys.",
         selector_uid: "v2_prerequisites",
       },
       {

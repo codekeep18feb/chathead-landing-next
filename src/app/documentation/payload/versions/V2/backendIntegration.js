@@ -6,6 +6,7 @@ export const backendIntegration = [
       {
         tag_type: "h2",
         text: "Backend Integration",
+        summary: "Sign in your users and resume waiting work from your server.",
         selector_uid: "v2_backend_integration",
       },
       {
@@ -508,7 +509,7 @@ router.post('/purchase-orders', async (req, res) => {
           },
           {
             tag_type: "p",
-            text: "Use a tunneling tool like **ngrok** to create a secure public tunnel to your local server:"
+            text: "On your own Sageion server this is different: whoever runs the install can allow private addresses. For our cloud, use a tunneling tool like **ngrok** to create a secure public tunnel to your local server:"
           },
           {
             tag_type: "code_with_copy",

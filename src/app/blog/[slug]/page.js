@@ -40,8 +40,9 @@ export async function generateMetadata({ params }) {
 
 export default async function BlogArticlePage({ params }) {
   const { slug } = await params;
-  if (withdrawnPost(slug)) {
-    return <RetiredPage to="/billing/" label="usage and data custody" />;
+  const withdrawn = withdrawnPost(slug);
+  if (withdrawn) {
+    return <RetiredPage {...(withdrawn.forward || { to: "/billing/", label: "usage and data custody" })} />;
   }
   const post = getPostBySlug(slug);
 

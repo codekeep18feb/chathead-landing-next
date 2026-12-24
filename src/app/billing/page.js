@@ -45,7 +45,7 @@ export default function BillingPage() {
     {
       question: "Can I set limits per customer?",
       answer:
-        "Not yet. Your plan's allowances are enforced for your whole account. Rate limits and usage caps are on our roadmap; per-customer limits would build on the same checks.",
+        "Not yet. Your plan's allowances are enforced for your whole account. Limits per customer are not built; they would use the same checks.",
     },
     {
       question: "How much of my customers' data do you hold?",

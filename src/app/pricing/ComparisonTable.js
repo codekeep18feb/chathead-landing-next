@@ -1,6 +1,11 @@
 import React, { useState } from "react";
 import styles from "./ComparisonTable.module.css";
-import { FiChevronDown, FiChevronRight } from "react-icons/fi";
+import {
+  FiActivity, FiAward, FiBarChart2, FiBox, FiCalendar, FiCheck, FiChevronDown, FiClock, FiCopy, FiCpu,
+  FiDatabase, FiEyeOff, FiFileText, FiGitBranch, FiGlobe, FiGrid, FiHeadphones, FiInfo, FiKey, FiLayers, FiLayout,
+  FiLifeBuoy, FiLink, FiMessageSquare, FiMinus, FiPieChart, FiPlay, FiPlusCircle, FiRefreshCw, FiSend, FiServer, FiShield,
+  FiSliders, FiTarget, FiTool, FiUploadCloud, FiUserCheck, FiUserPlus, FiUsers, FiZap,
+} from "react-icons/fi";
 import Modal from "./Modal";
 import { isEnabled } from "@/app/config/features";
 // Rows for hidden products (knowledge sources / QnA bot) stay in the data
@@ -31,7 +36,7 @@ const featureDescriptions = {
   "Remove Branding": "Hide 'Powered by Sageion' in your chat widget, per app. If you move to Pilot, it shows again.",
   "Priority Support": "Get faster help from our support team.",
   "Dedicated Account Manager": "Single point of contact for support and strategy.",
-  "24/7 Priority Support": "Round-the-clock premium support availability.",
+  "Support Hours": "When our team answers. On Dedicated, urgent problems (your agents are down or failing for your users) are answered day and night, and everything else in office hours. Response times are in your contract.",
   "SLA": "Service Level Agreement for uptime and reliability.",
   "On-Prem Deployment": "Run Sageion on your own servers. Sold as a separate yearly licence, with a free 30-day evaluation: see On-prem licences below.",
   "Custom AI Training": "Train AI models specifically for your domain or proprietary data.",
@@ -45,9 +50,81 @@ const featureDescriptions = {
 };
 
 const plans = [
-  { name: "Pilot" },
-  { name: "Runtime", popular: true },
-  { name: "Dedicated" },
+  { name: "Pilot", price: "Free" },
+  { name: "Runtime", price: "₹14,999 / month", popular: true },
+  { name: "Dedicated", price: "Annual contract" },
+];
+
+// One icon per row and section, all from the same set.
+const sectionIcons = {
+  "Usage (metered monthly)": FiActivity,
+  "Build": FiTool,
+  "AI Models": FiCpu,
+  "Team & Analytics": FiUsers,
+  "Branding & Support": FiLifeBuoy,
+  "Contracts & On-Prem": FiFileText,
+};
+
+const featureIcons = {
+  "Monthly Active Users": FiUsers,
+  "AI Messages / month": FiMessageSquare,
+  "Invocations / month": FiZap,
+  "Knowledge Base Storage": FiDatabase,
+  "Top-up Packs": FiPlusCircle,
+  "Apps": FiGrid,
+  "API Configs, Chains & Skills": FiGitBranch,
+  "Webhooks": FiSend,
+  "Bulk Import (cURL & OpenAPI)": FiUploadCloud,
+  "Set Up Like Another App": FiLayers,
+  "Copy an App for Each Client": FiCopy,
+  "Run & Test": FiPlay,
+  "Connectors": FiLink,
+  "Custom Intent Configuration": FiTarget,
+  "Visual Response Designer": FiLayout,
+  "Choose Region": FiGlobe,
+  "AI Bot Type": FiCpu,
+  "Your Own AI Provider & Keys": FiKey,
+  "Backup AI Model": FiRefreshCw,
+  "Compare Models Before Switching": FiSliders,
+  "AI Usage Report": FiPieChart,
+  "Abuse Protection": FiShield,
+  "Team Members": FiUserPlus,
+  "Roles & Permissions": FiUserCheck,
+  "Analytics": FiBarChart2,
+  "Run History": FiClock,
+  "Remove Branding": FiEyeOff,
+  "Priority Support": FiHeadphones,
+  "Dedicated Account Manager": FiAward,
+  "Support Hours": FiLifeBuoy,
+  "SLA": FiFileText,
+  "On-Prem Deployment": FiServer,
+  "Custom AI Training": FiCpu,
+  "Quarterly Business Reviews": FiCalendar,
+};
+
+const Included = () => (
+  <span className={styles.yes} role="img" aria-label="Included"><FiCheck aria-hidden="true" /></span>
+);
+const NotIncluded = () => (
+  <span className={styles.no} role="img" aria-label="Not included"><FiMinus aria-hidden="true" /></span>
+);
+
+const summaries = [
+  {
+    name: "Pilot", Icon: FiPlay, line: "Free forever · Try it on one app",
+    rows: ["25 Monthly Active Users", "50 AI Messages / month", "100 Invocations / month", "1 App", "1 Team Member"],
+  },
+  {
+    name: "Runtime", Icon: FiZap, popular: true, line: "₹14,999 / month · ₹1,43,990 / year",
+    rows: ["5,000 Monthly Active Users", "7,500 AI Messages / month", "25,000 Invocations / month",
+      "25 Apps, Copy an App for Each Client", "Your Own AI Keys & a Backup Model", "10 Team Members",
+      "Top-up Packs from ₹1,500"],
+  },
+  {
+    name: "Dedicated", Icon: FiBox, line: "Annual contract · Sized to you",
+    rows: ["Sized to You: Apps, Users & AI Messages Agreed in Your Contract", "Up to 50 Team Members", "Custom SLA",
+      "24/7 Support for Urgent Problems"],
+  },
 ];
 
 const groupedFeatures = {
@@ -89,7 +166,7 @@ const groupedFeatures = {
     { label: "Remove Branding", values: ["❌", "✅", "✅"] },
     { label: "Priority Support", values: ["❌", "✅", "✅"] },
     { label: "Dedicated Account Manager", values: ["❌", "❌", "✅"] },
-    { label: "24/7 Priority Support", values: ["❌", "❌", "✅"] },
+    { label: "Support Hours", values: ["Office hours", "Office hours", "24/7 for urgent problems"] },
     { label: "SLA", values: ["❌", "❌", "✅ Custom"] },
   ],
   "Contracts & On-Prem": [
@@ -131,33 +208,34 @@ const ComparisonTable = () => {
     setModalInfo({ isOpen: false, feature: "", details: "" });
   };
 
+  // "✅ All" in the data shows a check mark and "All"; "❌" shows a quiet dash.
   const renderFeatureValue = (value) => {
-    if (value === true) return <span className={styles.true}>✔</span>;
-    if (value === false) return <span className={styles.false}>✘</span>;
-    if (typeof value === "string" && value.includes("✅")) return <span className={styles.available}>{value}</span>;
-    if (typeof value === "string" && value.includes("❌")) return <span className={styles.notAvailable}>{value}</span>;
-    return value;
+    if (value.startsWith("❌")) return <NotIncluded />;
+    if (value.startsWith("✅")) {
+      const note = value.slice(1).trim();
+      return <span className={styles.withNote}><Included />{note && <span>{note}</span>}</span>;
+    }
+    return <span className={/^[\d,]+$/.test(value) ? styles.number : undefined}>{value}</span>;
   };
 
   return (
     <div className={styles.container}>
       <h2 className={styles.comparisonTitle}>Detailed Feature Comparison</h2>
       <p className={styles.comparisonSubtitle}>
-        Compare all AI Agent capabilities across our plans to choose what's best for your business
+        Everything in each plan, side by side
       </p>
 
       <div className={styles.tableWrapper}>
         <table className={styles.table}>
           <thead>
             <tr>
-              <th className={styles.featuresHeader}>Features</th>
+              <th scope="col" className={styles.featuresHeader}>Features</th>
               {plans.map((plan, idx) => (
-                <th key={idx} className={plan.popular ? styles.popular : ""}>
+                <th key={idx} scope="col" className={plan.popular ? styles.popularHead : undefined}>
                   <div className={styles.planHeader}>
-                    {plan.name}
-                    {plan.popular && (
-                      <div className={styles.popularTag}>Most Popular</div>
-                    )}
+                    {plan.popular && <span className={styles.popularTag}>Most Popular</span>}
+                    <span className={styles.planName}>{plan.name}</span>
+                    <span className={styles.planPrice}>{plan.price}</span>
                   </div>
                 </th>
               ))}
@@ -167,50 +245,56 @@ const ComparisonTable = () => {
             {Object.entries(groupedFeatures)
               .map(([sectionName, rows]) => [sectionName, rows.filter(isRowVisible)])
               .filter(([, rows]) => rows.length > 0)
-              .map(([sectionName, features], idx) => (
-              <React.Fragment key={idx}>
-                <tr
-                  className={styles.sectionHeader}
-                  onClick={() => toggleSection(sectionName)}
-                  role="button"
-                  tabIndex={0}
-                  aria-expanded={openSections[sectionName]}
-                  onKeyDown={(e) => e.key === "Enter" && toggleSection(sectionName)}
-                >
-                  <td colSpan={plans.length + 1}>
-                    <div className={styles.sectionHeaderContent}>
-                      <strong>{sectionName}</strong>
-                      <span className={styles.icon}>
-                        {openSections[sectionName] ? <FiChevronDown /> : <FiChevronRight />}
-                      </span>
-                    </div>
-                  </td>
-                </tr>
-
-                {openSections[sectionName] &&
-                  features.map((feature, i) => (
-                    <tr key={i} className={styles.featureRow}>
-                      <td className={styles.label}>
-                        <div className={styles.labelWithIcon}>
-                          {feature.label}
-                          <button
-                            className={styles.infoIcon}
-                            onClick={() => openModal(feature.label)}
-                            aria-label={`More info about ${feature.label}`}
-                          >
-                            ℹ️
-                          </button>
-                        </div>
+              .map(([sectionName, features]) => {
+                const SectionIcon = sectionIcons[sectionName];
+                const open = openSections[sectionName];
+                return (
+                  <React.Fragment key={sectionName}>
+                    <tr className={styles.sectionRow}>
+                      <td colSpan={plans.length + 1}>
+                        <button
+                          type="button"
+                          className={styles.sectionButton}
+                          aria-expanded={open}
+                          onClick={() => toggleSection(sectionName)}
+                        >
+                          <span className={styles.sectionIcon}><SectionIcon aria-hidden="true" /></span>
+                          {sectionName}
+                          <FiChevronDown className={`${styles.chevron} ${open ? "" : styles.closed}`} aria-hidden="true" />
+                        </button>
                       </td>
-                      {feature.values.map((value, j) => (
-                        <td key={j} className={styles.featureValue}>
-                          {renderFeatureValue(value)}
-                        </td>
-                      ))}
                     </tr>
-                  ))}
-              </React.Fragment>
-            ))}
+
+                    {open &&
+                      features.map((feature) => {
+                        const Icon = featureIcons[feature.label];
+                        return (
+                          <tr key={feature.label} className={styles.featureRow}>
+                            <th scope="row" className={styles.label}>
+                              <div className={styles.labelInner}>
+                                <span className={styles.featureIcon}><Icon aria-hidden="true" /></span>
+                                <span>{feature.label}</span>
+                                <button
+                                  type="button"
+                                  className={styles.infoButton}
+                                  onClick={() => openModal(feature.label)}
+                                  aria-label={`More info about ${feature.label}`}
+                                >
+                                  <FiInfo aria-hidden="true" />
+                                </button>
+                              </div>
+                            </th>
+                            {feature.values.map((value, j) => (
+                              <td key={j} className={plans[j].popular ? styles.popularCell : undefined}>
+                                {renderFeatureValue(value)}
+                              </td>
+                            ))}
+                          </tr>
+                        );
+                      })}
+                  </React.Fragment>
+                );
+              })}
           </tbody>
         </table>
       </div>
@@ -220,45 +304,23 @@ const ComparisonTable = () => {
       </p>
 
       <div className={styles.quickSummary}>
-        <h3>📊 Quick Plan Summary</h3>
+        <h3>Quick Plan Summary</h3>
         <div className={styles.summaryGrid}>
-          <div className={styles.summaryCard}>
-            <span className={styles.summaryIcon}>🧪</span>
-            <h4>Pilot</h4>
-            <p>Free forever • Try it on one app</p>
-            <ul>
-              <li>25 Monthly Active Users</li>
-              <li>50 AI Messages / month</li>
-              <li>100 Invocations / month</li>
-              <li>1 App</li>
-              <li>1 Team Member</li>
-            </ul>
-          </div>
-          <div className={`${styles.summaryCard} ${styles.popularCard}`}>
-            <span className={styles.summaryIcon}>⚡</span>
-            <h4>Runtime <span className={styles.popularTag}>Most Popular</span></h4>
-            <p>₹14,999 / month • ₹1,43,990 / year</p>
-            <ul>
-              <li>5,000 Monthly Active Users</li>
-              <li>7,500 AI Messages / month</li>
-              <li>25,000 Invocations / month</li>
-              <li>25 Apps, Copy an App for Each Client</li>
-              <li>Your Own AI Keys &amp; a Backup Model</li>
-              <li>10 Team Members</li>
-              <li>Top-up Packs from ₹1,500</li>
-            </ul>
-          </div>
-          <div className={styles.summaryCard}>
-            <span className={styles.summaryIcon}>🏢</span>
-            <h4>Dedicated</h4>
-            <p>Annual contract • Sized to you</p>
-            <ul>
-              <li>Users, AI Messages & Invocations Sized to You</li>
-              <li>Up to 50 Team Members</li>
-              <li>Custom SLA</li>
-              <li>24/7 Priority Support</li>
-            </ul>
-          </div>
+          {summaries.map(({ name, Icon, line, rows, popular }) => (
+            <div key={name} className={`${styles.summaryCard} ${popular ? styles.popularCard : ""}`}>
+              <div className={styles.summaryHead}>
+                <span className={styles.summaryIcon}><Icon aria-hidden="true" /></span>
+                <h4>{name}</h4>
+                {popular && <span className={styles.popularTag}>Most Popular</span>}
+              </div>
+              <p>{line}</p>
+              <ul>
+                {rows.map((row) => (
+                  <li key={row}><FiCheck aria-hidden="true" /><span>{row}</span></li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
 

@@ -138,8 +138,9 @@ export default function DpaPage() {
           the signed-in admin&apos;s own customer account.</li>
         <li>Service-to-service calls carry a shared internal key; browser-facing routes are limited
           to what the widget needs.</li>
-        <li>Signed guest identity: the customer&apos;s server signs each guest identifier, so a
-          browser cannot claim to be another guest.</li>
+        <li>Signed guest identity: the customer&apos;s server can sign each guest identifier. Where
+          the customer has us require it, an unsigned or wrongly signed identifier gets no access
+          to that guest&apos;s account.</li>
         <li>Admin sign-in tokens must carry an expiry; customer secrets are kept in a secrets
           store, separated per customer.</li>
       </ul>

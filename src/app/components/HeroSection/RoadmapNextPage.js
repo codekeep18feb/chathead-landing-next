@@ -19,8 +19,14 @@ export default function RoadmapNextPage() {
     {
       icon: "🌐",
       title: "Multilingual Guests",
-      description: "Guests write in English, Hinglish, Hindi, Spanish and more, and get answers in their own language from the same skills and APIs. Rolling out now; more languages move from beta to tested next.",
-      status: "in-progress",
+      description: "Guests write in English, Hinglish, Hindi, Spanish and more, and get answers in their own language from the same skills and APIs. Choose your languages in the admin; more move from beta to tested next.",
+      status: "shipped",
+    },
+    {
+      icon: "⚙️",
+      title: "Start Agents From Your Backend",
+      description: "Let your server start a chain on a schedule or when something happens, with no chat message. Today your server can already continue or end a run a user started.",
+      status: "planned",
     },
     {
       icon: "🏨",
@@ -38,7 +44,7 @@ export default function RoadmapNextPage() {
       icon: "🎙️",
       title: "Voice-Enabled AI Chat",
       description: "Speak directly to the AI agent. Native voice input and real-time audio synthesis for a hands-free restaurant operator experience.",
-      status: "in-progress",
+      status: "upcoming",
     },
     {
       icon: "📞",
@@ -54,8 +60,8 @@ export default function RoadmapNextPage() {
     },
     {
       icon: "🔍",
-      title: "Semantic API Discovery",
-      description: "OpenAPI/Swagger import already turns your API docs into API configs with sample responses. Next: let the AI agent generate intent mappings from them automatically.",
+      title: "Skills for a Whole API",
+      description: "Import already turns your API docs into API configs, and AI can draft a skill for one API. Next: draft the skills for a whole spec at once.",
       status: "planned",
     },
   ];

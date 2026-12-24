@@ -1,5 +1,6 @@
 "use client";
-import React, { useState, useEffect, useRef } from "react";
+import React from "react";
+import { useRouter } from "next/navigation";
 
 import styles from "./AiAgentWorkflowInfo.module.css";
 import HeroSection from "../components/reuseableComponents/HeroSection";
@@ -92,7 +93,7 @@ const BENEFITS = [
     icon: "🔗",
     title: "Zero-Code Integration",
     description:
-      "No SDKs, no middleware, no custom development. Connect your APIs using a simple, intuitive interface.",
+      "No middleware and no code per API. Connect your APIs from the dashboard.",
   },
   {
     icon: "⚡",
@@ -159,29 +160,18 @@ const HOW_IT_WORKS = [
 
 // ─── Component ─────────────────────────────────────────────────────
 const AiAgentWorkflowInfo = () => {
-  const [startCount, setStartCount] = useState(false);
-  const statsRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setStartCount(true);
-      },
-      { threshold: 0.3 },
-    );
-    if (statsRef.current) observer.observe(statsRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  // Animated counters
-  const industries = useCountUp(25, 1500, startCount);
-  const intents = useCountUp(200, 1500, startCount);
-  const apiCalls = useCountUp(500, 1500, startCount);
+  const router = useRouter();
 
   return (
     <section className={styles.container}>
       {/* ─── Hero Section ─────────────────────────────────────────────── */}
-      <HeroSection />
+      <HeroSection
+        title="Turn Your APIs Into"
+        highlightedText="Agents That Do the Work"
+        subtitle="Connect the APIs you already have, one at a time or as a chain, and decide what each agent may do. All from a dashboard."
+        onPrimaryClick={() => router.push("/platform/")}
+        onSecondaryClick={() => router.push("/contact_us/")}
+      />
 
       {/* ─── Problem / Solution ───────────────────────────────────────── */}
       <section className={styles.problemSolution}>
@@ -223,7 +213,7 @@ const AiAgentWorkflowInfo = () => {
         </h2>
 
         <p className={styles.sectionSubtitle}>
-          No SDKs, no middleware, no custom code. Just your API and our
+          No middleware to host and no code per API. Just your API and our
           platform.
         </p>
         <div className={styles.howItWorksGrid}>
@@ -243,7 +233,7 @@ const AiAgentWorkflowInfo = () => {
         subtitle="Connect your APIs in minutes. Reuse them everywhere. No engineering sprint required."
         items={VALUE_PROPS}
         columns={3}
-        showStats={true}
+        showStats={false}
       />
 
       {/* ─── Secondary Auth Highlight (NEW) ───────────────────────────── */}
@@ -258,18 +248,18 @@ const AiAgentWorkflowInfo = () => {
             </h2>
             <p className={styles.secondaryAuthDesc}>
               Your Restaurant owners shouldn't have to jump through hoops just to approve a refund. 
-              With our **Secondary Auth** engine, users can securely authenticate directly within the AI 
-              chat interface via a seamless two-way OTP flow.
+              With secondary sign-in, users can prove who they are inside the AI 
+              chat with a one-time code.
             </p>
             <ul className={styles.secondaryAuthList}>
               <li>
                 <strong>Out-of-the-box OTP Flow:</strong> Just add your `/send_otp` and `/verify_otp` endpoints. We handle the rest.
               </li>
               <li>
-                <strong>Session-Level Persistence:</strong> Once authenticated inside the chat, they can execute protected API actions for the entire session without re-logging in.
+                <strong>Session-Level Persistence:</strong> Once authenticated inside the chat, they can run protected actions until their token expires, without logging in again.
               </li>
               <li>
-                <strong>Decoupled from the CRM:</strong> If their CRM session expires, their AI Agent session remains secure and functional.
+                <strong>Separate from the CRM session:</strong> They do not need to be logged in to your CRM to use the agent.
               </li>
             </ul>
           </div>
@@ -347,29 +337,8 @@ const AiAgentWorkflowInfo = () => {
 
       <ReusableCTASection />
 
-      {/* <footer className={styles.footerNote}>
-        Replace testimonials and stats with your actual data. Add illustrations
-        or abstract 3D visuals in place of solid colors.
-      </footer> */}
     </section>
   );
-};
-
-// ─── useCountUp Hook ───────────────────────────────────────────────
-const useCountUp = (end, duration = 1800, startCounting = false) => {
-  const [count, setCount] = useState(0);
-  useEffect(() => {
-    if (!startCounting || isNaN(end)) return;
-    let startTime;
-    const animate = (currentTime) => {
-      if (!startTime) startTime = currentTime;
-      const progress = Math.min((currentTime - startTime) / duration, 1);
-      setCount(Math.floor(progress * end));
-      if (progress < 1) requestAnimationFrame(animate);
-    };
-    requestAnimationFrame(animate);
-  }, [end, duration, startCounting]);
-  return count;
 };
 
 export default AiAgentWorkflowInfo;

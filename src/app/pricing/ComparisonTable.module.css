@@ -1,607 +1,271 @@
-/* ============================================================
-   MAIN CONTAINER
-   ============================================================ */
 .container {
-  max-width: 1200px;
-  margin: 2rem auto 0;
+  --brand: #4d6bdf;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --line: #eceff4;
+  max-width: 1140px;
+  margin: 3rem auto 0;
   padding: 0 1rem 2rem;
 }
 
 .comparisonTitle {
+  margin-bottom: 0.4rem;
   font-size: 2rem;
   font-weight: 700;
-  color: #1f2937;
+  letter-spacing: -0.02em;
+  color: var(--ink);
   text-align: center;
-  margin-bottom: 0.5rem;
 }
 
 .comparisonSubtitle {
-  font-size: 1rem;
-  color: #6b7280;
-  text-align: center;
   margin-bottom: 2rem;
+  color: var(--muted);
+  text-align: center;
 }
 
-/* ============================================================
-   TABLE WRAPPER - HORIZONTAL SCROLL ON MOBILE
-   ============================================================ */
+/* ── Table ── */
 .tableWrapper {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  border-radius: 12px;
   border: 1px solid #e5e7eb;
-  background: white;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-  margin: 0 -0.5rem;
-  padding: 0 0.5rem;
-}
-
-/* Scroll indicator for mobile */
-.tableWrapper::after {
-  content: '';
-  display: none;
-  position: sticky;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  width: 40px;
-  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.9));
-  pointer-events: none;
-}
-
-@media (max-width: 768px) {
-  .tableWrapper::after {
-    display: block;
-  }
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(31, 41, 55, 0.06);
 }
 
 .table {
   width: 100%;
-  min-width: 700px;
-  border-collapse: collapse;
-  font-size: 0.85rem;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.92rem;
+  color: var(--ink);
 }
 
-/* ============================================================
-   TABLE HEADER
-   ============================================================ */
-.table thead th {
-  padding: 12px 10px;
-  background: #f8fafc;
-  border-bottom: 2px solid #e5e7eb;
+.table th,
+.table td {
   text-align: center;
-  font-weight: 600;
-  color: #1f2937;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  white-space: nowrap;
+  vertical-align: middle;
 }
 
-.featuresHeader {
-  text-align: left !important;
-  min-width: 180px;
-  padding-left: 16px !important;
+/* Stays below the site's menu bar while the table scrolls. */
+.table thead th {
   position: sticky;
-  left: 0;
-  background: #f8fafc;
-  z-index: 11;
+  top: 62px;
+  z-index: 5;
+  padding: 20px 12px 16px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: bottom;
+}
+
+.table thead th:first-child { border-top-left-radius: 20px; }
+.table thead th:last-child { border-top-right-radius: 20px; }
+
+.table .featuresHeader {
+  width: 40%;
+  padding-left: 24px;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.table .popularHead {
+  background: #f3f5ff;
+  box-shadow: inset 0 3px 0 var(--brand);
 }
 
 .planHeader {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
 }
 
-.popular th {
-  background: #eef2ff !important;
-  border-bottom: 3px solid #4d6bdf !important;
-}
+.planName { font-size: 1.1rem; font-weight: 700; }
+.planPrice { font-size: 0.8rem; font-weight: 500; color: var(--muted); }
 
 .popularTag {
-  font-size: 9px;
-  font-weight: 700;
-  color: white;
-  background: #4d6bdf;
   padding: 2px 10px;
-  border-radius: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-/* ============================================================
-   SECTION HEADER (Accordion)
-   ============================================================ */
-.sectionHeader {
-  background: #f8fafc;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.sectionHeader:hover {
-  background: #f1f5f9;
-}
-
-.sectionHeader td {
-  padding: 8px 14px;
-  border-bottom: 2px solid #e5e7eb;
-}
-
-.sectionHeaderContent {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.68rem;
   font-weight: 600;
-  color: #1f2937;
-  font-size: 0.9rem;
-}
-
-.icon {
-  font-size: 1.1rem;
-  color: #6b7280;
-  transition: transform 0.2s ease;
-}
-
-/* ============================================================
-   FEATURE ROWS
-   ============================================================ */
-.featureRow {
-  transition: background 0.15s;
-}
-
-.featureRow:hover {
-  background: #fafbfc;
-}
-
-.featureRow td {
-  padding: 8px 10px;
-  border-bottom: 1px solid #f1f5f9;
-  text-align: center;
-  vertical-align: middle;
-}
-
-.label {
-  text-align: left !important;
-  padding-left: 16px !important;
-  font-weight: 500;
-  color: #1f2937;
-  font-size: 0.82rem;
-  position: sticky;
-  left: 0;
-  background: white;
-  z-index: 5;
-  min-width: 160px;
-}
-
-.labelWithIcon {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.infoIcon {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 0.85rem;
-  padding: 2px 4px;
-  border-radius: 4px;
-  transition: background 0.2s;
-  color: #9ca3af;
-  flex-shrink: 0;
-}
-
-.infoIcon:hover {
-  background: #f1f5f9;
-  color: #4d6bdf;
-}
-
-.featureValue {
-  font-size: 0.82rem;
-  color: #1f2937;
-  font-weight: 500;
   white-space: nowrap;
 }
 
-/* ============================================================
-   VALUE STYLES
-   ============================================================ */
-.true {
-  color: #10b981;
-  font-weight: 700;
-  font-size: 1rem;
-}
+/* ── Sections ── */
+.sectionRow td { padding: 0; border-bottom: 1px solid var(--line); background: #f8fafc; }
 
-.false {
-  color: #ef4444;
-  font-weight: 700;
-  font-size: 1rem;
-}
-
-.notAvailable {
-  color: #ef4444;
-  font-weight: 500;
-}
-
-.available {
-  color: #047857;
-  font-weight: 500;
-}
-
-/* ============================================================
-   QUICK SUMMARY SECTION
-   ============================================================ */
-.quickSummary {
-  margin-top: 3rem;
-  padding: 2rem 1.5rem;
-  background: #f8fafc;
-  border-radius: 12px;
-  border: 1px solid #e5e7eb;
-}
-
-.quickSummary h3 {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: #1f2937;
-  text-align: center;
-  margin-bottom: 1.5rem;
-}
-
-.summaryGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.2rem;
-}
-
-.summaryCard {
-  background: white;
-  padding: 1.2rem 1.5rem;
-  border-radius: 10px;
-  border: 1px solid #e5e7eb;
-  transition: all 0.3s ease;
-}
-
-.summaryCard:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-}
-
-.popularCard {
-  border: 2px solid #4d6bdf;
-  background: #fafbff;
-}
-
-.summaryIcon {
-  font-size: 1.8rem;
-  display: block;
-  margin-bottom: 0.3rem;
-}
-
-.summaryCard h4 {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #1f2937;
-  margin: 0 0 0.2rem 0;
+.sectionButton {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 24px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
 }
 
-.summaryCard h4 .popularTag {
-  font-size: 8px;
-  padding: 1px 8px;
+.sectionButton:hover { background: #f1f5f9; }
+
+.sectionIcon { display: inline-flex; font-size: 1.1rem; color: var(--brand); }
+
+.chevron {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 1.15rem;
+  color: #9ca3af;
+  transition: transform 0.2s ease;
 }
 
-.summaryCard p {
-  font-size: 0.8rem;
-  color: #6b7280;
-  margin: 0 0 0.6rem 0;
-}
+.closed { transform: rotate(-90deg); }
 
-.summaryCard ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+/* ── Rows ── */
+.featureRow td,
+.featureRow th { padding: 12px; border-bottom: 1px solid var(--line); }
 
-.summaryCard ul li {
-  font-size: 0.78rem;
-  color: #4b5563;
-  padding: 2px 0;
-  border-bottom: 1px solid #f3f4f6;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
+.featureRow:hover td,
+.featureRow:hover th { background: #fafbff; }
 
-.summaryCard ul li:last-child {
-  border-bottom: none;
-}
+.table .label { padding-left: 24px; font-weight: 500; text-align: left; }
 
-/* ============================================================
-   MODAL
-   ============================================================ */
-.modalOverlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 1000;
-  display: flex;
+.labelInner { display: flex; align-items: center; gap: 12px; }
+
+.featureIcon {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
-  backdrop-filter: blur(4px);
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #eef2ff;
+  color: var(--brand);
+  font-size: 1rem;
 }
 
-.modalContent {
-  background: white;
-  border-radius: 12px;
-  padding: 2rem;
-  max-width: 480px;
-  width: 100%;
-  max-height: 80vh;
-  overflow-y: auto;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  animation: slideUp 0.3s ease;
-}
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.modalHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-}
-
-.modalHeader h3 {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #1f2937;
-  margin: 0;
-}
-
-.modalClose {
+.infoButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 5px;
+  margin-left: -8px;
+  border: 0;
+  border-radius: 6px;
   background: none;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
   color: #9ca3af;
-  padding: 4px 8px;
-  border-radius: 4px;
-  transition: background 0.2s;
-}
-
-.modalClose:hover {
-  background: #f3f4f6;
-  color: #1f2937;
-}
-
-.modalBody {
-  color: #4b5563;
-  line-height: 1.6;
   font-size: 0.95rem;
+  cursor: pointer;
 }
 
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-@media (max-width: 1024px) {
-  .table {
-    min-width: 650px;
-  }
+.infoButton:hover { color: var(--brand); background: #eef2ff; }
 
-  .featuresHeader {
-    min-width: 150px;
-  }
+.sectionButton:focus-visible,
+.infoButton:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
 
-  .label {
-    min-width: 140px;
-    font-size: 0.8rem;
-  }
+.featureRow .popularCell,
+.featureRow:hover .popularCell { background: #f8f9ff; }
 
-  .featureValue {
-    font-size: 0.78rem;
-  }
+.number { font-weight: 700; font-variant-numeric: tabular-nums; }
 
-  .summaryGrid {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  }
+.withNote { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+
+.yes,
+.no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  font-size: 0.9rem;
 }
 
-@media (max-width: 768px) {
-  .container {
-    padding: 0 0.5rem 1.5rem;
-    margin-top: 1rem;
-  }
-
-  .comparisonTitle {
-    font-size: 1.5rem;
-  }
-
-  .comparisonSubtitle {
-    font-size: 0.9rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .tableWrapper {
-    margin: 0 -1rem;
-    padding: 0 1rem;
-    border-radius: 0;
-    border-left: none;
-    border-right: none;
-    box-shadow: none;
-  }
-
-  .table {
-    min-width: 600px;
-    font-size: 0.75rem;
-  }
-
-  .table thead th {
-    padding: 8px 6px;
-    font-size: 0.75rem;
-  }
-
-  .featuresHeader {
-    min-width: 120px;
-    padding-left: 10px !important;
-    font-size: 0.75rem;
-  }
-
-  .featureRow td {
-    padding: 6px 6px;
-  }
-
-  .label {
-    min-width: 120px;
-    padding-left: 10px !important;
-    font-size: 0.75rem;
-  }
-
-  .featureValue {
-    font-size: 0.7rem;
-    white-space: nowrap;
-  }
-
-  .true,
-  .false {
-    font-size: 0.85rem;
-  }
-
-  .sectionHeader td {
-    padding: 6px 10px;
-  }
-
-  .sectionHeaderContent {
-    font-size: 0.8rem;
-  }
-
-  /* Quick Summary on Mobile */
-  .quickSummary {
-    padding: 1.2rem 1rem;
-    margin-top: 2rem;
-  }
-
-  .quickSummary h3 {
-    font-size: 1.1rem;
-  }
-
-  .summaryGrid {
-    grid-template-columns: 1fr;
-    gap: 0.8rem;
-  }
-
-  .summaryCard {
-    padding: 1rem 1.2rem;
-  }
-
-  .summaryCard ul li {
-    font-size: 0.75rem;
-  }
-
-  /* Modal on Mobile */
-  .modalContent {
-    padding: 1.5rem;
-    max-width: 100%;
-    margin: 1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .table {
-    min-width: 520px;
-    font-size: 0.7rem;
-  }
-
-  .featuresHeader {
-    min-width: 100px;
-    padding-left: 6px !important;
-  }
-
-  .label {
-    min-width: 100px;
-    padding-left: 6px !important;
-  }
-
-  .table thead th {
-    padding: 6px 4px;
-  }
-
-  .featureRow td {
-    padding: 4px 4px;
-  }
-
-  .featureValue {
-    font-size: 0.65rem;
-  }
-
-  .popularTag {
-    font-size: 7px;
-    padding: 1px 6px;
-  }
-
-  .comparisonTitle {
-    font-size: 1.2rem;
-  }
-
-  .quickSummary h3 {
-    font-size: 1rem;
-  }
-
-  .summaryCard h4 {
-    font-size: 0.9rem;
-  }
-}
-
-/* ============================================================
-   SCROLLBAR STYLING
-   ============================================================ */
-.tableWrapper::-webkit-scrollbar {
-  height: 6px;
-}
-
-.tableWrapper::-webkit-scrollbar-track {
-  background: #f1f5f9;
-  border-radius: 3px;
-}
-
-.tableWrapper::-webkit-scrollbar-thumb {
-  background: #d1d5db;
-  border-radius: 3px;
-}
-
-.tableWrapper::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
-}
-
-/* Firefox scrollbar */
-.tableWrapper {
-  scrollbar-width: thin;
-  scrollbar-color: #d1d5db #f1f5f9;
-}
+.yes { border-radius: 50%; background: #dcfce7; color: #15803d; }
+.yes svg { stroke-width: 3; }
+.no { color: #9ca3af; }
 
 .fairUseNote {
   max-width: 900px;
   margin: 16px auto 0;
   font-size: 13px;
   line-height: 1.6;
-  color: #6b7280;
+  color: var(--muted);
   text-align: center;
+}
+
+/* ── Quick summary ── */
+.quickSummary { margin-top: 3.5rem; }
+
+.quickSummary h3 {
+  margin-bottom: 1.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+}
+
+.summaryCard {
+  padding: 1.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.popularCard { border-color: var(--brand); box-shadow: 0 12px 32px rgba(77, 107, 223, 0.12); }
+
+.summaryHead { display: flex; align-items: center; gap: 10px; }
+
+.summaryHead h4 { margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+
+.summaryIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #eef2ff;
+  color: var(--brand);
+  font-size: 1.1rem;
+}
+
+.summaryCard p { margin: 0.7rem 0 0.9rem; font-size: 0.88rem; color: var(--muted); }
+
+.summaryCard ul { margin: 0; padding: 0; list-style: none; }
+
+.summaryCard li { display: flex; gap: 9px; padding: 5px 0; font-size: 0.88rem; line-height: 1.45; color: #374151; }
+
+.summaryCard li svg { flex-shrink: 0; margin-top: 3px; color: #15803d; stroke-width: 3; }
+
+/* ── Phones: all three plans fit, nothing scrolls sideways ── */
+@media (max-width: 720px) {
+  .container { padding: 0 0.6rem 1.5rem; }
+  .comparisonTitle { font-size: 1.5rem; }
+  .table { font-size: 0.78rem; }
+  .table thead th { padding: 12px 4px 10px; }
+  .table .featuresHeader { width: 34%; padding-left: 12px; }
+  .planName { font-size: 0.8rem; }
+  .planPrice { font-size: 0.68rem; }
+  .popularTag { padding: 1px 6px; font-size: 0.6rem; }
+  .sectionButton { padding: 12px; font-size: 0.9rem; }
+  .featureRow td,
+  .featureRow th { padding: 10px 4px; }
+  .table .label { padding-left: 12px; }
+  .labelInner { gap: 6px; }
+  .featureIcon { display: none; }
+  .infoButton { margin-left: -4px; }
+  .withNote { flex-direction: column; gap: 3px; }
 }

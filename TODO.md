@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-21.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-61.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -11,6 +11,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [ ] LAND-2 `src/app/subprocessors/page.js`: Hugging Face region, and the execution-history database host
       and region (still highlighted on the page). Prod email is listed as Gmail (EmailHandler's
       default SMTP server): change it if prod uses ZeptoMail.
+      2026-12-22: the execution-history host is MongoDB Atlas (executionHistoryHandler site_config), now named on
+      the page. Still to confirm: the Atlas cluster region, the Hugging Face Spaces region, prod SMTP (Gmail or ZeptoMail).
 - [ ] LAND-3 Before promising "within 90 days", switch on AuthHandler's account purge in prod
       (`ACCOUNT_PURGE_APPLY=true` after a dry run).
 - [ ] LAND-4 Decide whether to name a person as grievance officer (DPDP Rules ask for contact details of
@@ -83,6 +85,35 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       per-customer forks, endless requests or settling for less, wrong-piece migrations) with Sageion as the
       rescue card; example tools named in the stitch cards with /compare links; "etc." on open lists
       (feat/home-trap-names, 2026-12-21)
+- [x] LAND-56 Every other public page checked against dev: starting agents from a server shown as planned (the SDK on
+      that page never existed), identity and DPA wording on tokens and signed ids, connectors list, languages no longer
+      "rolling out", placeholder figures and dead buttons removed, nine dead links fixed, what's new and roadmap brought up to date, seven old
+      chat-product pages forward to current ones (fix/land-56-outdated-pages, 2026-12-24)
+- [x] LAND-59 Pricing comparison table redesigned: one icon set with a fitting icon per feature, check marks and dashes
+      instead of emoji, Runtime highlighted, plan names stay in view, fits a phone (feat/land-59-comparison-table, 2026-12-24)
+- [x] LAND-58 Pricing: on-prem Enterprise says "Apps by contract" (was no app limit) and Dedicated says 24/7 support is
+      for urgent problems (was everything) and its limits are "sized to you", agreed in the contract (fix/land-58-enterprise-promises, 2026-12-24)
+- [x] LAND-57 Blog: the two unwritten articles (attachment model, human in the loop) are off the list; their old links go
+      to the blog (fix/land-57-blog-list, 2026-12-24)
+- [x] LAND-54 Docs match dev, written as if dev is live (publish with or after the prod release): signed ids in every
+      framework example and what is refused by default, PATCH / DELETE, file uploads, confirm before running, Failed AI
+      Intents, Connectors name and account choice (feat/land-53-docs-redesign, 2026-12-24)
+- [ ] LAND-55 Docs: how a customer turns on "require signed ids" themselves   (needs ABS-51)
+- [x] LAND-53 Docs page redesigned: a welcome with two ways in (decision makers, developers), + / − on every
+      section and menu row, a one-line description per section, whole menu rows clickable, calmer tables, code and
+      notes; a shared #section link opens its section (feat/land-53-docs-redesign, 2026-12-24)
+- [x] LAND-52 Strip under the menu: "Acts as your signed-in user" and "Our cloud or your servers" replace "Minimal data
+      by design" and "No per-token AI bills" (cost before the reader knows the product, and untrue with own AI keys);
+      the billing line stays on /pricing (fix/land-52-top-strip, 2026-12-24)
+- [x] LAND-51 /compare/n8n: "The same job, two ways", six steps from n8n's own docs next to ours
+      A page can attach a user ID to n8n's chat; the old "no way to know who is signed in" was too strong
+      (docs/land-51-n8n-same-job, 2026-12-24)
+- [x] LAND-50 Docs open with "How Sageion Works: One Order, Start to Finish": the architecture as one short story, a
+      path diagram and a who-does-what table. Docs text now renders **bold** and `code` instead of showing the marks
+      (docs/land-50-architecture-story, 2026-12-24)
+- [x] LAND-49 On-prem facts match the 0.1.0-rc2 install (local model, no-data-leaves setting, install.sh, ARM, IP
+      address, honest AI speed); on-prem is a yearly licence, not part of Dedicated; /compare gains "runs with the
+      signed-in user's own access" and drops the restaurants-only row (docs/land-49-onprem-compare, 2026-12-24)
 - [x] LAND-48 /blog title and description speak to vertical SaaS, hospitality as the first example
       (fix/blog-vertical, 2026-12-21)
 - [x] LAND-47 Docs (All Chats, Why Multi-Region): "users connect to the nearest server" was wrong; an app runs in
@@ -151,3 +182,7 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       (fix/live-chat-claims, 2026-12-21). When live chat ships, write a new page for it.
 - [ ] LAND-12 Replace the illustrative numbers with real ones from the first production customer
       (setup time, operations run, approval turnaround) and add a case study with their permission.
+- [x] LAND-60 The site moves and answers the visitor: each component arrives the way its subject works (approval waits
+      and resumes, code types, badges are stamped, connectors plug in), a light follows the cursor over cards,
+      buttons lean and ripple, lists follow the reader; docs, legal and articles only get a progress line and headings;
+      off for reduced motion (`components/SiteMotion.js`, `siteMotion.css`) (2026-12-24)

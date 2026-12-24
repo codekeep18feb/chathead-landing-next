@@ -66,6 +66,33 @@ export default async function ComparisonPage({ params }) {
         </div>
       </section>
 
+      {c.sameJob && (
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>{c.sameJob.title}</h2>
+          <p className={styles.sectionSub}>{c.sameJob.intro}</p>
+          <div className={styles.tableWrap}>
+            <table className={styles.matrix}>
+              <thead>
+                <tr>
+                  <th scope="col">Step</th>
+                  <th scope="col">{c.name}</th>
+                  <th scope="col">Sageion</th>
+                </tr>
+              </thead>
+              <tbody>
+                {c.sameJob.rows.map(([step, them, us]) => (
+                  <tr key={step}>
+                    <th scope="row" className={styles.rowName}>{step}</th>
+                    <td>{them}</td>
+                    <td>{us}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       <section className={styles.section}>
         <div className={styles.together}>
           <h2>Using both</h2>

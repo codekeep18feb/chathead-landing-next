@@ -1,42 +1,3 @@
-/* Add this to your CSS module */
-.collapsibleSection {
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  margin-bottom: 24px;
-  background: white;
-  overflow: hidden;
-}
-
-.collapsibleSummary {
-  padding: 20px;
-  font-size: 1.5rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  list-style: none; /* Hides default triangle */
-}
-
-.collapsibleSummary::-webkit-details-marker {
-  display: none; /* Hides default triangle in Safari */
-}
-
-.collapsibleSummary:hover {
-  background: #f9fafb;
-}
-
-.collapsibleContent {
-  padding: 20px;
-  border-top: 1px solid #e5e7eb;
-}
-
-/* Rotate chevron when open */
-.collapsibleSection[open] .chevron {
-  transform: rotate(180deg);
-}
-
-
 /* ============================================ */
 /* CONTENT AREA */
 /* ============================================ */
@@ -71,7 +32,7 @@
   width: 280px;
   min-width: 200px;
   background: white;
-  border-right: 1px solid #cdcdcd;
+  border-right: 1px solid #e5e9f2;
   overflow-y: auto;
   max-height: calc(100vh - 100px);
   position: sticky;
@@ -153,7 +114,9 @@
 }
 
 .doc_sidebar li > div:first-of-type > div {
-  background-color: #c4cffb;
+  background-color: transparent;
+  border-radius: 8px;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -164,7 +127,7 @@
 }
 
 .doc_sidebar li > div:first-of-type > div:hover {
-  background-color: #b1c0fb;
+  background-color: #eef2ff;
 }
 
 .doc_sidebar
@@ -258,17 +221,16 @@
 
 .integration_successful {
   padding: 20px;
-  background: #5bfb731f;
-  margin: 20px;
-  border-radius: 8px;
+  background: #f0f4ff;
+  border: 1px solid #c7d2fe;
+  margin: 28px 0;
+  border-radius: 16px;
 }
 
 .integration_successful p {
   font-size: 16px;
-  font-weight: 600;
+  line-height: 1.6;
   color: var(--text-color);
-  font-style: italic;
-  padding-bottom: 12px;
 }
 
 .noFilterMessage {
@@ -586,7 +548,8 @@
     max-width: 400px;
   }
   .mobileSidebarContent li > div:first-of-type > div {
-    background-color: #c4cffb;
+    position: relative;
+    background-color: transparent;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -635,4 +598,34 @@
   .versionMobileOnly {
     display: none;
   }
+}
+
+/* Menu rows: the whole row is the link; the round button only shows where it goes. The + / − keeps
+   its own click, above the link. */
+.doc_sidebar button[title="Scroll to section"],
+.mobileSidebarContent button[title="Scroll to section"] {
+  border: 0;
+  color: transparent;
+}
+
+.doc_sidebar button[title="Scroll to section"]::after,
+.mobileSidebarContent button[title="Scroll to section"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+
+.doc_sidebar li > div:hover button[title="Scroll to section"],
+.doc_sidebar button[title="Scroll to section"]:focus-visible {
+  color: #4338ca;
+}
+
+.doc_sidebar button[title="Scroll to section"]:hover {
+  transform: none;
+}
+
+.doc_sidebar button[title="Scroll to section"]:focus-visible::after,
+.mobileSidebarContent button[title="Scroll to section"]:focus-visible::after {
+  outline: 2px solid #818cf8;
 }

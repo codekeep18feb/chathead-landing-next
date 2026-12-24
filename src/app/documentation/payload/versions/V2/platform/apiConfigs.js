@@ -8,6 +8,7 @@ const apiConfigsPayload = [
   {
     tag_type: "h2",
     text: "APIs & Workflows",
+    summary: "Import your APIs, chain them, and wait for people.",
     selector_uid: "v2_integrations_apis_workflows",
   },
   {
@@ -15,7 +16,7 @@ const apiConfigsPayload = [
     text:
       "Everything your agent can do comes from four building blocks: API Configs (one " +
       "call to your backend), API Chains (several configs run in order), Auth Servers " +
-      "(how Sageion gets a token for the signed-in user) and Connections & Actions " +
+      "(how Sageion gets a token for the signed-in user) and Connectors " +
       "(third-party accounts, and the actions run through them).",
   },
 
@@ -55,7 +56,7 @@ const apiConfigsPayload = [
           {
             tag_type: "p",
             text:
-              "On the \"Sample Data\" tab enter the full URL, the method (GET, POST or PUT), " +
+              "On the \"Sample Data\" tab enter the full URL, the method (GET, POST, PUT, PATCH or DELETE), " +
               "sample headers, query parameters and payload, then add a sample response for " +
               "each status code you want to handle with \"+ Add Status\" (200, 201, 404, 409, " +
               "500 and so on, or a custom code).",
@@ -115,6 +116,19 @@ const apiConfigsPayload = [
           "Auth Server.",
       },
     ],
+  },
+  {
+    tag_type: "h4",
+    text: "Send files",
+    selector_uid: "v2_api_config_files",
+  },
+  {
+    tag_type: "p",
+    text:
+      "Your user can attach a file in the chat, such as an invoice, and your API receives " +
+      "it. Choose the body type in the config: JSON (the default), form-data parts, the " +
+      "file itself, or raw text or XML. If your API wants the file inside JSON, write " +
+      "[[{{ document | base64 }}]] where it should go. One file can be up to 10 MB.",
   },
   {
     tag_type: "h4",

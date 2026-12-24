@@ -22,8 +22,9 @@ export default function ComparePage() {
         <p className={styles.lead}>
           Putting AI agents inside your product usually means combining an agent framework, a
           workflow engine, an integrations layer and a chat front end, then building the glue and
-          multi-tenancy yourself. Customer-service AI and bot builders cover part of it for one
-          company's own support. Each of these tools is excellent at its own job. Here is an honest
+          multi-tenancy yourself. So some tools sell you the parts. Others are finished products built for another job, such as
+          one company&apos;s own support desk or CRM. Sageion is the finished one that goes inside the
+          product you sell. Each of these tools is excellent at its own job. Here is an honest
           look, from their own documentation, at what each covers and what Sageion covers on its own.
         </p>
       </section>
@@ -31,8 +32,8 @@ export default function ComparePage() {
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>At a glance</h2>
         <p className={styles.sectionSub}>
-          The jobs a restaurant or hospitality software company needs done to give its customers an
-          AI assistant that actually runs operations.
+          What a software company needs before its customers can use an AI assistant that actually runs
+          operations.
         </p>
         <Matrix />
       </section>

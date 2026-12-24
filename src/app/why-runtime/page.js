@@ -17,7 +17,7 @@ export default function WhyRuntimePage() {
     { aspect: "Time to first workflow", framework: "Weeks", sageion: "Days", },
     { aspect: "Ops burden", framework: "Yours", sageion: "Sageion's", },
     { aspect: "Billing attribution", framework: "You build it", sageion: "Per-execution (app_name + uid)" },
-    { aspect: "Data custody", framework: "Full context required", sageion: "Opaque uid only" },
+    { aspect: "Data custody", framework: "Full context required", sageion: "Short-lived copies, deleted on a schedule" },
     { aspect: "Billing lock-in", framework: "Bundled / contractual", sageion: "Designed for exit" },
   ];
 
@@ -27,7 +27,6 @@ export default function WhyRuntimePage() {
     { concern: "API URL, method and authentication", ai: false },
     { concern: "Business data in the answer (prices, stock, status)", ai: false },
     { concern: "Rendering forms, tables and cards", ai: false },
-    { concern: "Storing conversation data", ai: false, note: "off by default" },
   ];
 
   return (

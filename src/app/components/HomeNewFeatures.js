@@ -62,9 +62,9 @@ const DEPLOY = [
     title: "Sageion On-Prem",
     tag: "Guest and payment data stays on your servers.",
     points: [
-      "One Docker Compose stack — gateway, services, database, queue, storage",
-      "Your own domain, SMTP, MongoDB and AI endpoints",
-      "Signed licence; you control who can sign up",
+      "The whole platform in one Docker Compose stack",
+      "Local AI model, your own model server or your own key",
+      "A setting that keeps your data on your network",
     ],
   },
   {
@@ -156,8 +156,8 @@ export function DeployAnywhereSection() {
         <p className={page.storySubtitle}>
           Same agents, same API configs, same chains — managed by us in the cloud,
           or installed on your own servers so guest, order and payment data
-          stays in your own databases. Point it at your own AI endpoints and
-          nothing needs to leave your network.
+          stays in your own databases. Add a local AI model and your users&apos;
+          questions stay on your network too.
         </p>
       </div>
 
@@ -216,7 +216,7 @@ export function GuestLanguagesSection() {
   return (
     <section className={styles.section}>
       <div className={page.storyHeader}>
-        <span className={page.storyBadge}>🌐 Rolling out: Multilingual guests</span>
+        <span className={page.storyBadge}>🌐 Multilingual guests</span>
         <h2 className={page.storyTitle}>
           Every Guest,
           <span className={page.storyHighlight}> In Their Own Language</span>
@@ -242,7 +242,6 @@ export function GuestLanguagesSection() {
       <div className={`${styles.grid} ${styles.grid3}`}>
         {LANGUAGE_POINTS.map((f) => (
           <div key={f.title} className={styles.card}>
-            <span className={styles.newTag}>ROLLING OUT</span>
             <div className={styles.icon}>
               <i className={f.icon} />
             </div>

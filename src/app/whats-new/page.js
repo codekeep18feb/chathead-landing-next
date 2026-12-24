@@ -6,18 +6,58 @@ import styles from "../components/shared/Updates.module.css";
 export const metadata = {
   title: "What's new in Sageion: latest releases | Sageion",
   description:
-    "Recent Sageion releases: on-prem installs, copy an app, bulk cURL and OpenAPI import, run & test, and new connectors.",
+    "Recent Sageion releases: ask-first skills, file uploads, signed user IDs, languages, on-prem with a local AI model, and connectors.",
 };
 
 const releases = [
   {
     date: "December 2026",
+    tag: "Trust & control release",
+    entries: [
+      {
+        title: "Skills that ask first",
+        pills: ["AI Agent"],
+        text: "Before a skill changes anything, the user sees the values and taps Confirm. It is on by default for new skills that change data.",
+        points: ["Add your own warning, and show the steps the skill will run"],
+      },
+      {
+        title: "Correct the AI when it isn't sure",
+        pills: ["AI Agent"],
+        text: "Questions where the AI could not tell which skill to start are listed under Failed AI Intents. Say what was right, and an example or a rule teaches it. Visitors can also give a thumbs up or down.",
+      },
+      {
+        title: "Files to your APIs",
+        pills: ["API Configs"],
+        text: "A user attaches a file in the chat and your API receives it: as form data, as the file itself, or inside JSON or XML. Up to 10 MB each.",
+        link: { href: "/documentation#v2_api_config_files", label: "How to set it up →" },
+      },
+      {
+        title: "Signed user IDs",
+        pills: ["Security"],
+        text: "Your server signs the user's ID with one call, signIdentity(), and the widget passes the signature on. Once you send it, ask us to refuse IDs that aren't signed.",
+        link: { href: "/documentation#v2_client_integration", label: "Client integration →" },
+      },
+      {
+        title: "On-prem with a local AI model",
+        pills: ["Deployment"],
+        text: "Run the AI steps on your own server or your own model server, for each job. One setting keeps your data on your network, and each cloud connector stays off until you turn it on.",
+        link: { href: "/deployment#onprem", label: "Deployment options →" },
+      },
+      {
+        title: "Choose the account a connector uses",
+        pills: ["Connectors"],
+        text: "When you have several accounts connected, pick which one each action runs as.",
+      },
+    ],
+  },
+  {
+    date: "December 2026",
     tag: "AI & languages release",
     entries: [
       {
-        title: "Multilingual guests (rolling out)",
+        title: "Multilingual guests",
         pills: ["AI Agent"],
-        text: "Guests can write in their own language, including a mix with English such as Hinglish, and the same skills, chains and APIs serve them. Rolling out to Sageion Cloud and On-Prem.",
+        text: "Guests can write in their own language, including a mix with English such as Hinglish, and the same skills, chains and APIs serve them. Choose your languages in the admin, on Sageion Cloud and On-Prem.",
         points: [
           "Tested: English, Hinglish, Hindi and Spanish. Beta: Tamil, Telugu, Bengali, Marathi and their Latin-letter mixes",
           "Reply in the guest's language, or always in your default",
@@ -56,7 +96,7 @@ const releases = [
       {
         title: "Sageion On-Prem",
         pills: ["Deployment"],
-        text: "The full platform now runs on your own servers as one Docker Compose stack — API gateway, service runtime, MongoDB, queue, object storage and mail included.",
+        text: "The full platform now runs on your own servers as one Docker Compose stack — admin panel, AI services, databases, queue and file storage included.",
         points: [
           "Your own domain, SMTP account, MongoDB and AI endpoints, set in one env file",
           "Signed licence keys issued from Sageion Cloud, bound to your admin domain",
