@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Icon from "../components/shared/Icon";
 import Link from "next/link";
 import styles from "./RootPages.module.css";
 import { platformList } from "@/app/data/platformData";
@@ -43,7 +44,7 @@ function PlatformRootPage() {
               className={styles.card}
             >
              <div className={styles.icon_wrapper}>
-               <i className={`${feature.icon} ${styles["card-icon"]}`}></i>
+               <Icon icon={feature.icon} className={styles["card-icon"]} />
              </div>
               <h3 className={styles.subHeading}>{feature.subHeading}</h3>
               <p className={styles.text}>{feature.text}</p>
@@ -63,7 +64,7 @@ function PlatformRootPage() {
               className={styles.card}
             >
               <div className={styles.icon_wrapper}>
-              <i className={`${item.icon} ${styles["card-icon"]}`}></i>
+              <Icon icon={item.icon} className={styles["card-icon"]} />
               </div>
               <h3 className={styles.subHeading}>{item.subHeading}</h3>
               <p className={styles.text}>{item.text}</p>

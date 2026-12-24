@@ -6,7 +6,7 @@ import Matrix from "./Matrix";
 import Cta from "./Cta";
 
 export const metadata = {
-  title: "Sageion vs n8n, Intercom Fin, Agentforce, Rasa and more | Sageion",
+  title: "Sageion vs n8n, Intercom Fin, Agentforce and Rasa | Sageion",
   description:
     "Honest comparisons of Sageion with building it yourself, agent frameworks, bot builders and customer-service AI, from each product's own documentation.",
 };

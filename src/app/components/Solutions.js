@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Icon from "./shared/Icon";
 import styles from "./CommonDropdown.module.css";
 
 // Each card links to a real page under /solutions (slugs from data/solutionList.js).
@@ -130,7 +131,7 @@ const Solutions = ({ onCloseModal, onCloseMenu }) => {
                 >
                   <div className={styles.cardHeader}>
                     <div className={styles.iconWrapper}>
-                      <i className={`${styles.cardIcon} ${item.icon}`}></i>
+                      <Icon icon={item.icon} className={styles.cardIcon} />
                     </div>
                     <h3>{item.subHeading}</h3>
                   </div>

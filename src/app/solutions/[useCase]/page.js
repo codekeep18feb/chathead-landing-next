@@ -3,6 +3,8 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { solutionList } from "../../data/solutionList";
+import { solutionDetails } from "../../data/solutionDetails";
+import SlideRow from "../../components/shared/SlideRow";
 import styles from "./SolutionDetail.module.css";
 
 // Only the paths generateStaticParams lists exist; anything else is a 404 (static export).
@@ -15,6 +17,8 @@ export function generateStaticParams() {
   }));
 }
 
+const isIn = (list, slug) => list.some((item) => item.slug === slug);
+
 export function generateMetadata({ params }) {
   const { useCase } = params;
   const allItems = [...solutionList.useCase, ...solutionList.company_type];
@@ -23,8 +27,8 @@ export function generateMetadata({ params }) {
   if (!pageData) return { title: "Not Found | Sageion" };
 
   return {
-    title: `${pageData.subHeading} | Sageion`,
-    description: pageData.text?.slice(0, 160) || "",
+    title: `${solutionDetails[useCase].seoTitle} | Sageion`,
+    description: solutionDetails[useCase].metaDescription,
   };
 }
 
@@ -38,6 +42,29 @@ export default function SolutionDetailPage({ params }) {
     notFound();
   }
 
+  const details = solutionDetails[useCase];
+  const related = (isIn(solutionList.useCase, useCase) ? solutionList.useCase : solutionList.company_type)
+    .filter((item) => item.slug !== useCase);
+  const url = `https://sageion.com/solutions/${useCase}/`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Solutions", item: "https://sageion.com/solutions/" },
+          { "@type": "ListItem", position: 2, name: pageData.subHeading, item: url },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: details.faq.map(([q, a]) => ({
+          "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+    ],
+  };
+
   // Determine the "back" link based on which list the item came from
   const isCompanyType = solutionList.company_type.some(
     (item) => item.slug === useCase
@@ -49,6 +76,7 @@ export default function SolutionDetailPage({ params }) {
 
   return (
     <div className={styles.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* ============== HERO ============== */}
       <section className={styles.hero}>
         <div className={styles.heroInner}>
@@ -75,110 +103,105 @@ export default function SolutionDetailPage({ params }) {
       </section>
 
       {/* ============== THE PROBLEM ============== */}
-            {/* ============== THE PROBLEM ============== */}
-      {pageData.problem && (
-        <section className={styles.section}>
-          <div className={styles.sectionInner}>
-            <div className={styles.sectionHeader}>
-              <span className={styles.sectionBadge}>😓 The Problem</span>
-              <h2 className={styles.sectionTitle}>
-                What {pageData.subHeading} teams face today
-              </h2>
-            </div>
-            <p className={styles.problemText}>{pageData.problem}</p>
+      <section className={styles.section}>
+        <div className={styles.sectionInner}>
+          <div className={styles.sectionHeader}>
+            <span className={styles.sectionBadge}>😓 The problem</span>
+            <h2 className={styles.sectionTitle}>Where the time goes today</h2>
           </div>
-        </section>
-      )}
+          <p className={styles.problemText}>{details.problem}</p>
+        </div>
+      </section>
 
-      {/* ============== HOW IT WORKS ============== */}
-      {pageData.howItWorks && pageData.howItWorks.length > 0 && (
-        <section className={styles.section}>
-          <div className={styles.sectionInner}>
-            <div className={styles.sectionHeader}>
-              <span className={styles.sectionBadge}>⚙️ How It Works</span>
-              <h2 className={styles.sectionTitle}>
-                How Sageion solves it
-              </h2>
-              <p className={styles.sectionSubtitle}>
-                Every step below is a capability already shipping in the runtime —
-                not a roadmap item.
-              </p>
+      {/* ============== ONE REQUEST, STEP BY STEP ============== */}
+      <section className={styles.section}>
+        <div className={styles.sectionInner}>
+          <div className={styles.sectionHeader}>
+            <span className={styles.sectionBadge}>🎯 An example</span>
+            <h2 className={styles.sectionTitle}>One request, from asking to done</h2>
+          </div>
+
+          <div className={styles.workflowCard}>
+            <div className={styles.workflowCardHeader}>
+              <span className={styles.workflowDot} />
+              <span className={styles.workflowDot} />
+              <span className={styles.workflowDot} />
+              <span className={styles.workflowCardTitle}>“{details.ask}”</span>
             </div>
-
-            <ol className={styles.howItWorksList}>
-              {pageData.howItWorks.map((step, idx) => (
-                <li key={idx} className={styles.howItWorksStep}>
-                  <div className={styles.stepNumber}>{idx + 1}</div>
-                  <div className={styles.stepContent}>
-                    <p className={styles.stepText}>{step}</p>
-                  </div>
+            <ol className={styles.workflowSteps}>
+              {details.steps.map((step) => (
+                <li key={step} className={styles.workflowStep}>
+                  <span className={styles.workflowStepArrow}>→</span>
+                  <span>{step}</span>
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-      )}
-
-      {/* ============== WORKFLOW EXAMPLE ============== */}
-      {pageData.workflowExample && (
-        <section className={styles.section}>
-          <div className={styles.sectionInner}>
-            <div className={styles.sectionHeader}>
-              <span className={styles.sectionBadge}>🎯 Real Workflow</span>
-              <h2 className={styles.sectionTitle}>
-                {pageData.workflowExample.title}
-              </h2>
+            <div className={styles.workflowCardFooter}>
+              <span className={styles.workflowFooterText}>
+                You decide the steps. The model works out what the user wants;
+                your APIs do the work.
+              </span>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div className={styles.workflowCard}>
-              <div className={styles.workflowCardHeader}>
-                <span className={styles.workflowDot} />
-                <span className={styles.workflowDot} />
-                <span className={styles.workflowDot} />
-                <span className={styles.workflowCardTitle}>
-                  Execution trace
-                </span>
+      {/* ============== WHAT YOU BRING ============== */}
+      <section className={styles.section}>
+        <div className={styles.sectionInner}>
+          <div className={styles.sectionHeader}>
+            <span className={styles.sectionBadge}>🔌 What you bring</span>
+            <h2 className={styles.sectionTitle}>What this example needs from you</h2>
+          </div>
+          <div className={styles.outcomesGrid}>
+            {details.bring.map((need) => (
+              <div key={need} className={styles.outcomeCard}>
+                <span className={styles.outcomeCheck}>✓</span>
+                <p className={styles.outcomeText}>{need}</p>
               </div>
-              <ol className={styles.workflowSteps}>
-                {pageData.workflowExample.steps.map((step, idx) => (
-                  <li key={idx} className={styles.workflowStep}>
-                    <span className={styles.workflowStepArrow}>→</span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-              <div className={styles.workflowCardFooter}>
-                <span className={styles.workflowFooterText}>
-                  Every step is deterministic — no LLM in the data path.
-                </span>
-              </div>
-            </div>
+            ))}
           </div>
-        </section>
-      )}
+          <p className={styles.sectionSubtitle}>
+            Import the endpoints from cURL or an OpenAPI file.{" "}
+            <Link href="/documentation/">See how in the docs →</Link>
+          </p>
+        </div>
+      </section>
 
-      {/* ============== OUTCOMES ============== */}
-      {pageData.outcomes && pageData.outcomes.length > 0 && (
-        <section className={styles.section}>
-          <div className={styles.sectionInner}>
-            <div className={styles.sectionHeader}>
-              <span className={styles.sectionBadge}>✨ Outcomes</span>
-              <h2 className={styles.sectionTitle}>
-                What you get
-              </h2>
-            </div>
-
-            <div className={styles.outcomesGrid}>
-              {pageData.outcomes.map((outcome, idx) => (
-                <div key={idx} className={styles.outcomeCard}>
-                  <span className={styles.outcomeCheck}>✓</span>
-                  <p className={styles.outcomeText}>{outcome}</p>
-                </div>
-              ))}
-            </div>
+      {/* ============== QUESTIONS ============== */}
+      <section className={styles.section}>
+        <div className={styles.sectionInner}>
+          <div className={styles.sectionHeader}>
+            <span className={styles.sectionBadge}>💬 Questions</span>
+            <h2 className={styles.sectionTitle}>What teams should ask first</h2>
           </div>
-        </section>
-      )}
+          <div className={styles.faq}>
+            {details.faq.map(([q, a], i) => (
+              <details key={q} open={i === 0}>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============== RELATED ============== */}
+      <section className={styles.section}>
+        <div className={styles.related}>
+          <h2 className={styles.sectionTitle}>
+            {isCompanyType ? "Who else it suits" : "More worked examples"}
+          </h2>
+          <SlideRow label="More solutions" unit="examples">
+            {related.map((item) => (
+              <Link key={item.slug} href={`/solutions/${item.slug}/`} className={styles.relatedCard}>
+                <h3>{item.subHeading}</h3>
+                <p>{item.text}</p>
+              </Link>
+            ))}
+          </SlideRow>
+        </div>
+      </section>
 
       {/* ============== CTA ============== */}
       <section className={styles.ctaSection}>
@@ -200,8 +223,8 @@ export default function SolutionDetailPage({ params }) {
           </div>
           <div className={styles.ctaTrust}>
             <span>🔒 You own your users &amp; auth</span>
-            <span>⚡ 3-minute setup</span>
-            <span>🌟 Free forever tier</span>
+            <span>🖥️ Our cloud or your servers</span>
+            <span>🌟 Start free with Pilot</span>
           </div>
         </div>
       </section>

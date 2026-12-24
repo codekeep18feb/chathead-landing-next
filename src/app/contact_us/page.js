@@ -70,7 +70,7 @@ export default function ContactUs() {
 
   return (
     <div className={styles.contactContainer}>
-      <h2 className={styles.heading}>Contact Us</h2>
+      <h1 className={styles.heading}>Contact Us</h1>
 
       <div className={styles.infoSection}>
         <h3>📧 Email & 📞 Phone</h3>

@@ -1,9 +1,6 @@
 // src/app/layout.js
 
-// Only the icon sets the site uses (solid and brands), not Font Awesome's full bundle.
-import "@fortawesome/fontawesome-free/css/fontawesome.min.css";
-import "@fortawesome/fontawesome-free/css/solid.min.css";
-import "@fortawesome/fontawesome-free/css/brands.min.css";
+// Icons are inline SVG (components/shared/Icon.js), so there is no icon font to load.
 import "./globals.css";
 import { Lexend } from "next/font/google";
 import ClientLayout from "./ClientLayout";
@@ -15,7 +12,7 @@ const lexend = Lexend({ subsets: ["latin"], display: "swap", variable: "--font-l
 export const metadata = {
   title: "Sageion: the CRM-Controlled Agent Runtime for vertical SaaS",
   // title: "Hero Section | Sageion",
-  description: "The CRM-Controlled Agent Runtime for vertical SaaS and CRM teams: AI agents that do real work as each signed-in user, through the APIs you already have. Live the same day, tailored per customer, in our cloud or on your servers.",
+  description: "The CRM-Controlled Agent Runtime for vertical SaaS and CRM teams: AI agents that act for each signed-in user, through your own APIs.",
   icons: {
     icon: "/logo/sageion-logo.png",
   },

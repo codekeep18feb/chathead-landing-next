@@ -1,5 +1,5 @@
 .section {
-  padding: 88px 24px 0;
+  padding: 64px 24px 0;
   max-width: 1200px;
   margin: 0 auto;
   width: 100%;
@@ -129,5 +129,23 @@
 
   .grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* On a phone the badges are two rows to swipe, not a long list */
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: none;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-columns: 78%;
+    grid-auto-flow: column;
+    padding: 4px 4px 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+  }
+
+  .grid > li {
+    scroll-snap-align: start;
   }
 }

@@ -1,5 +1,6 @@
 // src/app/deployment/page.js
 import React from "react";
+import Icon from "../components/shared/Icon";
 import Link from "next/link";
 import styles from "../components/shared/Updates.module.css";
 
@@ -93,7 +94,7 @@ export default function DeploymentPage() {
             <div key={o.key} id={o.key} className={styles.card}>
               <span className={`${styles.status} ${o.status.cls}`}>{o.status.label}</span>
               <div className={styles.cardIcon} style={{ background: o.color }}>
-                <i className={o.icon} />
+                <Icon icon={o.icon} />
               </div>
               <h2 className={styles.cardTitle}>{o.title}</h2>
               <p className={styles.cardSubtitle}>{o.subtitle}</p>

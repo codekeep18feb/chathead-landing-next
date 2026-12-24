@@ -6,6 +6,8 @@ import HeroSectionPage from "./herosection/page";
 import PricingPlansPage from "./components/HeroSection/PricingPlansPage";
 import VideoModal from "./components/shared/VideoModal";
 import { VIDEO_CATALOG } from "./components/shared/videoCatalog";
+import SlideRow from "./components/shared/SlideRow";
+import OpenPanels from "./components/shared/OpenPanels";
 import styles from "./page.module.css";
 import {
   DeployAnywhereSection,
@@ -17,13 +19,16 @@ import { TrustBadgesSection } from "./components/TrustBadges";
 /* ============================================================
    THE STORY (kept short on purpose; detail lives on /platform,
    /why-runtime and /compare):
-   FOR / NOT FOR → THE TRAP → SAME WORKFLOW, TWO WAYS → TWO PIECES OF
+   FOR / NOT FOR → SEE IT RUN (demo + recordings) → THE TRAP → SAME WORKFLOW, TWO WAYS → TWO PIECES OF
    CODE → ONE SETUP INSTEAD OF FIVE PROJECTS → HOW IT WORKS → PROOF
 
    Positioning (decided 2026-12-21): the buyer is the CTO / founder of a
    vertical SaaS or CRM. Restaurants and hotels are the worked example.
    Not a chatbot: agents act as the signed-in user, in the product's own
    assistant. Every claim here is backed by the code (see the docs).
+
+   Length (LAND-62): long card lists are rows (SlideRow, OpenPanels), so there is more to see
+   without a longer page. Add a card to a row before adding a section.
    ============================================================ */
 
 /* ============================================================
@@ -332,7 +337,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className={styles.fitGrid}>
+        <SlideRow label="Who Sageion is for" fit>
           <div className={`${styles.fitCol} ${styles.fitColYes}`}>
             <h3>Sageion is for you if</h3>
             <ul>
@@ -349,6 +354,87 @@ export default function Home() {
               ))}
             </ul>
           </div>
+        </SlideRow>
+      </section>
+
+      {/* ============================================================
+          1b. SEE IT RUN: THE LIVE DEMO AND THE RECORDINGS
+          ============================================================ */}
+
+      <section className={styles.videoStripSection}>
+        <div className={styles.storyHeader}>
+          <span className={styles.storyBadge}>See It Run</span>
+
+          <h2 className={styles.storyTitle}>
+            Don&apos;t Take Our Word for It.{" "}
+            <span className={styles.storyHighlight}>Try to Break It.</span>
+          </h2>
+
+          <p className={styles.storySubtitle}>
+            A live restaurant CRM with agents working in it, and short
+            recordings of real runs: API calls, approvals and forms.
+          </p>
+        </div>
+
+        <SlideRow label="The live demo and recordings" size="wide">
+            <a
+              href="https://demo.sageion.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.demoCard}
+            >
+              <div className={styles.demoCardGlow} />
+              <div className={styles.demoCardContent}>
+                <div className={styles.demoCardIcon}>🚀</div>
+                <h3>Explore the Live Demo</h3>
+                <p>
+                  Ask for a stock check, raise a purchase order, approve it as
+                  the manager, and inspect every API call behind it.
+                </p>
+                <span className={styles.demoCardBtn}>
+                  Open the demo <span>→</span>
+                </span>
+              </div>
+            </a>
+            {VIDEO_TILES.map((tile) => (
+              <button
+                key={tile.id}
+                type="button"
+                className={styles.videoTile}
+                onClick={() => tile.available && openVideoModal(tile.id)}
+                disabled={!tile.available}
+              >
+                <div
+                  className={`${styles.videoTileThumb} ${
+                    !tile.available ? styles.videoTileThumbDisabled : ""
+                  }`}
+                >
+                  <span className={styles.videoTilePlay}>
+                    {tile.available ? "▶" : "🔒"}
+                  </span>
+
+                  <span className={styles.videoTileDuration}>
+                    {tile.duration}
+                  </span>
+                </div>
+
+                <div className={styles.videoTileBody}>
+                  <h3>{tile.label}</h3>
+
+                  <p>{tile.blurb}</p>
+
+                  <span className={styles.videoTileCta}>
+                    {tile.available ? "Watch →" : "Coming soon"}
+                  </span>
+                </div>
+              </button>
+            ))}
+        </SlideRow>
+
+        <div className={styles.compareCta}>
+          <Link href="/platform" className={styles.compareCtaLink}>
+            Explore all capabilities →
+          </Link>
         </div>
       </section>
 
@@ -376,7 +462,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className={styles.storyGrid}>
+        <SlideRow label="The horror story" unit="chapters" wrapClass={styles.horrorRow}>
           {NIGHTMARE.map((item, i) => (
             <div
               key={i}
@@ -397,7 +483,7 @@ export default function Home() {
               <div className={styles.storyStat}>❌ {item.stat}</div>
             </div>
           ))}
-        </div>
+        </SlideRow>
 
         {/* THE RESCUE */}
 
@@ -457,7 +543,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className={styles.waysGrid}>
+        <SlideRow label="The same workflow, two ways" fit unit="ways">
           <div className={styles.waysCol}>
             <h3>Stitching it together yourself</h3>
             <ol>
@@ -474,7 +560,7 @@ export default function Home() {
               ))}
             </ol>
           </div>
-        </div>
+        </SlideRow>
 
         <p className={styles.waysFoot}>
           After launch, yours is a codebase to maintain. Ours is a dashboard:
@@ -498,7 +584,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className={styles.codeGrid}>
+        <SlideRow label="The code you write once" fit>
           <figure className={styles.codeCard}>
             <figcaption>Once, in your app</figcaption>
             <pre>
@@ -511,7 +597,7 @@ export default function Home() {
               <code>{BACKEND_CODE}</code>
             </pre>
           </figure>
-        </div>
+        </SlideRow>
 
         <figure className={styles.resumeCard}>
           <figcaption>
@@ -553,42 +639,29 @@ export default function Home() {
           </p>
         </div>
 
-        <div className={styles.storyGrid}>
-          {ALL_IN_ONE.map((item) => (
-            <div
-              key={item.title}
-              className={`${styles.storyCard} ${styles.storyCardGood}`}
-            >
-              <div
-                className={styles.storyIcon}
-                style={{ background: "#e2e4ff" }}
-              >
-                {item.icon}
-              </div>
-
-              <h3>{item.title}</h3>
-
-              <p>{item.body}</p>
-
-              <div className={styles.storyStat}>
-                Instead of {item.otherwise}
-              </div>
-
-              {item.examples && (
-                <p className={styles.stitchExamples}>
-                  e.g.{" "}
-                  {item.examples.map((ex, k) => (
-                    <React.Fragment key={ex.name}>
-                      {k > 0 && ", "}
-                      {ex.href ? <Link href={ex.href}>{ex.name}</Link> : ex.name}
-                    </React.Fragment>
-                  ))}
-                  , etc.
-                </p>
-              )}
-            </div>
-          ))}
-        </div>
+        <OpenPanels
+          label="What comes in one setup"
+          items={ALL_IN_ONE.map((item) => ({
+            ...item,
+            foot: (
+              <>
+                <div className={styles.storyStat}>Instead of {item.otherwise}</div>
+                {item.examples && (
+                  <p className={styles.stitchExamples}>
+                    e.g.{" "}
+                    {item.examples.map((ex, k) => (
+                      <React.Fragment key={ex.name}>
+                        {k > 0 && ", "}
+                        {ex.href ? <Link href={ex.href}>{ex.name}</Link> : ex.name}
+                      </React.Fragment>
+                    ))}
+                    , etc.
+                  </p>
+                )}
+              </>
+            ),
+          }))}
+        />
 
         <div className={styles.compareCta}>
           <Link href="/compare" className={styles.compareCtaLink}>
@@ -619,7 +692,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className={styles.storyGrid}>
+        <SlideRow label="How it works" fit unit="steps">
           {HOW_IT_WORKS.map((item, i) => (
             <div key={item.step} className={styles.storyCard}>
               <div className={styles.storyIcon}>{i + 1}</div>
@@ -629,7 +702,7 @@ export default function Home() {
               <p>{item.body}</p>
             </div>
           ))}
-        </div>
+        </SlideRow>
 
         <div className={styles.compareCta}>
           <Link href="/why-runtime" className={styles.compareCtaLink}>
@@ -637,125 +710,6 @@ export default function Home() {
           </Link>
         </div>
       </section>
-
-      {/* ============================================================
-          5. SEE IT IN ACTION — VIDEO STRIP
-          ============================================================ */}
-
-      <section className={styles.videoStripSection}>
-        <div className={styles.storyHeader}>
-          <span className={styles.storyBadge}>See It in Action</span>
-
-          <h2 className={styles.storyTitle}>
-            From Business APIs to{" "}
-            <span className={styles.storyHighlight}>Working AI Agents</span>
-          </h2>
-
-          <p className={styles.storySubtitle}>
-            Explore real product recordings showing how SageIon connects APIs,
-            executes workflows, and creates interactive customer experiences.
-          </p>
-        </div>
-
-        <div className={styles.videoStripWrap}>
-          <div className={styles.videoStrip}>
-            {VIDEO_TILES.map((tile) => (
-              <button
-                key={tile.id}
-                type="button"
-                className={styles.videoTile}
-                onClick={() => tile.available && openVideoModal(tile.id)}
-                disabled={!tile.available}
-              >
-                <div
-                  className={`${styles.videoTileThumb} ${
-                    !tile.available ? styles.videoTileThumbDisabled : ""
-                  }`}
-                >
-                  <span className={styles.videoTilePlay}>
-                    {tile.available ? "▶" : "🔒"}
-                  </span>
-
-                  <span className={styles.videoTileDuration}>
-                    {tile.duration}
-                  </span>
-                </div>
-
-                <div className={styles.videoTileBody}>
-                  <h3>{tile.label}</h3>
-
-                  <p>{tile.blurb}</p>
-
-                  <span className={styles.videoTileCta}>
-                    {tile.available ? "Watch →" : "Coming soon"}
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className={styles.videoStripFooter}>
-          <Link href="/platform" className={styles.videoStripMoreBtn}>
-            Explore all capabilities →
-          </Link>
-        </div>
-      </section>
-
-      {/* ============================================================
-          6. PROOF — LIVE DEMO
-          ============================================================ */}
-
-      <section className={styles.demoSection}>
-        <div className={styles.storyHeader}>
-          <span className={styles.storyBadge}>Experience the Runtime</span>
-
-          <h2 className={styles.storyTitle}>
-            Don't Just Watch AI Agents.
-            <br />
-            <span className={styles.storyHighlight}>
-              See Them Execute Real Business Workflows.
-            </span>
-          </h2>
-
-          <p className={styles.storySubtitle}>
-            Explore a reference Restaurant CRM. Trigger AI agents, inspect API
-            calls, and follow business workflows from customer requests to
-            actual backend operations — including human approvals.
-          </p>
-        </div>
-
-        <a
-          href="https://demo.sageion.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.demoCard}
-        >
-          <div className={styles.demoCardGlow} />
-
-          <div className={styles.demoCardContent}>
-            <div className={styles.demoCardIcon}>🚀</div>
-
-            <h3>Explore the Live Demo</h3>
-
-            <p>
-              Experience AI agents running against a reference Restaurant CRM.
-              Explore inventory operations, purchase orders, manager approvals,
-              and other workflows to see how existing backend APIs can power
-              customer-facing AI experiences with minimal changes to your
-              existing systems.
-            </p>
-
-            <span className={styles.demoCardBtn}>
-              Explore Demo Website <span>→</span>
-            </span>
-          </div>
-        </a>
-      </section>
-
-      {/* ============================================================
-          7. PRICING
-          ============================================================ */}
 
       {/* ============================================================
           6b. DEPLOY ANYWHERE: CLOUD / ON-PREM / HYBRID

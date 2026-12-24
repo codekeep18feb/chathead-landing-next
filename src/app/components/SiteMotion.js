@@ -38,7 +38,7 @@ const STORIES = [
   [has("page_waysCol"), "pile"], // step after heavy step
   [has("page_codeCard"), "type"],
   [has("page_resumeCard"), "resume"], // the first half, a wait, then the second half
-  [has("page_storyCardGood"), "snap"], // loose parts lock into one
+  [has("OpenPanels_panel_"), "snap"], // loose parts lock into one
   [`${has("page_proofSection")} ${has("page_storyCard")}`, "run"], // the steps of a run, in order
   [has("page_videoTile"), "screen"],
   [has("page_demoCard"), "launch"],
@@ -69,7 +69,7 @@ const EFFECTS = [
   [cls(extra.flowArrow), "arrow"],
   [`${cls(page.videoTile)}:not(:disabled) ${cls(page.videoTilePlay)}`, "ring"],
 ];
-const LIVE = pick(page.rescueCard, page.demoCard, page.finalCtaRow, page.videoStrip, extra.flow);
+const LIVE = pick(page.rescueCard, page.demoCard, page.finalCtaRow, page.videoTile, extra.flow);
 
 const usable = (el) => el && !el.closest(SKIP);
 /* The outermost card, so a card inside a card does not move twice. */

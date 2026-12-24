@@ -211,9 +211,9 @@ const Steps = ({ items }) => {
           <div className={styles["step-number"]}>{index + 1}</div>
           <div className={styles["step-content"]}>
             {step.title && (
-              <h4 className={styles["step-title"]}>
+              <h3 className={styles["step-title"]}>
                 <MarkedText>{step.title}</MarkedText>
-              </h4>
+              </h3>
             )}
             <div className={styles["step-description"]}>
               <ContentRenderer content={step.content} />

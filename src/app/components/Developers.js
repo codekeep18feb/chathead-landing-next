@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Icon from "./shared/Icon";
 import styles from "./CommonDropdown.module.css";
 
 const Developers = ({ onCloseModal, onCloseMenu }) => {
@@ -39,7 +40,7 @@ const Developers = ({ onCloseModal, onCloseMenu }) => {
                 onClick={handleLinkClick}
               >
                 <div className={styles.linkIcon}>
-                  <i className="fas fa-book-open"></i>
+                  <Icon icon="fas fa-book-open" />
                 </div>
                 <div className={styles.linkContent}>
                   <h3>Documentation</h3>
@@ -54,7 +55,7 @@ const Developers = ({ onCloseModal, onCloseMenu }) => {
                 onClick={handleLinkClick}
               >
                 <div className={styles.linkIcon}>
-                  <i className="fas fa-code"></i>
+                  <Icon icon="fas fa-code" />
                 </div>
                 <div className={styles.linkContent}>
                   <h3>API Reference</h3>
@@ -69,7 +70,7 @@ const Developers = ({ onCloseModal, onCloseMenu }) => {
                 onClick={handleLinkClick}
               >
                 <div className={styles.linkIcon}>
-                  <i className="fab fa-github"></i>
+                  <Icon icon="fab fa-github" />
                 </div>
                 <div className={styles.linkContent}>
                   <h3>GitHub</h3>
@@ -84,7 +85,7 @@ const Developers = ({ onCloseModal, onCloseMenu }) => {
                 onClick={handleLinkClick}
               >
                 <div className={styles.linkIcon}>
-                  <i className="fas fa-download"></i>
+                  <Icon icon="fas fa-download" />
                 </div>
                 <div className={styles.linkContent}>
                   <h3>SDKs & Libraries</h3>

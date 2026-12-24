@@ -1,5 +1,6 @@
 // src/app/components/ImageSlider.js
 import React, { useState } from "react";
+import Icon from "./shared/Icon";
 import styles from "./HowSectionSty.module.css";
 
 
@@ -30,7 +31,7 @@ const ImageSlider = ({ images, onClose,}) => {
           onClick={onClose}
           style={{ cursor: "pointer", textAlign: "right" }}
         >
-          <i className="fa-solid fa-xmark" style={{ fontSize: "24px" }} aria-hidden="true"></i>
+          <Icon icon="fa-solid fa-xmark" style={{ fontSize: "24px" }} />
         </div> */}
 
         {/* <img src={images[0]} alt="addChat" /> */}

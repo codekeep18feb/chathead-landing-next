@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Icon from "../components/shared/Icon";
 import Link from "next/link";
 import styles from "../platform/RootPages.module.css";
 import { solutionList, patterns } from "../data/solutionList";
@@ -50,7 +51,7 @@ function SolutionsRootPage() {
                 {item.iconType === "svg" ? (
                   <img src={`/${item.icon}`} alt={item.subHeading} width={28} height={28} />
                 ) : (
-                  <i className={`${item.icon} ${styles["card-icon"]}`}></i>
+                  <Icon icon={item.icon} className={styles["card-icon"]} />
                 )}
               </div>
               <h3 className={styles.subHeading}>{item.subHeading}</h3>
@@ -65,17 +66,17 @@ function SolutionsRootPage() {
         <h2 className={styles.heading}>Who We Serve</h2>
         <div className={styles.cards}>
           {solutionList.company_type.map((item, index) => (
-            <div className={styles.card} key={index}>
+            <Link href={`/solutions/${item.slug}`} className={styles.card} key={index}>
               <div className={styles.icon_wrapper}>
                 {item.iconType === "svg" ? (
                   <img src={`/${item.icon}`} alt={item.subHeading} width={28} height={28} />
                 ) : (
-                  <i className={`${item.icon} ${styles["card-icon"]}`}></i>
+                  <Icon icon={item.icon} className={styles["card-icon"]} />
                 )}
               </div>
               <h3 className={styles.subHeading}>{item.subHeading}</h3>
               <p className={styles.text}>{item.text}</p>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

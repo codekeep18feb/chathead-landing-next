@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-62.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-65.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -188,3 +188,12 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       off for reduced motion (`components/SiteMotion.js`, `siteMotion.css`) (2026-12-24)
 - [x] LAND-61 Home "Two pieces of code" was one-time setup only: now "Set it up once, then code only what has to wait",
       with a short `resumeChain()` example (2026-12-24)
+- [x] LAND-62 A shorter home page with the same content: long card lists are rows (`shared/SlideRow.js`: wheel, arrows, swipe,
+      keys; the wheel is taken only after the visitor points at the row) and opening panels (`shared/OpenPanels.js`); the live
+      demo and recordings moved up; two-column footer on phones. 14,732 to about 11,900 px on a desktop, 21,858 to 14,296 on
+      a phone. Font Awesome's font is gone: icons are inline (`shared/Icon.js`, add new ones there) (2026-12-24)
+- [x] LAND-63 Search: the 15 solution pages have their own titles, an example, what to bring and questions with FAQ data
+      (`data/solutionDetails.js`); solution pages and published posts are in the sitemap; BlogPosting data on articles;
+      one h1 on /roadmap and /contact_us; shorter descriptions; contrast and heading-order fixes (2026-12-24)
+- [ ] LAND-64 Count visits and sign-up clicks. Needs the owner's choice of tool: a new vendor means a compliance check
+      (sub-processor list, privacy policy) first.

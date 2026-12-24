@@ -1,0 +1,121 @@
+.wrap {
+  --card: 316px;
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.wide {
+  --card: 344px;
+}
+
+.track {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  margin: 0;
+  padding: 8px 4px 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding: 4px;
+  scrollbar-width: none;
+  text-align: left;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+/* The wheel glides: snapping would fight it */
+.track[data-wheel] {
+  scroll-snap-type: none;
+}
+
+.track:focus-visible {
+  outline: 2px solid var(--primary-color, #3b4bf8);
+  outline-offset: 2px;
+  border-radius: 18px;
+}
+
+.track > * {
+  flex: 0 0 min(var(--card), 84%);
+  min-width: 0;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+}
+
+/* Fades say there is more that way */
+.track[data-more-right] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+}
+
+.track[data-more-left] {
+  mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent);
+}
+
+.track[data-more-left][data-more-right] {
+  mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+}
+
+@media (min-width: 861px) {
+  .fit .track {
+    overflow: visible;
+  }
+
+  .fit .track > * {
+    flex: 1 1 0;
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 44px;
+}
+
+.controls button {
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--primary-color, #3b4bf8);
+  background: #ffffff;
+  border: 1px solid #d6dbea;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.controls button:hover:not(:disabled) {
+  color: #ffffff;
+  background: var(--primary-color, #3b4bf8);
+}
+
+.controls button:disabled {
+  color: #a3adbd;
+  cursor: default;
+}
+
+.rail {
+  position: relative;
+  width: 120px;
+  height: 4px;
+  background: #e2e6f0;
+  border-radius: 999px;
+}
+
+.rail span {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: var(--primary-color, #3b4bf8);
+  border-radius: 999px;
+}
+
+.count {
+  font-size: 13px;
+  color: var(--row-note, #5b6478);
+}

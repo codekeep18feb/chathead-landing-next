@@ -2,12 +2,16 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { preload } from "react-dom";
 import styles from "./HeroSection.module.css";
 import ChatComponent from "../ChatComponent";
 import VideoModal from "../shared/VideoModal";
 import { VIDEO_CATALOG } from "../shared/videoCatalog";
 
 const HeroSection = () => {
+  // The largest thing on the first screen: fetch it with the page, not after the styles
+  preload("/video/video1-poster.webp", { as: "image", fetchPriority: "high" });
+
   const [currentVideo, setCurrentVideo] = useState(0);
   const [typedText, setTypedText] = useState("");
   const [videoModalOpen, setVideoModalOpen] = useState(false);
