@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-60.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-61.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -182,3 +182,7 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       (fix/live-chat-claims, 2026-12-21). When live chat ships, write a new page for it.
 - [ ] LAND-12 Replace the illustrative numbers with real ones from the first production customer
       (setup time, operations run, approval turnaround) and add a case study with their permission.
+- [x] LAND-60 The site moves and answers the visitor: each component arrives the way its subject works (approval waits
+      and resumes, code types, badges are stamped, connectors plug in), a light follows the cursor over cards,
+      buttons lean and ripple, lists follow the reader; docs, legal and articles only get a progress line and headings;
+      off for reduced motion (`components/SiteMotion.js`, `siteMotion.css`) (2026-12-24)

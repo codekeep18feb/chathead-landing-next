@@ -6,6 +6,7 @@ import { useState } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Modal from "./components/Modal";
+import SiteMotion from "./components/SiteMotion";
 
 export default function ClientLayout({ children }) {
   const [modalContent, setModalContent] = useState("");
@@ -42,6 +43,8 @@ export default function ClientLayout({ children }) {
         visible={modalVisible}
         onClose={closeModal}
       />
+
+      <SiteMotion />
 
       <Footer />
     </>
