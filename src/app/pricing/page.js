@@ -84,10 +84,10 @@ function Pricing() {
       description: "Larger platforms with their own volumes, contracts or servers.",
       badge: null,
       keyFeatures: [
-        "Users, AI Messages & Invocations Sized to You",
+        "Sized to You: Apps, Users & AI Messages Agreed in Your Contract",
         "Up to 50 Team Members",
         "Custom SLA",
-        "24/7 Priority Support",
+        "24/7 Support for Urgent Problems",
         "Dedicated Account Manager",
       ],
     },

@@ -192,9 +192,9 @@ const PricingPlansPage = () => {
               </td>
 
               <td className={styles.highlightCell}>
-                Limits sized to your volume · Up to 50
-                team members · Custom SLA · Dedicated account manager · 24/7
-                support
+                Sized to you: apps, users and AI messages agreed in your
+                contract · Up to 50 team members · Custom SLA · Dedicated account
+                manager · 24/7 support for urgent problems
               </td>
 
               <td className={styles.actionCell}>

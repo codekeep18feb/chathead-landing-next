@@ -31,7 +31,7 @@ const featureDescriptions = {
   "Remove Branding": "Hide 'Powered by Sageion' in your chat widget, per app. If you move to Pilot, it shows again.",
   "Priority Support": "Get faster help from our support team.",
   "Dedicated Account Manager": "Single point of contact for support and strategy.",
-  "24/7 Priority Support": "Round-the-clock premium support availability.",
+  "Support Hours": "When our team answers. On Dedicated, urgent problems (your agents are down or failing for your users) are answered day and night, and everything else in office hours. Response times are in your contract.",
   "SLA": "Service Level Agreement for uptime and reliability.",
   "On-Prem Deployment": "Run Sageion on your own servers. Sold as a separate yearly licence, with a free 30-day evaluation: see On-prem licences below.",
   "Custom AI Training": "Train AI models specifically for your domain or proprietary data.",
@@ -89,7 +89,7 @@ const groupedFeatures = {
     { label: "Remove Branding", values: ["❌", "✅", "✅"] },
     { label: "Priority Support", values: ["❌", "✅", "✅"] },
     { label: "Dedicated Account Manager", values: ["❌", "❌", "✅"] },
-    { label: "24/7 Priority Support", values: ["❌", "❌", "✅"] },
+    { label: "Support Hours", values: ["Office hours", "Office hours", "24/7 for urgent problems"] },
     { label: "SLA", values: ["❌", "❌", "✅ Custom"] },
   ],
   "Contracts & On-Prem": [
@@ -253,10 +253,10 @@ const ComparisonTable = () => {
             <h4>Dedicated</h4>
             <p>Annual contract • Sized to you</p>
             <ul>
-              <li>Users, AI Messages & Invocations Sized to You</li>
+              <li>Sized to You: Apps, Users &amp; AI Messages Agreed in Your Contract</li>
               <li>Up to 50 Team Members</li>
               <li>Custom SLA</li>
-              <li>24/7 Priority Support</li>
+              <li>24/7 Support for Urgent Problems</li>
             </ul>
           </div>
         </div>
