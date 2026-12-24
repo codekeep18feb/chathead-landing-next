@@ -2080,10 +2080,57 @@ iframe {
   color: #e2e8f0;
 }
 
+/* The per-workflow code: pause | waiting | resume */
+.resumeCard {
+  max-width: 1080px;
+  margin: 20px auto 0;
+  overflow: hidden;
+  text-align: left;
+  color: #e2e8f0;
+  background: #0f172a;
+  border: 1px solid #3b4bf8;
+  border-radius: 16px;
+  box-shadow: 0 14px 40px rgba(59, 75, 248, 0.18);
+}
+
+.resumeCard figcaption {
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #1e1b4b;
+}
+
+.resumeFlow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+}
+
+.resumeFlow pre {
+  margin: 0;
+  padding: 16px 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.resumeWait {
+  justify-self: center;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #fcd34d;
+  border: 1px dashed #f59e0b;
+  border-radius: 999px;
+}
+
 @media (max-width: 860px) {
   .fitGrid,
   .waysGrid,
-  .codeGrid {
+  .codeGrid,
+  .resumeFlow {
     grid-template-columns: minmax(0, 1fr);
   }
 }

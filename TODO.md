@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-61.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-62.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -186,3 +186,5 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       and resumes, code types, badges are stamped, connectors plug in), a light follows the cursor over cards,
       buttons lean and ripple, lists follow the reader; docs, legal and articles only get a progress line and headings;
       off for reduced motion (`components/SiteMotion.js`, `siteMotion.css`) (2026-12-24)
+- [x] LAND-61 Home "Two pieces of code" was one-time setup only: now "Set it up once, then code only what has to wait",
+      with a short `resumeChain()` example (2026-12-24)

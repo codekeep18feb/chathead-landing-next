@@ -30,6 +30,10 @@
   /* ---------- Code types itself in, line by line ---------- */
   [data-as="type"][data-m="in"] pre { animation: m-type 1.8s steps(14) calc(var(--m-delay, 0ms) + 0.35s) backwards; }
 
+  [data-as="resume"][data-m="in"] pre:first-child { animation: m-type 0.5s steps(2) 0.35s backwards; }
+  [data-as="resume"][data-m="in"] [class*="resumeWait"] { animation: m-await 2.6s ease-in-out 0.9s backwards; }
+  [data-as="resume"][data-m="in"] pre:last-child { animation: m-type 0.5s steps(2) 3s backwards; }
+
   /* ---------- Loose parts fly in from their own sides and lock into one ---------- */
   [data-as="snap"][data-m="in"] { animation: m-snap 0.75s cubic-bezier(0.3, 1.25, 0.5, 1) var(--m-delay, 0ms) backwards; --dx: -46px; --dy: 18px; --turn: -4deg; }
   [data-as="snap"][data-m="in"]:nth-child(3n) { --dx: 46px; --turn: 4deg; }

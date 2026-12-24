@@ -168,6 +168,14 @@ app.post("/auth/client-user-token", (req, res) => {
 });`;
 
 
+/* The code a customer writes per workflow, and only when a step has to wait. Same calls as the
+   docs (backendIntegration.js), which hold the full example. */
+const WAIT_CODE = `// your approval API keeps the ticket
+const ticket = getCorrelationId(req);`;
+
+const RESUME_CODE = `// the manager said yes
+resumeChain(ticket, 200, { approved: true });`;
+
 /* ============================================================
    2. ONE SETUP INSTEAD OF FIVE PROJECTS
    Jobs, not brand names: the named comparison lives on /compare.
@@ -479,30 +487,46 @@ export default function Home() {
         <div className={styles.storyHeader}>
           <span className={styles.storyBadge}>For your developers</span>
           <h2 className={styles.storyTitle}>
-            Two Pieces of Code.
+            Set It Up Once.
             <br />
-            <span className={styles.storyHighlight}>The Rest Is Setup.</span>
+            <span className={styles.storyHighlight}>Then Code Only What Has to Wait.</span>
           </h2>
           <p className={styles.storySubtitle}>
-            One script tag in your app, one login endpoint on your server.
-            Every agent after that is built in the dashboard.
+            One script tag and one login endpoint, written once for all your
+            agents. APIs that answer right away need no Sageion code at all. You
+            add a line only when a step waits for a person or a slow job.
           </p>
         </div>
 
         <div className={styles.codeGrid}>
           <figure className={styles.codeCard}>
-            <figcaption>In your app</figcaption>
+            <figcaption>Once, in your app</figcaption>
             <pre>
               <code>{FRONTEND_CODE}</code>
             </pre>
           </figure>
           <figure className={styles.codeCard}>
-            <figcaption>On your server</figcaption>
+            <figcaption>Once, on your server</figcaption>
             <pre>
               <code>{BACKEND_CODE}</code>
             </pre>
           </figure>
         </div>
+
+        <figure className={styles.resumeCard}>
+          <figcaption>
+            Only when a step has to wait
+          </figcaption>
+          <div className={styles.resumeFlow}>
+            <pre>
+              <code>{WAIT_CODE}</code>
+            </pre>
+            <span className={styles.resumeWait}>⏳ Minutes or days pass</span>
+            <pre>
+              <code>{RESUME_CODE}</code>
+            </pre>
+          </div>
+        </figure>
 
         <div className={styles.compareCta}>
           <Link href="/documentation/" className={styles.compareCtaLink}>

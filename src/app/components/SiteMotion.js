@@ -37,6 +37,7 @@ const STORIES = [
   [has("page_waysColGood"), "approval"], // runs, waits for the manager, resumes
   [has("page_waysCol"), "pile"], // step after heavy step
   [has("page_codeCard"), "type"],
+  [has("page_resumeCard"), "resume"], // the first half, a wait, then the second half
   [has("page_storyCardGood"), "snap"], // loose parts lock into one
   [`${has("page_proofSection")} ${has("page_storyCard")}`, "run"], // the steps of a run, in order
   [has("page_videoTile"), "screen"],
