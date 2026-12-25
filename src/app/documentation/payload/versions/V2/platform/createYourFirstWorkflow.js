@@ -53,7 +53,7 @@ export const createYourFirstWorkflow = [
   },
   {
     tag_type: "p",
-    text: "In the visual builder, you drag three API nodes onto the canvas and connect them in sequence. Here is what the parent-child mapping looks like:"
+    text: "In **App Agents & Servers → ChainApis**, you pick the first API, then the API that follows it for each status code, and choose which fields go from one step to the next (**Auto-Map** fills in the ones with the same name). Here is what the three steps look like:"
   },
   {
     tag_type: "steps",
