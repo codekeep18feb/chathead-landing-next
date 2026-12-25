@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-81.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-83.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -205,6 +205,10 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-74 On-prem guide: `./install.sh email` instead of editing .env (docs/land-74-email-command, 2026-12-25; publish only with the
       installer that has RUN-71)
 - [x] LAND-73 On-prem guide: what SMTP is for, the port (587, STARTTLS) and how to apply a change (docs/land-73-smtp-details, 2026-12-25)
+- [x] LAND-82 Every main page says what it takes from a developer (shared/DevEffort.js, facts per page). Fixed on the way: an emailed
+  code lasts one page load, not "until the token expires"; chain steps are added, not drawn (same branch, 2026-12-25)
+- [x] LAND-81 Cloud, on-prem and Windows made easier to follow: which one to pick, the cloud path in five steps, Windows preparation
+  before the install steps instead of after (branch docs/land-81-cloud-onprem-windows, 2026-12-25)
 - [x] LAND-80 Docs: approvals happen in the customer's own system (no Approve/Reject card in the chat), what the chat says when no
   answer comes in time, and emailed codes are for signed-out visitors (branch docs/land-80-approvals-and-codes, 2026-12-25)
 - [x] LAND-79 Site claims checked against the code and corrected: retries, If/Else, "set up like another app" copying, hosted AI

@@ -4,6 +4,7 @@
 import React from "react";
 import Link from "next/link";
 import styles from "./WhyRuntime.module.css";
+import DevEffort from "../components/shared/DevEffort";
 
 export default function WhyRuntimePage() {
   const comparisons = [
@@ -179,6 +180,8 @@ export default function WhyRuntimePage() {
           </div>
         </div>
       </section>
+
+      <DevEffort page="runtime" />
 
       <section className={styles.ctaSection}>
         <h2 className={styles.ctaTitle}>

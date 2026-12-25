@@ -4,6 +4,7 @@ import React, { useRef, useState } from "react";
 import styles from "./pricing.module.css";
 import ComparisonTable from "./ComparisonTable";
 import OnPremLicences from "./OnPremLicences";
+import DevEffort from "../components/shared/DevEffort";
 
 function Pricing() {
   const [billingCycle, setBillingCycle] = useState("monthly");
@@ -217,6 +218,8 @@ function Pricing() {
           Top-ups you bought stay yours.
         </div>
       </div>
+
+      <DevEffort page="pricing" />
 
       {/* ===== ON-PREM LICENCES ===== */}
       <OnPremLicences />

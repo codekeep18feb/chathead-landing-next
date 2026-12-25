@@ -11,11 +11,11 @@ export const prerequisites = [
       {
         tag_type: "callout",
         type: "info",
-        title: "On your own server?",
+        title: "Nothing to install here",
         children: [
           {
             tag_type: "p",
-            text: "These steps are for Sageion Cloud. You need a licence and an install first. See the on-prem guide.",
+            text: "These steps are for Sageion Cloud, and a browser on Windows, Mac or Linux is enough. Want it on your own server? Follow the on-prem guide instead.",
             link_parts: [{ text: "on-prem guide", link: "/documentation/on-prem/" }],
           },
         ],

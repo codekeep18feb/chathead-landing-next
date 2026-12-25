@@ -145,7 +145,7 @@ const DIY_STEPS = [
 const SAGEION_STEPS = [
   "Paste your three API calls as cURL, or import an OpenAPI file.",
   "Register your login endpoint once. It returns an encrypted token for any user.",
-  "Draw the chain in Canvas View: stock check, purchase order, then a Manual approval step.",
+  "Add the steps in the dashboard: stock check, purchase order, then a Manual approval step.",
   "Design what users see for each answer in the Preview Tester. No front-end code.",
   "When the manager approves, your backend calls resumeChain().",
   "Add the assistant: mount() once, updateUid() when someone signs in.",

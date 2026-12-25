@@ -1,6 +1,7 @@
 // src/app/compare/page.js
 import Link from "next/link";
 import styles from "./compare.module.css";
+import DevEffort from "../components/shared/DevEffort";
 import { COMPARISONS } from "./data";
 import Matrix from "./Matrix";
 import Cta from "./Cta";
@@ -37,6 +38,8 @@ export default function ComparePage() {
         </p>
         <Matrix />
       </section>
+
+      <DevEffort page="runtime" />
 
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>Side by side</h2>
