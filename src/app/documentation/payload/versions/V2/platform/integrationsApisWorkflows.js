@@ -96,6 +96,21 @@ const integrationsApisWorkflowsPayload = [  {
       "branch. [[{{ po_id }}]] is mapped from Step 2's response the same way.",
   },
   {
+    tag_type: "callout",
+    type: "warning",
+    title: "Your system needs the correlation ID to resume",
+    children: [
+      {
+        tag_type: "p",
+        text:
+          "Only a step with Async Callback (Webhook) turned on sends it, in the " +
+          "X-Correlation-ID header. Turn it on for Step 2, save the ID with the order and " +
+          "resume Step 2 when the order exists. The same ID then resumes the approval. A " +
+          "waiting step ends after 10 minutes unless you raise its timeout.",
+      },
+    ],
+  },
+  {
     tag_type: "code_with_copy",
     language: "bash",
     code: `curl -s -X PATCH http://api.yourcrm.com/purchase-orders/{{ po_id }}/approve \\

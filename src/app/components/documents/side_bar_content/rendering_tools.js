@@ -6,6 +6,7 @@
 // rendering_interactive.js; they receive their inner content already rendered from here.
 
 import React from "react";
+import Link from "next/link";
 import styles from "./renderingToolSty.module.css";
 import YouTubeEmbed from "../../YouTubeVideo";
 import "./style_globle.css";
@@ -102,6 +103,23 @@ const CollapsibleSection = ({ heading, children, defaultOpen = false }) => {
   );
 };
 
+// Which docs you are reading: Sageion Cloud or your own server. Two real links, one page each.
+const HostingSwitch = ({ items, current }) => (
+  <nav className={styles.hostingSwitch} aria-label="Where Sageion runs">
+    {items.map((item) => (
+      <Link
+        key={item.key}
+        href={item.href}
+        className={styles.hostingOption}
+        aria-current={item.key === current ? "page" : undefined}
+      >
+        <span className={styles.hostingTitle}>{item.title}</span>
+        <span className={styles.hostingText}>{item.text}</span>
+      </Link>
+    ))}
+  </nav>
+);
+
 // The page's opening: where to start, by reader.
 const StartCards = ({ items }) => (
   <div className={styles.startCards}>
@@ -146,8 +164,8 @@ const renderTextWithElements = (text, linkParts) => {
         <a
           key={`link-${index}`}
           href={part.link}
-          target="_blank"
-          rel="noopener noreferrer"
+          // Our own pages open in this tab; other sites in a new one.
+          {...(part.link.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
         >
           {part.text}
         </a>
@@ -546,6 +564,9 @@ const ContentRenderer = ({ content, groupSections = false, bare = false }) => {
                 <ContentRenderer content={item.children} />
               </MessageTip>
             );
+
+          case "hosting_switch":
+            return <HostingSwitch key={index} items={item.items} current={item.current} />;
 
           case "start_cards":
             return <StartCards key={index} items={item.items} />;

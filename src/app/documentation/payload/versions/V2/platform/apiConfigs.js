@@ -72,7 +72,7 @@ const apiConfigsPayload = [
               "Click \"Auto Generate API Template\". The \"Generated API Template\" tab shows " +
               "the URL, headers, query parameters and payload with placeholders such as " +
               "[[{{ order_id }}]]. The AI agent fills these in from the conversation. Edit " +
-              "them as needed; the payload must stay valid JSON.",
+              "them as needed; a JSON payload must stay valid JSON.",
           },
         ],
       },
@@ -165,7 +165,8 @@ const apiConfigsPayload = [
     text:
       "If your API finishes its work later, turn on \"Async Callback (Webhook)\": Sageion " +
       "waits for your system to send a callback event (its name is set from the config) " +
-      "before continuing. The default timeout is 600 seconds.",
+      "before continuing. The box appears once the config is saved or imported from cURL. The " +
+      "default timeout is 600 seconds: raise it when a person has to approve something.",
   },
   {
     tag_type: "h4",

@@ -25,7 +25,7 @@ export const clientIntegration = [
         children: [
           {
             tag_type: "p",
-            text: "Call [[mount({ appId, apiKey, region, match })]] once per page load. Then call [[updateUid(uid)]] whenever the current user changes — logged in, logged out, or switched. That's the entire contract.",
+            text: "Once you know who is signed in, call [[mount({ appId, apiKey, region, match })]] once per page load. Then call [[updateUid(uid)]] whenever the current user changes — logged in, logged out, or switched. That's the entire contract.",
           },
         ],
       },
@@ -42,7 +42,7 @@ export const clientIntegration = [
             tag_type: "ol",
             items: [
               { tag_type: "li", text: "Load the Sageion bundle script once, in your app's HTML shell. It includes its own Socket.IO client." },
-              { tag_type: "li", text: "Call [[mount(...)]] exactly once, in your app's bootstrap. It handles [[setUp()]] and [[initialize()]] internally, in the right order, with the right state." },
+              { tag_type: "li", text: "Wait until your app knows who is signed in, then call [[mount(...)]] exactly once and [[updateUid()]] on the next line. If you mount first and the user arrives a moment later, the chat can stay a guest. [[mount()]] handles [[setUp()]] and [[initialize()]] internally, in the right order, with the right state." },
               { tag_type: "li", text: "When the current user changes, call [[handle.updateUid(uid)]]. Never call [[mount()]] again — one mount per page load." },
             ],
           },
@@ -65,7 +65,7 @@ export const clientIntegration = [
               { tag_type: "li", text: "The SDK calls [[setUp()]] internally. On success it calls [[initialize()]] with the current uid (or anonymous if none)." },
               { tag_type: "li", text: "When the current user changes, call [[handle.updateUid(newUid)]] or [[handle.updateUid(null)]] for logout. The SDK re-runs [[initialize()]] with the new payload." },
               { tag_type: "li", text: "On route changes that no longer match, the SDK tears the widget down. When a route matches again, it re-mounts. You do not call anything." },
-              { tag_type: "li", text: "On page unload (rare), call [[handle.unmount()]] to tear down cleanly. Optional — the SDK handles it on [[beforeunload]]." },
+              { tag_type: "li", text: "To remove the chat yourself, call [[handle.unmount()]]. Closing or reloading the page needs nothing." },
             ],
           },
         ],
@@ -124,10 +124,30 @@ handle.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_has
               {
                 tag_type: "ul",
                 items: [
-                  { tag_type: "li", text: "A visitor can change any uid your page passes to the widget. Pass [[{ userHash }]] with it, made on your server by [[signIdentity(uid)]] (@sageion/node 0.2.9 or later), so Sageion acts only for users you vouched for." },
+                  { tag_type: "li", text: "A visitor can change any uid your page passes to the widget. Pass [[{ userHash }]] with it, made on your server by [[signIdentity(uid)]] (@sageion/node 0.2.10 or later), so Sageion acts only for users you vouched for." },
                   { tag_type: "li", text: "Never put your REST API key or a client secret in page JavaScript. Anyone can read them there and act as any of your users." },
-                  { tag_type: "li", text: "[[userHash]] is HMAC-SHA256 of the uid with your REST API key. Send it from day one: by default an unsigned uid is still accepted and only recorded. Once you send hashes, write to support@sageion.com to have your app refuse unsigned ones." },
+                  { tag_type: "li", text: "[[userHash]] is HMAC-SHA256 of the uid with your REST API key. Send it from day one: by default an unsigned uid is still accepted and only recorded. Once you send hashes, turn on [[Only signed user ids]] in the admin (below)." },
                 ],
+              },
+            ],
+          },
+          {
+            tag_type: "callout",
+            type: "info",
+            title: "Require signed user ids",
+            children: [
+              {
+                tag_type: "ol",
+                items: [
+                  { tag_type: "li", text: "On your server, sign the id when a user signs in: [[signIdentity(uid)]] from @sageion/node, or HMAC-SHA256 of the uid with your REST API key, as lowercase hex." },
+                  { tag_type: "li", text: "In the page, pass it along: [[handle.updateUid(uid, { userHash })]]." },
+                  { tag_type: "li", text: "In the admin, open your app's Credentials page. [[Only signed user ids]] shows how many signed and unsigned checks there were in the last 7 days." },
+                  { tag_type: "li", text: "When there are no unsigned ones any more, turn it on. It takes up to 5 minutes. From then on an unsigned or wrongly signed user is asked to sign in again." },
+                ],
+              },
+              {
+                tag_type: "p",
+                text: "Only the account owner can turn it on or off. Guests are not affected, and a user who proves who they are with a one-time code needs no signature for that session.",
               },
             ],
           },
@@ -162,7 +182,7 @@ handle.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_has
                 tag_type: "ul",
                 items: [
                   { tag_type: "li", text: "[[handle.updateUid(uid)]] — set the current user. Pass null for anonymous / logged out." },
-                  { tag_type: "li", text: "[[handle.unmount()]] — tear down the widget and stop watching routes. Rarely needed (the SDK handles page unload)." },
+                  { tag_type: "li", text: "[[handle.unmount()]] — tear down the widget and stop watching routes. Rarely needed." },
                   { tag_type: "li", text: "[[handle.isMounted()]] — true if the widget is currently mounted and live." },
                 ],
               },
@@ -259,12 +279,25 @@ await window.sageion_os.initialize({});`,
       },
       {
         tag_type: "p",
-        text: "Locate your app's root HTML shell (usually [[index.html]] or a base layout template) and insert the Sageion bundle. It includes its own Socket.IO client, so you do not need a separate Socket.IO script.",
+        text: "Locate your app's root HTML shell (usually [[index.html]] or a base layout template) and insert the Sageion bundle. It includes its own Socket.IO client, so you do not need a separate Socket.IO script. The chat bubble's icon comes from Font Awesome 6: skip that line if your page already loads it. Your app's **Credentials** page has this code ready to copy, with your keys filled in.",
       },
       {
         tag_type: "code_with_copy",
-        code: `<script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js"></script>`,
+        code: `<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js"></script>`,
         language: "html",
+      },
+      {
+        tag_type: "callout",
+        type: "info",
+        title: "On your own server?",
+        children: [
+          {
+            tag_type: "p",
+            text: "Use the code on your app's **Credentials** page: the script comes from your own address, not from the one above. See the on-prem guide.",
+            link_parts: [{ text: "on-prem guide", link: "/documentation/on-prem/#op_widget" }],
+          },
+        ],
       },
       {
         tag_type: "callout",
@@ -313,7 +346,7 @@ await window.sageion_os.initialize({});`,
         children: [
           {
             tag_type: "p",
-            text: "The binding contract is the three rules above — load scripts in order, call [[mount()]] once, call [[updateUid()]] on every auth change. The code below shows one valid implementation per framework. Place the mount wherever your app already boots (root layout, a dedicated component, a global provider) and call [[updateUid()]] from wherever your app already tracks the current user. The structure is yours; the contract is not negotiable.",
+            text: "The binding contract is the three rules above — load the script, call [[mount()]] once the user is known, call [[updateUid()]] on every auth change. The code below shows one valid implementation per framework. Place the mount wherever your app already boots (root layout, a dedicated component, a global provider) and call [[updateUid()]] from wherever your app already tracks the current user. The structure is yours; the contract is not negotiable.",
           },
         ],
       },
@@ -326,7 +359,8 @@ await window.sageion_os.initialize({});`,
             content: [
               {
                 tag_type: "code_with_copy",
-                code: `<script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js"></script>
+                code: `<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js"></script>
 
 <script>
   (async () => {
@@ -338,11 +372,13 @@ await window.sageion_os.initialize({});`,
         match: "/",
       });
 
-      // window.onAuthChanged is your own global, not an SDK method.
-      // Call it from wherever your app already tracks the current user.
+      // Your own function, not an SDK method. Call it whenever the user changes.
       window.onAuthChanged = (user) => {
         handle.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_hash } : undefined);
       };
+
+      // And once now, with the user your page already knows (or null).
+      window.onAuthChanged(window.currentUser || null);
     } catch (err) {
       console.error("[Sageion] mount failed:", err);
     }
@@ -367,42 +403,31 @@ await window.sageion_os.initialize({});`,
 import { useAuth } from "./context/AuthContext";
 
 function App() {
+  useSageion();
+  return <YourApp />;
+}
+
+function useSageion() {
+  const { user, loading } = useAuth();
   const handleRef = useRef(null);
-  const bootedRef = useRef(false);
 
   useEffect(() => {
-    if (bootedRef.current) return;
-    bootedRef.current = true;
-
-    (async () => {
-      try {
+    if (loading) return; // wait until you know who is signed in
+    try {
+      if (!handleRef.current) {
         handleRef.current = window.sageion_os.mount({
           appId: "your_app_id",
           apiKey: "YOUR_AUTH_KEY",
           region: "US",
           match: "/",
         });
-      } catch (err) {
-        console.error("[Sageion] mount failed:", err);
       }
-    })();
-  }, []);
-
-  useSageionUserSync(handleRef);
-  return <YourApp />;
-}
-
-function useSageionUserSync(handleRef) {
-  const { user, loading } = useAuth();
-
-  useEffect(() => {
-    if (loading) return;
-    const handle = handleRef.current;
-    if (!handle) return;
-    try {
-      handle.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_hash } : undefined);
+      handleRef.current.updateUid(
+        user ? String(user.id) : null,
+        user ? { userHash: user.user_hash } : undefined
+      );
     } catch (err) {
-      console.error("[Sageion] updateUid failed:", err);
+      console.error("[Sageion] failed to start:", err);
     }
   }, [user, loading]);
 }`,
@@ -410,7 +435,7 @@ function useSageionUserSync(handleRef) {
               },
               {
                 tag_type: "p",
-                text: "**Gotcha:** the [[bootedRef]] guard is optional — [[mount()]] itself only warns on a second call, it does not block it. Keep it if you use StrictMode (React 18 dev) so the mount is genuinely called once, not twice.",
+                text: "**Gotcha:** [[handleRef]] makes sure [[mount()]] runs once, also in StrictMode. Don't mount before [[loading]] is false: the chat would start as a guest.",
               },
             ],
           },
@@ -429,6 +454,9 @@ import SageionMount from "./SageionMount";
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+      </head>
       <body>
         <AuthProvider>
           <SageionMount />
@@ -447,30 +475,26 @@ import { useAuth } from "@/context/AuthContext";
 
 export default function SageionMount() {
   const handleRef = useRef(null);
-  const bootedRef = useRef(false);
   const { user, loading } = useAuth();
 
   useEffect(() => {
-    if (bootedRef.current) return;
-    bootedRef.current = true;
-    if (typeof window === "undefined" || !window.sageion_os) return;
-
+    if (loading || !window.sageion_os) return; // wait until you know who is signed in
     try {
-      handleRef.current = window.sageion_os.mount({
-        appId: "your_app_id",
-        apiKey: "YOUR_AUTH_KEY",
-        region: "US",
-        match: "/",
-      });
+      if (!handleRef.current) {
+        handleRef.current = window.sageion_os.mount({
+          appId: "your_app_id",
+          apiKey: "YOUR_AUTH_KEY",
+          region: "US",
+          match: "/",
+        });
+      }
+      handleRef.current.updateUid(
+        user ? String(user.id) : null,
+        user ? { userHash: user.user_hash } : undefined
+      );
     } catch (err) {
-      console.error("[Sageion] mount failed:", err);
+      console.error("[Sageion] failed to start:", err);
     }
-  }, []);
-
-  useEffect(() => {
-    if (loading) return;
-    if (!handleRef.current) return;
-    handleRef.current.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_hash } : undefined);
   }, [user, loading]);
 
   return null;
@@ -499,24 +523,26 @@ const auth = useAuthStore();
 let handle = null;
 
 function syncUser() {
-  if (!handle || auth.loading) return;
-  handle.updateUid(auth.user ? String(auth.user.id) : null, auth.user ? { userHash: auth.user.user_hash } : undefined);
+  if (auth.loading) return; // wait until you know who is signed in
+  try {
+    if (!handle) {
+      handle = window.sageion_os.mount({
+        appId: "your_app_id",
+        apiKey: "YOUR_AUTH_KEY",
+        region: "US",
+        match: "/",
+      });
+    }
+    handle.updateUid(
+      auth.user ? String(auth.user.id) : null,
+      auth.user ? { userHash: auth.user.user_hash } : undefined
+    );
+  } catch (err) {
+    console.error("[Sageion] failed to start:", err);
+  }
 }
 
-onMounted(() => {
-  try {
-    handle = window.sageion_os.mount({
-      appId: "your_app_id",
-      apiKey: "YOUR_AUTH_KEY",
-      region: "US",
-      match: "/",
-    });
-  } catch (err) {
-    console.error("[Sageion] mount failed:", err);
-  }
-  syncUser(); // a user who is already signed in
-});
-
+onMounted(syncUser);
 watch(() => [auth.user, auth.loading], syncUser);
 </script>
 <template><router-view /></template>`,
@@ -524,7 +550,7 @@ watch(() => [auth.user, auth.loading], syncUser);
               },
               {
                 tag_type: "p",
-                text: "**Gotcha:** [[handle]] is a plain variable, not a [[ref()]]: nothing in the template depends on it, so it does not need to be reactive. [[syncUser()]] runs once after mount (for a user who is already signed in) and again on every auth change.",
+                text: "**Gotcha:** [[handle]] is a plain variable, not a [[ref()]]: nothing in the template depends on it, so it does not need to be reactive. [[syncUser()]] starts the chat once the signed-in user is known, and runs again on every change.",
               },
             ],
           },
@@ -536,6 +562,7 @@ watch(() => [auth.user, auth.loading], syncUser);
               {
                 tag_type: "code_with_copy",
                 code: `<!-- templates/base.html -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 <script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js"></script>
 
 <script>
@@ -548,10 +575,10 @@ watch(() => [auth.user, auth.loading], syncUser);
         match: "/",
       });
 
-      // window.onAuthChanged is your own global, not an SDK method.
-      window.onAuthChanged = (user) => {
-        handle.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_hash } : undefined);
-      };
+      // Printed by the server: who is signed in on this page.
+      {% if user.is_authenticated %}
+      handle.updateUid("{{ user.pk }}", { userHash: "{{ sageion_user_hash }}" });
+      {% endif %}
     } catch (err) {
       console.error("[Sageion] mount failed:", err);
     }
@@ -561,7 +588,7 @@ watch(() => [auth.user, auth.loading], syncUser);
               },
               {
                 tag_type: "p",
-                text: "**Gotcha:** if your Django app is full-page-reload (classic MPA), each navigation reloads the page and the mount re-runs. That is fine — [[mount()]] is built for this. Do not try to preserve [[handle]] across reloads; it is not possible and not needed.",
+                text: "[[sageion_user_hash]] is made in your view or context processor: [[hmac.new(REST_API_KEY.encode(), str(user.pk).encode(), hashlib.sha256).hexdigest()]]. Each page load runs [[mount()]] again; that is fine and expected.",
               },
             ],
           },
@@ -573,6 +600,7 @@ watch(() => [auth.user, auth.loading], syncUser);
               {
                 tag_type: "code_with_copy",
                 code: `<!-- app/views/layouts/application.html.erb -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 <script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js"></script>
 
 <script>
@@ -585,9 +613,10 @@ watch(() => [auth.user, auth.loading], syncUser);
         match: "/",
       });
 
-      window.onAuthChanged = (user) => {
-        handle.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_hash } : undefined);
-      };
+      // Printed by the server: who is signed in on this page.
+      <% if current_user %>
+      handle.updateUid("<%= current_user.id %>", { userHash: "<%= OpenSSL::HMAC.hexdigest('SHA256', ENV['SAGEION_REST_API_KEY'], current_user.id.to_s) %>" });
+      <% end %>
     } catch (err) {
       console.error("[Sageion] mount failed:", err);
     }
@@ -597,7 +626,7 @@ watch(() => [auth.user, auth.loading], syncUser);
               },
               {
                 tag_type: "p",
-                text: "**Gotcha:** if your Rails app uses Turbolinks or Turbo Drive, page navigations do not do a full reload — the SDK's route watcher will handle that. In that case [[mount()]] runs once at initial page load and never again, which is exactly right.",
+                text: "**Gotcha:** Turbo Drive replaces the page body when people navigate, which can remove the chat bubble. Use full page loads on pages with the chat: add [[data-turbo=\"false\"]] to the body tag.",
               },
             ],
           },
@@ -609,6 +638,7 @@ watch(() => [auth.user, auth.loading], syncUser);
               {
                 tag_type: "code_with_copy",
                 code: `{{-- resources/views/layouts/app.blade.php --}}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 <script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js"></script>
 
 <script>
@@ -621,9 +651,10 @@ watch(() => [auth.user, auth.loading], syncUser);
         match: "/",
       });
 
-      window.onAuthChanged = (user) => {
-        handle.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_hash } : undefined);
-      };
+      // Printed by the server: who is signed in on this page.
+      @auth
+      handle.updateUid("{{ auth()->id() }}", { userHash: "{{ hash_hmac('sha256', (string) auth()->id(), config('services.sageion.rest_api_key')) }}" });
+      @endauth
     } catch (err) {
       console.error("[Sageion] mount failed:", err);
     }
@@ -633,7 +664,7 @@ watch(() => [auth.user, auth.loading], syncUser);
               },
               {
                 tag_type: "p",
-                text: "**Gotcha:** if you use Livewire or Inertia, page changes are client-side and the SDK's route watcher handles them. The mount still happens once at initial page load. Do not call [[mount()]] from a Livewire component or Inertia page — it belongs in the layout, once.",
+                text: "**Gotcha:** Livewire's [[wire:navigate]] replaces the page body, which can remove the chat bubble: use normal links on pages with the chat. With Inertia, page changes are fine. Keep [[mount()]] in the layout, not in a component.",
               },
             ],
           },
@@ -649,7 +680,7 @@ watch(() => [auth.user, auth.loading], syncUser);
       },
       {
         tag_type: "p",
-        text: "If something looks wrong, first open your browser console — the SDK logs a step-by-step trace you can follow. These are the most frequent issues users hit during integration:",
+        text: "If something looks wrong, first open your browser console and look for warnings and errors that mention [[Sageion]] or [[sageion:mount]]. These are the most frequent issues users hit during integration:",
       },
       {
         tag_type: "accordion",
@@ -675,13 +706,13 @@ watch(() => [auth.user, auth.loading], syncUser);
           },
           {
             tag_type: "p",
-            text: "**Fix:** Add the domain in your app's **Whitelabel Domains** tab (or ask whoever manages the app), then reload.",
+            text: "**Fix:** Add the domain in your app's **Whitelabel Domains** page (or ask whoever manages the app), then reload.",
           },
         ],
       },
       {
         tag_type: "accordion",
-        title: "❌ An error popup mentions initialize ran before setUp could finish",
+        title: "❌ The console says initialize ran before setUp",
         children: [
           {
             tag_type: "p",
@@ -723,15 +754,15 @@ watch(() => [auth.user, auth.loading], syncUser);
       },
       {
         tag_type: "accordion",
-        title: "❌ The widget briefly shows anonymous then flickers to authenticated",
+        title: "❌ The chat starts as a guest although the user is signed in",
         children: [
           {
             tag_type: "p",
-            text: "**Cause:** You called [[handle.updateUid()]] with [[null]] before auth resolved, then with the real uid after.",
+            text: "**Cause:** [[mount()]] ran before your app knew who was signed in, so the chat started as a guest.",
           },
           {
             tag_type: "p",
-            text: "**Fix:** Gate [[handle.updateUid()]] on your auth layer's [[loading === false]] state. Only call it once the current user is known.",
+            text: "**Fix:** Wait for your auth layer's [[loading === false]], then call [[mount()]] and [[handle.updateUid()]] together, as in the samples above.",
           },
         ],
       },

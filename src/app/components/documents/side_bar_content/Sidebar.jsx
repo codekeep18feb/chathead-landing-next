@@ -131,6 +131,11 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
                 default_expanded: true,
                 sub_items: [
                   
+                  {
+                    tag_type: "li",
+                    text: "Your first skill",
+                    link_configuration: { show: true, type: "internal", selector_uid: "v2_first_skill" }
+                  },
                   // 1. AI Agent
                   {
                     tag_type: "li",
@@ -294,6 +299,124 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
                 fc_non_collapsable: true
               }
             }
+          }
+        ]
+      }
+    ],
+    // /documentation/on-prem/
+    onprem: [
+      {
+        tag_type: "div",
+        className: "sidebar-section",
+        children: [
+          {
+            tag_type: "ol",
+            items: [
+              {
+                tag_type: "li",
+                text: "Set It Up",
+                default_expanded: true,
+                sub_items: [
+                  {
+                    tag_type: "li",
+                    text: "What's different from Cloud",
+                    link_configuration: { show: true, type: "internal", selector_uid: "op_differences" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "1. Before you start",
+                    link_configuration: { show: true, type: "internal", selector_uid: "op_needs" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "2. Install Sageion",
+                    link_configuration: { show: true, type: "internal", selector_uid: "op_install" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "3. Put it in your app",
+                    link_configuration: { show: true, type: "internal", selector_uid: "op_widget" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "4. Connect your back end",
+                    link_configuration: { show: true, type: "internal", selector_uid: "op_backend" }
+                  }
+                ],
+                link_configuration: { show: true, type: "internal", selector_uid: "op_needs" }
+              }
+            ],
+            property: { collapse: { collapsable: true, fc_non_collapsable: true } }
+          }
+        ]
+      },
+      {
+        tag_type: "div",
+        className: "sidebar-section",
+        children: [
+          {
+            tag_type: "ol",
+            items: [
+              {
+                tag_type: "li",
+                text: "Look After It",
+                default_expanded: true,
+                sub_items: [
+                  {
+                    tag_type: "li",
+                    text: "Change the licence",
+                    link_configuration: { show: true, type: "internal", selector_uid: "op_licence" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "Change a setting",
+                    link_configuration: { show: true, type: "internal", selector_uid: "op_settings" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "Back it up",
+                    link_configuration: { show: true, type: "internal", selector_uid: "op_backup" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "Update to a new version",
+                    link_configuration: { show: true, type: "internal", selector_uid: "op_update" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "If something isn't right",
+                    link_configuration: { show: true, type: "internal", selector_uid: "op_help" }
+                  }
+                ],
+                link_configuration: { show: true, type: "internal", selector_uid: "op_care" }
+              }
+            ],
+            property: { collapse: { collapsable: true, fc_non_collapsable: true } }
+          }
+        ]
+      },
+      {
+        tag_type: "div",
+        className: "sidebar-section",
+        children: [
+          {
+            tag_type: "ol",
+            items: [
+              {
+                tag_type: "li",
+                text: "Build Your Agent",
+                default_expanded: true,
+                sub_items: [
+                  {
+                    tag_type: "li",
+                    text: "Same as in the cloud",
+                    link_configuration: { show: true, type: "internal", selector_uid: "op_next" }
+                  }
+                ],
+                link_configuration: { show: true, type: "internal", selector_uid: "op_next" }
+              }
+            ],
+            property: { collapse: { collapsable: true, fc_non_collapsable: true } }
           }
         ]
       }

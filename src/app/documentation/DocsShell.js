@@ -9,10 +9,11 @@ import Sidebar from "../components/documents/side_bar_content/Sidebar";
 import { IoMdArrowRoundBack, IoMdArrowRoundForward } from "react-icons/io";
 import { FaBars, FaTimes } from "react-icons/fa";
 
-const DocsShell = ({ children }) => {
+// versionType: which docs the sidebar lists (Sidebar.jsx): V2 or onprem.
+const DocsShell = ({ children, versionType = "V2" }) => {
   const [selectedFilter, setSelectedFilter] = useState({
     app_type: null,
-    version_type: "V2",
+    version_type: versionType,
   });
 
   const [isMobile, setIsMobile] = useState(false);

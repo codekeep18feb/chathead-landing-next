@@ -123,6 +123,12 @@ const Footer = () => {
               </li>
 
               <li>
+                <Link href="/documentation/on-prem">
+                  On-Prem Guide
+                </Link>
+              </li>
+
+              <li>
                 <Link href="/documentation">
                   API Reference
                 </Link>

@@ -29,7 +29,7 @@ export const architecture = [
     items: [
       {
         title: "The widget knows it's Maya",
-        content: [{ tag_type: "p", text: "Your page tells the widget who is signed in, and your server signs her ID. Ask us to require that signature, and an ID nobody signed is refused. Sageion has no passwords and no user list to copy." }],
+        content: [{ tag_type: "p", text: "Your page tells the widget who is signed in, and your server signs her ID. Turn on **Only signed user ids** and an ID nobody signed is refused. Sageion never holds your users' passwords." }],
       },
       {
         title: "The AI chooses. It doesn't improvise.",
@@ -41,7 +41,7 @@ export const architecture = [
       },
       {
         title: "The order needs a manager, so everything waits",
-        content: [{ tag_type: "p", text: "The **chain** pauses and its place is saved. An hour later Raj approves in your app, your back end calls [[resumeChain()]], and the chain carries on from that exact step." }],
+        content: [{ tag_type: "p", text: "The **chain** pauses and its place is saved. A few minutes later Raj approves in your app, your back end calls [[resumeChain()]], and the chain carries on from that exact step." }],
       },
       {
         title: "Maya sees the result, not a paragraph",
@@ -61,10 +61,10 @@ export const architecture = [
       ["**Your back end**", "Users, data, rules and permissions. It stays the boss.", "Your code"],
       ["**Widget**", "The chat your users see, in one script tag.", "Client Integration"],
       ["**Real-time server**", "Carries messages and live results, including late ones.", "Nothing to set up"],
-      ["**AI service**", "Understands the request, picks the skill and answers questions from your documents.", "Skills and Knowledge Base"],
+      ["**AI service**", "Understands the request, picks the skill and fills in what the user said.", "App Skills"],
       ["**Runtime**", "Gets the user's token, calls APIs, runs chains, waits and resumes.", "API Configs and Chains"],
       ["**Connectors**", "Reach outside tools such as Slack or Google Drive during a chain.", "Connectors"],
-      ["**Admin panel**", "Where you set all of this up, test it and see every run.", "admin.sageion.com, or your own install"],
+      ["**Admin panel**", "Where you set all of this up, test it, see failed runs and look up a recent one.", "admin.sageion.com, or your own install"],
     ],
   },
   {

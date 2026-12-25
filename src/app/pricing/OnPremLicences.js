@@ -9,8 +9,9 @@ const TIERS = [
     name: "Evaluation",
     price: "Free",
     period: "for 30 days",
-    rows: ["Try it on your own servers first", "1 brand, 3 apps, 3 team members", "500 hosted AI messages", "Your own AI models"],
-    cta: "Request an evaluation",
+    rows: ["Try it on your own servers first", "1 brand, 3 apps, 3 team members", "50 hosted AI messages a month", "Your own AI models"],
+    cta: "Get your free licence",
+    href: "https://admin.sageion.com/", // the account owner opens Try on-prem (ADM-115)
   },
   {
     name: "Business",
@@ -56,7 +57,7 @@ export default function OnPremLicences() {
                 <li key={r}>{r}</li>
               ))}
             </ul>
-            <a className={styles.cta} href="/contact_us/">
+            <a className={styles.cta} href={t.href || "/contact_us/"}>
               {t.cta}
             </a>
           </div>

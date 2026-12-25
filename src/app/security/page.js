@@ -178,7 +178,7 @@ export default function SecurityPage() {
           </div>
           <div className={styles.auditItem}>
             <strong>Signed user IDs</strong>
-            <p>Your server can sign each user&apos;s ID. When you ask us to require it, an unsigned or wrongly signed ID gets no access to that user&apos;s account.</p>
+            <p>Your server can sign each user&apos;s ID. When you require it in the admin, an unsigned or wrongly signed ID gets no access to that user&apos;s account.</p>
           </div>
           <div className={styles.auditItem}>
             <strong>Two-step sign-in for admins</strong>

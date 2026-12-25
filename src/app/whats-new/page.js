@@ -84,8 +84,8 @@ const releases = [
       {
         title: "Evaluation licences and free test installs",
         pills: ["Deployment"],
-        text: "Try Sageion On-Prem on your own server with a time-limited evaluation licence. Every paid licence includes two free test installs for dev and staging.",
-        link: { href: "/deployment#onprem", label: "Deployment options →" },
+        text: "Try Sageion On-Prem on your own server for 30 days: the account owner opens Try on-prem in the admin and gets a licence right away. The installer downloads the software with it. Every paid licence includes two free test installs for dev and staging.",
+        link: { href: "/documentation/on-prem/", label: "Read the install guide →" },
       },
     ],
   },

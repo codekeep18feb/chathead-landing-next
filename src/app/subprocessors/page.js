@@ -72,7 +72,8 @@ export default function SubprocessorsPage() {
         </li>
         <li>
           <strong>On-premises installations.</strong> When Sageion runs on your infrastructure,
-          only the providers you configure there receive data.
+          only the providers you configure there receive data. The installer sends us your licence key
+          when you install or update, to download the software.
         </li>
       </ul>
 

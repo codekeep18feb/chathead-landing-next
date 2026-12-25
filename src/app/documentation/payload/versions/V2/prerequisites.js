@@ -9,6 +9,18 @@ export const prerequisites = [
         selector_uid: "v2_prerequisites",
       },
       {
+        tag_type: "callout",
+        type: "info",
+        title: "On your own server?",
+        children: [
+          {
+            tag_type: "p",
+            text: "These steps are for Sageion Cloud. You need a licence and an install first. See the on-prem guide.",
+            link_parts: [{ text: "on-prem guide", link: "/documentation/on-prem/" }],
+          },
+        ],
+      },
+      {
         tag_type: "ol",
         items: [
           {
@@ -16,7 +28,7 @@ export const prerequisites = [
           },
           {
             tag_type: "li",
-            text: "Click **Create App**, enter an App Name and pick a Region. All new apps use V2, and they start as drafts.",
+            text: "Click **Create App**, enter an App Name without spaces and pick a Region. The industry is Hospitality / Restaurant, the one we support today. Keep **Create as draft** ticked and save.",
           },
         
           {
@@ -25,7 +37,8 @@ export const prerequisites = [
           },
           {
             tag_type: "li",
-            text: "When your bot is set up, click **Go Live** on the Credentials tab. A draft app never shows the widget.",
+            text: "Build and switch on your first skill: see Your first skill. **Go Live** on the Credentials tab stays disabled until then, and a draft app never shows the chat.",
+            link_parts: [{ text: "Your first skill", link: "/documentation/#v2_first_skill" }],
           },
         ],
       },

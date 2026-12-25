@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-65.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-69.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -98,7 +98,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-54 Docs match dev, written as if dev is live (publish with or after the prod release): signed ids in every
       framework example and what is refused by default, PATCH / DELETE, file uploads, confirm before running, Failed AI
       Intents, Connectors name and account choice (feat/land-53-docs-redesign, 2026-12-24)
-- [ ] LAND-55 Docs: how a customer turns on "require signed ids" themselves   (needs ABS-51)
+- [x] LAND-55 Docs: how a customer turns on "require signed ids" themselves (feat/land-55-signed-ids, 2026-12-24; publish
+      only after the admin with ADM-112 is released)
 - [x] LAND-53 Docs page redesigned: a welcome with two ways in (decision makers, developers), + / − on every
       section and menu row, a one-line description per section, whole menu rows clickable, calmer tables, code and
       notes; a shared #section link opens its section (feat/land-53-docs-redesign, 2026-12-24)
@@ -195,5 +196,15 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-63 Search: the 15 solution pages have their own titles, an example, what to bring and questions with FAQ data
       (`data/solutionDetails.js`); solution pages and published posts are in the sitemap; BlogPosting data on articles;
       one h1 on /roadmap and /contact_us; shorter descriptions; contrast and heading-order fixes (2026-12-24)
+- [x] LAND-65 Docs: an on-prem guide (needs, install, first owner, licence, settings, backup, update, common problems), linked
+      from the docs start cards and /deployment. When RUN-61 lands, replace the access token step (2026-12-25)
+- [x] LAND-68 Docs checked line by line against the code: first skill from start to live, code samples that start a signed-in user
+      as that user, waiting-step timeout, correlation id, Go Live, who can delete shared things (2026-12-25)
+- [x] LAND-67 Docs: Sageion Cloud and your own server are two pages with a switch on top, each with only its own steps and
+      sidebar (`/documentation/`, `/documentation/on-prem/`); licence login, widget and callback address, trial facts on
+      pricing, deployment and what's new (2026-12-25). Before it goes live: the public installer package named in
+      `payload/onPrem/index.js` must exist (RUN-42)
+- [ ] LAND-66 Phones: the closed Navbar menu waits off screen to the right and makes /documentation 750 px wide at 375, so the
+      page can slide sideways. Check the other pages too (found 2026-12-25)
 - [ ] LAND-64 Count visits and sign-up clicks. Needs the owner's choice of tool: a new vendor means a compliance check
       (sub-processor list, privacy policy) first.

@@ -14,5 +14,5 @@ export const V2 = [
   ...(prerequisites || []),
   ...(clientIntegration || []),
   ...(backendIntegration || []), 
-  ...(platform || [])
+  ...(platform || []),
 ];
