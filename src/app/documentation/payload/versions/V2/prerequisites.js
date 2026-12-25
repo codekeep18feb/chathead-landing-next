@@ -28,7 +28,7 @@ export const prerequisites = [
           },
           {
             tag_type: "li",
-            text: "Click **Create App**, enter an App Name and pick a Region. All new apps use V2, and they start as drafts.",
+            text: "Click **Create App**, enter an App Name without spaces and pick a Region. The industry is Hospitality / Restaurant, the one we support today. Keep **Create as draft** ticked and save.",
           },
         
           {
@@ -37,7 +37,8 @@ export const prerequisites = [
           },
           {
             tag_type: "li",
-            text: "When your bot is set up, click **Go Live** on the Credentials tab. A draft app never shows the widget.",
+            text: "Build and switch on your first skill: see Your first skill. **Go Live** on the Credentials tab stays disabled until then, and a draft app never shows the chat.",
+            link_parts: [{ text: "Your first skill", link: "/documentation/#v2_first_skill" }],
           },
         ],
       },

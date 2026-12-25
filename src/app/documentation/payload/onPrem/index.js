@@ -4,7 +4,7 @@
 // on a real install.
 import { hostingSwitch } from "../hostingSwitch.js";
 
-// The public package that holds the setup files (RUN-42). It must exist before this page goes live.
+// The public package that holds the setup files, on Docker Hub (RUN-42).
 const INSTALLER = "sageion/sageion-installer";
 
 const code = (text, language = "bash") => ({ tag_type: "code_with_copy", language, code: text });
@@ -34,7 +34,7 @@ export const onPrem = [
       ["**Email, backups and updates**", "We do it", "You do it"],
     ],
   },
-  p("Skills, API Configs, chains, knowledge and the widget's methods work the same in both places. Follow this page to get set up, then use the shared guide to build your agent.", [{ text: "shared guide", link: "/documentation/#v2_ai_chat" }]),
+  p("Skills, API Configs, chains and the widget's methods work the same in both places. Follow this page to get set up, then use the shared guide to build your agent.", [{ text: "shared guide", link: "/documentation/#v2_ai_chat" }]),
 
   h2("1. Before you start", "A server, an address and a licence.", "op_needs"),
   ul(
@@ -67,7 +67,7 @@ docker run --rm -v "$PWD:/out" ${INSTALLER}`),
             "**The AI model:** choose **local** to run the AI on this server, so your users' questions stay on it. With **openai** or **mistral** those questions go to that provider, using your key.",
             "**Your licence key:** it starts with `SGL1`."
           ),
-          p("Then it creates the passwords, keys and certificate, and downloads the software. The first download is about 10 GB. Your settings are saved in `.env`."),
+          p("With **local**, nothing leaves your network by default. Then it creates the passwords, keys and certificate, and downloads the software. The first download is about 10 GB. Your settings are saved in `.env`."),
         ],
       },
       {
@@ -110,7 +110,7 @@ docker compose ps`),
 <script>
   sageion_os.mount({ appId: "APP-...", apiKey: "YOUR_AUTH_KEY", region: "US", match: "/" });
 </script>`, "html"),
-  p("Add your site to the app's allowed domains, and click **Go Live** when the agent is ready. The widget's methods are the same as in the cloud: see Client Integration.", [{ text: "Client Integration", link: "/documentation/#v2_client_integration" }]),
+  p("Click **Go Live** when the agent is ready: a draft app never shows the chat. To allow only your own sites, list them under **Whitelabel Domains**, together with your admin panel's address. The widget's methods are the same as in the cloud: see Client Integration.", [{ text: "Client Integration", link: "/documentation/#v2_client_integration" }]),
   h3("Can your users reach the server?", "op_reach"),
   p("Your site can be hosted anywhere. The chat runs in each visitor's browser, and that browser talks straight to your Sageion server."),
   {
@@ -147,7 +147,7 @@ NODE_EXTRA_CA_CERTS=/path/to/tls/ca.pem`),
   code(`docker compose up -d`),
   p("`SAGEION_NO_EGRESS` decides what may leave your network. With `on`, AI steps stay inside unless the install owner lets one out. With `strict`, no AI step and no cloud connector can leave. If your policy says no data may leave, block outbound internet at your network firewall too."),
   h3("Back it up", "op_backup"),
-  p("The data is in Docker volumes. Stop the install, copy the volumes and settings, and start it again. Run this in the install's folder; if that folder isn't called `sageion`, use its name after `project=`."),
+  p("The data is in Docker volumes. Stop the install, copy the volumes and settings, and start it again. Run this in the install's folder."),
   code(`mkdir -p backup && chmod 700 backup
 docker compose stop
 for v in $(docker volume ls -q --filter label=com.docker.compose.project=sageion); do
@@ -174,7 +174,7 @@ docker compose up -d --remove-orphans`),
       ["The installer doesn't accept the licence", "Copy all of it, from `SGL1` to the end. If it has ended, ask us for a new one."],
       ["A service isn't healthy", "Run `docker compose ps` to find it, then `docker compose logs <service>` to read why."],
       ["The confirmation email doesn't come", "Check the `SMTP` settings in `.env`, then run `docker compose up -d`. With test mail on, look at `http://localhost:8025`."],
-      ["The chat doesn't appear on your site", "Check that the visitor's browser can open `https://<your address>` without a warning, that the site is on the app's allowed domains, and that the app is live."],
+      ["The chat doesn't appear on your site", "Check that the visitor's browser can open `https://<your address>` without a warning, that the app is live, and that the site is listed if you filled in **Whitelabel Domains**."],
       ["A skill can't reach your API", "List its address in `SAGEION_EGRESS_HOSTS` (public) or `SAGEION_OUTBOUND_ALLOW_CIDRS` (private)."],
       ["AI answers are slow", "The local model runs on the processor, which is fine for a trial but slow for busy chats. For production, use a model server with a GPU or your own provider key."],
       ["The certificate is about to expire", "`./install.sh check-cert` warns you 21 days ahead; run it daily from cron. Renew a Let's Encrypt one with `./install.sh renew-cert`."],
@@ -183,5 +183,5 @@ docker compose up -d --remove-orphans`),
   p("The `README.md` in the install's folder covers the rest: your own Postgres, your own model server and air-gapped servers."),
 
   h2("Next: build your agent", "From here on, both kinds of setup are the same.", "op_next"),
-  p("Your server is ready. The shared guide shows how to connect APIs, build skills and design answers. Where it says admin.sageion.com, open your own address instead.", [{ text: "shared guide", link: "/documentation/#v2_ai_chat" }]),
+  p("Your server is ready. The shared guide shows how to connect APIs, build skills and design answers. Where it says admin.sageion.com, open your own address instead.", [{ text: "shared guide", link: "/documentation/#v2_first_skill" }]),
 ];

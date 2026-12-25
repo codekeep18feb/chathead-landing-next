@@ -33,7 +33,7 @@ export const backendIntegration = [
       },
       {
         tag_type: "p",
-        text: "The SDK reads its configuration from environment variables at runtime. Add these to your `.env` file (every function also accepts the same values as options):",
+        text: "The SDK reads its configuration from environment variables at runtime. Add these to your `.env` file and use Node 18 or later. Most functions also accept these values as options; `onboardUser` always takes the app ID as its second argument, and `encryptToken` takes the public key (PEM) as its second.",
       },
       {
         tag_type: "code_with_copy",
@@ -43,6 +43,10 @@ SAGEION_REGION="us"                      # Defaults to 'us'
 SAGEION_PUBLIC_KEY_PATH="/etc/sageion/sageion-public.pem"
 # or put the key itself in SAGEION_PUBLIC_KEY_PEM instead of a path`,
         language: "bash",
+      },
+      {
+        tag_type: "p",
+        text: "Get the public key first: in the admin, open **App Agents & Servers → Auth Integration**, click **+ Generate Encryption Keypair** and copy or download the public key. Then save your login server.",
       },
 
       // ============================================================
@@ -153,7 +157,7 @@ finishChain(correlation_id, 200, {
           },
           {
             tag_type: "p",
-            text: "**Errors and fallback:** If an item in `path` is not a branch of the node above it, Sageion rejects the callback. If the node it lands on has no template for `statusCode`, Sageion does not render a UI screen; it returns a **default message to the user** based on the `statusCode`."
+            text: "**Errors and fallback:** If an item in `path` is not a branch of the node above it, the chain can't finish and can't be resumed, and the SDK still logs the callback as accepted. Check your paths in the chain editor. If the node it lands on has no template for `statusCode`, Sageion does not render a UI screen; it returns a **default message to the user** based on the `statusCode`."
           }
         ]
       },
@@ -200,8 +204,7 @@ router.post('/register', async (req, res) => {
   // 2. Tell Sageion about them
   try {
     await onboardUser(user.id.toString(), process.env.SAGEION_APP_ID, {
-      email: user.email,
-      full_name: user.full_name,
+      full_name: user.full_name, // image is the only other field Sageion keeps
     });
   } catch (err) {
     console.error('[Sageion] onboarding error:', err.message);
@@ -283,12 +286,43 @@ router.post('/send-otp', async (req, res) => {
 // 2. Verify OTP
 router.post('/verify-otp', async (req, res) => {
   const { email, otp } = req.body;
-  // Verify against DB
-  
-  res.json({
-    success: true,
-    user_id: "12345", // required
-  });
+  const user = await checkOtp(email, otp); // your own check
+
+  // Wrong or expired code: never send a user_id here.
+  if (!user) return res.status(401).json({ success: false });
+
+  res.json({ success: true, user_id: String(user.id) }); // user_id is required
+});`,
+        language: "javascript",
+      },
+
+      {
+        tag_type: "callout",
+        type: "warning",
+        title: "Send user_id only when the code is right",
+        children: [
+          {
+            tag_type: "p",
+            text: "Sageion takes a reply with a `user_id` as proof of who the user is. For a wrong or expired code, reply without one.",
+          },
+        ],
+      },
+      {
+        tag_type: "h4",
+        text: "D. Sign the user's ID for the chat",
+      },
+      {
+        tag_type: "p",
+        text: "Your page passes a `user_hash` with the user's ID, so nobody can pretend to be someone else. Make it on your server and send it with the signed-in user:",
+      },
+      {
+        tag_type: "code_with_copy",
+        code: `const { signIdentity } = require('@sageion/node');
+
+// The route your page already uses to load the signed-in user
+router.get('/me', requireLogin, (req, res) => {
+  const id = String(req.user.id);
+  res.json({ id, full_name: req.user.full_name, user_hash: signIdentity(id) });
 });`,
         language: "javascript",
       },
@@ -338,6 +372,17 @@ router.post('/verify-otp', async (req, res) => {
         ],
       },
 
+      {
+        tag_type: "callout",
+        type: "warning",
+        title: "A waiting step ends after 10 minutes unless you change it",
+        children: [
+          {
+            tag_type: "p",
+            text: "For approvals, open that step's API Config, turn on **Async Callback (Webhook)** and set **Timeout (seconds)** to the longest wait you expect, for example 86400 for one day.",
+          },
+        ],
+      },
       {
         tag_type: "tabs",
         items: [
@@ -390,6 +435,7 @@ router.get('/menu', async (req, res) => {
 router.get('/inventory/:material_id', async (req, res) => {
   // 1. Grab the Ticket from Sageion
   const correlation_id = getCorrelationId(req);
+  // If a person must act later, save it with your record (for example on the purchase order).
   const material = await getStock(req.params.material_id);
   
   // 2. Return 202 immediately to acknowledge the Ticket
@@ -464,6 +510,10 @@ router.patch('/approve-request/:id', async (req, res) => {
                     tag_type: "p",
                     text: "Because Sageion skips calling it, you must trigger the logic yourself (e.g., in the previous Async node) and then resume the chain when the human acts.",
                   },
+                  {
+                    tag_type: "p",
+                    text: "**Put an Async node before the Manual node.** Only an Async node sends your server the correlation ID. Save it with your record: the same ID resumes the Manual node.",
+                  },
                 ],
               },
               {
@@ -472,15 +522,16 @@ router.patch('/approve-request/:id', async (req, res) => {
 // The previous Async node (e.g., GET /inventory) calls this logic in the background, 
 // generates the email, and then the human clicks the email link.
 router.post('/purchase-orders', async (req, res) => {
-  const { supplier, material_id, qty, unit } = req.body;
+  // correlation_id is the one your Async node received
+  const { supplier, material_id, qty, unit, correlation_id, manager_email } = req.body;
   
   const po_id = 'PO-' + crypto.randomBytes(3).toString('hex').toUpperCase();
   
   // Create the PO in the DB
   await db.query(
-    \`INSERT INTO purchase_orders (po_id, supplier, material_id, qty, unit, status) 
-     VALUES ($1, $2, $3, $4, $5, 'pending_supplier')\`,
-    [po_id, supplier, material_id, qty, unit]
+    \`INSERT INTO purchase_orders (po_id, supplier, material_id, qty, unit, correlation_id, status) 
+     VALUES ($1, $2, $3, $4, $5, $6, 'pending_supplier')\`,
+    [po_id, supplier, material_id, qty, unit, correlation_id]
   );
 
   // Send the email to the manager

@@ -30,9 +30,9 @@ export const header = [
       {
         audience: "For product teams",
         title: "Build your agent",
-        text: "Skills, APIs, knowledge and approvals. The same in Sageion Cloud and on your own server.",
+        text: "Your first skill, step by step, then chains and approvals. The same in Sageion Cloud and on your own server.",
         action: "See how to build",
-        to: "v2_ai_chat",
+        to: "v2_first_skill",
       },
     ],
   },

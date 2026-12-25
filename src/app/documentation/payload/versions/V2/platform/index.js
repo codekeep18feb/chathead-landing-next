@@ -6,6 +6,111 @@ import authAndConnections from "./authAndConnections.js";
 
 const platformPayload = [
   // ============================================================
+  // FIRST SKILL, START TO LIVE (order checked against the admin app)
+  // ============================================================
+  {
+    tag_type: "h2",
+    text: "Your First Skill, Start to Live",
+    summary: "The whole path in the admin panel, in the order that works.",
+    selector_uid: "v2_first_skill",
+  },
+  {
+    tag_type: "p",
+    text:
+      "A **skill** is one thing a user can ask for, such as \"Check stock\". It uses one of " +
+      "your APIs. Start with an API that only reads data.",
+  },
+  {
+    tag_type: "steps",
+    items: [
+      {
+        title: "Connect your login",
+        content: [
+          {
+            tag_type: "p",
+            text:
+              "Open **App Agents & Servers → Auth Integration**. Click **+ Generate Encryption " +
+              "Keypair**, give the public key to your login endpoint, then save the endpoint as " +
+              "Primary Authentication. See Auth Servers.",
+            link_parts: [{ text: "Auth Servers", link: "/documentation/#v2_authentication_configure" }],
+          },
+        ],
+      },
+      {
+        title: "Add your API",
+        content: [
+          {
+            tag_type: "p",
+            text:
+              "Open **API Config**, click **+ Create New API**, paste a cURL and a sample " +
+              "response, and save. Click **Run API** to check it. See API Configs.",
+            link_parts: [{ text: "API Configs", link: "/documentation/#v2_api_configurations" }],
+          },
+        ],
+      },
+      {
+        title: "Create the skill",
+        content: [
+          {
+            tag_type: "p",
+            text:
+              "Open **App Skills** and click **Add custom skill**. Tick your API and click " +
+              "**Generate draft**: the AI writes the skill's description, examples and rules. " +
+              "Click **Refresh** until it's done, open the draft, choose its API, check the " +
+              "fields and save.",
+          },
+        ],
+      },
+      {
+        title: "Switch the agent on",
+        content: [
+          {
+            tag_type: "p",
+            text:
+              "At the top of **App Skills**, tick **Enable AI Agent Bot** and click **AI Bot Update**.",
+          },
+        ],
+      },
+      {
+        title: "Go live and try it",
+        content: [
+          {
+            tag_type: "p",
+            text:
+              "On **Credentials**, click **Go Live**. Then click **Show Preview Panel** and ask for " +
+              "your skill in your own words. Nobody else sees the chat until its code is on your site.",
+          },
+        ],
+      },
+      {
+        title: "Put it on your site",
+        content: [
+          {
+            tag_type: "p",
+            text:
+              "Copy the code from **Credentials** into your page. See Client Integration.",
+            link_parts: [{ text: "Client Integration", link: "/documentation/#v2_client_integration" }],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    tag_type: "callout",
+    type: "warning",
+    title: "Choose all your APIs in the first batch",
+    children: [
+      {
+        tag_type: "p",
+        text:
+          "You can generate drafts once every 24 hours, for up to 10 APIs or chains at a time. " +
+          "On your own server, if no AI model there can write drafts, the same window lets you " +
+          "write a skill yourself.",
+      },
+    ],
+  },
+
+  // ============================================================
   // PLATFORM (AI Agent)
   // ============================================================
   {
@@ -56,7 +161,7 @@ const platformPayload = [
       [
         "Orchestration",
         "Maps intent → API/Chain, runs branch logic on status codes, async pauses and manual (human) steps. The LLM only detects the intent and extracts field values.",
-        "App Skills and API Chains",
+        "App Skills and ChainApis (API Chains in Global Level Settings)",
       ],
       [
         "Integration",
@@ -73,8 +178,8 @@ const platformPayload = [
   {
     tag_type: "p",
     text:
-      "A skill that changes data can ask first: the user sees the values and taps Confirm " +
-      "before anything is sent. \"Ask the guest to confirm before running\" is on by " +
+      "A skill that changes data can ask first: the user sees the values, can change them, " +
+      "and submits before anything is sent. \"Ask the guest to confirm before running\" is on by " +
       "default for new skills of this kind. You can add " +
       "your own warning and show the steps the skill will run.",
   },
@@ -178,10 +283,10 @@ const platformPayload = [
       {
         tag_type: "p",
         text:
-          "If a tenant admin tries to delete or change a resource that is still " +
-          "attached to an app, the platform refuses and names the blocking apps. " +
-          "Deletes stay blocked until every app detaches; a change can be forced, " +
-          "and the admin is told which apps it will affect. Nothing is silently broken.",
+          "A shared API config, chain or connector action can't be deleted while an app " +
+          "still has it attached, and Sageion names those apps. A change can be forced, " +
+          "and the admin is told which apps it affects. Shared skills and connected " +
+          "accounts have no such guard: detach them from every app before you remove them.",
       },
     ],
   },
@@ -226,7 +331,7 @@ const platformPayload = [
     text:
       "Sageion supports multiple administrative users per tenant with role-based " +
       "access control, so a CRM serving many restaurants can delegate work safely. " +
-      "Turn on Multi Admin first, then invite support users.",
+      "Turn on Multi Admin first (this can't be undone), then invite support users.",
   },
   {
     tag_type: "h3",
@@ -265,7 +370,7 @@ const platformPayload = [
       "From Global Level Settings → Invite Support User, the account owner enters " +
       "the email, picks one or more roles, and selects the apps (or All Apps) with " +
       "Read, Delete or Manage permission for each. The invitee receives a sign-up " +
-      "link that works once.",
+      "link that works once and ends after 7 days.",
   },
   {
     tag_type: "h3",
@@ -275,9 +380,8 @@ const platformPayload = [
   {
     tag_type: "p",
     text:
-      "Support users only reach the apps they were invited to, with the permissions " +
-      "chosen for each app. Give a restaurant's staff access to that restaurant's " +
-      "app only and their reach is one restaurant.",
+      "Support users see only the apps they were invited to. Invite people you trust " +
+      "with your account: shared settings are used by every app.",
   },
 
   // ============================================================
@@ -367,7 +471,8 @@ const platformPayload = [
     text:
       "Each app has a Whitelabel Domains list (for example app.yourbrand.com). When " +
       "the list is set, the widget only runs on those domains and their subdomains; " +
-      "anywhere else it shows a \"domain is not authorized\" error.",
+      "anywhere else it shows a \"domain is not authorized\" error. That includes the " +
+      "admin's Preview Panel, so add the admin panel's address too.",
   },
   {
     tag_type: "h3",

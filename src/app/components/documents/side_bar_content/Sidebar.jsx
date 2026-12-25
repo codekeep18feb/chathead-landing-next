@@ -131,6 +131,11 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
                 default_expanded: true,
                 sub_items: [
                   
+                  {
+                    tag_type: "li",
+                    text: "Your first skill",
+                    link_configuration: { show: true, type: "internal", selector_uid: "v2_first_skill" }
+                  },
                   // 1. AI Agent
                   {
                     tag_type: "li",

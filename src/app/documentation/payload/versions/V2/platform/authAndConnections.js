@@ -55,16 +55,30 @@ const authAndConnectionsPayload = [
       "verifies it.",
   },
   {
+    tag_type: "callout",
+    type: "info",
+    title: "What your login endpoint must do",
+    children: [
+      {
+        tag_type: "p",
+        text:
+          "Accept POST at an address Sageion can reach, without a query string, and answer " +
+          "with status 200 within 15 seconds. Generate the Token Encryption Key (below) " +
+          "before you save the login server.",
+      },
+    ],
+  },
+  {
     tag_type: "h4",
     text: "The client secret",
   },
   {
     tag_type: "p",
     text:
-      "The login server's client_secret must be the real value your server checks, not a " +
-      "placeholder; saving an app-level Primary Authentication asks you to confirm it. " +
-      "When an app attaches a shared (tenant) login server, it uses the app's own Auth " +
-      "Key from Credentials, or asks for an app-specific client secret if there is none.",
+      "For one app, enter the real client_secret your server checks. For a shared (tenant) " +
+      "login server, keep the placeholder [[{{ client_secret }}]]: each app gives its own " +
+      "secret when it attaches. Never use the app's Auth Key as the secret: anyone can read " +
+      "it in your page.",
   },
   {
     tag_type: "h4",
@@ -75,7 +89,8 @@ const authAndConnectionsPayload = [
     text:
       "Your login server never sends Sageion a readable token. Click \"+ Generate " +
       "Encryption Keypair\", copy or download the public key (PEM), and have your server " +
-      "encrypt the token with it and base64-encode the result. There is one key for the " +
+      "encrypt the token with [[encryptToken()]] from @sageion/node. Not on Node? The format is in " +
+      "Backend Integration, under Agent Authentication. There is one key for the " +
       "tenant and, optionally, one per app.",
   },
   {
@@ -145,7 +160,7 @@ const authAndConnectionsPayload = [
   {
     tag_type: "p",
     text:
-      "\"Disconnect\" deletes the stored tokens and cannot be undone. Detaching a shared " +
+      "\"Disconnect\" deletes the stored tokens and cannot be undone, for every app that uses the account. Detaching a shared " +
       "connection from an app does not revoke it for the tenant.",
   },
   {
@@ -203,8 +218,9 @@ const authAndConnectionsPayload = [
       {
         tag_type: "li",
         text:
-          "Detaching a shared action from an app makes any chain node in that app that uses " +
-          "it fail on its next run, so update those chains first.",
+          "Actions run in the background: if one can't run, for example because its account " +
+          "was disconnected, it is skipped and the chain carries on. Take an action out of " +
+          "your chains before you detach it.",
       },
     ],
   },
