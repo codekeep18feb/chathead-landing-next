@@ -74,7 +74,8 @@ docker run --rm -v "$PWD:/out" ${INSTALLER}`),
       {
         title: "Set up email",
         content: [
-          p("Fill in `SMTPSERVER`, `SMTPPORT`, `SMTPUSERNAME`, `SMTPPASSWORD` and `SAGEION_MAIL_FROM` in `.env`. Only trying it out? Keep every email on the server instead, and read it at `http://localhost:8025` on that machine:"),
+          p("Your install sends its emails (sign-up links, password resets, invites) through your own SMTP account. Fill in `SMTPSERVER`, `SMTPPORT`, `SMTPUSERNAME`, `SMTPPASSWORD` and `SAGEION_MAIL_FROM` in `.env`. Use the port with STARTTLS, normally **587**; port 465 doesn't work. Changing these later? Run `docker compose up -d` again."),
+          p("Only trying it out? Keep every email on the server instead, and read it at `http://localhost:8025` on that machine:"),
           code(`./install.sh test-mail on`),
           p("Run `./install.sh test-mail off` before real use."),
         ],
