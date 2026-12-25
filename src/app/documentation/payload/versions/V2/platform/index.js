@@ -380,8 +380,11 @@ const platformPayload = [
   {
     tag_type: "p",
     text:
-      "Support users see only the apps they were invited to. Invite people you trust " +
-      "with your account: shared settings are used by every app.",
+      "Support users can open only the apps you gave them, and Read permission lets " +
+      "them look but not change. Managers and Developers who may change an app can also " +
+      "change shared settings, which every app uses, so invite people you trust. Add or " +
+      "remove apps later under Manage Permissions: a removed app closes within a minute. A support user belongs to one account, so an " +
+      "email that already has a support account can't be invited again.",
   },
 
   // ============================================================
