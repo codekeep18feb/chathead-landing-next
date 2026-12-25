@@ -6,6 +6,9 @@
 //   - Only "yes" when their official docs say so; "partly" when it needs a
 //     paid plan, a special licence or code you write; "no" when it is not
 //     what the product does. Link the source.
+//   - "claimed" when only a marketing page says so: no manual, and no user or
+//     reviewer we could find confirms it. `evidence` lists what we could check
+//     outside their own site (LAND-83).
 //   - No prices or numbers we can't link to. Re-check before each big launch:
 //     these products change fast (see LAND-11 in TODO.md).
 
@@ -24,7 +27,7 @@ export const JOBS = [
   { key: "onprem", label: "Runs on your own servers" },
 ];
 
-// Matrix rows. Each cell: [level, short note]. level: yes | partly | no | build
+// Matrix rows. Each cell: [level, short note]. level: yes | claimed | partly | no | build
 export const MATRIX = [
   {
     name: "Sageion",
@@ -94,6 +97,48 @@ export const MATRIX = [
       ui: ["partly", "Components you write in code"],
       tenants: ["build", "Auth and tenant routing you write"],
       onprem: ["yes", "MIT framework; Intelligence offline on Annual plan"],
+    },
+  },
+  {
+    name: "Yedric",
+    slug: "yedric",
+    cells: {
+      agent: ["yes", "Picks from the actions you allow"],
+      apis: ["yes", "OpenAPI, MCP server or API docs"],
+      identity: ["partly", "Shopify apps pass the user's session; elsewhere, a signed name for chats or actions run in the page"],
+      steps: ["partly", "The user confirms in the chat; waiting for someone else isn't described"],
+      widget: ["yes", "Ready-made, with signed users"],
+      ui: ["partly", "Tables and choice buttons; forms through MESA on Shopify"],
+      tenants: ["partly", "Made for app makers; separate setup per customer isn't described"],
+      onprem: ["no", "Not mentioned in their docs"],
+    },
+  },
+  {
+    name: "Gigacatalyst",
+    slug: "gigacatalyst",
+    cells: {
+      agent: ["partly", "Builds a small app from a request, rather than doing the task in a chat"],
+      apis: ["claimed", "Learns your product's APIs"],
+      identity: ["claimed", "Permissions follow the signed-in customer"],
+      steps: ["partly", "Apps can have approve buttons; a run that waits isn't described"],
+      widget: ["partly", "The app builder is embedded; it isn't an operations chat"],
+      ui: ["claimed", "Their core strength: dashboards, reports, small apps"],
+      tenants: ["claimed", "Tenant isolation; five businesses live in May 2026, says the founder"],
+      onprem: ["no", "Not mentioned on their pages"],
+    },
+  },
+  {
+    name: "Albato Embedded",
+    slug: "albato",
+    cells: {
+      agent: ["claimed", "White-label agents over their connectors"],
+      apis: ["partly", "Your product needs a connector, built by you or by them"],
+      identity: ["partly", "Each user's own login for connected apps"],
+      steps: ["partly", "Workflows: yes. Approval by a person: \"Coming soon\""],
+      widget: ["partly", "iFrame for integrations; a chat for the agents isn't described"],
+      ui: ["no", "Not described"],
+      tenants: ["yes", "Their core strength: SaaS companies embed it"],
+      onprem: ["claimed", "On the Enterprise plan"],
     },
   },
   {
@@ -382,6 +427,130 @@ export const COMPARISONS = [
       { label: "ChatKit Python quickstart", href: "https://openai.github.io/chatkit-python/quickstart/" },
       { label: "ChatKit widgets", href: "https://openai.github.io/chatkit-python/concepts/widgets/" },
       { label: "ChatKit production setup", href: "https://openai.github.io/chatkit-python/guides/prepare-your-app-for-production" },
+    ],
+  },
+  {
+    slug: "yedric",
+    name: "Yedric",
+    title: "Sageion vs Yedric: AI agents inside SaaS products",
+    metaDescription:
+      "Yedric vs Sageion: two AI agents you embed in your own product. What each does, what we could check outside their site, and which one fits you.",
+    intro:
+      "Yedric is one of the closest products to Sageion: an assistant you add to your own app, which takes actions through your APIs. It comes from ShopPad, a maker of Shopify apps, and launched in October 2026. It is quick to add and free to start. The difference shows when an operation has several steps, needs somebody else's approval, or must run on your own servers.",
+    strengths: [
+      "Quick start: one embed tag, then your docs and your actions. The base product is free, and you can use your own OpenAI, Anthropic or Google key.",
+      "Several ways to add actions: an OpenAPI file, an MCP server, your API's documentation, or by hand. Each one can be automatic, ask first, or off.",
+      "Strong support tools: live chat with your team, a knowledge base, simulations, and reports on what users ask for.",
+      "A good fit for Shopify apps, with Shopify sign-in and ready-made store actions.",
+    ],
+    difference: [
+      "Who approves. In Yedric's docs, \"ask first\" means the person chatting presses Approve or Deny. In Sageion a step can wait for somebody else, such as a manager who approves in your own system, and the run continues when your back end calls resumeChain.",
+      "Results that arrive later. Yedric's app events reach the assistant only while the chat panel is open. In Sageion the run is saved, so the result still reaches the chat after a page reload.",
+      "Forms and tables from your data. Yedric shows tables and choice buttons, and its Shopify app can fill in MESA forms. In Sageion, forms, tables, cards and buttons are templates set up in the dashboard and filled from your API's answers.",
+      "Acting as the user. Sageion calls your API with each signed-in user's own token. Yedric passes the user's session for Shopify apps; for other products its docs describe a signed name for chats and history, an account lookup, and actions that run in the user's own page.",
+      "Many customers, and your servers. Sageion gives each customer its own app, keys and usage, and can run on your own servers. We found neither described in Yedric's docs.",
+    ],
+    evidence: [
+      "Its documentation is detailed and public, and its changelog is updated often. That is the strongest evidence we found.",
+      "Product Hunt had no user reviews yet when we looked, only launch-day questions and the makers' answers.",
+      "Most of the apps named on its home page, and the customer quote, come from ShopPad itself. Smile is the one we could not link to ShopPad.",
+      "We found no first-hand report from a company outside ShopPad running it in production.",
+    ],
+    together:
+      "They do the same job in your product, so most teams will pick one. You could use Yedric for help and support questions, and Sageion for the operations that have several steps or need approval.",
+    pickThem:
+      "You make a Shopify app, or want a free assistant that answers from your docs and runs simple actions the user confirms.",
+    pickUs:
+      "Your users run operations with several steps or somebody else's approval, you serve many customers, or the data must stay on your servers.",
+    sources: [
+      { label: "Yedric: actions and approval", href: "https://docs.yedric.ai/going-further/actions" },
+      { label: "Yedric: Secure Mode (signed users)", href: "https://docs.yedric.ai/developers/secure-mode" },
+      { label: "Yedric: client events", href: "https://docs.yedric.ai/developers/client-events" },
+      { label: "Yedric: changelog", href: "https://www.yedric.ai/changelog" },
+      { label: "Product Hunt: Yedric", href: "https://www.producthunt.com/products/yedric-ai" },
+      { label: "MakerStack: Yedric review", href: "https://makerstack.co/reviews/yedric-ai-review/" },
+    ],
+  },
+  {
+    slug: "gigacatalyst",
+    name: "Gigacatalyst",
+    title: "Sageion vs Gigacatalyst: AI inside SaaS products",
+    metaDescription:
+      "Gigacatalyst vs Sageion: one lets your customers build small apps inside your product, the other runs operations for them. What we could check, and which fits.",
+    intro:
+      "Gigacatalyst and Sageion both sit inside a software company's product and use its APIs, but they do different jobs. With Gigacatalyst, a customer describes a dashboard, report or workflow and gets a small app to use. With Sageion, a user asks for something to be done, and it is done through your APIs.",
+    strengths: [
+      "Customer-specific screens without your engineers: dashboards, reports and small apps described in plain language.",
+      "Turns spreadsheets into apps connected to your product's data.",
+      "Each app is kept apart from your main code and has its own versions, the founder explains.",
+      "Backed by Y Combinator, with UpKeep's CEO quoted as a customer on its site.",
+    ],
+    difference: [
+      "Doing the work, or building a screen for it. Gigacatalyst makes an app that people then use. Sageion runs the operation itself: it asks for what is missing, calls your APIs in order and shows the result in the chat.",
+      "Reading, or changing. In May 2026 its founder said about 80% of use was read-only, with changes tightly limited. Sageion is built for the changes: orders, bookings, refunds and approvals.",
+      "Waiting for a person. Its site shows approve buttons inside an app. We found no description of a run that pauses and continues later, which is a normal step in Sageion.",
+      "Fixed steps, or generated code. Gigacatalyst's AI writes each app. In Sageion the steps are set up by your team and run the same way every time; the AI only picks the action and fills in the fields.",
+      "Your servers. Sageion can run on your own servers. We found no such option on Gigacatalyst's pages.",
+    ],
+    evidence: [
+      "We found no independent user reviews. What follows comes from the company or its founder.",
+      "Its customer numbers (over 1,000 UpKeep customers a day, 900+ apps built) come only from the company, and we could not confirm them.",
+      "In the Hacker News discussion of its launch, developers liked the idea. They asked about wrong numbers in generated dashboards, security and technical debt, and the founder answered in detail.",
+      "We found no public product manual, so its row in our table says \"They say so\" where only its site makes the claim.",
+    ],
+    together:
+      "These can sit side by side: Gigacatalyst for the reports and screens each customer wants, Sageion for the operations your users run every day.",
+    pickThem:
+      "Your customers keep asking for their own dashboards and reports, and your roadmap can't keep up.",
+    pickUs:
+      "Your users need work done: several steps, their own permissions, approvals, and the same result every time.",
+    sources: [
+      { label: "Gigacatalyst", href: "https://gigacatalyst.com/" },
+      { label: "Gigacatalyst for product teams", href: "https://gigacatalyst.com/for-product-teams" },
+      { label: "Gigacatalyst vs Lovable (their view)", href: "https://gigacatalyst.com/blog/gigacatalyst-vs-lovable" },
+      { label: "Hacker News: launch discussion with the founder", href: "https://news.ycombinator.com/item?id=48110593" },
+      { label: "Y Combinator: launch post", href: "https://www.ycombinator.com/companies/gigacatalyst" },
+    ],
+  },
+  {
+    slug: "albato",
+    name: "Albato Embedded",
+    title: "Sageion vs Albato Embedded for SaaS products",
+    metaDescription:
+      "Albato Embedded vs Sageion: connect your product to 1,000+ other apps, or let users run your own product by asking. What reviews say, and which fits.",
+    intro:
+      "Albato Embedded lets a software company offer integrations with other apps inside its own product, and now adds AI agents on top. Sageion starts from the other side: your own product's APIs, and the users signed in to it. If your customers mostly need your product to talk to Salesforce or Slack, look at Albato first.",
+    strengths: [
+      "More than 1,000 ready-made connectors that Albato maintains.",
+      "Made for software companies: white-label, inside your product as an iFrame, through an API or MCP.",
+      "People like the support. Reviewers on Product Hunt and Trustpilot praise it often.",
+      "Several AI providers or your own model, and self-hosting on the Enterprise plan, according to its site.",
+    ],
+    difference: [
+      "Your product first. Sageion imports your own APIs from cURL or OpenAPI and runs them as actions. With Albato, your product needs a connector, made with its no-code builder or by its team.",
+      "Approval by a person. Albato's site marks this \"Coming soon\" for its agents. In Sageion a step can wait for a manager today, and continues when your back end says so.",
+      "A finished chat. Sageion comes with the chat your users see, with forms, tables and buttons filled from your API's answers. Albato's pages describe an iFrame for integrations and a chat that builds automations (in beta).",
+      "Whose access. Albato keeps each user's login for the other apps they connect. Sageion uses the user's sign-in to your own product, so your permissions decide.",
+      "Starting small. Albato's pricing page lists Embedded from $3,000 a month. Sageion has a free plan for one app.",
+    ],
+    evidence: [
+      "Product Hunt: 4.8 from six reviews of Albato Embedded. They praise support and time saved; one mentions a small app library and a learning curve. One reviewer built Albato's own AI, so is not independent.",
+      "Trustpilot: 4.7 from 82 reviews, about Albato's general product rather than Embedded.",
+      "One Trustpilot reviewer (September 2026) calls its AI agent promising, but slow and in need of a lot of direction.",
+      "We found no reviews of the embedded agents or of self-hosting. G2 and Capterra did not let us read their reviews in full.",
+    ],
+    together:
+      "They fit together: Albato for connecting your product to other apps, Sageion for what your users do inside your product. A Sageion step can call any API you add, including one that starts an automation.",
+    pickThem:
+      "Your customers mainly want your product connected to the other apps they use.",
+    pickUs:
+      "You want your users to run your own product by asking, with their own access, approvals and screens.",
+    sources: [
+      { label: "Albato Embedded: AI agents", href: "https://albato.com/embedded/ai-agents" },
+      { label: "Albato Embedded: MCP", href: "https://albato.com/embedded/mcp" },
+      { label: "Albato Embedded: pricing", href: "https://albato.com/embedded/pricing" },
+      { label: "Product Hunt: reviews of Albato Embedded", href: "https://www.producthunt.com/products/albato-embedded/reviews" },
+      { label: "Trustpilot: Albato", href: "https://www.trustpilot.com/review/albato.com" },
     ],
   },
   {

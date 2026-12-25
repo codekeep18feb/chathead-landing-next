@@ -19,6 +19,7 @@
 .cell { display: flex; flex-direction: column; gap: 2px; }
 .mark { font-weight: 700; }
 .yes { color: #047857; }
+.claimed { color: #1d4ed8; }
 .partly { color: #b45309; }
 .no { color: #64748b; }
 .build { color: #64748b; }

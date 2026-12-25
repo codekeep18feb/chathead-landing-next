@@ -93,6 +93,18 @@ export default async function ComparisonPage({ params }) {
         </section>
       )}
 
+      {c.evidence && (
+        <section className={styles.section}>
+          <div className={styles.panel}>
+            <h2>What we could check outside their own site</h2>
+            <ul>{c.evidence.map((s) => <li key={s}>{s}</li>)}</ul>
+            <p className={styles.checked}>
+              Sageion is young too, so don&apos;t take our word either: try both with one of your own APIs.
+            </p>
+          </div>
+        </section>
+      )}
+
       <section className={styles.section}>
         <div className={styles.together}>
           <h2>Using both</h2>
@@ -122,7 +134,7 @@ export default async function ComparisonPage({ params }) {
       {c.sources.length > 0 && (
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>Sources</h2>
-          <p className={styles.sectionSub}>Their own documentation, checked in {CHECKED}.</p>
+          <p className={styles.sectionSub}>{c.evidence ? "Their own pages and public reviews" : "Their own documentation"}, checked in {CHECKED}.</p>
           <ul className={styles.sources}>
             {c.sources.map((s) => (
               <li key={s.href}>
