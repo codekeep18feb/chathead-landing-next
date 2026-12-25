@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-80.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-81.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -205,6 +205,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-74 On-prem guide: `./install.sh email` instead of editing .env (docs/land-74-email-command, 2026-12-25; publish only with the
       installer that has RUN-71)
 - [x] LAND-73 On-prem guide: what SMTP is for, the port (587, STARTTLS) and how to apply a change (docs/land-73-smtp-details, 2026-12-25)
+- [x] LAND-80 Docs: approvals happen in the customer's own system (no Approve/Reject card in the chat), what the chat says when no
+  answer comes in time, and emailed codes are for signed-out visitors (branch docs/land-80-approvals-and-codes, 2026-12-25)
 - [x] LAND-79 Site claims checked against the code and corrected: retries, If/Else, "set up like another app" copying, hosted AI
       with an on-prem install (was "Hybrid, coming soon"), how long user tokens are kept, custom domains, languages, waiting time, the demo chat; home says what
       a customer needs and what the product doesn't do (docs/land-74-email-command, 2026-12-25)

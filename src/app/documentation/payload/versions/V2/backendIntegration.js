@@ -272,7 +272,7 @@ router.post('/auth/client-user-token', async (req, res) => {
       },
       {
         tag_type: "p",
-        text: "Optional. If configured in the Admin UI, Sageion will trigger these endpoints to verify a user's identity via a one-time password (e.g., confirming a refund). Implement these once and every workflow can use them. The paths are up to you: Sageion calls the URLs you register for Step 1 and Step 2 under Auth Servers, with POST.",
+        text: "Optional. For visitors who are not signed in: when they ask for something that needs a user, the chat asks for their email and a one-time code, then answers as that user. Implement these once and every workflow can use them. The code must have 4 to 6 characters. The paths are up to you: Sageion calls the URLs you register for Step 1 and Step 2 under Auth Servers, with POST.",
       },
       {
         tag_type: "code_with_copy",
@@ -289,7 +289,8 @@ router.post('/verify-otp', async (req, res) => {
   const user = await checkOtp(email, otp); // your own check
 
   // Wrong or expired code: never send a user_id here.
-  if (!user) return res.status(401).json({ success: false });
+  // The chat shows your error text and lets the visitor try again.
+  if (!user) return res.status(400).json({ success: false, error: 'Wrong or expired code' });
 
   res.json({ success: true, user_id: String(user.id) }); // user_id is required
 });`,

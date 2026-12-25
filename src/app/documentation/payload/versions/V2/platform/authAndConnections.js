@@ -50,9 +50,10 @@ const authAndConnectionsPayload = [
     text:
       "Each setup is built like an API Config: \"Paste cURL\" or fill in the sample " +
       "request and response, generate the template, then save. The editor checks that " +
-      "the required fields above are present. The two OTP steps are for multi-factor " +
-      "authentication flows: Step 1 sends a one-time code to the user's email and Step 2 " +
-      "verifies it.",
+      "the required fields above are present. The two OTP steps are for visitors who are " +
+      "not signed in: when they ask for something that needs a user, the chat asks for their " +
+      "email, Step 1 sends a one-time code to it and Step 2 checks the code. The chat then " +
+      "answers the original question as that user. Without these steps the chat asks them to log in.",
   },
   {
     tag_type: "callout",

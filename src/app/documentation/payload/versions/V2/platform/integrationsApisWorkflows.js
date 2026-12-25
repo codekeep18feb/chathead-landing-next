@@ -106,7 +106,8 @@ const integrationsApisWorkflowsPayload = [  {
           "Only a step with Async Callback (Webhook) turned on sends it, in the " +
           "X-Correlation-ID header. Turn it on for Step 2, save the ID with the order and " +
           "resume Step 2 when the order exists. The same ID then resumes the approval. A " +
-          "waiting step ends after 10 minutes unless you raise its timeout.",
+          "waiting step ends after 10 minutes unless you raise its timeout. The chat then tells " +
+          "the user that no answer came in time.",
       },
     ],
   },

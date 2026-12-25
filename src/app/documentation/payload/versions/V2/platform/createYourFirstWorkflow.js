@@ -104,7 +104,7 @@ export const createYourFirstWorkflow = [
     tag_type: "table",
     headers: ["API Response", "Agent Action", "UI Output"],
     rows: [
-      ["Node A returns 200 (Success)", "Proceed to Node B", "Render an 'Approval' UI screen for Alice to review the refund."],
+      ["Node A returns 200 (Success)", "Proceed to Node B", "The chat shows the order, and the refund step waits for approval if you marked it Manual."],
       ["Node A returns 404 (Order Not Found)", "Stop Workflow", "Render a text message: 'I couldn't find order #1042. Can you double-check the number?'"],
       ["Node B returns 402 (Payment Required)", "Stop Workflow", "Render a 'Contact Support' button with a custom message about merchant account limits."]
     ]
@@ -116,7 +116,7 @@ export const createYourFirstWorkflow = [
     children: [
       {
         tag_type: "p",
-        text: "In this workflow, before Node B fires, you can configure a 'Manual Pause'. The AI will generate a UI card for Alice that says 'Bob requested a refund of $45.00. Approve or Reject?' The workflow waits for Alice's click before calling the refund API."
+        text: "Mark Node B as Manual when a person must approve the refund. The workflow then pauses and the chat says it is waiting. The approval happens in your own system: Alice approves or rejects there (a screen, an email link), your backend makes the refund and reports the outcome with the SDK's [[resumeChain()]] or [[finishChain()]], and the chat shows it. Sageion does not draw the Approve and Reject buttons."
       }
     ]
   },
