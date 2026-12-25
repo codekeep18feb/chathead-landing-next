@@ -272,7 +272,7 @@ router.post('/auth/client-user-token', async (req, res) => {
       },
       {
         tag_type: "p",
-        text: "Optional. For visitors who are not signed in: when they ask for something that needs a user, the chat asks for their email and a one-time code, then answers as that user. Implement these once and every workflow can use them. The code must have 4 to 6 characters. The paths are up to you: Sageion calls the URLs you register for Step 1 and Step 2 under Auth Servers, with POST.",
+        text: "Optional. For visitors who are not signed in: when they ask for something that needs a user, the chat asks for their email and a one-time code, then answers as that user. Implement these once and every workflow can use them. The code must have 4 to 6 characters. The check lasts until the page is loaded again; after that the visitor is asked for a new code. The paths are up to you: Sageion calls the URLs you register for Step 1 and Step 2 under Auth Servers, with POST.",
       },
       {
         tag_type: "code_with_copy",
