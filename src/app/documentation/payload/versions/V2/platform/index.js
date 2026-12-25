@@ -301,7 +301,7 @@ const platformPayload = [
     text:
       "An app can keep its own app-scoped API configs, chains and skills alongside " +
       "the shared ones it attaches. For auth, an app can attach the tenant's login " +
-      "server with its own client secret, or define its own app-level auth config, " +
+      "server, which gets that app's Client Secret, or define its own app-level auth config, " +
       "which takes precedence for that app.",
   },
   {

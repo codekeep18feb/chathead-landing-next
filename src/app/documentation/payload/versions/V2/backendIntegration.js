@@ -235,8 +235,8 @@ router.post('/auth/client-user-token', async (req, res) => {
   // and session_id (may be empty)
   const { client_id, client_secret, user_id } = req.body;
 
-  // 1. Verify Sageion is the caller. SAGEION_CLIENT_SECRET is your own variable:
-  // the secret you entered for this login server in the Admin UI.
+  // 1. Check the app ID and client secret. SAGEION_CLIENT_SECRET is the app's
+  // Client Secret (Credentials tab).
   if (client_id !== process.env.SAGEION_APP_ID || client_secret !== process.env.SAGEION_CLIENT_SECRET) {
     return res.status(401).json({ error: 'Invalid credentials' });
   }

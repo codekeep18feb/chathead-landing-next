@@ -1,8 +1,9 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-84.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-85.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [x] LAND-84 Docs: "Auth Key" is now Client Secret, sent to the login server without a popup (needs ADM-132 in prod before publishing) (branch docs/land-84-client-secret, 2026-12-26)
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
       CIN U62099UP2025PTC219254, registered office in Ghaziabad (from public MCA-derived records:
       check against the MCA portal), grievance officer via support@sageion.com, no EU/UK

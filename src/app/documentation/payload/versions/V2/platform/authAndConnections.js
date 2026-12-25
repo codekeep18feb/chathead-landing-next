@@ -76,10 +76,10 @@ const authAndConnectionsPayload = [
   {
     tag_type: "p",
     text:
-      "For one app, enter the real client_secret your server checks. For a shared (tenant) " +
-      "login server, keep the placeholder [[{{ client_secret }}]]: each app gives its own " +
-      "secret when it attaches. Never use the app's Auth Key as the secret: anyone can read " +
-      "it in your page.",
+      "Sageion sends the app's Client Secret (Credentials tab) as client_secret. It is filled " +
+      "in for you when you save an app's login server or attach a shared one, so keep the " +
+      "placeholder [[{{ client_secret }}]]. The app's Client Secret is also in your page with the chat, so it " +
+      "does not prove who is calling: always return the token encrypted, never in plain text.",
   },
   {
     tag_type: "h4",
