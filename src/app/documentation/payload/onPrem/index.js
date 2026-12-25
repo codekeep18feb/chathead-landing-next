@@ -170,7 +170,7 @@ docker compose ps`),
   code(`<link rel="stylesheet" href="https://<your address>/vendor/fontawesome/css/all.min.css">
 <script src="https://<your address>/vendor/ssc/bundle.js"></script>
 <script>
-  sageion_os.mount({ appId: "APP-...", apiKey: "YOUR_AUTH_KEY", region: "US", match: "/" });
+  sageion_os.mount({ appId: "APP-...", apiKey: "YOUR_CLIENT_SECRET", region: "US", match: "/" });
 </script>`, "html"),
   p("Click **Go Live** when the agent is ready: a draft app never shows the chat. To allow only your own sites, list them under **Whitelabel Domains**, together with your admin panel's address. The widget's methods are the same as in the cloud: see Client Integration.", [{ text: "Client Integration", link: "/documentation/#v2_client_integration" }]),
   h3("Can your users reach the server?", "op_reach"),

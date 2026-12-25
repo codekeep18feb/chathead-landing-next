@@ -40,7 +40,7 @@ export const prerequisites = [
         
           {
             tag_type: "li",
-            text: "Open your app (its **Credentials** tab opens first) and note your **App ID**, **Auth Key** and **Region** (US or IN). The REST API Key on the same tab is a server-side secret: never put it in the browser.",
+            text: "Open your app (its **Credentials** tab opens first) and note your **App ID**, **Client Secret** and **Region** (US or IN). The Client Secret goes into your page with the chat, so visitors can see it. The REST API Key on the same tab is for your server only: never put it in the browser.",
           },
           {
             tag_type: "li",

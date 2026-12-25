@@ -155,7 +155,7 @@ const FRONTEND_CODE = `<script src="https://magicchat-core.github.io/prod-ssc-cl
 <script>
   const sageion = window.sageion_os.mount({
     appId: "your_app_id",
-    apiKey: "YOUR_AUTH_KEY",
+    apiKey: "YOUR_CLIENT_SECRET",
     region: "US",
     match: "/",
   });

@@ -105,7 +105,7 @@ export const clientIntegration = [
             tag_type: "code_with_copy",
             code: `const handle = window.sageion_os.mount({
   appId: "your_app_id",
-  apiKey: "YOUR_AUTH_KEY",
+  apiKey: "YOUR_CLIENT_SECRET",
   region: "US",              // "US" or "IN"
   rootId: "sageion-chat-root", // optional: id of a DOM element to mount into
   match: "/support",         // route matcher (see below)
@@ -125,7 +125,7 @@ handle.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_has
                 tag_type: "ul",
                 items: [
                   { tag_type: "li", text: "A visitor can change any uid your page passes to the widget. Pass [[{ userHash }]] with it, made on your server by [[signIdentity(uid)]] (@sageion/node 0.2.10 or later), so Sageion acts only for users you vouched for." },
-                  { tag_type: "li", text: "Never put your REST API key or a client secret in page JavaScript. Anyone can read them there and act as any of your users." },
+                  { tag_type: "li", text: "Never put your REST API key in page JavaScript. Anyone can read it there and act as any of your users. The Client Secret (apiKey) is meant for the page." },
                   { tag_type: "li", text: "[[userHash]] is HMAC-SHA256 of the uid with your REST API key. Send it from day one: by default an unsigned uid is still accepted and only recorded. Once you send hashes, turn on [[Only signed user ids]] in the admin (below)." },
                 ],
               },
@@ -228,7 +228,7 @@ handle.updateUid(user ? String(user.id) : null, user ? { userHash: user.user_has
             tag_type: "code_with_copy",
             code: `await window.sageion_os.setUp(
   "your_app_id",
-  "YOUR_AUTH_KEY",
+  "YOUR_CLIENT_SECRET",
   "US",
   "sageion-chat-root" // optional
 );
@@ -367,7 +367,7 @@ await window.sageion_os.initialize({});`,
     try {
       const handle = window.sageion_os.mount({
         appId: "your_app_id",
-        apiKey: "YOUR_AUTH_KEY",
+        apiKey: "YOUR_CLIENT_SECRET",
         region: "US",
         match: "/",
       });
@@ -417,7 +417,7 @@ function useSageion() {
       if (!handleRef.current) {
         handleRef.current = window.sageion_os.mount({
           appId: "your_app_id",
-          apiKey: "YOUR_AUTH_KEY",
+          apiKey: "YOUR_CLIENT_SECRET",
           region: "US",
           match: "/",
         });
@@ -483,7 +483,7 @@ export default function SageionMount() {
       if (!handleRef.current) {
         handleRef.current = window.sageion_os.mount({
           appId: "your_app_id",
-          apiKey: "YOUR_AUTH_KEY",
+          apiKey: "YOUR_CLIENT_SECRET",
           region: "US",
           match: "/",
         });
@@ -528,7 +528,7 @@ function syncUser() {
     if (!handle) {
       handle = window.sageion_os.mount({
         appId: "your_app_id",
-        apiKey: "YOUR_AUTH_KEY",
+        apiKey: "YOUR_CLIENT_SECRET",
         region: "US",
         match: "/",
       });
@@ -570,7 +570,7 @@ watch(() => [auth.user, auth.loading], syncUser);
     try {
       const handle = window.sageion_os.mount({
         appId: "your_app_id",
-        apiKey: "YOUR_AUTH_KEY",
+        apiKey: "YOUR_CLIENT_SECRET",
         region: "US",
         match: "/",
       });
@@ -608,7 +608,7 @@ watch(() => [auth.user, auth.loading], syncUser);
     try {
       const handle = window.sageion_os.mount({
         appId: "your_app_id",
-        apiKey: "YOUR_AUTH_KEY",
+        apiKey: "YOUR_CLIENT_SECRET",
         region: "US",
         match: "/",
       });
@@ -646,7 +646,7 @@ watch(() => [auth.user, auth.loading], syncUser);
     try {
       const handle = window.sageion_os.mount({
         appId: "your_app_id",
-        apiKey: "YOUR_AUTH_KEY",
+        apiKey: "YOUR_CLIENT_SECRET",
         region: "US",
         match: "/",
       });
