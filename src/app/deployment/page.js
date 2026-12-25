@@ -18,7 +18,7 @@ const options = [
     title: "Sageion Cloud",
     subtitle: "Fully managed. Sign up and build.",
     status: { label: "Live", cls: styles.live },
-    text: "We run, scale and patch everything. Create a workspace, attach your APIs and auth server, and your AI agent is live the same day.",
+    text: "We run, scale and patch everything. Once your account is open, attach your APIs and auth server, and your AI agent can be live the same day.",
     points: [
       "Serverless backend with per-tenant isolation",
       "Hosted AI query and ingest services",
@@ -82,7 +82,7 @@ export default function DeploymentPage() {
         <span className={styles.badge}>Deployment options</span>
         <h1 className={styles.title}>Run Sageion where your business needs it</h1>
         <p className={styles.lead}>
-          One platform, three ways to run it. Start on Sageion Cloud in minutes, or
+          One platform, three ways to run it. Start on Sageion Cloud, or
           install the full stack on your own servers so guest, order and payment
           data stays in your network — same agents, same API configs, same chains.
         </p>

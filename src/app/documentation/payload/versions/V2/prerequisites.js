@@ -5,7 +5,7 @@ export const prerequisites = [
       {
         tag_type: "h2",
         text: "Prerequisite",
-        summary: "Create your app and note its keys.",
+        summary: "Get an account, create your app and note its keys.",
         selector_uid: "v2_prerequisites",
       },
       {
@@ -24,7 +24,14 @@ export const prerequisites = [
         tag_type: "ol",
         items: [
           {
-            text: "Sign up / log in to your Sageion account.",
+            tag_type: "li",
+            text: "Ask for an account on the sign-up page: your name, work email, phone and company, then three short questions about your product. No card is needed.",
+            link_parts: [{ text: "sign-up page", link: "https://admin.sageion.com/signup" }],
+          },
+          {
+            tag_type: "li",
+            text: "Wait for our email. We look at each request, usually within 24 hours. The email has a link to finish: choose a workspace ID and a password, and your account opens. Already have an account? Just log in.",
+            link_parts: [{ text: "log in", link: "https://admin.sageion.com/login" }],
           },
           {
             tag_type: "li",

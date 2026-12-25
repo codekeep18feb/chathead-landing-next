@@ -742,8 +742,9 @@ export default function Home() {
           </h2>
 
           <p className={styles.storySubtitle}>
-            Keep your backend. Connect your APIs. Your first agent can be live
-            today, and every agent after it is a dashboard change, not a project.
+            Keep your backend. Connect your APIs. Ask for an account and we
+            usually open it within 24 hours; your first agent can be live the
+            same day. New apps are set up for hospitality and restaurants today.
           </p>
         </div>
 

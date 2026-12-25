@@ -41,7 +41,7 @@ export const onPrem = [
     "A Linux server (amd64 or arm64) with **Docker 24+**, **Compose 2.24+**, `openssl` and `curl`.",
     "At least **4 CPU cores, 8 GB of memory and 30 GB of disk**. The local AI model needs another 2.5 GB of disk and is happier with more memory.",
     "The address people will open: a domain that points at the server, or the server's IP.",
-    "A **licence key**. The owner of a Sageion Cloud account opens **Try on-prem** in the admin and gets one that is free for 30 days. The same key downloads the software.",
+    "A **licence key**. The owner of a Sageion Cloud account opens **Try on-prem** in the admin and gets one that is free for 30 days. No account yet? Ask for one first: we usually answer within 24 hours. The same key downloads the software.",
     "An **SMTP account** for email. The first owner confirms their address through an emailed link."
   ),
 

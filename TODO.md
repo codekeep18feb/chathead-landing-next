@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-70.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-71.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -198,6 +198,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       one h1 on /roadmap and /contact_us; shorter descriptions; contrast and heading-order fixes (2026-12-24)
 - [x] LAND-65 Docs: an on-prem guide (needs, install, first owner, licence, settings, backup, update, common problems), linked
       from the docs start cards and /deployment. When RUN-61 lands, replace the access token step (2026-12-25)
+- [x] LAND-70 A new cloud account is opened after we look at the request (usually within 24 hours): said in the docs, on the home page,
+      /deployment and /crm-controlled-agent-runtime, which promised "live today"; home also says new apps are for hospitality (2026-12-25)
 - [x] LAND-69 Docs: what an invited support user can open and change, one account per support user (goes with ABS-63)
 - [x] LAND-68 Docs checked line by line against the code: first skill from start to live, code samples that start a signed-in user
       as that user, waiting-step timeout, correlation id, Go Live, who can delete shared things (2026-12-25)
