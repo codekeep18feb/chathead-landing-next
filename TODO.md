@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-83.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-84.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -205,6 +205,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-74 On-prem guide: `./install.sh email` instead of editing .env (docs/land-74-email-command, 2026-12-25; publish only with the
       installer that has RUN-71)
 - [x] LAND-73 On-prem guide: what SMTP is for, the port (587, STARTTLS) and how to apply a change (docs/land-73-smtp-details, 2026-12-25)
+- [x] LAND-83 Compare: Yedric, Gigacatalyst and Albato Embedded, with a "They say so" mark for claims only their marketing makes, and
+  what reviews and forums say (docs/land-83-compare-embedded-agents, 2026-12-25). Re-check with LAND-11: all three change fast
 - [x] LAND-82 Every main page says what it takes from a developer (shared/DevEffort.js, facts per page). Fixed on the way: an emailed
   code lasts one page load, not "until the token expires"; chain steps are added, not drawn (same branch, 2026-12-25)
 - [x] LAND-81 Cloud, on-prem and Windows made easier to follow: which one to pick, the cloud path in five steps, Windows preparation
