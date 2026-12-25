@@ -74,10 +74,12 @@ docker run --rm -v "$PWD:/out" ${INSTALLER}`),
       {
         title: "Set up email",
         content: [
-          p("Your install sends its emails (sign-up links, password resets, invites) through your own SMTP account. Fill in `SMTPSERVER`, `SMTPPORT`, `SMTPUSERNAME`, `SMTPPASSWORD` and `SAGEION_MAIL_FROM` in `.env`. Use the port with STARTTLS, normally **587**; port 465 doesn't work. Changing these later? Run `docker compose up -d` again."),
-          p("Only trying it out? Keep every email on the server instead, and read it at `http://localhost:8025` on that machine:"),
+          p("Your install sends its emails (sign-up links, password resets, invites) through your own SMTP account. The installer offers to set it up at the end; you can also run this at any time:"),
+          code(`./install.sh email`),
+          p("It asks for the server, port, user name, password and sender, sends a test email, and saves them only if that worked. Use the port with STARTTLS, normally **587**; port 465 doesn't work. Gmail needs an app password."),
+          p("Only trying it out? Keep every email on the server instead, and read it at `http://localhost:8025` on that machine. `./install.sh email` replaces it later."),
           code(`./install.sh test-mail on`),
-          p("Run `./install.sh test-mail off` before real use."),
+          p("Changed the email settings on a running install? Run `docker compose up -d` again."),
         ],
       },
       {
