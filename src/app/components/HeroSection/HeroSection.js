@@ -122,7 +122,8 @@ const HeroSection = () => {
                   }}
                 >
                   Each signed-in user gets an assistant that does real work as
-                  them, through the APIs you already have. Add as many agents as
+                  them, through the APIs you already have. Your developers add a few
+                  lines of code and keep their backend. Add as many agents as
                   you need, tailor them per customer and switch one off in a click.
                   Run it in our cloud or on your own servers, with the AI model
                   you choose.
@@ -243,7 +244,7 @@ const HeroSection = () => {
 
               <span className={styles.valueProp}>
                 <span className={styles.valueIcon}>🔗</span>
-                Works With Your Existing APIs
+                Your APIs, a Few Lines of Code
               </span>
 
               <span className={styles.valueProp}>

@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-79.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-83.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -198,13 +198,19 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       one h1 on /roadmap and /contact_us; shorter descriptions; contrast and heading-order fixes (2026-12-24)
 - [x] LAND-65 Docs: an on-prem guide (needs, install, first owner, licence, settings, backup, update, common problems), linked
       from the docs start cards and /deployment. When RUN-61 lands, replace the access token step (2026-12-25)
-- [x] LAND-78 First workflow guide: chains are built step by step, there is no canvas (docs/land-74-email-command, 2026-12-25)
+- [x] LAND-78 First workflow guide: chains are built step by step (Canvas View shows and edits the same steps, no dragging) (docs/land-74-email-command, 2026-12-25)
 - [x] LAND-77 First skill: say Modify, then Update, to connect the API (docs/land-74-email-command, 2026-12-25)
 - [x] LAND-76 First skill: choose the App Level tab; on-prem: skills are hand-written until Suggestions has a model (docs/land-74-email-command, 2026-12-25)
 - [x] LAND-75 On-prem guide: a Windows section (WSL2 + Docker Desktop), marked as not tested by us (RUN-73 tests it) (docs/land-74-email-command, 2026-12-25)
 - [x] LAND-74 On-prem guide: `./install.sh email` instead of editing .env (docs/land-74-email-command, 2026-12-25; publish only with the
       installer that has RUN-71)
 - [x] LAND-73 On-prem guide: what SMTP is for, the port (587, STARTTLS) and how to apply a change (docs/land-73-smtp-details, 2026-12-25)
+- [x] LAND-82 Every main page says what it takes from a developer (shared/DevEffort.js, facts per page). Fixed on the way: an emailed
+  code lasts one page load, not "until the token expires"; chain steps are added, not drawn (same branch, 2026-12-25)
+- [x] LAND-81 Cloud, on-prem and Windows made easier to follow: which one to pick, the cloud path in five steps, Windows preparation
+  before the install steps instead of after (branch docs/land-81-cloud-onprem-windows, 2026-12-25)
+- [x] LAND-80 Docs: approvals happen in the customer's own system (no Approve/Reject card in the chat), what the chat says when no
+  answer comes in time, and emailed codes are for signed-out visitors (branch docs/land-80-approvals-and-codes, 2026-12-25)
 - [x] LAND-79 Site claims checked against the code and corrected: retries, If/Else, "set up like another app" copying, hosted AI
       with an on-prem install (was "Hybrid, coming soon"), how long user tokens are kept, custom domains, languages, waiting time, the demo chat; home says what
       a customer needs and what the product doesn't do (docs/land-74-email-command, 2026-12-25)

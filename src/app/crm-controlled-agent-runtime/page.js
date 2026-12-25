@@ -3,6 +3,7 @@
 // kinds of tools stay general, and the sourced, tool-by-tool detail lives on /compare.
 import Link from "next/link";
 import styles from "../why-runtime/WhyRuntime.module.css";
+import DevEffort from "../components/shared/DevEffort";
 
 const DEFINITION =
   "A CRM-Controlled Agent Runtime runs AI agents inside a vertical SaaS or CRM product. The product, not the model, decides what each agent may do, as which signed-in user, and through which of its APIs. The runtime runs the agents: it understands the request, calls those APIs, waits when the work waits, and shows the result as real screens.";
@@ -208,6 +209,8 @@ export default function CrmControlledAgentRuntimePage() {
           ))}
         </div>
       </section>
+
+      <DevEffort page="runtime" />
 
       <section className={styles.ctaSection}>
         <h2 className={styles.ctaTitle}>See one running in your product</h2>

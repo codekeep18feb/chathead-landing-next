@@ -4,6 +4,7 @@
 import React from "react";
 import Link from "next/link";
 import styles from "./Security.module.css";
+import DevEffort from "../components/shared/DevEffort";
 
 export default function SecurityPage() {
   const principles = [
@@ -198,6 +199,8 @@ export default function SecurityPage() {
           </div>
         </div>
       </section>
+
+      <DevEffort page="security" />
 
       <section className={styles.section} id="compliance">
         <h2 className={styles.sectionTitle}>Compliance</h2>

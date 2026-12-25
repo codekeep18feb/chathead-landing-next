@@ -4,6 +4,7 @@ import React from "react";
 import Icon from "../components/shared/Icon";
 import Link from "next/link";
 import styles from "../platform/RootPages.module.css";
+import DevEffort from "../components/shared/DevEffort";
 import { solutionList, patterns } from "../data/solutionList";
 
 function SolutionsRootPage() {
@@ -40,6 +41,8 @@ function SolutionsRootPage() {
           ))}
         </div>
       </div>
+
+      <DevEffort page="solutions" />
 
       {/* Use Cases Section */}
       <div className={styles.section}>

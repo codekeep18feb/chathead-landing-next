@@ -4,6 +4,7 @@ import React from "react";
 import Icon from "../components/shared/Icon";
 import Link from "next/link";
 import styles from "./RootPages.module.css";
+import DevEffort from "../components/shared/DevEffort";
 import { platformList } from "@/app/data/platformData";
 import AdminFeatures from "@/app/components/HeroSection/AdminFeatures/AdminFeatures";
 import { BuildFasterSection } from "@/app/components/HomeNewFeatures";
@@ -25,6 +26,7 @@ function PlatformRootPage() {
         </p>
       </div>
 
+      <DevEffort page="platform" />
       </div>
 
       {/* Capabilities and architecture (moved here from the home page) */}

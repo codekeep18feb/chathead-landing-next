@@ -6,6 +6,7 @@ import styles from "./AiAgentWorkflowInfo.module.css";
 import HeroSection from "../components/reuseableComponents/HeroSection";
 import CardsReuse from "../components/reuseableComponents/CardsReuse";
 import ReusableCTASection from "../components/reuseableComponents/ReusableCTASection";
+import DevEffort from "../components/shared/DevEffort";
 
 // ─── Value Props (Focus on Outcomes) ─────────────────────────────
 const VALUE_PROPS = [
@@ -236,6 +237,8 @@ const AiAgentWorkflowInfo = () => {
         showStats={false}
       />
 
+      <DevEffort page="workflows" />
+
       {/* ─── Secondary Auth Highlight (NEW) ───────────────────────────── */}
       <section className={styles.secondaryAuthSection}>
         <div className={styles.secondaryAuthContent}>
@@ -253,10 +256,10 @@ const AiAgentWorkflowInfo = () => {
             </p>
             <ul className={styles.secondaryAuthList}>
               <li>
-                <strong>Out-of-the-box OTP Flow:</strong> Just add your `/send_otp` and `/verify_otp` endpoints. We handle the rest.
+                <strong>Built in, two endpoints to add:</strong> one sends the code, one checks it. The chat asks for the email, takes the code, and then does what the user asked for.
               </li>
               <li>
-                <strong>Session-Level Persistence:</strong> Once authenticated inside the chat, they can run protected actions until their token expires, without logging in again.
+                <strong>One code, several actions:</strong> after that, protected actions run without another code until the page is loaded again.
               </li>
               <li>
                 <strong>Separate from the CRM session:</strong> They do not need to be logged in to your CRM to use the agent.
@@ -290,7 +293,7 @@ const AiAgentWorkflowInfo = () => {
                 <span>✅</span>
                 <div>
                   <strong>Refund executed</strong>
-                  <span>API called with new session token</span>
+                  <span>API called as that user</span>
                 </div>
               </div>
             </div>

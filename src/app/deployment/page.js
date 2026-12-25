@@ -3,6 +3,7 @@ import React from "react";
 import Icon from "../components/shared/Icon";
 import Link from "next/link";
 import styles from "../components/shared/Updates.module.css";
+import DevEffort from "../components/shared/DevEffort";
 
 export const metadata = {
   title: "Deployment Options — Sageion Cloud, On-Prem or a Mix | Sageion",
@@ -64,7 +65,15 @@ const options = [
   },
 ];
 
+const picks = [
+  ["Don't want to run a server", "Sageion Cloud"],
+  ["Must keep guest and order data on your own network", "On-Prem"],
+  ["Need the data at home but quicker AI answers", "On-Prem + hosted AI"],
+  ["Only want to see what it does", "Sageion Cloud: nothing to install"],
+];
+
 const comparison = [
+  ["What you install", "Nothing", "Linux server with Docker; Windows for testing", "Linux server with Docker; Windows for testing"],
   ["Who runs the servers", "Sageion", "You (Docker Compose)", "You; the hosted AI is ours"],
   ["Where your data lives", "Sageion Cloud", "Your network", "Your network, except text sent to the AI you choose"],
   ["Address", "sageion.com", "Your own domain or IP", "Your own domain or IP"],
@@ -113,11 +122,75 @@ export default function DeploymentPage() {
       </section>
 
       <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>Which one should I pick?</h2>
+        <div className={styles.tableWrap}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>If you&hellip;</th>
+                <th>Pick</th>
+              </tr>
+            </thead>
+            <tbody>
+              {picks.map(([when, pick]) => (
+                <tr key={when}>
+                  <td>{when}</td>
+                  <td>{pick}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className={styles.sectionLead}>
+          Building your agent is the same in all of them. An app doesn&apos;t move from
+          one to the other, though, so if you know it must run on your servers, build it there.
+        </p>
+      </section>
+
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>How Sageion Cloud works</h2>
+        <p className={styles.sectionLead}>
+          Nothing to install. A browser on Windows, Mac or Linux is enough.
+        </p>
+        <ol className={styles.steps}>
+          <li>
+            <strong>Ask for an account</strong>
+            No card needed. We usually answer within 24 hours.
+          </li>
+          <li>
+            <strong>Create your app</strong>
+            You get its ID and key.
+          </li>
+          <li>
+            <strong>Connect one API</strong>
+            It needs a public address. Still on your laptop? A tunnel such as ngrok gives it one.
+          </li>
+          <li>
+            <strong>Switch on your first skill</strong>
+            The AI drafts it, you check and approve it.
+          </li>
+          <li>
+            <strong>Paste the chat into your site</strong>
+            A few lines of code, then Go Live.
+          </li>
+        </ol>
+        <p className={styles.sectionLead}>
+          Each step is in the <Link href="/documentation/">cloud guide</Link>.
+        </p>
+      </section>
+
+      <section className={styles.section}>
         <h2 className={styles.sectionTitle}>How an on-prem install works</h2>
         <p className={styles.sectionLead}>
           One installer asks a few questions and writes the settings for every
           service. You need a Linux server with Docker, at least 4 CPU cores, 8 GB of
           memory and 30 GB of disk.
+        </p>
+        <p className={styles.sectionLead}>
+          <strong>On Windows?</strong> You can build and test on your own computer: install
+          Ubuntu (one command) and Docker Desktop, then follow the same steps.{" "}
+          <Link href="/documentation/on-prem/#op_windows">See the Windows steps</Link>. For
+          real users, use a Linux server.
         </p>
         <ol className={styles.steps}>
           <li>
@@ -128,6 +201,10 @@ export default function DeploymentPage() {
             <strong>Run install.sh</strong>
             It asks for your address, AI model and licence, creates the passwords and certificate, and
             downloads the software.
+          </li>
+          <li>
+            <strong>Set up email</strong>
+            Sign-up links go through your own mail account. Just trying it? Keep the emails on the server.
           </li>
           <li>
             <strong>docker compose up</strong>
@@ -181,6 +258,8 @@ export default function DeploymentPage() {
           </table>
         </div>
       </section>
+
+      <DevEffort page="deployment" />
 
       <section className={styles.cta}>
         <h2 className={styles.sectionTitle}>Not sure which fits?</h2>

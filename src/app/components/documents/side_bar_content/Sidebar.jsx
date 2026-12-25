@@ -329,13 +329,13 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
                   },
                   {
                     tag_type: "li",
-                    text: "2. Install Sageion",
-                    link_configuration: { show: true, type: "internal", selector_uid: "op_install" }
+                    text: "On Windows: do this first",
+                    link_configuration: { show: true, type: "internal", selector_uid: "op_windows" }
                   },
                   {
                     tag_type: "li",
-                    text: "On a Windows computer",
-                    link_configuration: { show: true, type: "internal", selector_uid: "op_windows" }
+                    text: "2. Install Sageion",
+                    link_configuration: { show: true, type: "internal", selector_uid: "op_install" }
                   },
                   {
                     tag_type: "li",
