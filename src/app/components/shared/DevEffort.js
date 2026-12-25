@@ -6,7 +6,7 @@ import styles from "./DevEffort.module.css";
 const FACTS = {
   platform: {
     title: "Your developers add a few lines, not a stack",
-    lead: "You decide which of your APIs an agent may use and as whom, and you can switch it off in a click. Your team keeps working on your product.",
+    lead: "You decide which of your APIs an agent may use and as whom, and you can switch any skill off in a click. Your team keeps working on your product.",
     items: [
       ["Paste your APIs", "As cURL or an OpenAPI file. No wrapper code, no new endpoints."],
       ["Add the chat once", "One script tag and one mount() call. Forms, tables and buttons come with it."],
