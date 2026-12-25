@@ -27,6 +27,7 @@ export const onPrem = [
       ["**To begin**", "Sign up", "Get a licence, then install"],
       ["**Admin panel**", "admin.sageion.com", "Your own address"],
       ["**Accounts**", "Your Sageion account", "New accounts that exist only on your server"],
+      ["**Apps and skills**", "Stay in the cloud", "Built on your server: a cloud app can't be moved to it"],
       ["**Chat widget**", "Loaded from Sageion", "Loaded from your server"],
       ["**Results from your back end**", "Sent to Sageion", "Sent to your server"],
       ["**Your APIs**", "Need a public address", "Can be private, once you allow them"],
