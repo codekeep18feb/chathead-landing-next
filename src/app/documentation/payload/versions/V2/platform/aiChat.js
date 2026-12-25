@@ -63,7 +63,7 @@ const aiChatPayload = [
       },
       {
         tag_type: "li",
-        text: "Executes the API chain deterministically — auth, retries, branches, error handling.",
+        text: "Executes the API chain deterministically: auth, branches on each API's status code, and your own error messages.",
       },
       {
         tag_type: "li",

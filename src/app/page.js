@@ -115,6 +115,7 @@ const NIGHTMARE = [
 const RESCUE = [
   "Acting as each signed-in user",
   "Work that waits and resumes",
+  "Asking the user to confirm before data changes (on for new skills)",
   "Per-customer setups",
   "Every run recorded per app and user",
   "Screens drawn from your data, no front-end code",
@@ -208,7 +209,7 @@ const ALL_IN_ONE = [
   {
     icon: "⏳",
     title: "Multi-step operations",
-    body: "Run several APIs in order, branch on their answers, wait for a person or your back end, then carry on in the same chat. You set how long each step may wait.",
+    body: "Run several APIs in order, pick the next step by the status each one returns, wait for a person or your back end, then carry on in the same chat. You set how long each step may wait.",
     otherwise: "a workflow engine",
     examples: [
       { name: "n8n", href: "/compare/n8n/" },
@@ -228,7 +229,7 @@ const ALL_IN_ONE = [
   {
     icon: "🏢",
     title: "Ready for all your customers",
-    body: "Each customer gets its own app, keys and usage records, and attaches only the shared setups it needs. Run it in our cloud or on your own servers.",
+    body: "Copy an app for each new customer. Each has its own keys and usage records, and attaches only the shared setups it needs. Run it in our cloud or on your own servers.",
     otherwise: "multi-tenant infrastructure you build",
     examples: [{ name: "keys, settings and usage per customer" }],
   },
@@ -247,11 +248,11 @@ const ALL_IN_ONE = [
 const HOW_IT_WORKS = [
   {
     step: "Understand",
-    body: "The AI reads the request, in any language, and matches it to one of the actions you have set up.",
+    body: "The AI reads the request, in English or another language you turn on, and matches it to one of the actions you have set up.",
   },
   {
     step: "Run",
-    body: "Sageion calls your APIs in order and follows the path your rules set, based on what your APIs actually answer.",
+    body: "Sageion calls your APIs in order and follows the path you set for each status your APIs return.",
   },
   {
     step: "Show",
@@ -290,6 +291,26 @@ const VIDEO_TILES = [
     available: false,
     duration: "—",
   },
+];
+
+/* ============================================================
+   6. WHAT IT NEEDS, AND WHAT IT DOESN'T DO
+   Limits a buyer would otherwise find in the docs or after signing up. Keep them true: each one
+   is checked against the product (LAND-79). Remove one only when the product changes.
+   ============================================================ */
+
+const NEEDS = [
+  "APIs that already do the work. Sageion calls them; it doesn't replace them.",
+  "A developer for the first setup: one script tag, one login endpoint, and signed user IDs.",
+  "Your API to make the decisions. A workflow picks its next step from the status your API returns, for example 200 or 409.",
+  "An account from us, usually within 24 hours. New apps are set up for restaurants and hospitality today.",
+];
+
+const LIMITS = [
+  "No automatic retries inside a workflow. You choose what happens when an API fails.",
+  "Messages to Slack, Sheets and other connectors run in the background. If one fails, the workflow carries on without it.",
+  "A fully local AI model is slow on a small server, and you write its skills by hand. Use a cloud model for the jobs where that matters.",
+  "Agents start from a user's message, not on a schedule or from your server yet.",
 ];
 
 export default function Home() {
@@ -579,7 +600,8 @@ export default function Home() {
           </h2>
           <p className={styles.storySubtitle}>
             One script tag and one login endpoint, written once for all your
-            agents. APIs that answer right away need no Sageion code at all. You
+            agents. Your server also signs each user's ID: accept only signed
+            IDs, and nobody can pose as someone else. APIs that answer right away need no Sageion code at all. You
             add a line only when a step waits for a person or a slow job.
           </p>
         </div>
@@ -607,7 +629,7 @@ export default function Home() {
             <pre>
               <code>{WAIT_CODE}</code>
             </pre>
-            <span className={styles.resumeWait}>⏳ Minutes or days pass</span>
+            <span className={styles.resumeWait}>⏳ It waits as long as you allow</span>
             <pre>
               <code>{RESUME_CODE}</code>
             </pre>
@@ -725,6 +747,40 @@ export default function Home() {
 
       <PricingPlansPage />
 
+      {/* WHAT IT NEEDS, AND WHAT IT DOESN'T DO */}
+
+      <section id="needs-and-limits" className={styles.storySection}>
+        <div className={styles.storyHeader}>
+          <span className={styles.storyBadge}>Before you sign up</span>
+          <h2 className={styles.storyTitle}>
+            What You Need,{" "}
+            <span className={styles.storyHighlight}>and What It Doesn&apos;t Do.</span>
+          </h2>
+          <p className={styles.storySubtitle}>
+            Better to know now than after you build on it.
+          </p>
+        </div>
+
+        <SlideRow label="What you need and the limits" fit>
+          <div className={`${styles.fitCol} ${styles.fitColYes}`}>
+            <h3>What you bring</h3>
+            <ul>
+              {NEEDS.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
+          <div className={`${styles.fitCol} ${styles.fitColNo}`}>
+            <h3>What it doesn&apos;t do today</h3>
+            <ul>
+              {LIMITS.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
+        </SlideRow>
+      </section>
+
       {/* ============================================================
           8. FINAL CTA
           ============================================================ */}
@@ -753,7 +809,7 @@ export default function Home() {
             className={styles.finalCtaPrimary}
             onClick={() => (window.location.href = "/pricing")}
           >
-            Start Free Trial →
+            Start Free →
           </button>
 
           <button

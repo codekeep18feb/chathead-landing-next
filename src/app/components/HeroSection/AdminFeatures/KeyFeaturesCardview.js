@@ -27,7 +27,7 @@ const KeyFeaturesCardview = ({
             key={feature.id}
             className={`${styles.cardFeatureItem} ${
               isEven ? styles.cardFeatureEven : styles.cardFeatureOdd
-            } ${feature.showImages === false ? styles.noImages : ""}`}
+            } ${feature.showImages === false || !feature.images?.length ? styles.noImages : ""}`}
           >
             {/* Card Number Badge */}
             <div className={styles.cardNumberBadge}>
@@ -85,7 +85,7 @@ const KeyFeaturesCardview = ({
             </div>
 
             {/* Images */}
-            {feature.showImages !== false && (
+            {feature.showImages !== false && feature.images?.length > 0 && (
               <div className={styles.cardFeatureVisual}>
                 <div className={styles.visualWrapper}>
                   <FeatureScreenshot

@@ -108,10 +108,10 @@ const releases = [
       {
         title: "Set up an app like another app",
         pills: ["Builder"],
-        text: "Pick an existing app and Sageion walks the new one through the real Agents & Servers pages — Auth, API Configs, Chains, Connectors, Capture Rules and Skills — showing what the source app has and ticking off what you have already copied.",
+        text: "Pick an existing app and Sageion walks the new one through the real Agents & Servers pages — Auth, API Configs, Chains, Connectors, Capture Rules and Skills — showing what the source app has and ticking off what the new app already has. It guides you; it doesn't copy anything itself.",
         points: [
-          "Copies settings, branding, auth configs, connectors, API configs, chains and skills",
-          "Chains and skills are re-pointed at the new app's own configs",
+          "Covers auth configs, API configs, chains, connectors, capture rules and skills",
+          "Attach a shared setup, or create the new app's own",
           "Progress survives reloads and OAuth redirects; going live stays a manual step",
         ],
       },

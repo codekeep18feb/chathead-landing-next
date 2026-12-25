@@ -21,7 +21,7 @@ const featureDescriptions = {
   "API Configs, Chains & Skills": "Not capped on any plan (fair use). You pay for what your agents run, not for what you configure.",
   "Webhooks": "Webhook and manual-approval steps in chains. Not capped on any plan (fair use).",
   "Bulk Import (cURL & OpenAPI)": "Create many API configs at once from pasted cURLs or an OpenAPI / Swagger spec.",
-  "Set Up Like Another App": "Start a new app from an existing one with a guided walk-through that copies its setup. Needs room for a second app, so not on Pilot.",
+  "Set Up Like Another App": "A guided checklist that shows what an existing app has and ticks off what the new one still needs. Needs room for a second app, so not on Pilot.",
   "Run & Test": "Run any API config or chain from the dashboard and see the response and a per-step trace.",
   "Connectors": "Slack, Microsoft Teams, Google Sheets, Gmail, Calendar and Drive, WhatsApp, Telegram, Twilio and Stripe.",
   "Custom Intent Configuration": "Define custom intents, extract fields, and map them to APIs. The same on every plan.",

@@ -22,9 +22,9 @@ const BUILD_FASTER = [
   },
   {
     icon: "fa-solid fa-clone",
-    title: "Launch every brand and franchise in minutes",
-    body: "Set up a new brand, outlet group or franchisee like one you already run. A guided walk-through copies its auth, API configs, chains, connectors and skills — re-pointed at the new app's own configs.",
-    proof: "Brand #2 takes minutes, not weeks",
+    title: "Start each new brand from one you already run",
+    body: "Copy an app in one click, with its settings, look, bot content and knowledge. For its own APIs, chains and skills, a guided checklist shows what the first app has and ticks off what the new one still needs.",
+    proof: "Share an API setup once, attach it to every brand",
   },
   {
     icon: "fa-solid fa-play",
@@ -65,19 +65,19 @@ const DEPLOY = [
     tag: "Guest and payment data stays on your servers.",
     points: [
       "The whole platform in one Docker Compose stack",
-      "Local AI model, your own model server or your own key",
-      "A setting that keeps your data on your network",
+      "Local AI, your own key or our hosted AI, chosen for each AI job",
+      "Three data settings: open, on your network only, or strict",
     ],
   },
   {
     key: "hybrid",
-    status: ["Coming soon", styles.soon],
-    title: "Sageion Hybrid",
-    tag: "Your data at home, cloud where it helps.",
+    status: ["New", styles.new],
+    title: "On-Prem + hosted AI",
+    tag: "Your data at home, a faster AI where you allow it.",
     points: [
-      "Data, users and credentials stay on your network",
-      "Use hosted AI services where you choose",
-      "Licences and updates managed from the cloud",
+      "Data, users and credentials are stored on your network",
+      "Send only the AI jobs you pick to a cloud model",
+      "The text for those jobs leaves your network; the rest stays",
     ],
   },
 ];
@@ -150,7 +150,7 @@ export function DeployAnywhereSection() {
   return (
     <section className={styles.section}>
       <div className={page.storyHeader}>
-        <span className={page.storyBadge}>☁️ Cloud · On-Prem · Hybrid</span>
+        <span className={page.storyBadge}>☁️ Cloud · On-Prem · A mix of both</span>
         <h2 className={page.storyTitle}>
           Run Sageion
           <span className={page.storyHighlight}> Where Your Data Lives</span>
@@ -257,8 +257,9 @@ export function GuestLanguagesSection() {
       <div className={styles.connectors}>
         <div className={styles.connectorsLabel}>Languages</div>
         <p className={styles.connectorsLead}>
-          Tested languages reply out of the box. Beta languages are understood
-          well and reply with your own template translations.
+          Replies are in English until you turn on more languages in the admin.
+          Tested languages are ready to use. Beta languages reply with your
+          own template translations.
         </p>
         <div className={styles.chips}>
           {LANGUAGES.tested.map((l) => (

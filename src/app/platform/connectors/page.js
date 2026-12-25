@@ -71,7 +71,7 @@ const ConnectorsPage = () => {
         "The connector handler runs on its own Lambda, its own API Gateway, its own SQS queue with DLQ, and its own IAM role. OAuth credentials never mix with tenant data. Credential rotation is one CloudFormation deploy.",
       details: [
         "Own Lambda with 60s timeout (vs AutoBot's 180s)",
-        "Own SQS queue with 5-receive DLQ, 14-day retention",
+        "Own SQS queue, separate from your chat traffic",
         "Own Secrets Manager namespace for provider credentials",
         "Read-only IAM on AutoBot's data tables",
         "Narrow write IAM on connector's own tables only",
@@ -423,8 +423,8 @@ const ConnectorsPage = () => {
               a separate SQS queue with its own DLQ, in parallel with the main flow.
             </p>
             <div className={styles.stepDetail}>
-              A slow Slack API never delays a table booking. Failures go to the DLQ,
-              not to the user.
+              A slow Slack API never delays a table booking. If an action fails, it is skipped
+              and the chain carries on.
             </div>
           </div>
         </div>
@@ -464,8 +464,8 @@ const ConnectorsPage = () => {
           <div className={styles.securityCard}>
             <h4>Separate SQS Queue</h4>
             <p>
-              With a dedicated DLQ. Failures retry 5 times, then archive to DLQ with
-              14-day retention — visible to operations, never to the end user.
+              Connector actions wait in their own queue, away from your chat traffic.
+              An action the provider rejects is not sent again; the chain carries on.
             </p>
           </div>
           <div className={styles.securityCard}>

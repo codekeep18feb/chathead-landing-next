@@ -29,7 +29,7 @@ const platformPayload = [
           {
             tag_type: "p",
             text:
-              "Open **App Agents & Servers → Auth Integration**. Click **+ Generate Encryption " +
+              "Open your app, then **App Agents & Servers → Auth Integration**, and choose the **App Level** tab. Click **+ Generate Encryption " +
               "Keypair**, give the public key to your login endpoint, then save the endpoint as " +
               "Primary Authentication. See Auth Servers.",
             link_parts: [{ text: "Auth Servers", link: "/documentation/#v2_authentication_configure" }],
@@ -42,7 +42,7 @@ const platformPayload = [
           {
             tag_type: "p",
             text:
-              "Open **API Config**, click **+ Create New API**, paste a cURL and a sample " +
+              "Open **API Config**, choose the **App Level** tab, click **+ Create New API**, paste a cURL and a sample " +
               "response, and save. Click **Run API** to check it. See API Configs.",
             link_parts: [{ text: "API Configs", link: "/documentation/#v2_api_configurations" }],
           },
@@ -56,8 +56,9 @@ const platformPayload = [
             text:
               "Open **App Skills** and click **Add custom skill**. Tick your API and click " +
               "**Generate draft**: the AI writes the skill's description, examples and rules. " +
-              "Click **Refresh** until it's done, open the draft, choose its API, check the " +
-              "fields and save.",
+              "Click **Refresh** until it's done. On the draft's card, click **Modify**, choose its " +
+              "API, check the fields and click **Update** at the bottom of the card. The skill is " +
+              "saved when its card says **On**.",
           },
         ],
       },

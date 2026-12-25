@@ -30,19 +30,19 @@ export const platformList = {
       icon: "fa-solid fa-tags",
       subHeading: "Whitelabel & Billing",
       href: "/documentation#v2_whitelabel_domains",
-      text: "Custom domains per app. Every agent run is recorded with its app and signed-in user, so you can see who ran what.",
+      text: "Your brand and your list of allowed website domains per app. Every agent run is recorded with its app and signed-in user, so you can see who ran what.",
     },
     {
       icon: "fa-solid fa-server",
-      subHeading: "Cloud, On-Prem & Hybrid",
+      subHeading: "Cloud, On-Prem or a Mix",
       href: "/deployment",
-      text: "Run Sageion as a managed cloud service, or install the full platform on your own servers with Docker Compose. Hybrid is coming soon.",
+      text: "Run Sageion as a managed cloud service, or install the full platform on your own servers with Docker Compose. On your own servers, each AI job can use a local model, your own key or our hosted AI.",
     },
     {
       icon: "fa-solid fa-clone",
       subHeading: "Set Up Like Another App",
       href: "/whats-new",
-      text: "Start a new app from an existing one. A guided walk-through copies auth, API configs, chains, connectors and skills — re-pointed at the new app.",
+      text: "A guided checklist for a new app: it shows the auth, API configs, chains, connectors and skills another app has, and ticks off what you have added.",
     },
   ],
   integration: [
@@ -56,7 +56,7 @@ export const platformList = {
       icon: "fa-solid fa-link",
       subHeading: "API Chains",
       href: "/documentation#v2_chain_apis",
-      text: "Run multiple APIs in sequence with branching logic. Check inventory → place order → approve — all without a single line of code.",
+      text: "Run multiple APIs in sequence and choose the next step by the status code each API returns. Check inventory → place order → approve, set up in the dashboard.",
     },
     {
       icon: "fa-solid fa-key",

@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-73.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-79.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -198,6 +198,16 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       one h1 on /roadmap and /contact_us; shorter descriptions; contrast and heading-order fixes (2026-12-24)
 - [x] LAND-65 Docs: an on-prem guide (needs, install, first owner, licence, settings, backup, update, common problems), linked
       from the docs start cards and /deployment. When RUN-61 lands, replace the access token step (2026-12-25)
+- [x] LAND-78 First workflow guide: chains are built step by step, there is no canvas (docs/land-74-email-command, 2026-12-25)
+- [x] LAND-77 First skill: say Modify, then Update, to connect the API (docs/land-74-email-command, 2026-12-25)
+- [x] LAND-76 First skill: choose the App Level tab; on-prem: skills are hand-written until Suggestions has a model (docs/land-74-email-command, 2026-12-25)
+- [x] LAND-75 On-prem guide: a Windows section (WSL2 + Docker Desktop), marked as not tested by us (RUN-73 tests it) (docs/land-74-email-command, 2026-12-25)
+- [x] LAND-74 On-prem guide: `./install.sh email` instead of editing .env (docs/land-74-email-command, 2026-12-25; publish only with the
+      installer that has RUN-71)
+- [x] LAND-73 On-prem guide: what SMTP is for, the port (587, STARTTLS) and how to apply a change (docs/land-73-smtp-details, 2026-12-25)
+- [x] LAND-79 Site claims checked against the code and corrected: retries, If/Else, "set up like another app" copying, hosted AI
+      with an on-prem install (was "Hybrid, coming soon"), how long user tokens are kept, custom domains, languages, waiting time, the demo chat; home says what
+      a customer needs and what the product doesn't do (docs/land-74-email-command, 2026-12-25)
 - [x] LAND-72 On-prem guide: the licence is asked last, after the model download (docs/land-72-licence-asked-last, 2026-12-25)
 - [x] LAND-71 On-prem guide says a cloud app can't be moved to your own server (docs/land-71-cloud-apps-dont-move, 2026-12-25)
 - [x] LAND-70 A new cloud account is opened after we look at the request (usually within 24 hours): said in the docs, on the home page,
