@@ -39,7 +39,7 @@ export const onPrem = [
 
   h2("1. Before you start", "A server, an address and a licence.", "op_needs"),
   ul(
-    "A Linux server (amd64 or arm64) with **Docker 24+**, **Compose 2.24+**, `openssl` and `curl`.",
+    "A Linux server (amd64 or arm64), or a Windows computer for building and testing (see On a Windows computer), with **Docker 24+**, **Compose 2.24+**, `openssl` and `curl`.",
     "At least **4 CPU cores, 8 GB of memory and 30 GB of disk**. The local AI model needs another 2.5 GB of disk and is happier with more memory.",
     "The address people will open: a domain that points at the server, or the server's IP.",
     "A **licence key**. The owner of a Sageion Cloud account opens **Try on-prem** in the admin and gets one that is free for 30 days. No account yet? Ask for one first: we usually answer within 24 hours. The same key downloads the software.",
@@ -109,7 +109,7 @@ docker compose ps`),
 
   h3("On a Windows computer", "op_windows"),
   note("info", "New, and not tested by us yet",
-    p("These steps follow Docker's and Microsoft's own guides, and suit a trial on a developer's computer. Use Linux for real use. Something doesn't work? Tell us what you ran and what it said.", [{ text: "Tell us", link: "/contact_us/" }])
+    p("Build and test on your Windows computer, then deploy on a Linux server. These steps follow Docker's and Microsoft's own guides. Something doesn't work? Tell us what you ran and what it said.", [{ text: "Tell us", link: "/contact_us/" }])
   ),
   {
     tag_type: "steps",
@@ -175,13 +175,15 @@ memory=12GB`),
     p("A new install sends live messages only to visitors it can identify. For a signed-in user, your server signs the id and the page passes it as `userHash`; without it, that user gets no live messages. Guests need nothing. The steps are under Client Integration.", [{ text: "Client Integration", link: "/documentation/#v2_client_integration" }])
   ),
 
-  h2("4. Connect your back end", "Two settings are different on your own server.", "op_backend"),
+  h2("4. Connect your back end", "What is different on your own server.", "op_backend"),
   h3("Let skills call your APIs", "op_apis"),
   p("Skills can't call private addresses until you list them in `.env`. Never use `localhost`: use the machine's network address."),
   ul(
     "`SAGEION_OUTBOUND_ALLOW_CIDRS`: Your APIs at a private address, for example `192.168.1.50/32`.",
     "`SAGEION_EGRESS_HOSTS`: Your APIs at a public address, for example `crm.example.com`. Needed while `SAGEION_NO_EGRESS` is `on`, the default with the local model."
   ),
+  h3("Write your skills", "op_skills"),
+  p("The local model answers your users, but it is too small to write skill drafts. Until the install owner gives **Suggestions** a model in **Install & Licence → AI models**, **Add custom skill** opens a form where you write the skill yourself: a name, what it does and at least three example questions. After that, everything works as in the cloud."),
   h3("Send results to your server", "op_callback"),
   p("When your back end continues a waiting chain with `@sageion/node`, point it at your install:"),
   code(`WEBHOOK_CALLBACK_URL=https://<your address>/svc/us.autobot2/webhook/callback
