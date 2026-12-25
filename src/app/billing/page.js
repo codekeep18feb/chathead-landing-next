@@ -180,7 +180,7 @@ export default function BillingPage() {
               <li>Order history or menu contents</li>
               <li>Pricing, discounts, or policy data</li>
               <li>API request or response bodies, unless you turn capture on</li>
-              <li>Plaintext credentials (user tokens travel encrypted)</li>
+              <li>Your users&apos; passwords (you send an encrypted token, deleted after 24 hours)</li>
             </ul>
           </div>
         </div>

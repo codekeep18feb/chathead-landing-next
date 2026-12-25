@@ -18,7 +18,7 @@ export default function SecurityPage() {
       icon: "🔑",
       title: "You Own Your Users & Auth",
       description:
-        "Your users live in your identity server. Tokens are minted by you. We never see a password. We receive an encrypted JWT and never store the plaintext.",
+        "Your users live in your identity server. Tokens are minted by you. We never see a password. We receive an encrypted JWT, use it only to call your APIs, and delete it within 24 hours.",
       detail: "RSA-2048 wrapped AES-256-GCM. Plaintext JWTs are rejected.",
     },
     {

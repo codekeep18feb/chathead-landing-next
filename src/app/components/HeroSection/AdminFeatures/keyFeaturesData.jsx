@@ -167,12 +167,12 @@ export const KEY_FEATURES = [
     icon: FaKey,
     iconColor: "#10B981",
     iconBg: "#10B98120",
-    title: "Encrypted Tokens, Never Plaintext",
+    title: "Encrypted User Tokens",
     subtitle: "Hybrid RSA-OAEP + AES-256-GCM. The AI model never sees a token.",
     items: [
       "RSA-2048 keypair generated on demand; private half stays in Secrets Manager",
       "Login server encrypts JWT with our public key (AES-256-GCM)",
-      "Runtime decrypts inside the process — plaintext never persists",
+      "Sageion decrypts it to call your APIs, keeps it for up to 24 hours, then deletes it",
       "Plaintext JWTs are rejected outright",
       "Key rotation uses a 7-day grace window for live sessions",
     ],
@@ -197,7 +197,7 @@ export const KEY_FEATURES = [
       "Default TTL 600s, configurable per API config",
     ],
     benefit:
-      "Refunds paused for manager approval at 11pm resume at 9am — no state loss, no polling",
+      "Set a step to wait overnight, and a refund paused at 11pm can carry on at 9am, with no polling",
     images: [],
     videoId: "",
     tags: ["Async", "Durable"],
