@@ -56,8 +56,9 @@ const platformPayload = [
             text:
               "Open **App Skills** and click **Add custom skill**. Tick your API and click " +
               "**Generate draft**: the AI writes the skill's description, examples and rules. " +
-              "Click **Refresh** until it's done, open the draft, choose its API, check the " +
-              "fields and save.",
+              "Click **Refresh** until it's done. On the draft's card, click **Modify**, choose its " +
+              "API, check the fields and click **Update** at the bottom of the card. The skill is " +
+              "saved when its card says **On**.",
           },
         ],
       },
