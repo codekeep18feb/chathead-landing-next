@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-67.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-68.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [x] LAND-1 Filled in `src/app/legal/entity.js` (2026-12-20): Powermetica Softwares Private Limited,
@@ -198,6 +198,10 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       one h1 on /roadmap and /contact_us; shorter descriptions; contrast and heading-order fixes (2026-12-24)
 - [x] LAND-65 Docs: an on-prem guide (needs, install, first owner, licence, settings, backup, update, common problems), linked
       from the docs start cards and /deployment. When RUN-61 lands, replace the access token step (2026-12-25)
+- [x] LAND-67 Docs: Sageion Cloud and your own server are two pages with a switch on top, each with only its own steps and
+      sidebar (`/documentation/`, `/documentation/on-prem/`); licence login, widget and callback address, trial facts on
+      pricing, deployment and what's new (2026-12-25). Before it goes live: the public installer package named in
+      `payload/onPrem/index.js` must exist (RUN-42)
 - [ ] LAND-66 Phones: the closed Navbar menu waits off screen to the right and makes /documentation 750 px wide at 375, so the
       page can slide sideways. Check the other pages too (found 2026-12-25)
 - [ ] LAND-64 Count visits and sign-up clicks. Needs the owner's choice of tool: a new vendor means a compliance check

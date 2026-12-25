@@ -1,0 +1,187 @@
+// /documentation/on-prem/: the whole path for someone running Sageion on their own server. What is the
+// same in Sageion Cloud (building skills, the widget's methods) stays in /documentation/ and is linked.
+// Facts are from the install's README and install.sh (lambda_runtime/onprem/bundle); commands were run
+// on a real install.
+import { hostingSwitch } from "../hostingSwitch.js";
+
+// The public package that holds the setup files (RUN-42). It must exist before this page goes live.
+const INSTALLER = "sageion/sageion-installer";
+
+const code = (text, language = "bash") => ({ tag_type: "code_with_copy", language, code: text });
+const p = (text, link_parts) => ({ tag_type: "p", text, ...(link_parts ? { link_parts } : {}) });
+const h2 = (text, summary, selector_uid) => ({ tag_type: "h2", text, summary, selector_uid });
+const h3 = (text, selector_uid) => ({ tag_type: "h3", text, selector_uid });
+const ul = (...items) => ({ tag_type: "ul", items: items.map((text) => ({ text })) });
+const note = (type, title, ...children) => ({ tag_type: "callout", type, title, children });
+
+export const onPrem = [
+  { tag_type: "h1", text: "Sageion on your own server" },
+  p("Install the whole platform on one Linux server with Docker. You get your own admin panel at your own address, and your accounts, apps and chats are kept on that server."),
+  hostingSwitch("onprem"),
+
+  h2("What's different from Sageion Cloud", "The setup differs. Building your agent doesn't.", "op_differences"),
+  {
+    tag_type: "table",
+    headers: ["", "Sageion Cloud", "Your own server"],
+    rows: [
+      ["**To begin**", "Sign up", "Get a licence, then install"],
+      ["**Admin panel**", "admin.sageion.com", "Your own address"],
+      ["**Accounts**", "Your Sageion account", "New accounts that exist only on your server"],
+      ["**Chat widget**", "Loaded from Sageion", "Loaded from your server"],
+      ["**Results from your back end**", "Sent to Sageion", "Sent to your server"],
+      ["**Your APIs**", "Need a public address", "Can be private, once you allow them"],
+      ["**AI**", "Included", "A local model, your own model server or your provider key"],
+      ["**Email, backups and updates**", "We do it", "You do it"],
+    ],
+  },
+  p("Skills, API Configs, chains, knowledge and the widget's methods work the same in both places. Follow this page to get set up, then use the shared guide to build your agent.", [{ text: "shared guide", link: "/documentation/#v2_ai_chat" }]),
+
+  h2("1. Before you start", "A server, an address and a licence.", "op_needs"),
+  ul(
+    "A Linux server (amd64 or arm64) with **Docker 24+**, **Compose 2.24+**, `openssl` and `curl`.",
+    "At least **4 CPU cores, 8 GB of memory and 30 GB of disk**. The local AI model needs another 2.5 GB of disk and is happier with more memory.",
+    "The address people will open: a domain that points at the server, or the server's IP.",
+    "A **licence key**. The owner of a Sageion Cloud account opens **Try on-prem** in the admin and gets one that is free for 30 days. The same key downloads the software.",
+    "An **SMTP account** for email. The first owner confirms their address through an emailed link."
+  ),
+
+  h2("2. Install Sageion", "Five steps, from an empty folder to your own admin panel.", "op_install"),
+  {
+    tag_type: "steps",
+    items: [
+      {
+        title: "Get the setup files",
+        content: [
+          p("This puts the installer and its settings in a new folder."),
+          code(`mkdir sageion && cd sageion
+docker run --rm -v "$PWD:/out" ${INSTALLER}`),
+        ],
+      },
+      {
+        title: "Run the installer",
+        content: [
+          code(`./install.sh`),
+          p("It asks for three things:"),
+          ul(
+            "**Your address:** the domain or IP people will open.",
+            "**The AI model:** choose **local** to run the AI on this server, so your users' questions stay on it. With **openai** or **mistral** those questions go to that provider, using your key.",
+            "**Your licence key:** it starts with `SGL1`."
+          ),
+          p("Then it creates the passwords, keys and certificate, and downloads the software. The first download is about 10 GB. Your settings are saved in `.env`."),
+        ],
+      },
+      {
+        title: "Set up email",
+        content: [
+          p("Fill in `SMTPSERVER`, `SMTPPORT`, `SMTPUSERNAME`, `SMTPPASSWORD` and `SAGEION_MAIL_FROM` in `.env`. Only trying it out? Keep every email on the server instead, and read it at `http://localhost:8025` on that machine:"),
+          code(`./install.sh test-mail on`),
+          p("Run `./install.sh test-mail off` before real use."),
+        ],
+      },
+      {
+        title: "Start it",
+        content: [
+          code(`docker compose up -d
+docker compose ps`),
+          p("Give it a minute or two. It's ready when the services say **healthy**."),
+        ],
+      },
+      {
+        title: "Sign up as the owner",
+        content: [
+          p("Open `https://<your address>`, sign up and paste your licence key. That first account becomes the **install owner**: it manages the licence, the AI models and who else may sign up. Accounts from Sageion Cloud don't exist here, so this is a new sign-up."),
+        ],
+      },
+    ],
+  },
+  note("info", "The browser warns about the certificate?",
+    p("With an IP or a private name, the installer makes its own certificate. Install `tls/ca.pem` as a trusted root on the computers that open the admin panel or a page with the widget."),
+    p("To use your own certificate, put `fullchain.pem` and `privkey.pem` in `tls/` before you run the installer. For a public domain, set `SAGEION_ACME_EMAIL` in `.env` to get one from Let's Encrypt.")
+  ),
+  note("info", "What the installer sends to Sageion",
+    p("Your licence key, to `licence-issuer2.sageion.com`. It gets back a download login that ends within 12 hours. This happens when you install or update; a running install doesn't need it."),
+    p("No internet on the server? Install on another machine first and bring the images over with `docker save` and `docker load`.")
+  ),
+
+  h2("3. Put the assistant in your app", "The widget comes from your server, not from ours.", "op_widget"),
+  p("In your new admin panel, click **Create App**. Open the app's **Credentials** page and copy the code shown there: it already has your address and keys. It looks like this:"),
+  code(`<link rel="stylesheet" href="https://<your address>/vendor/fontawesome/css/all.min.css">
+<script src="https://<your address>/vendor/ssc/bundle.js"></script>
+<script>
+  sageion_os.mount({ appId: "APP-...", apiKey: "YOUR_AUTH_KEY", region: "US", match: "/" });
+</script>`, "html"),
+  p("Add your site to the app's allowed domains, and click **Go Live** when the agent is ready. The widget's methods are the same as in the cloud: see Client Integration.", [{ text: "Client Integration", link: "/documentation/#v2_client_integration" }]),
+  h3("Can your users reach the server?", "op_reach"),
+  p("Your site can be hosted anywhere. The chat runs in each visitor's browser, and that browser talks straight to your Sageion server."),
+  {
+    tag_type: "table",
+    headers: ["Who uses your site", "What the server needs"],
+    rows: [
+      ["Your staff, in the office or on VPN", "A private address is enough."],
+      ["Anyone on the internet", "An HTTPS address the internet can reach, with a trusted certificate. Keep the admin panel for your office or VPN with a rule in your proxy or firewall."],
+    ],
+  },
+  note("warning", "Sign your users' ids from the start",
+    p("A new install sends live messages only to visitors it can identify. For a signed-in user, your server signs the id and the page passes it as `userHash`; without it, that user gets no live messages. Guests need nothing. The steps are under Client Integration.", [{ text: "Client Integration", link: "/documentation/#v2_client_integration" }])
+  ),
+
+  h2("4. Connect your back end", "Two settings are different on your own server.", "op_backend"),
+  h3("Let skills call your APIs", "op_apis"),
+  p("Skills can't call private addresses until you list them in `.env`. Never use `localhost`: use the machine's network address."),
+  ul(
+    "`SAGEION_OUTBOUND_ALLOW_CIDRS`: Your APIs at a private address, for example `192.168.1.50/32`.",
+    "`SAGEION_EGRESS_HOSTS`: Your APIs at a public address, for example `crm.example.com`. Needed while `SAGEION_NO_EGRESS` is `on`, the default with the local model."
+  ),
+  h3("Send results to your server", "op_callback"),
+  p("When your back end continues a waiting chain with `@sageion/node`, point it at your install:"),
+  code(`WEBHOOK_CALLBACK_URL=https://<your address>/svc/us.autobot2/webhook/callback
+# only if the installer made its own certificate:
+NODE_EXTRA_CA_CERTS=/path/to/tls/ca.pem`),
+  p("Set `NODE_EXTRA_CA_CERTS` in the environment that starts Node, not in a file your app loads later. Everything else about the package is in Backend Integration.", [{ text: "Backend Integration", link: "/documentation/#v2_backend_integration" }]),
+
+  h2("5. Look after your install", "Licence, settings, backups and updates.", "op_care"),
+  h3("Change the licence", "op_licence"),
+  p("Moving from a trial to a full licence doesn't need a new install, and you keep everything you set up. Sign in as the install owner, open **Install & Licence** (`/admin/install`) and upload the new key. Put the same key after `SAGEION_LICENCE=` in `.env`, so updates use it too."),
+  h3("Change a setting", "op_settings"),
+  p("The install owner picks AI models, cloud connectors and the sign-up policy in **Install & Licence**. The rest is in `.env`; after changing it, run:"),
+  code(`docker compose up -d`),
+  p("`SAGEION_NO_EGRESS` decides what may leave your network. With `on`, AI steps stay inside unless the install owner lets one out. With `strict`, no AI step and no cloud connector can leave. If your policy says no data may leave, block outbound internet at your network firewall too."),
+  h3("Back it up", "op_backup"),
+  p("The data is in Docker volumes. Stop the install, copy the volumes and settings, and start it again. Run this in the install's folder; if that folder isn't called `sageion`, use its name after `project=`."),
+  code(`mkdir -p backup && chmod 700 backup
+docker compose stop
+for v in $(docker volume ls -q --filter label=com.docker.compose.project=sageion); do
+  docker run --rm -v "$v:/data:ro" -v "$PWD/backup:/backup" alpine tar czf "/backup/$v.tgz" -C /data .
+done
+cp -r .env tls backup/
+docker compose start`),
+  note("warning", "Keep the backup somewhere safe, off this server",
+    p("It holds your data and `.env`, with every password. `SAGEION_SECRETS_KEY` in that file unlocks the saved connector tokens and signing keys, so a restored database can't read them without it.")
+  ),
+  h3("Update to a new version", "op_update"),
+  p("Take a backup first. Your settings, certificates and data stay. In the install's folder, run:"),
+  code(`docker run --rm --pull always -v "$PWD:/out" ${INSTALLER}
+sed -i "s/^SAGEION_VERSION=.*/$(grep '^SAGEION_VERSION=' .env.example)/" .env
+./install.sh -y
+docker compose up -d --remove-orphans`),
+  p("The installer uses the licence saved in `.env`. A licence that has ended can't download updates."),
+
+  h2("If something isn't right", "The usual causes, and what to do.", "op_help"),
+  {
+    tag_type: "table",
+    headers: ["What you see", "What to do"],
+    rows: [
+      ["The installer doesn't accept the licence", "Copy all of it, from `SGL1` to the end. If it has ended, ask us for a new one."],
+      ["A service isn't healthy", "Run `docker compose ps` to find it, then `docker compose logs <service>` to read why."],
+      ["The confirmation email doesn't come", "Check the `SMTP` settings in `.env`, then run `docker compose up -d`. With test mail on, look at `http://localhost:8025`."],
+      ["The chat doesn't appear on your site", "Check that the visitor's browser can open `https://<your address>` without a warning, that the site is on the app's allowed domains, and that the app is live."],
+      ["A skill can't reach your API", "List its address in `SAGEION_EGRESS_HOSTS` (public) or `SAGEION_OUTBOUND_ALLOW_CIDRS` (private)."],
+      ["AI answers are slow", "The local model runs on the processor, which is fine for a trial but slow for busy chats. For production, use a model server with a GPU or your own provider key."],
+      ["The certificate is about to expire", "`./install.sh check-cert` warns you 21 days ahead; run it daily from cron. Renew a Let's Encrypt one with `./install.sh renew-cert`."],
+    ],
+  },
+  p("The `README.md` in the install's folder covers the rest: your own Postgres, your own model server and air-gapped servers."),
+
+  h2("Next: build your agent", "From here on, both kinds of setup are the same.", "op_next"),
+  p("Your server is ready. The shared guide shows how to connect APIs, build skills and design answers. Where it says admin.sageion.com, open your own address instead.", [{ text: "shared guide", link: "/documentation/#v2_ai_chat" }]),
+];

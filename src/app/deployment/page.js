@@ -71,7 +71,7 @@ const comparison = [
   ["AI model", "Hosted", "Local model, your own model server, or a provider with your key", "Your choice per service"],
   ["Email delivery", "Sageion", "Your SMTP account", "Your SMTP account"],
   ["Sign-up", "Open sign-up", "Licence owner + invite / signup policy", "Licence owner + invite / signup policy"],
-  ["Upgrades", "Automatic", "Pull new images", "Coordinated"],
+  ["Upgrades", "Automatic", "Run the installer again", "Coordinated"],
   ["Status", "Live", "New", "Coming soon"],
 ];
 
@@ -120,11 +120,12 @@ export default function DeploymentPage() {
         <ol className={styles.steps}>
           <li>
             <strong>Get a licence</strong>
-            Sageion issues a signed licence key, bound to your admin domain.
+            Free for 30 days: the owner of a Sageion Cloud account opens Try on-prem in the admin.
           </li>
           <li>
             <strong>Run install.sh</strong>
-            It asks for your address and AI model, then creates the passwords, keys and certificate.
+            It asks for your address, AI model and licence, creates the passwords and certificate, and
+            downloads the software.
           </li>
           <li>
             <strong>docker compose up</strong>
@@ -141,7 +142,7 @@ export default function DeploymentPage() {
         </ol>
         <p className={styles.sectionLead}>
           Every command, plus backups and updates, is in the{" "}
-          <Link href="/documentation#v2_on_prem">on-prem install guide</Link>.
+          <Link href="/documentation/on-prem/">on-prem install guide</Link>.
         </p>
         <p className={styles.sectionLead}>
           <strong>Plan for the AI.</strong> The bundled local model runs on the processor:

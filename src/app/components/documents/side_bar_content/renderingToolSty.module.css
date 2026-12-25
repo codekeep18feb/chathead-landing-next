@@ -103,6 +103,60 @@
 }
 
 /* Where to start, by reader */
+/* Sageion Cloud / Your own server, at the top of both docs pages */
+.hostingSwitch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  max-width: 720px;
+  margin: 18px 0 22px;
+  padding: 6px;
+  border-radius: 16px;
+  background: #e9edfa;
+}
+
+.hostingOption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 18px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.hostingOption:hover,
+.hostingOption:focus-visible {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.hostingOption[aria-current="page"] {
+  border-color: #4338ca;
+  background: #ffffff;
+}
+
+.hostingTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.hostingOption[aria-current="page"] .hostingTitle {
+  color: #4338ca;
+}
+
+.hostingText {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #4b5563;
+}
+
+@media (max-width: 480px) {
+  .hostingOption {
+    padding: 12px;
+  }
+}
+
 .startCards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));

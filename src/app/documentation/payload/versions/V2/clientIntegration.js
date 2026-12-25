@@ -289,6 +289,18 @@ await window.sageion_os.initialize({});`,
       {
         tag_type: "callout",
         type: "info",
+        title: "On your own server?",
+        children: [
+          {
+            tag_type: "p",
+            text: "Use the code on your app's **Credentials** page: the script comes from your own address, not from the one above. See the on-prem guide.",
+            link_parts: [{ text: "on-prem guide", link: "/documentation/on-prem/#op_widget" }],
+          },
+        ],
+      },
+      {
+        tag_type: "callout",
+        type: "info",
         title: "The SDK is a global, not an npm package",
         children: [
           {

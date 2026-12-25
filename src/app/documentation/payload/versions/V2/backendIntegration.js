@@ -509,7 +509,8 @@ router.post('/purchase-orders', async (req, res) => {
           },
           {
             tag_type: "p",
-            text: "On your own Sageion server this is different: whoever runs the install can allow private addresses. For our cloud, use a tunneling tool like **ngrok** to create a secure public tunnel to your local server:"
+            text: "On your own server this is different: see the on-prem guide. For our cloud, use a tunneling tool like **ngrok** to create a secure public tunnel to your local server:",
+            link_parts: [{ text: "on-prem guide", link: "/documentation/on-prem/#op_backend" }],
           },
           {
             tag_type: "code_with_copy",

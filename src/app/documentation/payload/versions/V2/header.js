@@ -1,3 +1,5 @@
+import { hostingSwitch } from "../../hostingSwitch.js";
+
 export const header = [
   {
     tag_type: "h1",
@@ -5,8 +7,9 @@ export const header = [
   },
   {
     tag_type: "p",
-    text: "Your users stay in your database and your APIs stay in charge. Sageion adds an assistant that gets real work done with them. Pick where you'd like to start:",
+    text: "Your users stay in your database and your APIs stay in charge. Sageion adds an assistant that gets real work done with them. First, where will Sageion run?",
   },
+  hostingSwitch("cloud"),
   {
     tag_type: "start_cards",
     items: [
@@ -25,11 +28,11 @@ export const header = [
         to: "v2_prerequisites",
       },
       {
-        audience: "For IT teams",
-        title: "Run it on your server",
-        text: "What the server needs, the install steps, and how to back it up and update it.",
-        action: "Read the install guide",
-        to: "v2_on_prem",
+        audience: "For product teams",
+        title: "Build your agent",
+        text: "Skills, APIs, knowledge and approvals. The same in Sageion Cloud and on your own server.",
+        action: "See how to build",
+        to: "v2_ai_chat",
       },
     ],
   },
