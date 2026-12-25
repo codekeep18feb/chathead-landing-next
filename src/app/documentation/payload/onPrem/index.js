@@ -39,7 +39,7 @@ export const onPrem = [
 
   h2("1. Before you start", "A server, an address and a licence.", "op_needs"),
   ul(
-    "A Linux server (amd64 or arm64) with **Docker 24+**, **Compose 2.24+**, `openssl` and `curl`. We don't support installing on Windows yet, but anyone can use the admin and the chat from a Windows computer.",
+    "A Linux server (amd64 or arm64) with **Docker 24+**, **Compose 2.24+**, `openssl` and `curl`.",
     "At least **4 CPU cores, 8 GB of memory and 30 GB of disk**. The local AI model needs another 2.5 GB of disk and is happier with more memory.",
     "The address people will open: a domain that points at the server, or the server's IP.",
     "A **licence key**. The owner of a Sageion Cloud account opens **Try on-prem** in the admin and gets one that is free for 30 days. No account yet? Ask for one first: we usually answer within 24 hours. The same key downloads the software.",
@@ -106,6 +106,52 @@ docker compose ps`),
     p("Your licence key, to `licence-issuer2.sageion.com`. It gets back a download login that ends within 12 hours. This happens when you install or update; a running install doesn't need it."),
     p("No internet on the server? Install on another machine first and bring the images over with `docker save` and `docker load`.")
   ),
+
+  h3("On a Windows computer", "op_windows"),
+  note("info", "New, and not tested by us yet",
+    p("These steps follow Docker's and Microsoft's own guides, and suit a trial on a developer's computer. Use Linux for real use. Something doesn't work? Tell us what you ran and what it said.", [{ text: "Tell us", link: "/contact_us/" }])
+  ),
+  {
+    tag_type: "steps",
+    items: [
+      {
+        title: "Install WSL with Ubuntu",
+        content: [
+          p("Open PowerShell as administrator, run this and restart. Then open **Ubuntu** from the Start menu and choose a user name."),
+          code(`wsl --install`),
+        ],
+      },
+      {
+        title: "Install Docker Desktop",
+        content: [
+          p("In its settings, turn on **General → Use WSL 2 based engine**, and turn on Ubuntu under **Resources → WSL Integration**. Docker Desktop needs a paid plan in companies with more than 250 employees or $10 million in yearly revenue."),
+        ],
+      },
+      {
+        title: "Give it enough memory",
+        content: [
+          p("WSL gets half of the computer's memory. With 16 GB or less, that is too little for the local AI model: create the file `C:\\Users\\<you>\\.wslconfig` with these lines, then run `wsl --shutdown` in PowerShell and start Docker Desktop again."),
+          code(`[wsl2]
+memory=12GB`),
+        ],
+      },
+      {
+        title: "Run the same steps in Ubuntu",
+        content: [
+          p("Do everything in section 2 in the **Ubuntu** window, not in PowerShell. Stay in your Ubuntu home folder (`cd ~`): under `/mnt/c` it is slow, and the file permissions that protect your keys don't hold."),
+          p("As the address, give the Windows computer's own IP: run `ipconfig` and take the IPv4 address of your network adapter. Ports 80 and 443 must be free, so stop IIS or another web server first."),
+        ],
+      },
+      {
+        title: "Trust the certificate",
+        content: [
+          p("In Ubuntu, copy the file to Windows, then run the second line in PowerShell and restart your browser:"),
+          code(`cp tls/ca.pem /mnt/c/Users/Public/sageion-ca.crt`),
+          code(`certutil -user -addstore Root C:\\Users\\Public\\sageion-ca.crt`),
+        ],
+      },
+    ],
+  },
 
   h2("3. Put the assistant in your app", "The widget comes from your server, not from ours.", "op_widget"),
   p("In your new admin panel, click **Create App**. Open the app's **Credentials** page and copy the code shown there: it already has your address and keys. It looks like this:"),
