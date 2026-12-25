@@ -46,7 +46,7 @@ const ChatComponent = () => {
 
     // 3. Agent renders a custom UI screen from the API response
     {
-      text: "Here's the comparison. Revenue is up 12.4%, but food cost is up 3.1% — driven by a rice price hike on Thursday.",
+      text: "Here's the comparison. Revenue is up 12.4% and food cost is up 3.1%, straight from your analytics API.",
       brand: "Sageion AI Agent",
       avatar: "🤖",
       type: "assistant",
@@ -63,9 +63,9 @@ const ChatComponent = () => {
       user: "Owner",
     },
 
-    // 5. Agent detects HITL required (refund > $50) and pauses
+    // 5. The refunds API answers "needs approval" (its rule, not the model's) and the chain waits
     {
-      text: "Refund detected: $145.00 for order #4421. This is above your $50 auto-approval threshold, so I'm pausing the workflow for your approval before hitting the payment gateway.",
+      text: "Refund detected: $145.00 for order #4421. Your refunds API says this amount needs an approval, so the workflow is waiting for you before any money moves.",
       brand: "Sageion AI Agent",
       avatar: "🤖",
       type: "assistant",

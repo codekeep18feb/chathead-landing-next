@@ -205,6 +205,9 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-74 On-prem guide: `./install.sh email` instead of editing .env (docs/land-74-email-command, 2026-12-25; publish only with the
       installer that has RUN-71)
 - [x] LAND-73 On-prem guide: what SMTP is for, the port (587, STARTTLS) and how to apply a change (docs/land-73-smtp-details, 2026-12-25)
+- [x] LAND-79 Site claims checked against the code and corrected: retries, If/Else, "set up like another app" copying, hosted AI
+      with an on-prem install (was "Hybrid, coming soon"), custom domains, languages, waiting time, the demo chat; home says what
+      a customer needs and what the product doesn't do (docs/land-74-email-command, 2026-12-25)
 - [x] LAND-72 On-prem guide: the licence is asked last, after the model download (docs/land-72-licence-asked-last, 2026-12-25)
 - [x] LAND-71 On-prem guide says a cloud app can't be moved to your own server (docs/land-71-cloud-apps-dont-move, 2026-12-25)
 - [x] LAND-70 A new cloud account is opened after we look at the request (usually within 24 hours): said in the docs, on the home page,

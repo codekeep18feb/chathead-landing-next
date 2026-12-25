@@ -5,7 +5,7 @@ import Link from "next/link";
 import styles from "../components/shared/Updates.module.css";
 
 export const metadata = {
-  title: "Deployment Options — Sageion Cloud, On-Prem & Hybrid | Sageion",
+  title: "Deployment Options — Sageion Cloud, On-Prem or a Mix | Sageion",
   description:
     "Run Sageion in our cloud, or install the whole platform on your own server, with a local AI model and a setting that keeps data on your network.",
 };
@@ -51,28 +51,30 @@ const options = [
     key: "hybrid",
     icon: "fa-solid fa-diagram-project",
     color: "#F59E0B",
-    title: "Sageion Hybrid",
-    subtitle: "Keep data at home, borrow the cloud where it helps.",
-    status: { label: "Coming soon", cls: styles.soon },
-    text: "Run the platform on-prem while choosing, service by service, what stays local and what uses Sageion Cloud — for example hosted AI inference with a self-hosted data plane.",
+    title: "On-Prem + hosted AI",
+    subtitle: "Keep data at home, use a faster AI where you allow it.",
+    status: { label: "New", cls: styles.new },
+    text: "Install the platform on your own servers and pick the AI for each job: a local model, a provider with your own key, or Sageion's hosted AI.",
     points: [
-      "Data, users and credentials stay on your infrastructure",
-      "Mix hosted and self-hosted AI services per install",
-      "Licences and updates managed from Sageion Cloud",
+      "Data, users and credentials are stored on your servers",
+      "Only the text for the AI jobs you send out leaves your network",
+      "The strict data setting blocks this mix completely, if your policy needs that",
     ],
-    footer: "Talk to us if you want early access.",
+    footer: "Best for: teams that keep data in-house but want quicker, stronger answers than a small local model gives.",
   },
 ];
 
 const comparison = [
-  ["Who runs the servers", "Sageion", "You (Docker Compose)", "Shared"],
-  ["Where your data lives", "Sageion Cloud", "Your network", "Your network"],
-  ["Address", "sageion.com", "Your own domain or IP", "Your own domain"],
-  ["AI model", "Hosted", "Local model, your own model server, or a provider with your key", "Your choice per service"],
+  ["Who runs the servers", "Sageion", "You (Docker Compose)", "You; the hosted AI is ours"],
+  ["Where your data lives", "Sageion Cloud", "Your network", "Your network, except text sent to the AI you choose"],
+  ["Address", "sageion.com", "Your own domain or IP", "Your own domain or IP"],
+  ["AI model", "Hosted", "Local model, your own model server, or a provider with your key", "Chosen for each AI job, including Sageion hosted AI"],
   ["Email delivery", "Sageion", "Your SMTP account", "Your SMTP account"],
-  ["Sign-up", "Open sign-up", "Licence owner + invite / signup policy", "Licence owner + invite / signup policy"],
-  ["Upgrades", "Automatic", "Run the installer again", "Coordinated"],
-  ["Status", "Live", "New", "Coming soon"],
+  ["Sign-up", "We open your account, usually within 24 hours", "Licence owner + invite / signup policy", "Licence owner + invite / signup policy"],
+  ["Upgrades", "Automatic", "Run the installer again", "Run the installer again"],
+  ["AI speed", "Fast", "Slow on a small server without a graphics card", "Fast for the jobs you send out"],
+  ["Who writes the skills", "AI drafts, you approve", "You, by hand, when only the local model is used", "AI drafts, you approve"],
+  ["Status", "Live", "New", "New"],
 ];
 
 export default function DeploymentPage() {
@@ -163,7 +165,7 @@ export default function DeploymentPage() {
                 <th></th>
                 <th>Cloud</th>
                 <th>On-Prem</th>
-                <th>Hybrid</th>
+                <th>On-Prem + hosted AI</th>
               </tr>
             </thead>
             <tbody>

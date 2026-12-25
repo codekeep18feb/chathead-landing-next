@@ -92,7 +92,7 @@ const HeroSection = () => {
                   The CRM-Controlled Agent Runtime
                 </a>
                 <span className={styles.categoryFor}>
-                  for vertical SaaS and CRM teams
+                  for vertical SaaS and CRM teams, starting with restaurants and hospitality
                 </span>
               </p>
               <h1 className={styles.title}>
@@ -123,8 +123,9 @@ const HeroSection = () => {
                 >
                   Each signed-in user gets an assistant that does real work as
                   them, through the APIs you already have. Add as many agents as
-                  you need, tailor them per customer, switch one off in a click,
-                  and host nothing.
+                  you need, tailor them per customer and switch one off in a click.
+                  Run it in our cloud or on your own servers, with the AI model
+                  you choose.
                 </span>
               </p>
             </div>

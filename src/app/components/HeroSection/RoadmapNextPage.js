@@ -36,9 +36,9 @@ export default function RoadmapNextPage() {
     },
     {
       icon: "🌗",
-      title: "Sageion Hybrid",
-      description: "Keep your data plane on-prem while using Sageion Cloud services such as hosted AI inference, chosen service by service.",
-      status: "upcoming",
+      title: "On-Prem + Hosted AI",
+      description: "Run Sageion on your own servers and choose the AI for each job: a local model, a provider with your own key, or Sageion's hosted AI.",
+      status: "shipped",
     },
     {
       icon: "🎙️",

@@ -185,7 +185,7 @@ const Footer = () => {
 
               <li>
                 <Link href="/deployment">
-                  Cloud, On-Prem & Hybrid
+                  Cloud, On-Prem or a Mix
                 </Link>
               </li>
 
