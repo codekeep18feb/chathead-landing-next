@@ -66,9 +66,9 @@ docker run --rm -v "$PWD:/out" ${INSTALLER}`),
           ul(
             "**Your address:** the domain or IP people will open.",
             "**The AI model:** choose **local** to run the AI on this server, so your users' questions stay on it. With **openai** or **mistral** those questions go to that provider, using your key.",
-            "**Your licence key:** it starts with `SGL1`."
+            "**Your licence key:** it starts with `SGL1`. This question comes last: with **local**, the 2.5 GB model downloads first."
           ),
-          p("With **local**, nothing leaves your network by default. Then it creates the passwords, keys and certificate, and downloads the software. The first download is about 10 GB. Your settings are saved in `.env`."),
+          p("With **local**, nothing leaves your network by default. The installer also creates the passwords, keys and certificate. After the licence it downloads the software, about 10 GB the first time. Your settings are saved in `.env`."),
         ],
       },
       {
