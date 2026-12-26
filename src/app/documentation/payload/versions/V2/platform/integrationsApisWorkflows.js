@@ -13,6 +13,42 @@ const integrationsApisWorkflowsPayload = [  {
       "without writing a single line of code.",
   },
   {
+    tag_type: "h4",
+    text: "Choose how each step runs",
+    selector_uid: "v2_chain_step_types",
+  },
+  {
+    tag_type: "p",
+    text:
+      "The same workflow can be built in more than one way: part of it is set in the " +
+      "admin, part in your backend. Decide it step by step, with one question: when your " +
+      "API replies, is the work done?",
+  },
+  {
+    tag_type: "table",
+    headers: ["Step", "Use it when", "In the admin", "In your backend"],
+    rows: [
+      ["**Normal**, or Sync (start here)", "Your API can answer right away", "Nothing to change", "Nothing to change"],
+      ["**Async**", "Your backend starts the work and finishes it later", "Turn on **Async Callback (Webhook)** in the API config", "Save the correlation ID, reply at once, call [[resumeChain()]] when it is done"],
+      ["**Manual**", "A person decides outside the chat, for example in an email", "Tick **Manual** on the step", "Call [[resumeChain()]] with the ID an earlier async step gave you"],
+    ],
+  },
+  {
+    tag_type: "callout",
+    type: "info",
+    title: "Three rules that keep a chain right",
+    children: [
+      {
+        tag_type: "ul",
+        items: [
+          { tag_type: "li", text: "**A Manual step needs an Async step before it.** Only an async call sends your backend the correlation ID, and without it nobody can answer the Manual step. The editor does not let you save a chain that breaks this." },
+          { tag_type: "li", text: "**Status codes steer the chain.** Each code can lead to another step. To end early with a good result, answer with a 2xx code that has no branch: the chat shows that API's own screen for the code. Codes outside 2xx are shown as a failure." },
+          { tag_type: "li", text: "**Give every step a User-facing label.** The chat lists the steps while they run: \"Checking the stock\" tells people more than \"API Call\"." },
+        ],
+      },
+    ],
+  },
+  {
     tag_type: "p",
     text:
       "For example, a restaurant manager asks the AI Agent to " +

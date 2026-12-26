@@ -204,7 +204,8 @@ const apiConfigsPayload = [
       "If your API finishes its work later, turn on \"Async Callback (Webhook)\": Sageion " +
       "waits for your system to send a callback event (its name is set from the config) " +
       "before continuing. The box appears once the config is saved or imported from cURL. The " +
-      "default timeout is 600 seconds: raise it when a person has to approve something.",
+      "default timeout is 600 seconds: raise it when a person has to approve something. In an " +
+      "API chain, a Manual step needs an async step before it.",
   },
   {
     tag_type: "h4",

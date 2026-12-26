@@ -182,6 +182,13 @@ const ticket = getCorrelationId(req);`;
 const RESUME_CODE = `// the manager said yes
 resumeChain(ticket, 200, { approved: true });`;
 
+/* How a step can run: the same choice as "How should this step run?" in the admin's chain editor. */
+const STEP_KINDS = [
+  ["⚡ Normal", "Your API answers right away.", "No Sageion code."],
+  ["⏱️ Async", "Your backend finishes the job later.", "One switch, and one callback."],
+  ["✋ Manual", "A person decides outside the chat.", "One tick, after an async step."],
+];
+
 /* ============================================================
    2. ONE SETUP INSTEAD OF FIVE PROJECTS
    Jobs, not brand names: the named comparison lives on /compare.
@@ -635,6 +642,22 @@ export default function Home() {
             </pre>
           </div>
         </figure>
+
+        <div className={styles.stepKinds}>
+          <h3>How should each step run? You choose.</h3>
+          <ul>
+            {STEP_KINDS.map(([name, when, effort]) => (
+              <li key={name}>
+                <strong>{name}</strong>
+                <span>{when}</span>
+                <small>{effort}</small>
+              </li>
+            ))}
+          </ul>
+          <Link href="/documentation#v2_chain_step_types">
+            Which one fits my workflow? →
+          </Link>
+        </div>
 
         <div className={styles.compareCta}>
           <Link href="/documentation/" className={styles.compareCtaLink}>

@@ -2359,3 +2359,43 @@ iframe {
 .videoStripSection {
   padding-top: 64px;
 }
+
+/* How a chain step can run (LAND-86) */
+.stepKinds {
+  max-width: 1080px;
+  margin: 28px auto 0;
+  text-align: center;
+}
+
+.stepKinds h3 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+.stepKinds ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.stepKinds li {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  text-align: left;
+  color: #334155;
+  background: #fff;
+  border: 1px solid #dbe1f1;
+  border-radius: 14px;
+}
+
+.stepKinds strong { color: #0f172a; }
+.stepKinds small { color: #64748b; }
+.stepKinds a { color: var(--primary-color); font-weight: 600; }
+
+@media (max-width: 720px) {
+  .stepKinds ul { grid-template-columns: 1fr; }
+}

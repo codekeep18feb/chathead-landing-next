@@ -26,6 +26,12 @@ const releases = [
         text: "Questions where the AI could not tell which skill to start are listed under Failed AI Intents. Say what was right, and an example or a rule teaches it. Visitors can also give a thumbs up or down.",
       },
       {
+        title: "A chain editor that explains itself",
+        pills: ["Builder"],
+        text: "Each step says how it runs: normal, async or manual, and when to use which. A manual step that nobody could answer is caught before you save, and so are steps without a label for your users.",
+        link: { href: "/documentation#v2_chain_step_types", label: "Choose how each step runs →" },
+      },
+      {
         title: "Files to your APIs",
         pills: ["API Configs"],
         text: "A user attaches a file in the chat and your API receives it: as form data, as the file itself, or inside JSON, XML or a web form. It works from a skill or a chain, up to 10 MB each.",
