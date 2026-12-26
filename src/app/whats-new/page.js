@@ -28,7 +28,7 @@ const releases = [
       {
         title: "Files to your APIs",
         pills: ["API Configs"],
-        text: "A user attaches a file in the chat and your API receives it: as form data, as the file itself, or inside JSON or XML. Up to 10 MB each.",
+        text: "A user attaches a file in the chat and your API receives it: as form data, as the file itself, or inside JSON, XML or a web form. It works from a skill or a chain, up to 10 MB each.",
         link: { href: "/documentation#v2_api_config_files", label: "How to set it up →" },
       },
       {

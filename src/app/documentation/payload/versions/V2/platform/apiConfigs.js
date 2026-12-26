@@ -125,10 +125,48 @@ const apiConfigsPayload = [
   {
     tag_type: "p",
     text:
-      "Your user can attach a file in the chat, such as an invoice, and your API receives " +
-      "it. Choose the body type in the config: JSON (the default), form-data parts, the " +
-      "file itself, or raw text or XML. If your API wants the file inside JSON, write " +
-      "[[{{ document | base64 }}]] where it should go. One file can be up to 10 MB.",
+      "Your user can attach a file in the chat, such as an invoice or a screenshot, and your " +
+      "API receives it. Pick the body type that matches how your API takes the file. In these " +
+      "examples the field that holds the file is called [[document]].",
+  },
+  {
+    tag_type: "table",
+    headers: ["How your API takes the file", "Body type", "What to enter"],
+    rows: [
+      ["Form-data, the usual file upload", "Form-data", "A part of kind File with the value [[{{ document }}]]"],
+      ["Form-data, with the other values as JSON in one part", "Form-data", "The File part, plus a Text part such as [[{\"note\": \"{{ note }}\"}]]"],
+      ["Base64 text inside JSON", "JSON", "[[\"{{ document | base64 }}\"]]"],
+      ["A data URI inside JSON", "JSON", "[[\"{{ document | data_uri }}\"]]"],
+      ["A list of byte values inside JSON", "JSON", "[[{{ document | bytes }}]], without quotes around it"],
+      ["The file is the whole request body (POST or PUT)", "Binary file", "[[{{ document }}]]; other values go in the URL, the query or the headers"],
+      ["XML or SOAP", "Raw text", "An XML content type, and [[{{ document | base64 }}]] inside the element"],
+      ["An ordinary web form", "Raw text", "The content type [[application/x-www-form-urlencoded]], and [[note={{ note }}&file={{ document | base64 }}]]"],
+    ],
+  },
+  {
+    tag_type: "p",
+    text:
+      "Sageion escapes the values for each format, so quotes, \"&\" and \"+\" in what the user " +
+      "types arrive unchanged. [[{{ document | filename }}]], [[{{ document | mime }}]] and " +
+      "[[{{ document | size }}]] give the file's name, type and size. Files work the same way " +
+      "when a skill calls one API and when it runs a chain.",
+  },
+  {
+    tag_type: "callout",
+    type: "info",
+    title: "Not supported yet",
+    children: [
+      {
+        tag_type: "ul",
+        items: [
+          { tag_type: "li", text: "Files over 10 MB, and uploads in chunks" },
+          { tag_type: "li", text: "Several files in one field" },
+          { tag_type: "li", text: "Sending a link to the file instead of the file" },
+          { tag_type: "li", text: "Uploading to an address your API returns first, such as a presigned URL" },
+          { tag_type: "li", text: "A Content-Type of its own for a text part, such as application/json" },
+        ],
+      },
+    ],
   },
   {
     tag_type: "h4",
