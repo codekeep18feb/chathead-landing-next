@@ -344,6 +344,10 @@ router.get('/me', requireLogin, (req, res) => {
         children: [
           {
             tag_type: "p",
+            text: "Not sure which one fits? Start with Sync, and change a node only when something outside the chat has to finish first. A Manual node always needs an Async node before it.",
+          },
+          {
+            tag_type: "p",
             text: "Think of the Sageion Runtime as an **Assistant** running a Chain of tasks against your APIs. Depending on how you configure the node in the Admin UI, the Assistant will experience one of three scenarios:",
           },
           {
