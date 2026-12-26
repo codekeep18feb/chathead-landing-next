@@ -1,8 +1,11 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-87.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-89.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [x] LAND-87 Docs: "Any Language: the Core APIs", what @sageion/node does as plain HTTP and encryption, so anyone can write a package for their language and send it to us (branch docs/land-87-backend-recipe, 2026-12-27)
+- [ ] LAND-88 Packages for other languages, from the community or our own (user, 2026-12-27: later). List each one in that docs section once we have read and tested it.
+      Drafts for Python, PHP, Java, C#, Go and Ruby, never run: `sdk-drafts/` in the workspace root on .23
 - [x] LAND-86 How each chain step runs (normal, async, manual): docs table with three rules, home page, what's new (needs ADM-139 in prod before publishing) (branch docs/land-86-chain-choices, 2026-12-26)
 - [x] LAND-85 Docs: how to send a file to an API in each upload style, and what is not supported yet (ABS-71 and ABS-72 are in prod since 2026-12-26) (branch docs/land-85-file-uploads, 2026-12-26)
 - [x] LAND-84 Docs: "Auth Key" is now Client Secret, sent to the login server without a popup (needs ADM-132 in prod before publishing) (branch docs/land-84-client-secret, 2026-12-26)

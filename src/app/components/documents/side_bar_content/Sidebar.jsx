@@ -105,6 +105,11 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
                     tag_type: "li",
                     text: "Backend Integration",
                     link_configuration: { show: true, type: "internal", selector_uid: "v2_backend_integration" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "Any Language: Core APIs",
+                    link_configuration: { show: true, type: "internal", selector_uid: "v2_core_apis" }
                   }
                 ],
                 link_configuration: { show: true, type: "internal", selector_uid: "v2_prerequisites" }
