@@ -18,6 +18,12 @@ export const backendIntegration = [
         text: "This guide covers the SDK functions you will use. We split them into two buckets: **One-Time Setup** (write once, forget forever) and **Per-Workflow Logic** (only touch the specific APIs that need background processing or human approval).",
       },
 
+      {
+        tag_type: "p",
+        text: "The examples are for Node.js. Any other language works too: see The Core APIs.",
+        link_parts: [{ text: "The Core APIs", link: "/documentation/#v2_core_apis" }],
+      },
+
       // ============================================================
       // THE SDK
       // ============================================================
@@ -258,7 +264,8 @@ router.post('/auth/client-user-token', async (req, res) => {
         children: [
           {
             tag_type: "p",
-            text: "Return HTTP **200** (any other status, even 201, counts as a failure) with a top-level `token` field holding the encrypted token. Other fields are ignored. Do not wrap it in a `data` object. In a language other than Node.js, implement the `encryptToken` format yourself: base64(RSA-OAEP-SHA256 encrypted AES key) + \".\" + base64(12-byte nonce) + \".\" + base64(AES-256-GCM ciphertext with its tag)."
+            text: "Return HTTP **200** (any other status, even 201, counts as a failure) with a top-level `token` field holding the encrypted token. Other fields are ignored. Do not wrap it in a `data` object. Not on Node.js? The exact format is in The Core APIs.",
+            link_parts: [{ text: "The Core APIs", link: "/documentation/#v2_core_token" }],
           }
         ]
       },
