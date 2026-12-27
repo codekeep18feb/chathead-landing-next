@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 /* A short silent clip of the real product, from public/clips (cut from the demo videos, LAND-89).
    It plays once when most of it is on screen and stops on its last frame, so a row does not keep moving.
    `replay` changes play it again (for example on hover). With "reduce motion" on, the still picture stays. */
-export default function ProductClip({ name, className = "", replay = 0, paused = false, onEnded }) {
+export default function ProductClip({ name, className = "", replay = 0, paused = false, onEnded, width = 740, height = 600 }) {
   const video = useRef(null);
   const seen = useRef(false);
   const holding = useRef(paused);
@@ -43,8 +43,8 @@ export default function ProductClip({ name, className = "", replay = 0, paused =
       className={className}
       src={`/clips/${name}.mp4`}
       poster={`/clips/${name}.webp`}
-      width={740}
-      height={600}
+      width={width}
+      height={height}
       muted
       playsInline
       preload="none"

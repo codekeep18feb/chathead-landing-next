@@ -32,7 +32,7 @@ const FACTS = [
 
 const HeroSection = () => {
   // The largest thing on the first screen: fetch it with the page, not after the styles
-  preload("/clips/chain-approval.webp", { as: "image", fetchPriority: "high" });
+  preload("/clips/hero-run.webp", { as: "image", fetchPriority: "high" });
 
   const [watching, setWatching] = useState(false);
   const [replay, setReplay] = useState(0);
@@ -73,10 +73,11 @@ const HeroSection = () => {
           onMouseEnter={() => setReplay((n) => n + 1)}
         >
           <span className={styles.frame}>
-            <ProductClip name="chain-approval" className={styles.clip} replay={replay} />
+            {/* The CRM behind, the chat enlarged in front: both from demo_9 (LAND-93) */}
+            <ProductClip name="hero-run" width={1200} height={900} className={styles.clip} replay={replay} />
           </span>
           <span className={styles.caption}>
-            <span>A real run: two API calls, then a manager&apos;s approval.</span>
+            <span>A real run inside a CRM: two API calls, then a manager&apos;s approval.</span>
             <strong>▶ Watch · {video.duration}</strong>
           </span>
         </button>
