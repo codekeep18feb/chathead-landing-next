@@ -1,8 +1,9 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-92.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-93.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [x] LAND-92 Calmer hero on the home page: one message and one real clip, four short facts below it (branch feat/land-92-calm-hero, 2026-12-27)
 - [x] LAND-89 Real product on the home page and /platform: seven clips in the demo row, "How it works" step by step with clips, 24 new pictures (branch feat/land-89-product-clips, 2026-12-27)
 - [ ] LAND-90 Fill the "Still needed" slots. Only `npm run dev` shows them, the live site never does (`shared/ProofSlot.js`)
       - Home: one customer quote with their written OK, 3 to 6 logos, one measured number, one short customer story

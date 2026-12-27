@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Platform from "./Platform";
 import Solutions from "./Solutions";
 import Developers from "./Developers";
@@ -18,6 +18,7 @@ const Navbar = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const router = useRouter();
+  const isHome = usePathname() === "/";
   const dropdownRef = useRef(null);
   const hoverTimeoutRef = useRef(null);
   const isHoveringDropdownRef = useRef(false);
@@ -424,8 +425,9 @@ const Navbar = () => {
         )}
       </nav>
 
-      {/* Hidden on narrow screens by CSS, not JS: hiding it after load shifted every page on phones. */}
-      {(
+      {/* Not on the home page: its hero says the same. Hidden on narrow screens by CSS, not JS:
+          hiding it after load shifted every page on phones. */}
+      {!isHome && (
         <div className={styles.trustPills}>
           <span className={styles.pill}>
             <span className={styles.pillDot} /> CRM-Controlled Agent Runtime
