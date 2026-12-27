@@ -8,6 +8,7 @@ import { FaStar } from "react-icons/fa";
 import { KEY_FEATURES } from "./keyFeaturesData";
 import PaginatedFeatureList from "./PaginatedFeatureList";
 import FeatureScreenshot from "./FeatureScreenshot";
+import ProofSlot from "../../shared/ProofSlot";
 
 const KeyFeaturesCardview = ({
   featurePages,
@@ -83,6 +84,8 @@ const KeyFeaturesCardview = ({
                 </div>
               )}
             </div>
+
+            {feature.needs && <ProofSlot title="screenshot" needs={[feature.needs]} />}
 
             {/* Images */}
             {feature.showImages !== false && feature.images?.length > 0 && (

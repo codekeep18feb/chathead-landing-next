@@ -8,6 +8,7 @@ import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import { KEY_FEATURES } from "./keyFeaturesData";
 import PaginatedFeatureList from "./PaginatedFeatureList";
 import FeatureScreenshot from "./FeatureScreenshot";
+import ProofSlot from "../../shared/ProofSlot";
 
 const KeyFeaturesSection = ({
   featurePages,
@@ -74,6 +75,8 @@ const KeyFeaturesSection = ({
                         setFeaturePages={setFeaturePages}
                       />
                     </div>
+
+                    {feature.needs && <ProofSlot title="screenshot" needs={[feature.needs]} />}
 
                     {feature.showImages !== false &&
                       feature.images &&

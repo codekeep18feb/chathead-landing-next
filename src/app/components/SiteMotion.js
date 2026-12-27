@@ -67,7 +67,6 @@ const EFFECTS = [
   [cls(page.finalCtaPrimary), "sheen"],
   [cls(extra.flowStep), "step"],
   [cls(extra.flowArrow), "arrow"],
-  [`${cls(page.videoTile)}:not(:disabled) ${cls(page.videoTilePlay)}`, "ring"],
 ];
 const LIVE = pick(page.rescueCard, page.demoCard, page.finalCtaRow, page.videoTile, extra.flow);
 
