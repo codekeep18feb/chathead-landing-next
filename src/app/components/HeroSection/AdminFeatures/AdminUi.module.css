@@ -302,6 +302,38 @@
   margin-left: auto;
 }
 
+.checks {
+  display: flex;
+  gap: 1.6em;
+}
+
+.checks span {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+}
+
+.checks i {
+  font-style: normal;
+}
+
+.group {
+  display: grid;
+  gap: 0.4em;
+}
+
+.face {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.9em;
+  height: 1.9em;
+  font-weight: 700;
+  color: #3240d6;
+  background: #e0e4ff;
+  border-radius: 50%;
+}
+
 .two {
   display: grid;
   grid-template-columns: 1fr 1fr;

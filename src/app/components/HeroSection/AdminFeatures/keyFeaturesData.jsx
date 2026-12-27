@@ -142,7 +142,6 @@ export const KEY_FEATURES = [
   },
   {
     id: "security",
-    needs: "The roles page, and an API key with its value hidden", // shown only by `npm run dev`
     icon: FaLock,
     iconColor: "#10B981",
     iconBg: "#10B98120",
@@ -156,10 +155,9 @@ export const KEY_FEATURES = [
       "Secure API key management",
     ],
     benefit: "Security built into how screens are made",
-    images: [],
+    images: ["ui:credentials"],
     videoId: "",
     tags: ["Security", "Compliance", "RBAC"],
-    showImages: false,
   },
 
   /* ── New: 5 features promoted from WhyWeAreSpecial ── */
@@ -210,7 +208,6 @@ export const KEY_FEATURES = [
   },
   {
     id: "parallel-actions",
-    needs: "A chain step with two parallel actions attached (Slack and Sheets), and the message that arrived in Slack", // shown only by `npm run dev`
     icon: FaBolt,
     iconColor: "#8B5CF6",
     iconBg: "#8B5CF620",
@@ -225,7 +222,7 @@ export const KEY_FEATURES = [
     ],
     benefit:
       "One booking step can fire 4 side effects in parallel, so the customer gets the confirmation without waiting for them",
-    images: [],
+    images: ["ui:parallel"],
     videoId: "",
     tags: ["Performance", "Integrations"],
   },
@@ -319,7 +316,6 @@ export const KEY_FEATURES = [
   },
   {
     id: "cross-field-validation",
-    needs: "The cross-field rule in the admin, and the chat form refusing a missing field", // shown only by `npm run dev`
     icon: FaTasks,
     iconColor: "#F97316",
     iconBg: "#F9731620",
@@ -334,13 +330,12 @@ export const KEY_FEATURES = [
     ],
     benefit:
       "Restaurant CRM saves weeks of React validation code. Rules ship with the API config",
-    images: [],
+    images: ["ui:crossField"],
     videoId: "",
     tags: ["Validation", "DX"],
   },
   {
     id: "zero-data",
-    needs: "The history setting of one API, switched off", // shown only by `npm run dev`
     icon: FaShieldAlt,
     iconColor: "#10B981",
     iconBg: "#10B98120",
@@ -353,14 +348,12 @@ export const KEY_FEATURES = [
       "Execution records expire automatically",
     ],
     benefit: "Easier answers when franchise clients ask about their data",
-    images: [],
+    images: ["ui:capture"],
     videoId: "",
     tags: ["Privacy", "Compliance"],
-    showImages: false,
   },
   {
     id: "solo-team",
-    needs: "The team page with two people in different roles", // shown only by `npm run dev`
     icon: FaUsers,
     iconColor: "#6366F1",
     iconBg: "#6366F120",
@@ -375,13 +368,12 @@ export const KEY_FEATURES = [
     ],
     benefit:
       "One product serves independent restaurateurs and franchise chains alike",
-    images: [],
+    images: ["ui:team"],
     videoId: "",
     tags: ["Scaling", "RBAC"],
   },
   {
     id: "enterprise-math",
-    needs: "The app list of one tenant with several customer apps", // shown only by `npm run dev`
     icon: FaRocket,
     iconColor: "#22C55E",
     iconBg: "#22C55E20",
@@ -396,7 +388,7 @@ export const KEY_FEATURES = [
     ],
     benefit:
       "Each restaurant is a configuration, not a new deployment, so growth doesn't mean more infrastructure",
-    images: [],
+    images: ["ui:apps"],
     videoId: "",
     tags: ["Scale", "Enterprise"],
   },
