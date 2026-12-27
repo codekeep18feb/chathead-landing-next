@@ -299,6 +299,119 @@ const SCREENS = {
       </Card>
     ),
   },
+  credentials: {
+    label: "An app's credentials, with the secrets hidden, and what each person may do",
+    draw: (
+      <Card title="Credentials" tag={<Tag tone="green">LIVE NOW</Tag>}>
+        {[
+          ["Client Secret", "a1f0••••••••••••7c2e"],
+          ["REST API Key", "9d3b••••••••••••e418"],
+        ].map(([l, v]) => (
+          <div className={s.row} key={l}>
+            <b>{l}</b>
+            <span className={`${s.push} ${s.mono}`}>{v}</span>
+            <Tag tone="grey">Copy</Tag>
+          </div>
+        ))}
+        <small className={s.over}>Permissions for this app</small>
+        <div className={s.checks}>
+          {[["read", 1], ["manage", 1], ["delete", 0]].map(([p, on]) => (
+            <span key={p}><i className={`${s.box} ${on ? s.tick : ""}`}>{on ? "✓" : ""}</i>{p}</span>
+          ))}
+        </div>
+      </Card>
+    ),
+  },
+  parallel: {
+    label: "Actions that run in the background after a step, such as Slack and Google Sheets",
+    draw: (
+      <Card title="Parallel Actions" tag={<Tag>+ Add parallel action</Tag>}>
+        {[
+          ["💬", "Tell the team", "Slack · post_message"],
+          ["📊", "Add a row to the log", "Google Sheets · append_row"],
+          ["📧", "Email the supplier", "Gmail · send_as"],
+        ].map(([i, n, o]) => (
+          <div className={`${s.row} ${s.mode}`} key={n}>
+            <span className={s.icon}>{i}</span>
+            <div><b>{n}</b><small>{o}</small></div>
+          </div>
+        ))}
+        <p className={s.note}>They run in the background and never block the chain.</p>
+      </Card>
+    ),
+  },
+  crossField: {
+    label: "Rules that check form fields together",
+    draw: (
+      <Card title="Cross-field validation" tag={<Tag>+ Add rule</Tag>} wide>
+        <div className={s.item}>
+          <div>
+            <small>Require fields when…</small>
+            <p>If <b>Has Pet</b> = “yes”, require: <b>Pet Type, Pet Weight</b></p>
+          </div>
+        </div>
+        <div className={s.item}>
+          <div>
+            <small>Require at least N of…</small>
+            <p>At least <b>2</b> of: <b>Email, Phone, Address</b></p>
+            <p className={s.error}>“Please give us two ways to reach you.”</p>
+          </div>
+        </div>
+      </Card>
+    ),
+  },
+  capture: {
+    label: "What the run history keeps: contents are off unless you turn them on",
+    draw: (
+      <Card title="Execution history" tag={<Tag tone="green">System default</Tag>}>
+        <small className={s.over}>Always kept</small>
+        <div className={s.chips}>
+          {["URL", "HTTP Method", "Status Code", "Node Name", "Timing"].map((f) => <Tag tone="grey" key={f}>🔒 {f}</Tag>)}
+        </div>
+        <small className={s.over}>Only if you turn it on</small>
+        {["Request Body", "Request Headers", "Response Body"].map((f) => (
+          <div className={s.row} key={f}><span className={s.box} />{f}<span className={`${s.push} ${s.mute}`}>Off</span></div>
+        ))}
+      </Card>
+    ),
+  },
+  team: {
+    label: "The people of one tenant, by department and role",
+    draw: (
+      <Card title="Your team" tag={<Tag tone="green">Multi Admin on</Tag>} wide>
+        {[
+          ["OPERATIONS", [["Maya", "maya@example.com", "MANAGER", "amber"]]],
+          ["ENGINEERING", [["Leo", "leo@example.com", "DEVELOPER", "blue"], ["Ana", "ana@example.com", "DEVELOPER", "blue"]]],
+        ].map(([dept, people]) => (
+          <div className={s.group} key={dept}>
+            <small className={s.over}>▾ {dept} · {people.length} user{people.length > 1 ? "s" : ""}</small>
+            {people.map(([n, e, r, tone]) => (
+              <div className={s.row} key={n}>
+                <span className={s.face}>{n[0]}</span><b>{n}</b><span className={s.mute}>{e}</span>
+                <span className={s.push}><Tag tone={tone}>{r}</Tag></span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </Card>
+    ),
+  },
+  apps: {
+    label: "One app for each customer, all in one tenant",
+    draw: (
+      <Card title="All apps" tag={<Tag>+ Create app</Tag>}>
+        <div className={`${s.input} ${s.mute}`}>Search apps by name, ID, region, type…</div>
+        {["Harbor Grill", "Maple Lane Diner", "Green Fork Kitchen"].map((n, i) => (
+          <div className={`${s.row} ${i === 0 ? s.on : ""}`} key={n}>
+            <span className={s.face}>{n[0]}</span><b>{n}</b>
+            <span className={s.push}>
+              {i === 0 ? <Tag tone="violet">Copy this app for a new client</Tag> : <Tag tone="green">AI Agent</Tag>}
+            </span>
+          </div>
+        ))}
+      </Card>
+    ),
+  },
 };
 
 export default function AdminUi({ name, active }) {
