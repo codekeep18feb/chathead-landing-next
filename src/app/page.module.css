@@ -59,9 +59,10 @@
 
 .storyTitle {
   margin-bottom: 18px;
-  font-size: clamp(2.2rem, 4vw, 3.2rem);
-  font-weight: 800;
-  line-height: 1.2;
+  font-size: clamp(1.9rem, 2.9vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
   color: var(--main-h1-heading-col);
 }
 
@@ -867,79 +868,16 @@ a.secondary {
 }
 
 .videoTileThumb {
-  position: relative;
-  height: 190px;
-  background:
-    radial-gradient(circle at 30% 20%, rgba(59, 75, 248, 0.45), transparent 55%),
-    linear-gradient(135deg, #0f172a 0%, #1f7a58 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
+  background: #f3f5fc;
+  border-bottom: 1px solid #e6e9f2;
 }
 
-.videoTileThumb::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 24px 24px;
-  pointer-events: none;
-}
-
-.videoTileThumbDisabled {
-  background: linear-gradient(135deg, #eef2f6, #dde3ec);
-}
-
-.videoTileThumbDisabled::after {
-  background-image: none;
-}
-
-.videoTilePlay {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  font-size: 22px;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 50%;
-  backdrop-filter: blur(4px);
-  transition:
-    transform 0.22s ease,
-    background 0.22s ease;
-}
-
-.videoTile:hover .videoTilePlay {
-  background: rgba(15, 23, 42, 0.08);
-  border-color: rgba(15, 23, 42, 0.12);
-  color: #64748b;
-  font-size: 20px;
-}
-
-.videoTileDuration {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  z-index: 1;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #ffffff;
-  background: rgba(15, 23, 42, 0.7);
-  padding: 3px 9px;
-  border-radius: 6px;
-  backdrop-filter: blur(4px);
-}
-
-.videoTileThumbDisabled .videoTileDuration {
-  background: rgba(15, 23, 42, 0.35);
+.videoTileClip {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 740 / 600;
 }
 
 .videoTileBody {
@@ -1121,7 +1059,6 @@ a.secondary {
   }
 
   .videoTileThumb {
-    height: 210px;
   }
 }
 
@@ -1210,10 +1147,6 @@ a.secondary {
     flex: 0 0 300px;
   }
 
-  .videoTileThumb {
-    height: 170px;
-  }
-
   .videoStrip {
     gap: 16px;
     padding-bottom: 14px;
@@ -1261,7 +1194,7 @@ a.secondary {
   }
 
   .storyTitle {
-    font-size: clamp(1.9rem, 6vw, 2.5rem);
+    font-size: clamp(1.7rem, 5vw, 2.1rem);
     margin-bottom: 14px;
   }
 
@@ -1398,10 +1331,6 @@ a.secondary {
     flex: 0 0 280px;
   }
 
-  .videoTileThumb {
-    height: 158px;
-  }
-
   .videoTileBody {
     padding: 16px 18px 18px;
   }
@@ -1471,7 +1400,7 @@ a.secondary {
   }
 
   .storyTitle {
-    font-size: clamp(1.7rem, 7.5vw, 2.1rem);
+    font-size: clamp(1.5rem, 6.4vw, 1.9rem);
     line-height: 1.22;
   }
 
@@ -1625,16 +1554,6 @@ a.secondary {
     flex: 0 0 250px;
   }
 
-  .videoTileThumb {
-    height: 140px;
-  }
-
-  .videoTilePlay {
-    width: 48px;
-    height: 48px;
-    font-size: 17px;
-  }
-
   .videoTileBody {
     padding: 14px 16px 16px;
   }
@@ -1761,16 +1680,6 @@ a.secondary {
     flex: 0 0 220px;
   }
 
-  .videoTileThumb {
-    height: 125px;
-  }
-
-  .videoTilePlay {
-    width: 42px;
-    height: 42px;
-    font-size: 15px;
-  }
-
   .videoTileBody h3 {
     font-size: 13.5px;
   }
@@ -1870,10 +1779,6 @@ a.secondary {
     flex: 0 0 200px;
   }
 
-  .videoTileThumb {
-    height: 112px;
-  }
-
   .videoTileBody {
     padding: 12px 14px 14px;
   }
@@ -1907,10 +1812,6 @@ a.secondary {
     font-size: 1.6rem;
   }
 
-  .videoTileThumb {
-    height: 120px;
-  }
-
   .demoCardContent {
     padding: 28px 24px 26px;
   }
@@ -1938,8 +1839,7 @@ iframe {
   .finalCtaTertiary,
   .videoStripMoreBtn,
   .demoCardBtn,
-  .demoCardGlow,
-  .videoTilePlay {
+  .demoCardGlow {
     transition: none !important;
     transform: none !important;
   }
@@ -2340,7 +2240,6 @@ iframe {
 }
 
 .videoStripSection .videoTileThumb {
-  height: 170px;
 }
 
 /* Less air between a heading and what it introduces */

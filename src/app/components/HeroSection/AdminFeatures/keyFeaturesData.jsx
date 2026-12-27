@@ -19,6 +19,7 @@ import {
   FaRocket,
 } from "react-icons/fa";
 
+// images: a real picture from public/AdminImg/product, or "ui:name" for a screen redrawn in AdminUi.js
 export const KEY_FEATURES = [
   {
     id: "gen-forms",
@@ -28,19 +29,19 @@ export const KEY_FEATURES = [
     title: "Generative AI Forms",
     subtitle: "Intelligent forms that pre-fill what users already told you",
     items: [
-      'User sends: "Book a room for 2 guests on Dec 25"',
-      "AI detects BOOKING intent",
-      'Extracts: { guests: 2, check_in: "2025-12-25" }',
-      "Generates form with pre-filled values",
-      "User only adds missing info (guest_name, payment)",
-      "Complete data → Trigger API → Get results",
+      'User writes: "Table 4 will not close. You can call me tomorrow at 3 pm"',
+      "The AI picks the skill you set up for this: Report Issue",
+      "The description and the time are filled in from the message",
+      "The form asks only for what is missing: the picture",
+      "The user checks everything and presses Submit",
+      "Your API gets the data, and its answer shows in the chat",
     ],
-    benefit: "Pre-filled forms mean less typing for guests and staff",
+    benefit: "Your users type less, and check before anything is sent",
     images: [
-      "/AdminImg/Generative-AI-Forms/bookingForm.webp",
-      "/AdminImg/Generative-AI-Forms/afterBookingMsg.webp",
-      "/AdminImg/Generative-AI-Forms/genAiForm.webp",
-      "/AdminImg/Generative-AI-Forms/afterbooking.webp",
+      "/AdminImg/product/form-half-filled.webp",
+      "/AdminImg/product/form-file-added.webp",
+      "/AdminImg/product/form-report-saved.webp",
+      "/AdminImg/product/form-check-and-submit.webp",
     ],
     videoId: "form-generation",
     tags: ["AI", "Automation", "Forms"],
@@ -61,9 +62,9 @@ export const KEY_FEATURES = [
     ],
     benefit: "Your API decides, the chain follows",
     images: [
-      "/AdminImg/Visual-API-Chaining/beforeChain.webp",
-      "/AdminImg/Visual-API-Chaining/chains.webp",
-      "/AdminImg/Visual-API-Chaining/afterChain.webp",
+      "ui:chainSteps",
+      "ui:chainTree",
+      "/AdminImg/product/chain-waiting.webp",
     ],
     videoId: "api-chaining",
     tags: ["Integration", "Workflow", "No-Code"],
@@ -84,8 +85,9 @@ export const KEY_FEATURES = [
     ],
     benefit: "Nobody watches a spinner while a manager decides",
     images: [
-      "/AdminImg/True-Async-Webhooks/withoutWebhook.webp",
-      "/AdminImg/True-Async-Webhooks/withWebhook.webp",
+      "ui:stepModes",
+      "/AdminImg/product/chain-waiting.webp",
+      "/AdminImg/product/chain-approved.webp",
     ],
     videoId: "webhook-async",
     tags: ["Real-Time", "Scalable", "Reliable"],
@@ -106,11 +108,13 @@ export const KEY_FEATURES = [
     ],
     benefit: "No hardcoded UI — adapts to your data",
     images: [
-      "/AdminImg/Dynamic-Screen-Generation/editer.webp",
-      "/AdminImg/Dynamic-Screen-Generation/response.webp",
-      "/AdminImg/Dynamic-Screen-Generation/preview.webp",
+      "/AdminImg/product/screen-in-chat.webp",
+      "ui:editor",
+      "ui:buttons",
+      "ui:trigger",
+      "/AdminImg/product/screen-list.webp",
     ],
-    videoId: "",
+    videoId: "screen-gen",
     tags: ["UI/UX", "Dynamic", "Flexible"],
   },
   {
@@ -129,19 +133,16 @@ export const KEY_FEATURES = [
     ],
     benefit: "Business users take control",
     images: [
-      "/AdminImg/Comprehensive-Admin-Panel/IntentConf1.webp",
-      "/AdminImg/Comprehensive-Admin-Panel/IntentConf2.webp",
-      "/AdminImg/Comprehensive-Admin-Panel/IntentConf3.webp",
-      "/AdminImg/Comprehensive-Admin-Panel/IntentConf4.webp",
-      "/AdminImg/Comprehensive-Admin-Panel/apiConf1.webp",
-      "/AdminImg/Comprehensive-Admin-Panel/apiConf2.webp",
-      "/AdminImg/Comprehensive-Admin-Panel/apiConf3.webp",
+      "ui:curl",
+      "ui:drafts",
+      "ui:fields",
     ],
     videoId: "admin-panel",
     tags: ["Management", "Analytics", "Control"],
   },
   {
     id: "security",
+    needs: "The roles page, and an API key with its value hidden", // shown only by `npm run dev`
     icon: FaLock,
     iconColor: "#10B981",
     iconBg: "#10B98120",
@@ -178,8 +179,10 @@ export const KEY_FEATURES = [
     ],
     benefit:
       "Your customers' security reviewers see per-app encrypted tokens, not a shared API key",
-    images: [],
-    videoId: "",
+    images: [
+      "ui:token",
+    ],
+    videoId: "token-encryption",
     tags: ["Security", "Crypto"],
   },
   {
@@ -198,12 +201,16 @@ export const KEY_FEATURES = [
     ],
     benefit:
       "Set a step to wait overnight, and a refund paused at 11pm can carry on at 9am, with no polling",
-    images: [],
-    videoId: "",
+    images: [
+      "/AdminImg/product/chain-manager-decides.webp",
+      "/AdminImg/product/chain-approved.webp",
+    ],
+    videoId: "webhook-async",
     tags: ["Async", "Durable"],
   },
   {
     id: "parallel-actions",
+    needs: "A chain step with two parallel actions attached (Slack and Sheets), and the message that arrived in Slack", // shown only by `npm run dev`
     icon: FaBolt,
     iconColor: "#8B5CF6",
     iconBg: "#8B5CF620",
@@ -238,7 +245,9 @@ export const KEY_FEATURES = [
     ],
     benefit:
       "Many restaurants share one tenant library. One store leaving doesn't break the rest",
-    images: [],
+    images: [
+      "ui:attach",
+    ],
     videoId: "",
     tags: ["Multi-Tenant", "Safety"],
   },
@@ -258,7 +267,9 @@ export const KEY_FEATURES = [
     ],
     benefit:
       "A large chain evaluating you sees a real safety contract",
-    images: [],
+    images: [
+      "ui:mapping",
+    ],
     videoId: "",
     tags: ["Validation", "Safety"],
   },
@@ -278,8 +289,11 @@ export const KEY_FEATURES = [
     ],
     benefit:
       "No hallucination on output shape. The template renders the API data, every time",
-    images: [],
-    videoId: "",
+    images: [
+      "ui:answer",
+      "ui:perStatus",
+    ],
+    videoId: "change-answer",
     tags: ["Deterministic", "Rendering"],
   },
   {
@@ -297,12 +311,15 @@ export const KEY_FEATURES = [
     ],
     benefit:
       "Simple intents stay simple. Complex workflows don't pollute them",
-    images: [],
+    images: [
+      "ui:target",
+    ],
     videoId: "",
     tags: ["Intents", "Simplicity"],
   },
   {
     id: "cross-field-validation",
+    needs: "The cross-field rule in the admin, and the chat form refusing a missing field", // shown only by `npm run dev`
     icon: FaTasks,
     iconColor: "#F97316",
     iconBg: "#F9731620",
@@ -323,6 +340,7 @@ export const KEY_FEATURES = [
   },
   {
     id: "zero-data",
+    needs: "The history setting of one API, switched off", // shown only by `npm run dev`
     icon: FaShieldAlt,
     iconColor: "#10B981",
     iconBg: "#10B98120",
@@ -342,6 +360,7 @@ export const KEY_FEATURES = [
   },
   {
     id: "solo-team",
+    needs: "The team page with two people in different roles", // shown only by `npm run dev`
     icon: FaUsers,
     iconColor: "#6366F1",
     iconBg: "#6366F120",
@@ -362,6 +381,7 @@ export const KEY_FEATURES = [
   },
   {
     id: "enterprise-math",
+    needs: "The app list of one tenant with several customer apps", // shown only by `npm run dev`
     icon: FaRocket,
     iconColor: "#22C55E",
     iconBg: "#22C55E20",

@@ -67,7 +67,6 @@ const EFFECTS = [
   [cls(page.finalCtaPrimary), "sheen"],
   [cls(extra.flowStep), "step"],
   [cls(extra.flowArrow), "arrow"],
-  [`${cls(page.videoTile)}:not(:disabled) ${cls(page.videoTilePlay)}`, "ring"],
 ];
 const LIVE = pick(page.rescueCard, page.demoCard, page.finalCtaRow, page.videoTile, extra.flow);
 
@@ -169,7 +168,7 @@ function setUpResponses(quiet) {
   let scrolled = true;
   let scroller = null; // the docs scroll inside their own panel, not the window
   const lines = quiet ? [] : [...document.querySelectorAll(LINES)].filter(usable);
-  const heroChat = hero.chatPart && document.querySelector(cls(hero.chatPart));
+  const heroStage = hero.stage && document.querySelector(cls(hero.stage));
   let near = null;
 
   const placeLight = () => {
@@ -216,8 +215,8 @@ function setUpResponses(quiet) {
     if (quiet) return;
     placeLight();
     leanButton();
-    if (heroChat && pointer && window.scrollY < window.innerHeight) {
-      heroChat.style.translate = `${((0.5 - pointer.x / window.innerWidth) * 14).toFixed(1)}px `
+    if (heroStage && pointer && window.scrollY < window.innerHeight) {
+      heroStage.style.translate = `${((0.5 - pointer.x / window.innerWidth) * 14).toFixed(1)}px `
         + `${((0.5 - pointer.y / window.innerHeight) * 10).toFixed(1)}px`;
     }
   };

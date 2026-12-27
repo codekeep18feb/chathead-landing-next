@@ -1,8 +1,16 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-89.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-95.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [x] LAND-94 15 admin screens on /platform redrawn clean (`AdminFeatures/AdminUi.js`; keep them like the real admin) (branch feat/land-94-clean-admin-ui, 2026-12-27)
+- [x] LAND-93 Hero polish: the run is shown inside the CRM, Lexend headlines, smaller section headings (branch feat/land-92-calm-hero, 2026-12-27)
+- [x] LAND-92 Calmer hero on the home page: one message and one real clip, four short facts below it (branch feat/land-92-calm-hero, 2026-12-27)
+- [x] LAND-89 Real product on the home page and /platform: seven clips in the demo row, "How it works" step by step with clips, 24 new pictures (branch feat/land-89-product-clips, 2026-12-27)
+- [ ] LAND-90 Fill the "Still needed" slots. Only `npm run dev` shows them, the live site never does (`shared/ProofSlot.js`)
+      - Home: one customer quote with their written OK, 3 to 6 logos, one measured number, one short customer story
+      - /platform pictures (`needs` in `keyFeaturesData.jsx`): parallel actions, cross-field rule, data history off, team roles, apps of one tenant, roles and API keys
+- [ ] LAND-91 What else kickdemo.com does better: try the demo right in the hero, a section per reader (CTO, product, support), one idea per section with more space, a picture of our run history, common questions on the home page
 - [x] LAND-87 Docs: "Any Language: the Core APIs", what @sageion/node does as plain HTTP and encryption, so anyone can write a package for their language and send it to us (branch docs/land-87-backend-recipe, 2026-12-27)
 - [ ] LAND-88 Packages for other languages, from the community or our own (user, 2026-12-27: later). List each one in that docs section once we have read and tested it.
       Drafts for Python, PHP, Java, C#, Go and Ruby, never run: `sdk-drafts/` in the workspace root on .23

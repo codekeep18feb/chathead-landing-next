@@ -124,6 +124,20 @@ body {
   background-color: var(--background-color);
   overflow-x: hidden;
 }
+/* Headlines in Lexend (already loaded, from our own domain), text in Arial (LAND-93) */
+h1,
+h2 {
+  font-family: var(--font-lexend), Arial, sans-serif;
+}
+
+/* The name beside the logo keeps its own look */
+nav h1,
+nav h2,
+footer h1,
+footer h2 {
+  font-family: Arial, sans-serif;
+}
+
 html,
 body {
   overflow-x: hidden;

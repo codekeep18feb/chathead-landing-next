@@ -7,6 +7,9 @@ import PricingPlansPage from "./components/HeroSection/PricingPlansPage";
 import VideoModal from "./components/shared/VideoModal";
 import { VIDEO_CATALOG } from "./components/shared/videoCatalog";
 import SlideRow from "./components/shared/SlideRow";
+import ProofSlot from "./components/shared/ProofSlot";
+import StepShow from "./components/shared/StepShow";
+import ProductClip from "./components/shared/ProductClip";
 import OpenPanels from "./components/shared/OpenPanels";
 import styles from "./page.module.css";
 import {
@@ -256,18 +259,26 @@ const HOW_IT_WORKS = [
   {
     step: "Understand",
     body: "The AI reads the request, in English or another language you turn on, and matches it to one of the actions you have set up.",
+    clip: "prefilled-form",
+    caption: "The description and time come from the message. Only the picture is missing.",
   },
   {
     step: "Run",
     body: "Sageion calls your APIs in order and follows the path you set for each status your APIs return.",
+    clip: "step-run",
+    caption: "One request, and your APIs are called one after another.",
   },
   {
     step: "Show",
     body: "Results come back as forms, tables, cards and buttons built from your own data, not as made-up text.",
+    clip: "list-cards",
+    caption: "One API answer, one card for each record.",
   },
   {
     step: "Wait and resume",
     body: "When a step needs a person or a slow system, the operation waits and picks up exactly where it left off.",
+    clip: "step-wait",
+    caption: "The manager approves on another page, and the chat carries on.",
   },
 ];
 
@@ -275,28 +286,49 @@ const HOW_IT_WORKS = [
    5. PRODUCT DEMOS
    ============================================================ */
 
+/* `id` is the video in videoCatalog.js, `clip` the silent preview in public/clips. */
 const VIDEO_TILES = [
   {
-    id: "api-chaining",
-    label: "Multi-Step Operations",
-    blurb:
-      "Connect your business APIs and run multi-step operations, set up from the dashboard.",
-    available: true,
-    duration: "2:27",
+    id: "form-generation",
+    clip: "prefilled-form",
+    label: "Forms That Are Half Filled Already",
+    blurb: "The user says what they need. The form keeps what they told it and asks only for the rest.",
+  },
+  {
+    id: "screen-gen",
+    clip: "design-screen",
+    label: "Screens You Design, Not Code",
+    blurb: "Turn an API answer into a card, add buttons, and it shows up like that in the chat.",
+  },
+  {
+    id: "card-buttons",
+    clip: "card-buttons",
+    label: "Buttons That Call Your API",
+    blurb: "Approve or reject right on the card. One click calls your API as the signed-in user.",
   },
   {
     id: "webhook-async",
-    label: "Approvals That Wait",
-    blurb: "An operation waits for a manager's approval, then carries on where it left off.",
-    available: true,
-    duration: "9:29",
+    clip: "chain-approval",
+    label: "Several Steps, One Human Approval",
+    blurb: "It checks, creates, then waits for a manager. The answer comes back in the same chat.",
   },
   {
-    id: "form-generation",
-    label: "Generative Forms",
-    blurb: "Create interactive, pre-filled customer forms using backend data.",
-    available: false,
-    duration: "—",
+    id: "create-record",
+    clip: "create-record",
+    label: "Create a Record From One Sentence",
+    blurb: "Every detail is read from the sentence, and the user checks it before anything is saved.",
+  },
+  {
+    id: "your-rules",
+    clip: "your-rules",
+    label: "Your Rules Have the Last Word",
+    blurb: "When your API says no, the chat passes on that answer, in your own words.",
+  },
+  {
+    id: "list-cards",
+    clip: "list-cards",
+    label: "Lists as Cards, Not Paragraphs",
+    blurb: "Ask for your records and get one tidy card for each, built from your API's own data.",
   },
 ];
 
@@ -319,6 +351,30 @@ const LIMITS = [
   "A fully local AI model is slow on a small server, and you write its skills by hand. Use a cloud model for the jobs where that matters.",
   "Agents start from a user's message, not on a schedule or from your server yet.",
 ];
+
+/* The preview plays once when it comes into view, and again on hover. A click opens the video. */
+function VideoTile({ tile, onOpen }) {
+  const [replay, setReplay] = useState(0);
+  const again = () => setReplay((n) => n + 1);
+
+  return (
+    <button type="button" className={styles.videoTile} onClick={onOpen} onMouseEnter={again} onFocus={again}>
+      <div className={styles.videoTileThumb}>
+        <ProductClip name={tile.clip} className={styles.videoTileClip} replay={replay} />
+      </div>
+
+      <div className={styles.videoTileBody}>
+        <h3>{tile.label}</h3>
+
+        <p>{tile.blurb}</p>
+
+        <span className={styles.videoTileCta}>
+          <span aria-hidden="true">▶</span> Watch with sound · {VIDEO_CATALOG[tile.id].duration}
+        </span>
+      </div>
+    </button>
+  );
+}
 
 export default function Home() {
   const [activeVideo, setActiveVideo] = useState(null);
@@ -399,8 +455,8 @@ export default function Home() {
           </h2>
 
           <p className={styles.storySubtitle}>
-            A live restaurant CRM with agents working in it, and short
-            recordings of real runs: API calls, approvals and forms.
+            A live restaurant CRM with agents working in it, and short clips
+            of real runs: forms, cards, buttons and approvals. No mock-ups.
           </p>
         </div>
 
@@ -425,37 +481,7 @@ export default function Home() {
               </div>
             </a>
             {VIDEO_TILES.map((tile) => (
-              <button
-                key={tile.id}
-                type="button"
-                className={styles.videoTile}
-                onClick={() => tile.available && openVideoModal(tile.id)}
-                disabled={!tile.available}
-              >
-                <div
-                  className={`${styles.videoTileThumb} ${
-                    !tile.available ? styles.videoTileThumbDisabled : ""
-                  }`}
-                >
-                  <span className={styles.videoTilePlay}>
-                    {tile.available ? "▶" : "🔒"}
-                  </span>
-
-                  <span className={styles.videoTileDuration}>
-                    {tile.duration}
-                  </span>
-                </div>
-
-                <div className={styles.videoTileBody}>
-                  <h3>{tile.label}</h3>
-
-                  <p>{tile.blurb}</p>
-
-                  <span className={styles.videoTileCta}>
-                    {tile.available ? "Watch →" : "Coming soon"}
-                  </span>
-                </div>
-              </button>
+              <VideoTile key={tile.id} tile={tile} onOpen={() => openVideoModal(tile.id)} />
             ))}
         </SlideRow>
 
@@ -465,6 +491,16 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      <ProofSlot
+        title="Proof from customers"
+        needs={[
+          "One quote: name, role, company, photo, and their written OK",
+          "Three to six customer logos, with permission",
+          "One measured number: before and after, and how it was measured",
+          "One short story: their product, the first agent, the days it took",
+        ]}
+      />
 
       {/* ============================================================
           2. THE PROBLEM → THE SOLUTION
@@ -737,17 +773,7 @@ export default function Home() {
           </p>
         </div>
 
-        <SlideRow label="How it works" fit unit="steps">
-          {HOW_IT_WORKS.map((item, i) => (
-            <div key={item.step} className={styles.storyCard}>
-              <div className={styles.storyIcon}>{i + 1}</div>
-
-              <h3>{item.step}</h3>
-
-              <p>{item.body}</p>
-            </div>
-          ))}
-        </SlideRow>
+        <StepShow label="How it works" steps={HOW_IT_WORKS} />
 
         <div className={styles.compareCta}>
           <Link href="/why-runtime" className={styles.compareCtaLink}>

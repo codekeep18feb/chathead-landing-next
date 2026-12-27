@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import styles from "./AdminFeatures.module.css";
 import { FaPlayCircle } from "react-icons/fa";
+import AdminUi from "./AdminUi";
 
 const FeatureScreenshot = ({
   featureId,
@@ -94,12 +95,16 @@ const FeatureScreenshot = ({
                   key={`${featureId}-slide-${index}`}
                   className={styles.featureScreenshotSlide}
                 >
-                  <img
-                    src={image}
-                    alt={`${title} screenshot ${index + 1}`}
-                    className={styles.featureScreenshotImage}
-                    loading="lazy"
-                  />
+                  {image.startsWith("ui:") ? (
+                    <AdminUi name={image.slice(3)} active={index === currentIndex} />
+                  ) : (
+                    <img
+                      src={image}
+                      alt={`${title} screenshot ${index + 1}`}
+                      className={styles.featureScreenshotImage}
+                      loading="lazy"
+                    />
+                  )}
                 </div>
               ))}
             </div>
