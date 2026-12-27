@@ -181,6 +181,10 @@ const AdminFeatures = () => {
             />
           )}
 
+          <p className={styles.pictureNote}>
+            Admin and code screens are redrawn to be easier to read. The chat pictures and videos are real.
+          </p>
+
         </div>
       </section>
 

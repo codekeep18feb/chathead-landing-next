@@ -3068,3 +3068,17 @@
     border-radius: 8px;
   }
 }
+
+.pictureNote {
+  margin: 24px 0 0;
+  font-size: 13.5px;
+  color: #64748b;
+  text-align: center;
+}
+
+/* Phones swipe or use the dots; the arrows would cover the picture */
+@media (max-width: 640px) {
+  .featureScreenshot .carouselNavButton {
+    display: none;
+  }
+}

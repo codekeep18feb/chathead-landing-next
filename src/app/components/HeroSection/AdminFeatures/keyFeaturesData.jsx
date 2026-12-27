@@ -19,6 +19,7 @@ import {
   FaRocket,
 } from "react-icons/fa";
 
+// images: a real picture from public/AdminImg/product, or "ui:name" for a screen redrawn in AdminUi.js
 export const KEY_FEATURES = [
   {
     id: "gen-forms",
@@ -61,8 +62,8 @@ export const KEY_FEATURES = [
     ],
     benefit: "Your API decides, the chain follows",
     images: [
-      "/AdminImg/product/chain-steps.webp",
-      "/AdminImg/product/chain-structure.webp",
+      "ui:chainSteps",
+      "ui:chainTree",
       "/AdminImg/product/chain-waiting.webp",
     ],
     videoId: "api-chaining",
@@ -84,7 +85,7 @@ export const KEY_FEATURES = [
     ],
     benefit: "Nobody watches a spinner while a manager decides",
     images: [
-      "/AdminImg/product/chain-how-steps-run.webp",
+      "ui:stepModes",
       "/AdminImg/product/chain-waiting.webp",
       "/AdminImg/product/chain-approved.webp",
     ],
@@ -108,9 +109,9 @@ export const KEY_FEATURES = [
     benefit: "No hardcoded UI — adapts to your data",
     images: [
       "/AdminImg/product/screen-in-chat.webp",
-      "/AdminImg/product/screen-editor.webp",
-      "/AdminImg/product/screen-buttons.webp",
-      "/AdminImg/product/screen-trigger.webp",
+      "ui:editor",
+      "ui:buttons",
+      "ui:trigger",
       "/AdminImg/product/screen-list.webp",
     ],
     videoId: "screen-gen",
@@ -132,9 +133,9 @@ export const KEY_FEATURES = [
     ],
     benefit: "Business users take control",
     images: [
-      "/AdminImg/product/admin-import-curl.webp",
-      "/AdminImg/product/admin-ai-draft.webp",
-      "/AdminImg/product/admin-form-fields.webp",
+      "ui:curl",
+      "ui:drafts",
+      "ui:fields",
     ],
     videoId: "admin-panel",
     tags: ["Management", "Analytics", "Control"],
@@ -179,7 +180,7 @@ export const KEY_FEATURES = [
     benefit:
       "Your customers' security reviewers see per-app encrypted tokens, not a shared API key",
     images: [
-      "/AdminImg/product/token-encrypted.webp",
+      "ui:token",
     ],
     videoId: "token-encryption",
     tags: ["Security", "Crypto"],
@@ -245,7 +246,7 @@ export const KEY_FEATURES = [
     benefit:
       "Many restaurants share one tenant library. One store leaving doesn't break the rest",
     images: [
-      "/AdminImg/product/attach-shared-configs.webp",
+      "ui:attach",
     ],
     videoId: "",
     tags: ["Multi-Tenant", "Safety"],
@@ -267,7 +268,7 @@ export const KEY_FEATURES = [
     benefit:
       "A large chain evaluating you sees a real safety contract",
     images: [
-      "/AdminImg/product/validate-before-save.webp",
+      "ui:mapping",
     ],
     videoId: "",
     tags: ["Validation", "Safety"],
@@ -289,8 +290,8 @@ export const KEY_FEATURES = [
     benefit:
       "No hallucination on output shape. The template renders the API data, every time",
     images: [
-      "/AdminImg/product/render-text-answer.webp",
-      "/AdminImg/product/render-per-status.webp",
+      "ui:answer",
+      "ui:perStatus",
     ],
     videoId: "change-answer",
     tags: ["Deterministic", "Rendering"],
@@ -311,7 +312,7 @@ export const KEY_FEATURES = [
     benefit:
       "Simple intents stay simple. Complex workflows don't pollute them",
     images: [
-      "/AdminImg/product/api-or-chain.webp",
+      "ui:target",
     ],
     videoId: "",
     tags: ["Intents", "Simplicity"],
