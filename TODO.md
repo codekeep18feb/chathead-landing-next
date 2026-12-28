@@ -1,18 +1,19 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-100.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-101.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [ ] LAND-100 `npm audit` names 5 packages of the website's build (next, sharp, source-map-js and what they bring; 1 critical). The live site is
+      plain files, so visitors don't run them; update them and check the build
 - [x] LAND-99 On-prem guide and /deployment: servers without internet get the offline package, in the installer since 0.1.0-rc9 (RUN-40, RUN-82;
-      docs/land-99-offline-package, 2026-12-29). Not published
+      docs/land-99-offline-package, published 2026-12-29)
 - [ ] LAND-98 Partners page without the form that threw every application away: types, steps, rules, no rates (feat/land-98-partners-page,
-      2026-12-29). Not published. After the admin release (ADM-158) switch `APPLY` in `src/app/partners/page.js` to
+      published 2026-12-29). Once the partner programme is open (it starts closed, COMP-108) switch `APPLY` in `src/app/partners/page.js` to
       https://admin.sageion.com/partners/apply, then link the page in the footer.
 - [x] LAND-97 Docs, Client Integration: one uid is one person in the whole account, apps with their own numbering need a prefix (UAUTH-18; docs/land-97-user-ids,
-      2026-12-28). Not published: only with the prod release of UserAuth and AuthHandler
-- [ ] LAND-96 Model results customers share (QRY-32, QRY-51, COMP-103). Built 2026-12-28, not published: the docs section, the sentence on /privacy
-  (docs/land-96-*) and the page /model-results (feat/land-96-model-results-page), which reads the published list itself. Publish with the
-  prod release. Left, once results are published: take `robots: noindex` out of the page, add it to sitemap.js and the footer.
+      published 2026-12-29)
+- [ ] LAND-96 Model results customers share (QRY-32, QRY-51, COMP-103). Published 2026-12-29: the docs section, the sentence on /privacy
+  (docs/land-96-*) and the page /model-results (feat/land-96-model-results-page), which reads the published list itself. Left, once results are published: take `robots: noindex` out of the page, add it to sitemap.js and the footer.
 - [x] LAND-95 The six missing /platform screens, drawn from the admin code (branch feat/land-95-missing-screens, 2026-12-27)
 - [x] LAND-94 15 admin screens on /platform redrawn clean (`AdminFeatures/AdminUi.js`; keep them like the real admin) (branch feat/land-94-clean-admin-ui, 2026-12-27)
 - [x] LAND-93 Hero polish: the run is shown inside the CRM, Lexend headlines, smaller section headings (branch feat/land-92-calm-hero, 2026-12-27)
@@ -21,7 +22,7 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [ ] LAND-90 Fill the "Still needed" slots. Only `npm run dev` shows them, the live site never does (`shared/ProofSlot.js`)
       - Home: one customer quote with their written OK, 3 to 6 logos, one measured number, one short customer story
 - [x] LAND-91 What else kickdemo.com does better: try the demo right in the hero; one idea per section with more space
-      Done (feat/land-91-questions, 2026-12-28, not published): common questions per reader (CTO, product owner, support lead) and a
+      Done (feat/land-91-questions, published 2026-12-29): common questions per reader (CTO, product owner, support lead) and a
       picture of a run (`ReaderQuestions.js`, drawn after the admin's Trace lookup)
       Then (feat/land-91-try-in-hero, 2026-12-29, not published): pick one of three requests in the hero and watch that real run, with a link to
       the live demo's page for it (the live demo needs a sign-in, so it isn't embedded); more space between the home page's sections
