@@ -7,6 +7,7 @@ const PAGES = [
   { href: "/dpa", label: "Data processing" },
   { href: "/subprocessors", label: "Subprocessors" },
   { href: "/ai-transparency", label: "AI transparency" },
+  { href: "/shared-responsibility", label: "Who secures what" },
   { href: "/security", label: "Security" },
 ];
 
@@ -16,7 +17,7 @@ export function V({ children }) {
   return text.startsWith("[") ? <mark className={styles.todo}>{text}</mark> : <>{text}</>;
 }
 
-export default function LegalPage({ title, intro, children }) {
+export default function LegalPage({ title, intro, updated, children }) {
   return (
     <div className={styles.page}>
       <nav className={styles.tabs} aria-label="Legal pages">
@@ -26,7 +27,7 @@ export default function LegalPage({ title, intro, children }) {
       </nav>
       <h1 className={styles.title}>{title}</h1>
       <p className={styles.meta}>
-        Last updated {LEGAL.lastUpdated} · Effective <V>{LEGAL.effectiveDate}</V>
+        {updated ? <>Last updated {updated}</> : <>Last updated {LEGAL.lastUpdated} · Effective <V>{LEGAL.effectiveDate}</V></>}
       </p>
       {intro && <p className={styles.intro}>{intro}</p>}
       <div className={styles.body}>{children}</div>
