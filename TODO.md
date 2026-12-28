@@ -243,7 +243,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       sidebar (`/documentation/`, `/documentation/on-prem/`); licence login, widget and callback address, trial facts on
       pricing, deployment and what's new (2026-12-25). Before it goes live: the public installer package named in
       `payload/onPrem/index.js` must exist (RUN-42)
-- [ ] LAND-66 Phones: the closed Navbar menu waits off screen to the right and makes /documentation 750 px wide at 375, so the
+- [x] LAND-66 Phones: the closed Navbar menu waits off screen to the right and makes /documentation 750 px wide at 375, so the
       page can slide sideways. Check the other pages too (found 2026-12-25)
+      Done (fix/land-66-menu-off-screen, 2026-12-28): the closed menu is hidden in place; 375 px wide on every page tried
 - [ ] LAND-64 Count visits and sign-up clicks. Needs the owner's choice of tool: a new vendor means a compliance check
       (sub-processor list, privacy policy) first.
