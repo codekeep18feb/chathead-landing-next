@@ -128,7 +128,7 @@ const authAndConnectionsPayload = [
     text:
       "Connections link a third-party account, such as an email or messaging account, to " +
       "Sageion. Actions are reusable operations on those accounts (for example sending a " +
-      "message) that your API chains can run. Both live under App Agents & Servers → " +
+      "message) that an API config, an API chain, a lead form or a skill can run. Both live under App Agents & Servers → " +
       "Connectors, on the \"Accounts\" and \"Actions\" tabs, and under Global Level " +
       "Settings → Global AI Agent → Connectors for the tenant.",
   },
@@ -200,10 +200,60 @@ const authAndConnectionsPayload = [
           {
             tag_type: "p",
             text:
-              "Click \"Save action\". The action can now be attached to chain nodes, which can " +
-              "run several actions in parallel.",
+              "Click \"Save action\". The table below shows where you can use it.",
           },
         ],
+      },
+    ],
+  },
+  {
+    tag_type: "table",
+    headers: ["Where", "When it is sent", "Where you set it"],
+    rows: [
+      ["API config", "After each successful call, wherever that API runs: as a skill, behind a button or in a chain", "\"Parallel Actions\" at the end of the API config"],
+      ["Chain step", "After that step succeeded", "\"Parallel Actions\" on the step"],
+      ["Skill", "When the user asks for it, with no API involved", "App Skills: \"Or send it with a Connector\""],
+    ],
+  },
+  {
+    tag_type: "p",
+    text:
+      "The same message is not sent twice. Sageion refuses an action that repeats one the API " +
+      "or the chain already sends, and asks you before it adds a second, different message to " +
+      "the same place.",
+  },
+  {
+    tag_type: "h4",
+    text: "Let a skill run an action",
+    selector_uid: "v2_connector_skill",
+  },
+  {
+    tag_type: "p",
+    text:
+      "Use this for requests such as \"tell the team I am late\". Pick the action on the skill; " +
+      "the assistant asks the user for the action's placeholders. The user then learns whether " +
+      "it was sent, was not sent, or could not be confirmed.",
+  },
+  {
+    tag_type: "ul",
+    items: [
+      {
+        tag_type: "li",
+        text:
+          "The user confirms the values before anything is sent. You can turn this off per skill.",
+      },
+      {
+        tag_type: "li",
+        text:
+          "Only signed-in users can use it: your server signed their user id, or they entered a " +
+          "one-time code. \"Also for visitors who are not signed in\" opens it to everyone in the " +
+          "chat, who then send from your account.",
+      },
+      {
+        tag_type: "li",
+        text:
+          "An action that uses [[{{ response_data }}]] needs an API's answer, so it cannot be a " +
+          "skill of its own.",
       },
     ],
   },
@@ -213,14 +263,14 @@ const authAndConnectionsPayload = [
       {
         tag_type: "li",
         text:
-          "An action still used by a chain cannot be deleted; Sageion tells you which ones " +
-          "are blocking.",
+          "An action that is still in use cannot be deleted; Sageion tells you which chains, " +
+          "API configs, lead forms or skills use it.",
       },
       {
         tag_type: "li",
         text:
-          "Actions run in the background: if one can't run, for example because its account " +
-          "was disconnected, it is skipped and the chain carries on. Take an action out of " +
+          "After an API or a chain step, actions run in the background: if one can't run, for example because its account " +
+          "was disconnected, it is skipped and the rest carries on. Take an action out of " +
           "your chains before you detach it.",
       },
     ],
