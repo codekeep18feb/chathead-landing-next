@@ -223,7 +223,7 @@ NODE_EXTRA_CA_CERTS=/path/to/tls/ca.pem`),
   ),
   p("To use a file for your users afterwards, run `./install.sh local-llm <file>.gguf`, then `docker compose up -d`."),
   h3("Models in real use, and sharing the numbers", "op_model_use"),
-  p("**Install & Licence → Models in real use** shows how the model you chose picks skills while people ask, in the admin's preview and in your live chat: skills started, unsure picks, failures, corrections, thumbs down and speed. Only numbers are kept, never a question, an answer or a skill's name."),
+  p("**Install & Licence → Models in real use** shows how the model you chose picks skills while people ask, in the admin's preview and in your live chat: skills started, unsure picks, failures, corrections and thumbs down. It also shows how fast each step is (pick a skill, write the answer, tidy it), with tokens per second when the model runs in llama.cpp. Only numbers are kept, never a question, an answer or a skill's name."),
   p("You can share them with Sageion to help others choose a model. It is up to you, and you see exactly what goes first:"),
   ul(
     "**Send now:** your browser sends the numbers once.",
