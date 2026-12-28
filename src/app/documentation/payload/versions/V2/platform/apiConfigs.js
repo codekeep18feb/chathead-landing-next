@@ -139,6 +139,8 @@ const apiConfigsPayload = [
       ["A data URI inside JSON", "JSON", "[[\"{{ document | data_uri }}\"]]"],
       ["A list of byte values inside JSON", "JSON", "[[{{ document | bytes }}]], without quotes around it"],
       ["The file is the whole request body (POST or PUT)", "Binary file", "[[{{ document }}]]; other values go in the URL, the query or the headers"],
+      ["Several files in one part name", "Form-data", "A part of kind File; set the skill's field to take several files (at most 10, and 10 MB together)"],
+      ["In two calls: the first returns an address, the file goes there", "Binary file, in a chain", "In the second step the URL is only [[{{ upload_url }}]], mapped from the first step's response"],
       ["XML or SOAP", "Raw text", "An XML content type, and [[{{ document | base64 }}]] inside the element"],
       ["An ordinary web form", "Raw text", "The content type [[application/x-www-form-urlencoded]], and [[note={{ note }}&file={{ document | base64 }}]]"],
     ],
@@ -149,7 +151,8 @@ const apiConfigsPayload = [
       "Sageion escapes the values for each format, so quotes, \"&\" and \"+\" in what the user " +
       "types arrive unchanged. [[{{ document | filename }}]], [[{{ document | mime }}]] and " +
       "[[{{ document | size }}]] give the file's name, type and size. Files work the same way " +
-      "when a skill calls one API and when it runs a chain.",
+      "when a skill calls one API and when it runs a chain. An upload address must come from " +
+      "the previous step's response: one a visitor typed is never called.",
   },
   {
     tag_type: "callout",
@@ -160,10 +163,7 @@ const apiConfigsPayload = [
         tag_type: "ul",
         items: [
           { tag_type: "li", text: "Files over 10 MB, and uploads in chunks" },
-          { tag_type: "li", text: "Several files in one field" },
           { tag_type: "li", text: "Sending a link to the file instead of the file" },
-          { tag_type: "li", text: "Uploading to an address your API returns first, such as a presigned URL" },
-          { tag_type: "li", text: "A Content-Type of its own for a text part, such as application/json" },
         ],
       },
     ],
