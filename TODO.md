@@ -1,8 +1,18 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-96.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-100.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [x] LAND-99 On-prem guide and /deployment: servers without internet get the offline package, in the installer since 0.1.0-rc9 (RUN-40, RUN-82;
+      docs/land-99-offline-package, 2026-12-29). Not published
+- [ ] LAND-98 Partners page without the form that threw every application away: types, steps, rules, no rates (feat/land-98-partners-page,
+      2026-12-29). Not published. After the admin release (ADM-158) switch `APPLY` in `src/app/partners/page.js` to
+      https://admin.sageion.com/partners/apply, then link the page in the footer.
+- [x] LAND-97 Docs, Client Integration: one uid is one person in the whole account, apps with their own numbering need a prefix (UAUTH-18; docs/land-97-user-ids,
+      2026-12-28). Not published: only with the prod release of UserAuth and AuthHandler
+- [ ] LAND-96 Model results customers share (QRY-32, QRY-51, COMP-103). Built 2026-12-28, not published: the docs section, the sentence on /privacy
+  (docs/land-96-*) and the page /model-results (feat/land-96-model-results-page), which reads the published list itself. Publish with the
+  prod release. Left, once results are published: take `robots: noindex` out of the page, add it to sitemap.js and the footer.
 - [x] LAND-95 The six missing /platform screens, drawn from the admin code (branch feat/land-95-missing-screens, 2026-12-27)
 - [x] LAND-94 15 admin screens on /platform redrawn clean (`AdminFeatures/AdminUi.js`; keep them like the real admin) (branch feat/land-94-clean-admin-ui, 2026-12-27)
 - [x] LAND-93 Hero polish: the run is shown inside the CRM, Lexend headlines, smaller section headings (branch feat/land-92-calm-hero, 2026-12-27)
@@ -10,7 +20,11 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-89 Real product on the home page and /platform: seven clips in the demo row, "How it works" step by step with clips, 24 new pictures (branch feat/land-89-product-clips, 2026-12-27)
 - [ ] LAND-90 Fill the "Still needed" slots. Only `npm run dev` shows them, the live site never does (`shared/ProofSlot.js`)
       - Home: one customer quote with their written OK, 3 to 6 logos, one measured number, one short customer story
-- [ ] LAND-91 What else kickdemo.com does better: try the demo right in the hero, a section per reader (CTO, product, support), one idea per section with more space, a picture of our run history, common questions on the home page
+- [x] LAND-91 What else kickdemo.com does better: try the demo right in the hero; one idea per section with more space
+      Done (feat/land-91-questions, 2026-12-28, not published): common questions per reader (CTO, product owner, support lead) and a
+      picture of a run (`ReaderQuestions.js`, drawn after the admin's Trace lookup)
+      Then (feat/land-91-try-in-hero, 2026-12-29, not published): pick one of three requests in the hero and watch that real run, with a link to
+      the live demo's page for it (the live demo needs a sign-in, so it isn't embedded); more space between the home page's sections
 - [x] LAND-87 Docs: "Any Language: the Core APIs", what @sageion/node does as plain HTTP and encryption, so anyone can write a package for their language and send it to us (branch docs/land-87-backend-recipe, 2026-12-27)
 - [ ] LAND-88 Packages for other languages, from the community or our own (user, 2026-12-27: later). List each one in that docs section once we have read and tested it.
       Drafts for Python, PHP, Java, C#, Go and Ruby, never run: `sdk-drafts/` in the workspace root on .23
@@ -90,8 +104,9 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
   sidebar links shown again (2026-12-21)
 - [x] LAND-29 Fact-check of all served docs against the code (client_p2a, @sageion/node 0.2.10,
   qchat_fe, autoBotHandler, AuthHandler, AIAgentHF_Query): ~40 wrong statements fixed (2026-12-21)
-- [ ] LAND-30 Docs "Inviting a support user": say the link expires after 7 days, once AUTH-54 is on prod
+- [x] LAND-30 Docs "Inviting a support user": say the link expires after 7 days, once AUTH-54 is on prod
       (needs AUTH-54 on master/AWS prod; today the page only says the link works once)
+      Closed 2026-12-28: AUTH-54 is on master and the page says 7 days.
 - [x] LAND-31 Home speaks to vertical-SaaS / CRM CTOs and founders: not a chatbot, who it is (not) for, the
       maintenance trap, the same workflow built two ways, two pieces of code; person handover removed from
       home and /compare (live chat is off in the widget) (feat/home-vertical-saas, 2026-12-21)
@@ -147,6 +162,7 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       - Downgrade: move the Runtime test app's account to Pilot; within 5 minutes (plan cache) the widget shows
         the badge again without a re-save. Move it back afterwards.
       - If any of these fail: take Remove Branding off /pricing again until fixed.
+      2026-12-28: both changes are on master, so the checks below can be done now.
 - [x] LAND-44 /pricing feature tiers checked in code. Intent config, response designer, analytics and
       connectors are the same on every plan (no Basic/Full/Enterprise); RBAC is one system, plans differ only in
       seats (Pilot: owner only); "Set Up Like Another App" not on Pilot (1 app). Removed: Remove Branding (the
@@ -241,7 +257,8 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
       sidebar (`/documentation/`, `/documentation/on-prem/`); licence login, widget and callback address, trial facts on
       pricing, deployment and what's new (2026-12-25). Before it goes live: the public installer package named in
       `payload/onPrem/index.js` must exist (RUN-42)
-- [ ] LAND-66 Phones: the closed Navbar menu waits off screen to the right and makes /documentation 750 px wide at 375, so the
+- [x] LAND-66 Phones: the closed Navbar menu waits off screen to the right and makes /documentation 750 px wide at 375, so the
       page can slide sideways. Check the other pages too (found 2026-12-25)
+      Done (fix/land-66-menu-off-screen, 2026-12-28): the closed menu is hidden in place; 375 px wide on every page tried
 - [ ] LAND-64 Count visits and sign-up clicks. Needs the owner's choice of tool: a new vendor means a compliance check
       (sub-processor list, privacy policy) first.

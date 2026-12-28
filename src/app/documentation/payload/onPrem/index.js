@@ -161,8 +161,18 @@ docker compose ps`),
     p("To use your own certificate, put `fullchain.pem` and `privkey.pem` in `tls/` before you run the installer. For a public domain, set `SAGEION_ACME_EMAIL` in `.env` to get one from Let's Encrypt.")
   ),
   note("info", "What the installer sends to Sageion",
-    p("Your licence key, to `licence-issuer2.sageion.com`. It gets back a download login that ends within 12 hours. This happens when you install or update; a running install doesn't need it."),
-    p("No internet on the server? Install on another machine first and bring the images over with `docker save` and `docker load`.")
+    p("Your licence key, to `licence-issuer2.sageion.com`. It gets back a download login that ends within 12 hours. This happens when you install or update; a running install doesn't need it.")
+  ),
+  note("info", "No internet on the server?",
+    p("Make an offline package on a Linux machine that has internet, Docker and about 15 GB free. It asks for your licence key; add `--arch arm64` for an ARM server."),
+    code(`mkdir sageion-pack && cd sageion-pack
+docker run --rm -v "$PWD:/out" sageion/sageion-installer
+./install.sh offline-package`),
+    p("You get a folder of about 6.5 GB with every image, the local AI model and the install files. Copy it to the server, then run there:"),
+    code(`./load.sh /opt/sageion
+cd /opt/sageion && ./install.sh
+docker compose up -d`),
+    p("Plain `docker save` and `docker load` aren't enough: the database images are pinned by digest, which Docker doesn't bring along.")
   ),
 
   h2("3. Put the assistant in your app", "The widget comes from your server, not from ours.", "op_widget"),
@@ -210,6 +220,27 @@ NODE_EXTRA_CA_CERTS=/path/to/tls/ca.pem`),
   p("The install owner picks AI models, cloud connectors and the sign-up policy in **Install & Licence**. The rest is in `.env`; after changing it, run:"),
   code(`docker compose up -d`),
   p("`SAGEION_NO_EGRESS` decides what may leave your network. With `on`, AI steps stay inside unless the install owner lets one out. With `strict`, no AI step and no cloud connector can leave. If your policy says no data may leave, block outbound internet at your network firewall too."),
+  h3("Test another model", "op_model_tests"),
+  p("Before you change the model that picks your skills, test it. **Install & Licence → Model tests** asks it your skills' own example questions and shows how often it picks the right skill, which mistakes it makes and how long it takes. No skill is started, and your users keep the current model."),
+  p("The page lists open models with their size, memory, languages and licence, and whether each fits your server. You download the file from its publisher. Any other GGUF chat model, or a model on your own server, can be tested too. For a file, run this in the install's folder; the page shows both names:"),
+  code(`curl -fL -o models/<file>.gguf <address>
+./install.sh model-test <file>.gguf`),
+  ul(
+    "The test runs on a second model server, which is refused if it needs more memory than is free. Stop it with `./install.sh model-test off`.",
+    "Each skill needs at least two example questions, because the one being asked is hidden from the model.",
+    "Questions your admins corrected can be used as well, but only with a model inside your network: they are your users' own words.",
+    "The results stay on your install."
+  ),
+  p("To use a file for your users afterwards, run `./install.sh local-llm <file>.gguf`, then `docker compose up -d`."),
+  h3("Models in real use, and sharing the numbers", "op_model_use"),
+  p("**Install & Licence → Models in real use** shows how the model you chose picks skills while people ask, in the admin's preview and in your live chat: skills started, unsure picks, failures, corrections and thumbs down. It also shows how fast each step is (pick a skill and read its details, write the answer, tidy it), with tokens per second when the model runs in llama.cpp. Only numbers are kept, never a question, an answer or a skill's name."),
+  p("You can share them with Sageion to help others choose a model. It is up to you, and you see exactly what goes first:"),
+  ul(
+    "**Send now:** your browser sends the numbers once.",
+    "**Send by itself:** your server sends them every week or month while you have it switched on. It is off by default, and nothing goes out after you switch it off.",
+    "**Save as a file:** the only way on a fully closed install (`SAGEION_NO_EGRESS=strict`)."
+  ),
+  p("The numbers are sealed as they were measured, so a changed one is not accepted. Sageion reviews each result before publishing it, names nobody, and deletes it if you ask with its receipt code."),
   h3("Back it up", "op_backup"),
   p("The data is in Docker volumes. Stop the install, copy the volumes and settings, and start it again. Run this in the install's folder."),
   code(`mkdir -p backup && chmod 700 backup

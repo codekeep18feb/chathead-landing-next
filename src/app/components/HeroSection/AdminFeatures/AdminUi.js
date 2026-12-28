@@ -375,6 +375,31 @@ const SCREENS = {
       </Card>
     ),
   },
+  trace: {
+    label: "One run in Trace lookup: its app and user, then every step with the answer your API gave",
+    draw: (
+      <Card title="Trace lookup" tag={<Tag tone="amber">pending</Tag>} wide>
+        <div className={s.chips}>
+          {[["Intent", "reorder_item"], ["App", "Harbor Grill"], ["User", "usr_1042"], ["Steps", "3"]].map(([k, v]) => (
+            <Tag tone="grey" key={k}>{k}: {v}</Tag>
+          ))}
+        </div>
+        {[
+          ["#0 Checking the stock", "GET /stock", "HTTP 200", "success", "green"],
+          ["#1 Creating the order", "POST /orders", "HTTP 201", "success", "green"],
+          ["#2 Manager's decision", "(manual)", "", "pending", "amber"],
+        ].map(([name, call, code, state, tone]) => (
+          <div className={s.row} key={name}>
+            <b>{name}</b>
+            <span className={`${s.mono} ${s.mute}`}>{call}</span>
+            <span className={`${s.push} ${s.note}`}>{code}</span>
+            <Tag tone={tone}>{state}</Tag>
+          </div>
+        ))}
+        <small className={s.over}>Request and response contents are kept only if you turn that on.</small>
+      </Card>
+    ),
+  },
   team: {
     label: "The people of one tenant, by department and role",
     draw: (

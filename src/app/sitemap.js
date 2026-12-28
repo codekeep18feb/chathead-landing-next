@@ -12,7 +12,7 @@ const PAGES = [
   "", "crm-controlled-agent-runtime", "platform", "pricing", "deployment", "security", "compare", "why-runtime",
   "restaurant-operations", "solutions", "ai-agent-configuration",
   "server-triggers", "identity", "billing", "documentation", "documentation/on-prem", "blog",
-  "partners", "roadmap", "whats-new", "contact_us", "ai-transparency", "subprocessors",
+  "partners", "roadmap", "whats-new", "contact_us", "ai-transparency", "shared-responsibility", "subprocessors",
   "dpa", "privacy",
 ];
 

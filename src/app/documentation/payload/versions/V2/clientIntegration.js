@@ -44,6 +44,7 @@ export const clientIntegration = [
               { tag_type: "li", text: "Load the Sageion bundle script once, in your app's HTML shell. It includes its own Socket.IO client." },
               { tag_type: "li", text: "Wait until your app knows who is signed in, then call [[mount(...)]] exactly once and [[updateUid()]] on the next line. If you mount first and the user arrives a moment later, the chat can stay a guest. [[mount()]] handles [[setUp()]] and [[initialize()]] internally, in the right order, with the right state." },
               { tag_type: "li", text: "When the current user changes, call [[handle.updateUid(uid)]]. Never call [[mount()]] again — one mount per page load." },
+              { tag_type: "li", text: "One uid means one person in your whole account. The same person can be in several of your apps with the same uid, and counts as one monthly active user. If two of your apps number their users separately (both have a user 1), put a prefix before the uid, such as [[shop-1]] and [[crm-1]]: otherwise two people share one uid." },
             ],
           },
           {

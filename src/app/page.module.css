@@ -33,7 +33,7 @@
 .compareSection,
 .proofSection,
 .demoSection {
-  padding: 88px 24px 0;
+  padding: 124px 24px 0;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -804,7 +804,7 @@ a.secondary {
 
 /* ---------- Video strip ---------- */
 .videoStripSection {
-  padding: 88px 24px 0;
+  padding: 124px 24px 0;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -955,7 +955,7 @@ a.secondary {
 
 /* ---------- Final CTA ---------- */
 .finalCtaSection {
-  padding: 88px 24px;
+  padding: 124px 24px;
   max-width: 1200px;
   margin: 0 auto;
   text-align: center;
@@ -1087,7 +1087,7 @@ a.secondary {
   .demoSection,
   .videoStripSection,
   .finalCtaSection {
-    padding: 72px 22px 0;
+    padding: 88px 22px 0;
   }
 
   .finalCtaSection {
@@ -2256,7 +2256,17 @@ iframe {
 .proofSection,
 .demoSection,
 .videoStripSection {
-  padding-top: 64px;
+  padding-top: 112px; /* one idea per screen (LAND-91) */
+}
+
+@media (max-width: 760px) {
+  .storySection,
+  .compareSection,
+  .proofSection,
+  .demoSection,
+  .videoStripSection {
+    padding-top: 80px;
+  }
 }
 
 /* How a chain step can run (LAND-86) */

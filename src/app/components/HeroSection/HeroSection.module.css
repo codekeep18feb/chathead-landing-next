@@ -1,5 +1,5 @@
 .hero {
-  padding: 72px 24px 56px;
+  padding: 56px 24px 56px;
   background:
     radial-gradient(circle at 88% 8%, rgba(59, 75, 248, 0.13), transparent 46%),
     radial-gradient(circle at 6% 92%, rgba(16, 185, 129, 0.12), transparent 42%),
@@ -96,7 +96,42 @@
   border-color: var(--primary-color, #3b4bf8);
 }
 
+.show {
+  min-width: 0;
+}
+
+.asks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.ask {
+  min-height: 40px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  background: #ffffff;
+  border: 1px solid #d6dbea;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.ask:hover {
+  border-color: var(--primary-color, #3b4bf8);
+}
+
+.ask[aria-pressed="true"] {
+  color: #ffffff;
+  background: var(--primary-color, #3b4bf8);
+  border-color: var(--primary-color, #3b4bf8);
+}
+
 .stage {
+  scroll-margin: 90px 0; /* clear of the fixed header */
   display: block;
   width: 100%;
   min-width: 0;
@@ -139,16 +174,38 @@
   color: #5b6478;
 }
 
-.caption strong {
-  flex: none;
-  color: var(--primary-color, #3b4bf8);
+.caption p {
+  margin: 0;
 }
 
-.stage:hover .caption strong {
+.caption span {
+  display: flex;
+  flex: none;
+  gap: 18px;
+  align-items: baseline;
+}
+
+.caption button,
+.caption a {
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--primary-color, #3b4bf8);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.caption button:hover,
+.caption a:hover {
   text-decoration: underline;
 }
 
 .stage:focus-visible,
+.ask:focus-visible,
+.caption button:focus-visible,
+.caption a:focus-visible,
 .primary:focus-visible,
 .secondary:focus-visible,
 .category:focus-visible {
@@ -202,7 +259,8 @@
     gap: 48px;
   }
 
-  .stage {
+  .show {
+    width: 100%;
     max-width: 600px;
     margin: 0 auto;
   }
@@ -238,6 +296,21 @@
     padding: 0 16px;
   }
 
+  .asks {
+    margin-bottom: 14px;
+  }
+
+  .ask {
+    min-height: 44px;
+    padding: 8px 14px;
+    text-align: left;
+  }
+
+  .caption {
+    flex-direction: column;
+    gap: 8px;
+  }
+
   .frame {
     padding: 8px;
     border-radius: 22px;
@@ -247,6 +320,10 @@
   .clip {
     aspect-ratio: 9 / 10;
     border-radius: 15px;
+  }
+
+  .chatOnly {
+    aspect-ratio: 740 / 600;
   }
 
   .facts {

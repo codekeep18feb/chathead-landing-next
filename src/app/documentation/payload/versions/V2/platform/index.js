@@ -104,7 +104,8 @@ const platformPayload = [
       {
         tag_type: "p",
         text:
-          "You can generate drafts once every 24 hours, for up to 10 APIs or chains at a time. " +
+          "Each run drafts up to 10 APIs or chains. In 24 hours you have 2 runs on Pilot, 5 on Runtime and 10 on Dedicated, " +
+          "one at a time; a run that drafts nothing is not counted. " +
           "On your own server, if no AI model there can write drafts, the same window lets you " +
           "write a skill yourself.",
       },

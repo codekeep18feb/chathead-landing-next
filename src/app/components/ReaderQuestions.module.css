@@ -1,0 +1,56 @@
+.picture {
+  width: min(100%, 760px);
+  aspect-ratio: 16 / 9;
+  margin: 0 auto 36px;
+}
+
+.reader {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 20px;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #e6e9f2;
+  border-radius: 18px;
+}
+
+.reader h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.reader details {
+  border-bottom: 1px solid #eef0f6;
+}
+
+.reader summary {
+  padding: 13px 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.reader summary:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.reader details p {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #475569;
+}
+
+.reader > a {
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-color);
+}

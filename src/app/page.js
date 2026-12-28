@@ -18,6 +18,7 @@ import {
   HospitalityPathSection,
 } from "./components/HomeNewFeatures";
 import { TrustBadgesSection } from "./components/TrustBadges";
+import ReaderQuestions from "./components/ReaderQuestions";
 
 /* ============================================================
    THE STORY (kept short on purpose; detail lives on /platform,
@@ -795,6 +796,8 @@ export default function Home() {
       <HospitalityPathSection />
 
       <PricingPlansPage />
+
+      <ReaderQuestions />
 
       {/* WHAT IT NEEDS, AND WHAT IT DOESN'T DO */}
 

@@ -55,6 +55,14 @@ export default function PrivacyPage() {
             <td><V>{LEGAL.contactRetention}</V>, unless you become a customer</td>
           </tr>
           <tr>
+            <td>People who apply to our partner programme, and partners</td>
+            <td>Name, email, company, country, website, industries and what you write in the application;
+              for partners also the agreement you accepted, when, and under which name</td>
+            <td>Deciding on your application (steps before a contract) and running the partnership
+              (contract)</td>
+            <td>One year if no partnership starts, two years after it ends</td>
+          </tr>
+          <tr>
             <td>Customer admins and team members</td>
             <td>Name, email, password (stored only as a hash), tenant and app settings, sign-in
               records</td>
@@ -67,6 +75,13 @@ export default function PrivacyPage() {
       <p>
         We do not use analytics, advertising or tracking cookies, and we do not sell or share
         personal data for cross-context behavioural advertising.
+      </p>
+
+      <p>
+        <strong>Model results.</strong> The owner of a self-hosted install can choose to share how
+        its AI model performs: counts, speed, model name and type of hardware. It holds no guest
+        data and does not name the sender. We review it before publishing, and delete it when asked
+        with its receipt code.
       </p>
 
       <h2>3. What we process for businesses (guest data)</h2>
