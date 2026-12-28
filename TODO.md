@@ -1,8 +1,10 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-97.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-98.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [x] LAND-97 Docs, Client Integration: one uid is one person in the whole account, apps with their own numbering need a prefix (UAUTH-18; docs/land-97-user-ids,
+      2026-12-28). Not published: only with the prod release of UserAuth and AuthHandler
 - [ ] LAND-96 Model results customers share (QRY-32, QRY-51, COMP-103). Built 2026-12-28, not published: the docs section, the sentence on /privacy
   (docs/land-96-*) and the page /model-results (feat/land-96-model-results-page), which reads the published list itself. Publish with the
   prod release. Left, once results are published: take `robots: noindex` out of the page, add it to sitemap.js and the footer.
