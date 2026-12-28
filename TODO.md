@@ -1,8 +1,10 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-99.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-100.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [x] LAND-99 On-prem guide and /deployment: servers without internet get the offline package, in the installer since 0.1.0-rc9 (RUN-40, RUN-82;
+      docs/land-99-offline-package, 2026-12-29). Not published
 - [ ] LAND-98 Partners page without the form that threw every application away: types, steps, rules, no rates (feat/land-98-partners-page,
       2026-12-29). Not published. After the admin release (ADM-158) switch `APPLY` in `src/app/partners/page.js` to
       https://admin.sageion.com/partners/apply, then link the page in the footer.

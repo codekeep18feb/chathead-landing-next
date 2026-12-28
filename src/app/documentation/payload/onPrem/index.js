@@ -161,8 +161,18 @@ docker compose ps`),
     p("To use your own certificate, put `fullchain.pem` and `privkey.pem` in `tls/` before you run the installer. For a public domain, set `SAGEION_ACME_EMAIL` in `.env` to get one from Let's Encrypt.")
   ),
   note("info", "What the installer sends to Sageion",
-    p("Your licence key, to `licence-issuer2.sageion.com`. It gets back a download login that ends within 12 hours. This happens when you install or update; a running install doesn't need it."),
-    p("No internet on the server? Install on another machine first and bring the images over with `docker save` and `docker load`.")
+    p("Your licence key, to `licence-issuer2.sageion.com`. It gets back a download login that ends within 12 hours. This happens when you install or update; a running install doesn't need it.")
+  ),
+  note("info", "No internet on the server?",
+    p("Make an offline package on a Linux machine that has internet, Docker and about 15 GB free. It asks for your licence key; add `--arch arm64` for an ARM server."),
+    code(`mkdir sageion-pack && cd sageion-pack
+docker run --rm -v "$PWD:/out" sageion/sageion-installer
+./install.sh offline-package`),
+    p("You get a folder of about 6.5 GB with every image, the local AI model and the install files. Copy it to the server, then run there:"),
+    code(`./load.sh /opt/sageion
+cd /opt/sageion && ./install.sh
+docker compose up -d`),
+    p("Plain `docker save` and `docker load` aren't enough: the database images are pinned by digest, which Docker doesn't bring along.")
   ),
 
   h2("3. Put the assistant in your app", "The widget comes from your server, not from ours.", "op_widget"),

@@ -229,7 +229,7 @@ export default function DeploymentPage() {
           for a first reply on a desktop Intel i5). For production, use a model server with
           a GPU or your own provider key. Forms, API calls and the admin panel don&apos;t
           use the model and stay fast. No internet on the server at all?{" "}
-          <Link href="/contact_us">Talk to us first</Link>.
+          <Link href="/documentation/on-prem">Bring everything over in one package</Link>.
         </p>
       </section>
 
