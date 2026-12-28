@@ -210,6 +210,18 @@ NODE_EXTRA_CA_CERTS=/path/to/tls/ca.pem`),
   p("The install owner picks AI models, cloud connectors and the sign-up policy in **Install & Licence**. The rest is in `.env`; after changing it, run:"),
   code(`docker compose up -d`),
   p("`SAGEION_NO_EGRESS` decides what may leave your network. With `on`, AI steps stay inside unless the install owner lets one out. With `strict`, no AI step and no cloud connector can leave. If your policy says no data may leave, block outbound internet at your network firewall too."),
+  h3("Test another model", "op_model_tests"),
+  p("Before you change the model that picks your skills, test it. **Install & Licence → Model tests** asks it your skills' own example questions and shows how often it picks the right skill, which mistakes it makes and how long it takes. No skill is started, and your users keep the current model."),
+  p("The page lists open models with their size, memory, languages and licence, and whether each fits your server. You download the file from its publisher. Any other GGUF chat model, or a model on your own server, can be tested too. For a file, run this in the install's folder; the page shows both names:"),
+  code(`curl -fL -o models/<file>.gguf <address>
+./install.sh model-test <file>.gguf`),
+  ul(
+    "The test runs on a second model server, which is refused if it needs more memory than is free. Stop it with `./install.sh model-test off`.",
+    "Each skill needs at least two example questions, because the one being asked is hidden from the model.",
+    "Questions your admins corrected can be used as well, but only with a model inside your network: they are your users' own words.",
+    "The results stay on your install."
+  ),
+  p("To use a file for your users afterwards, run `./install.sh local-llm <file>.gguf`, then `docker compose up -d`."),
   h3("Back it up", "op_backup"),
   p("The data is in Docker volumes. Stop the install, copy the volumes and settings, and start it again. Run this in the install's folder."),
   code(`mkdir -p backup && chmod 700 backup
