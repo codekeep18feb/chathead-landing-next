@@ -55,6 +55,14 @@ export default function PrivacyPage() {
             <td><V>{LEGAL.contactRetention}</V>, unless you become a customer</td>
           </tr>
           <tr>
+            <td>People who apply to our partner programme, and partners</td>
+            <td>Name, email, company, country, website, industries and what you write in the application;
+              for partners also the agreement you accepted, when, and under which name</td>
+            <td>Deciding on your application (steps before a contract) and running the partnership
+              (contract)</td>
+            <td>One year if no partnership starts, two years after it ends</td>
+          </tr>
+          <tr>
             <td>Customer admins and team members</td>
             <td>Name, email, password (stored only as a hash), tenant and app settings, sign-in
               records</td>

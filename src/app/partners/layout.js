@@ -1,7 +1,7 @@
 export const metadata = {
-  title: "Partner with Sageion: implementation and technology | Sageion",
+  title: "Partner programme: refer, build or resell AI agents | Sageion",
   description:
-    "Become a Sageion implementation or technology partner and help restaurant and hospitality software companies launch AI agents inside their products.",
+    "Introduce CRM and software companies to Sageion, build their AI agents, resell them, or offer them under your own brand.",
 };
 
 export default function Layout({ children }) {

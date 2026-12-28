@@ -1,8 +1,11 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-98.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-99.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [ ] LAND-98 Partners page without the form that threw every application away: types, steps, rules, no rates (feat/land-98-partners-page,
+      2026-12-29). Not published. After the admin release (ADM-158) switch `APPLY` in `src/app/partners/page.js` to
+      https://admin.sageion.com/partners/apply, then link the page in the footer.
 - [x] LAND-97 Docs, Client Integration: one uid is one person in the whole account, apps with their own numbering need a prefix (UAUTH-18; docs/land-97-user-ids,
       2026-12-28). Not published: only with the prod release of UserAuth and AuthHandler
 - [ ] LAND-96 Model results customers share (QRY-32, QRY-51, COMP-103). Built 2026-12-28, not published: the docs section, the sentence on /privacy
