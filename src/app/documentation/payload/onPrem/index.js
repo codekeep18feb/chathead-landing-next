@@ -222,6 +222,15 @@ NODE_EXTRA_CA_CERTS=/path/to/tls/ca.pem`),
     "The results stay on your install."
   ),
   p("To use a file for your users afterwards, run `./install.sh local-llm <file>.gguf`, then `docker compose up -d`."),
+  h3("Models in real use, and sharing the numbers", "op_model_use"),
+  p("**Install & Licence → Models in real use** shows how the model you chose picks skills while people ask, in the admin's preview and in your live chat: skills started, unsure picks, failures, corrections, thumbs down and speed. Only numbers are kept, never a question, an answer or a skill's name."),
+  p("You can share them with Sageion to help others choose a model. It is up to you, and you see exactly what goes first:"),
+  ul(
+    "**Send now:** your browser sends the numbers once.",
+    "**Send by itself:** your server sends them every week or month while you have it switched on. It is off by default, and nothing goes out after you switch it off.",
+    "**Save as a file:** the only way on a fully closed install (`SAGEION_NO_EGRESS=strict`)."
+  ),
+  p("The numbers are sealed as they were measured, so a changed one is not accepted. Sageion reviews each result before publishing it, names nobody, and deletes it if you ask with its receipt code."),
   h3("Back it up", "op_backup"),
   p("The data is in Docker volumes. Stop the install, copy the volumes and settings, and start it again. Run this in the install's folder."),
   code(`mkdir -p backup && chmod 700 backup

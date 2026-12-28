@@ -1,8 +1,11 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-96.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-97.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [ ] LAND-96 Model results customers share (QRY-32, COMP-103). Done 2026-12-28 on docs/land-96-model-results: the docs section and the sentence on
+  /privacy (publish with the prod release). Left: a public page with the published results, once there are some
+  (GET https://licence-issuer2.sageion.com/prod/model_results).
 - [x] LAND-95 The six missing /platform screens, drawn from the admin code (branch feat/land-95-missing-screens, 2026-12-27)
 - [x] LAND-94 15 admin screens on /platform redrawn clean (`AdminFeatures/AdminUi.js`; keep them like the real admin) (branch feat/land-94-clean-admin-ui, 2026-12-27)
 - [x] LAND-93 Hero polish: the run is shown inside the CRM, Lexend headlines, smaller section headings (branch feat/land-92-calm-hero, 2026-12-27)

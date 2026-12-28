@@ -69,6 +69,13 @@ export default function PrivacyPage() {
         personal data for cross-context behavioural advertising.
       </p>
 
+      <p>
+        <strong>Model results.</strong> The owner of a self-hosted install can choose to share how
+        its AI model performs: counts, speed, model name and type of hardware. It holds no guest
+        data and does not name the sender. We review it before publishing, and delete it when asked
+        with its receipt code.
+      </p>
+
       <h2>3. What we process for businesses (guest data)</h2>
       <p>When a business runs an AI agent on Sageion, the agent handles:</p>
       <ul>
