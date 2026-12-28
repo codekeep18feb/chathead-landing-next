@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { preload } from "react-dom";
 import styles from "./HeroSection.module.css";
 import ProductClip from "../shared/ProductClip";
@@ -30,13 +30,53 @@ const FACTS = [
   },
 ];
 
+/* Pick a request and watch it run (LAND-91). `demo` is the page of the live demo where a visitor can
+   type the same thing. */
+const RUNS = [
+  {
+    ask: "Reorder rice",
+    clip: "hero-run",
+    size: [1200, 900],
+    video: "webhook-async",
+    demo: "demo_9",
+    what: "Two API calls, then it waits for a manager's approval.",
+  },
+  {
+    ask: "Order 10 kg of chicken",
+    clip: "create-record",
+    size: [740, 600],
+    video: "create-record",
+    demo: "demo_5",
+    what: "One sentence fills the form. The user checks it before anything is saved.",
+  },
+  {
+    ask: "Approve order PO-1042",
+    clip: "card-buttons",
+    size: [740, 600],
+    video: "card-buttons",
+    demo: "demo_7",
+    what: "The order comes back as a card. Its buttons call your API.",
+  },
+];
+
 const HeroSection = () => {
   // The largest thing on the first screen: fetch it with the page, not after the styles
   preload("/clips/hero-run.webp", { as: "image", fetchPriority: "high" });
 
   const [watching, setWatching] = useState(false);
   const [replay, setReplay] = useState(0);
-  const video = VIDEO_CATALOG["webhook-async"];
+  const [picked, setPicked] = useState(0);
+  const stage = useRef(null);
+  const run = RUNS[picked];
+
+  const pick = (i) => {
+    // A new clip starts by itself once it is on screen; on a phone it is still below the buttons
+    setReplay(i === picked ? replay + 1 : 0);
+    setPicked(i);
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    stage.current.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+  };
+  const video = VIDEO_CATALOG[run.video];
 
   return (
     <section className={styles.hero}>
@@ -66,21 +106,54 @@ const HeroSection = () => {
           </div>
         </div>
 
-        <button
-          type="button"
-          className={styles.stage}
-          onClick={() => setWatching(true)}
-          onMouseEnter={() => setReplay((n) => n + 1)}
-        >
-          <span className={styles.frame}>
-            {/* The CRM behind, the chat enlarged in front: both from demo_9 (LAND-93) */}
-            <ProductClip name="hero-run" width={1200} height={900} className={styles.clip} replay={replay} />
-          </span>
-          <span className={styles.caption}>
-            <span>A real run inside a CRM: two API calls, then a manager&apos;s approval.</span>
-            <strong>▶ Watch · {video.duration}</strong>
-          </span>
-        </button>
+        <div className={styles.show}>
+          <div className={styles.asks} role="group" aria-label="Pick a request and watch it run">
+            {RUNS.map((r, i) => (
+              <button
+                key={r.clip}
+                type="button"
+                className={styles.ask}
+                aria-pressed={i === picked}
+                onClick={() => pick(i)}
+              >
+                {r.ask}
+              </button>
+            ))}
+          </div>
+
+          <button
+            ref={stage}
+            type="button"
+            className={styles.stage}
+            aria-label={`Watch with sound: ${video.title}, ${video.duration}`}
+            onClick={() => setWatching(true)}
+            onMouseEnter={() => setReplay((n) => n + 1)}
+          >
+            <span className={styles.frame}>
+              {/* Recorded in the demo CRM (LAND-93), not drawn */}
+              <ProductClip
+                key={run.clip}
+                name={run.clip}
+                width={run.size[0]}
+                height={run.size[1]}
+                className={`${styles.clip} ${run.size[0] === 740 ? styles.chatOnly : ""}`}
+                replay={replay}
+              />
+            </span>
+          </button>
+
+          <div className={styles.caption}>
+            <p aria-live="polite">{run.what}</p>
+            <span>
+              <button type="button" onClick={() => setWatching(true)}>
+                ▶ Watch · {video.duration}
+              </button>
+              <a href={`https://demo.sageion.com/demos/${run.demo}`} target="_blank" rel="noopener noreferrer">
+                Try it yourself →
+              </a>
+            </span>
+          </div>
+        </div>
       </div>
 
       <ul className={styles.facts}>

@@ -15,9 +15,11 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-89 Real product on the home page and /platform: seven clips in the demo row, "How it works" step by step with clips, 24 new pictures (branch feat/land-89-product-clips, 2026-12-27)
 - [ ] LAND-90 Fill the "Still needed" slots. Only `npm run dev` shows them, the live site never does (`shared/ProofSlot.js`)
       - Home: one customer quote with their written OK, 3 to 6 logos, one measured number, one short customer story
-- [ ] LAND-91 What else kickdemo.com does better: try the demo right in the hero; one idea per section with more space
+- [x] LAND-91 What else kickdemo.com does better: try the demo right in the hero; one idea per section with more space
       Done (feat/land-91-questions, 2026-12-28, not published): common questions per reader (CTO, product owner, support lead) and a
       picture of a run (`ReaderQuestions.js`, drawn after the admin's Trace lookup)
+      Then (feat/land-91-try-in-hero, 2026-12-29, not published): pick one of three requests in the hero and watch that real run, with a link to
+      the live demo's page for it (the live demo needs a sign-in, so it isn't embedded); more space between the home page's sections
 - [x] LAND-87 Docs: "Any Language: the Core APIs", what @sageion/node does as plain HTTP and encryption, so anyone can write a package for their language and send it to us (branch docs/land-87-backend-recipe, 2026-12-27)
 - [ ] LAND-88 Packages for other languages, from the community or our own (user, 2026-12-27: later). List each one in that docs section once we have read and tested it.
       Drafts for Python, PHP, Java, C#, Go and Ruby, never run: `sdk-drafts/` in the workspace root on .23
