@@ -268,6 +268,7 @@ docker compose up -d --remove-orphans`),
     rows: [
       ["The installer doesn't accept the licence", "Copy all of it, from `SGL1` to the end. If it has ended, ask us for a new one."],
       ["A service isn't healthy", "Run `docker compose ps` to find it, then `docker compose logs <service>` to read why."],
+      ["Links in emails have the wrong port", "Links carry `HTTPS_PORT` from `.env` when it isn't 443. Behind your own proxy, set `SAGEION_LINK_PORT` to the port people really open, for example `443`, then run `docker compose up -d`."],
       ["The confirmation email doesn't come", "Check the `SMTP` settings in `.env`, then run `docker compose up -d`. With test mail on, look at `http://localhost:8025`."],
       ["The chat doesn't appear on your site", "Check that the visitor's browser can open `https://<your address>` without a warning, that the app is live, and that the site is listed if you filled in **Whitelabel Domains**."],
       ["A skill can't reach your API", "List its address in `SAGEION_EGRESS_HOSTS` (public) or `SAGEION_OUTBOUND_ALLOW_CIDRS` (private)."],

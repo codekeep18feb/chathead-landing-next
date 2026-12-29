@@ -65,7 +65,7 @@ export default function PrivacyPage() {
           <tr>
             <td>Customer admins and team members</td>
             <td>Name, email, password (stored only as a hash), tenant and app settings, sign-in
-              records</td>
+              records, and a second email address for important notices if you add one</td>
             <td>Providing the service you signed up for (contract)</td>
             <td>While the account is open, then deleted <V>{LEGAL.closedAccountDeletion}</V>, except
               what law requires us to keep (for example invoices)</td>
