@@ -5,8 +5,9 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 ## Legal details for /privacy, /dpa and /subprocessors
 - [ ] LAND-101 Privacy notice: the second email address for notices (AUTH-81); on-prem guide: `SAGEION_LINK_PORT` (RUN-86). Written on
       docs/land-101-second-email (2026-12-29). Publish only with or after the production release of both, and an installer that has RUN-86
-- [ ] LAND-100 `npm audit` names 5 packages of the website's build (next, sharp, source-map-js and what they bring; 1 critical). The live site is
-      plain files, so visitors don't run them; update them and check the build
+- [x] LAND-100 `npm audit` named 5 packages of the website's build (1 critical); now none: next 15.5.31, sharp 0.35.6, source-map-js, semver, and
+      `overrides` in package.json for the postcss that next pins; drop it when next brings 8.5.23 or newer (fix/land-100-packages, 2026-12-29).
+      All 112 pages have the same text and layout as before. The live site is plain files and never ran them
 - [x] LAND-99 On-prem guide and /deployment: servers without internet get the offline package, in the installer since 0.1.0-rc9 (RUN-40, RUN-82;
       docs/land-99-offline-package, published 2026-12-29)
 - [ ] LAND-98 Partners page without the form that threw every application away: types, steps, rules, no rates (feat/land-98-partners-page,
