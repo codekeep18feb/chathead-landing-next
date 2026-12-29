@@ -63,6 +63,13 @@ export default function PrivacyPage() {
             <td>One year if no partnership starts, two years after it ends</td>
           </tr>
           <tr>
+            <td>Contact people our partners name</td>
+            <td>Name, work email and company, given to us by a partner who tells you about it first</td>
+            <td>Recording which partner introduced you and sending you their invitation (legitimate
+              interest)</td>
+            <td>Until you accept or the partner withdraws it, at most one year</td>
+          </tr>
+          <tr>
             <td>Customer admins and team members</td>
             <td>Name, email, password (stored only as a hash), tenant and app settings, sign-in
               records, and a second email address for important notices if you add one</td>

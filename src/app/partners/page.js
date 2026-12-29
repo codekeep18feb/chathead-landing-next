@@ -12,29 +12,29 @@ const TYPES = [
   {
     icon: "fa-link",
     title: "Referral partner",
-    text: "You know companies that make CRMs or business software. You introduce us, and we do the rest.",
+    text: "You know companies that make CRMs or business software. You introduce us, we do the rest, and we pay you when they buy.",
     who: "Advisers, consultants, founders with a network",
     level: "Open to every partner",
   },
   {
     icon: "fa-diagram-project",
     title: "Solution partner",
-    text: "You connect a customer's APIs, set up their skills and give first support. Your service fees are yours.",
+    text: "You connect a customer's APIs, set up their skills and support them. They pay you directly, at the price you agree.",
     who: "Agencies, system integrators, freelancers",
     level: "For certified partners",
   },
   {
     icon: "fa-tags",
     title: "Reseller",
-    text: "You sell and invoice Sageion yourself, in an industry or region we agree on.",
+    text: "You buy our plans at a partner price and sell them on, with your own price and invoice.",
     who: "Software resellers, managed service providers",
     level: "For certified partners",
   },
   {
     icon: "fa-layer-group",
     title: "White label",
-    text: "You offer agents to your customers under your own brand, with a contract made for it.",
-    who: "Platforms with many software customers",
+    text: "You offer agents inside your own product and under your own brand, with a contract made for it.",
+    who: "Software platforms with many business customers",
     level: "For certified partners, by contract",
   },
 ];
@@ -47,7 +47,8 @@ const STEPS = [
 ];
 
 const FAIR = [
-  ["Only one partner per customer", "The partner who brought the customer is the one who earns from it."],
+  ["Only one partner brings a customer", "The partner who brought the customer is the one we pay. It stays that way."],
+  ["Your customer agrees first", "They confirm you in their own account and can end it at any time. You see that they are your customer, nothing else."],
   ["Your customer owns the account", "Every customer gets their own Sageion account. You work in it only when they invite you."],
   ["The same product for everyone", "Same features, same security and same data rules, with or without a partner."],
 ];
@@ -73,6 +74,7 @@ export default function PartnersPage() {
         <h2 id="partner-types" className={styles.sectionTitle}>
           Four ways to work with us
         </h2>
+        <p className={styles.sectionNote}>Choose one or several. Many agencies introduce a customer and then set it up for them.</p>
         <div className={styles.grid}>
           {TYPES.map((t) => (
             <article key={t.title} className={styles.card}>

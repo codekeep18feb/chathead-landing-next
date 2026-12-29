@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-102.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-103.
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [ ] LAND-101 Privacy notice: the second email address for notices (AUTH-81); on-prem guide: `SAGEION_LINK_PORT` (RUN-86). Written on
@@ -264,5 +264,7 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-66 Phones: the closed Navbar menu waits off screen to the right and makes /documentation 750 px wide at 375, so the
       page can slide sideways. Check the other pages too (found 2026-12-25)
       Done (fix/land-66-menu-off-screen, 2026-12-28): the closed menu is hidden in place; 375 px wide on every page tried
+- [x] LAND-102 Partners page: one company can have several roles, who pays whom, the customer agrees first (docs/land-102-partner-roles, 2026-12-29;
+      publish only with the release that has AUTH-83)
 - [ ] LAND-64 Count visits and sign-up clicks. Needs the owner's choice of tool: a new vendor means a compliance check
       (sub-processor list, privacy policy) first.
