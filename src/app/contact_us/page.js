@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import styles from "./ContactUs.module.css";
+import CoBuild from "../components/CoBuild";
 
 export default function ContactUs() {
   const [formData, setFormData] = useState({
@@ -69,6 +70,8 @@ export default function ContactUs() {
 
 
   return (
+    <>
+    <CoBuild />
     <div className={styles.contactContainer}>
       <h1 className={styles.heading}>Contact Us</h1>
 
@@ -166,5 +169,6 @@ export default function ContactUs() {
         </form>
       </div>
     </div>
+    </>
   );
 }

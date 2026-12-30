@@ -113,7 +113,7 @@ memory=12GB`),
         content: [
           p("This puts the installer and its settings in a new folder."),
           code(`mkdir sageion && cd sageion
-docker run --rm -v "$PWD:/out" ${INSTALLER}`),
+docker run --rm --pull always -v "$PWD:/out" ${INSTALLER}`),
         ],
       },
       {
@@ -166,7 +166,7 @@ docker compose ps`),
   note("info", "No internet on the server?",
     p("Make an offline package on a Linux machine that has internet, Docker and about 15 GB free. It asks for your licence key; add `--arch arm64` for an ARM server."),
     code(`mkdir sageion-pack && cd sageion-pack
-docker run --rm -v "$PWD:/out" sageion/sageion-installer
+docker run --rm --pull always -v "$PWD:/out" ${INSTALLER}
 ./install.sh offline-package`),
     p("You get a folder of about 6.5 GB with every image, the local AI model and the install files. Copy it to the server, then run there:"),
     code(`./load.sh /opt/sageion

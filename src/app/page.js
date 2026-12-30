@@ -19,11 +19,12 @@ import {
 } from "./components/HomeNewFeatures";
 import { TrustBadgesSection } from "./components/TrustBadges";
 import ReaderQuestions from "./components/ReaderQuestions";
+import CoBuild from "./components/CoBuild";
 
 /* ============================================================
    THE STORY (kept short on purpose; detail lives on /platform,
    /why-runtime and /compare):
-   FOR / NOT FOR → SEE IT RUN (demo + recordings) → THE TRAP → SAME WORKFLOW, TWO WAYS → TWO PIECES OF
+   FOR / NOT FOR → SEE IT RUN (demo + recordings) → CO-BUILD (free POC on your APIs) → THE TRAP → SAME WORKFLOW, TWO WAYS → TWO PIECES OF
    CODE → ONE SETUP INSTEAD OF FIVE PROJECTS → HOW IT WORKS → PROOF
 
    Positioning (decided 2026-12-21): the buyer is the CTO / founder of a
@@ -492,6 +493,8 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      <CoBuild />
 
       <ProofSlot
         title="Proof from customers"
