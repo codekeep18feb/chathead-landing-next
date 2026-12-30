@@ -27,7 +27,7 @@ const options = [
       "Connectors with OAuth: Slack, Teams, Google Drive, WhatsApp, Telegram, Twilio, Stripe",
       "Also the place where on-prem licences are issued",
     ],
-    footer: "Best for: restaurant groups and hospitality software teams that want to ship fast with no infrastructure.",
+    footer: "Best for: restaurant, hotel and hospitality software teams that want to ship fast with no infrastructure.",
   },
   {
     key: "onprem",

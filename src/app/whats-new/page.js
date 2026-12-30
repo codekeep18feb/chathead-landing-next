@@ -15,6 +15,12 @@ const releases = [
     tag: "Take it with you release",
     entries: [
       {
+        title: "Hotels are here",
+        pills: ["Platform"],
+        text: "Pick Hotel when you create an app and get predefined skills for it: availability, rates, bookings, arrivals, room status, room charges and guest requests. Connect them to your own APIs.",
+        link: { href: "/hotel-operations", label: "A day in a hotel →" },
+      },
+      {
         title: "Take your setup with you",
         pills: ["Platform"],
         text: "Download an app, or your whole account, as one encrypted setup file: skills, API configs, chains and settings. Load it again later, also in a new account.",

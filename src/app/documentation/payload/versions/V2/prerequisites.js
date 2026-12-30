@@ -35,7 +35,7 @@ export const prerequisites = [
           },
           {
             tag_type: "li",
-            text: "Click **Create App**, enter an App Name without spaces and pick a Region. The industry is Hospitality / Restaurant, the one we support today. Keep **Create as draft** ticked and save.",
+            text: "Click **Create App**, enter an App Name without spaces and pick a Region. Pick the industry: Hospitality / Restaurant or Hospitality / Hotel. It decides which predefined skills you are offered. Keep **Create as draft** ticked and save.",
           },
         
           {

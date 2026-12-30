@@ -49,6 +49,13 @@ export const solutionList = {
       text: "Turn the POS, inventory and payment APIs a restaurant CRM already has into AI agents: multi-step workflows with screens built from your data, without rewriting your backend.",
     },
     {
+      slug: "hotel-software",
+      icon: "Asset/icons/travel.svg",
+      iconType: "svg",
+      subHeading: "Hotel and Property Software",
+      text: "Turn the booking, room and guest APIs a hotel system already has into AI agents: availability, reservations, arrivals, room status, charges and guest requests, each as the signed-in user.",
+    },
+    {
       slug: "franchise-management",
       icon: "Asset/icons/on_demand.svg",
       iconType: "svg",

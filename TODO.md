@@ -1,8 +1,10 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-104.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-105.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [ ] LAND-104 Hotels next to restaurants (needs OPS-10 on production): page /hotel-operations, solution /solutions/hotel-software, home, roadmap, docs,
+      pricing, footer (docs/land-104-hotels, 2026-12-30). Publish only once Hotels is open there
 - [ ] LAND-103 What batches 2 and 3 brought: What's new, docs (the chat's settings, chat history, copy an app, setup files, moving between
       cloud and own server), /platform, home, pricing, /deployment, roadmap (docs/land-103-setup-files, 2026-12-30). Publish only with or
       after the production release of batch 3; set the release's month in What's new then

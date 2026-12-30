@@ -286,29 +286,29 @@ const HOSPITALITY_PATH = [
     tag: "Where Sageion is proven first.",
     points: [
       "Restaurants, QSR chains and franchises",
-      "Cafés, bakeries and cloud kitchens",
-      "Bars, catering and food courts",
+      "Stock, purchase orders and approvals",
+      "Table bookings, refunds and reports",
     ],
   },
   {
-    key: "next",
+    key: "hotels",
     featured: true,
-    status: ["Next", styles.new],
-    title: "Hotels & stays",
-    tag: "The same POS, booking and inventory skills, one step out.",
+    status: ["New: ready today", styles.live],
+    title: "Hotels",
+    tag: "Predefined skills, ready to connect to your APIs.",
     points: [
-      "Hotel restaurants, room service and banquets",
-      "Resorts and boutique stays",
-      "Front-desk requests and guest messaging",
+      "Availability, rates and bookings",
+      "Arrivals, room status and room charges",
+      "Guest requests and room service",
     ],
   },
   {
     key: "later",
-    status: ["Then", styles.soon],
-    title: "All of hospitality, then beyond",
+    status: ["Next", styles.soon],
+    title: "The rest of hospitality, then beyond",
     tag: "One runtime, any business with APIs.",
     points: [
-      "Travel, events and venues",
+      "Cafés, bars, resorts, travel and venues",
       "Other industries on the same platform",
       "Your skills and connectors carry over",
     ],
@@ -321,7 +321,7 @@ export function HospitalityPathSection() {
       <div className={page.storyHeader}>
         <span className={page.storyBadge}>🧭 Where We’re Headed</span>
         <h2 className={page.storyTitle}>
-          Restaurants First.
+          Restaurants and Hotels Today.
           <span className={page.storyHighlight}> All of Hospitality Next.</span>
         </h2>
         <p className={page.storySubtitle}>
@@ -352,7 +352,7 @@ export function HospitalityPathSection() {
       </SlideRow>
 
       <div className={styles.centerLink}>
-        <Link href="/contact_us">Running a hotel or venue? Talk to us about early access →</Link>
+        <Link href="/contact_us">Building for another kind of business? Talk to us →</Link>
       </div>
     </section>
   );

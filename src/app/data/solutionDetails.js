@@ -15,6 +15,15 @@ export const solutionDetails = {
     bring: ["Stock and items", "Suppliers and purchase orders", "Your approval step"],
     faq: [["Do we have to rewrite our backend?", "No. You import your existing endpoints from cURL or an OpenAPI file. An API that answers at once needs no Sageion code; you add a short call only where a step has to wait."], ["Will restaurants see another brand in our product?", "The assistant lives inside your product, and you set its look and wording. Your users keep signing in the way they do today."], ["Can each restaurant have its own setup?", "Yes. Each customer can be its own app with its own keys, and shared skills and workflows can be attached where they are needed."]],
   },
+  "hotel-software": {
+    seoTitle: "AI agents for hotel and property management software",
+    metaDescription: "Add AI agents to your hotel software: check availability, book and change stays, list arrivals and pass on guest requests, through the APIs you already have.",
+    problem: "A front desk works in five screens at once. A guest wants to stay one night longer, room 118 is clean, and somebody asks for two more pillows. Each is a small task in a different place. Your APIs can already do every one of them. What is missing is something that understands the request and does it in the right place.",
+    ask: "The guest in room 204 wants to stay until Sunday.",
+    steps: ["Asks for the reservation number, if the user did not say it.", "Finds the booking through your API and shows it.", "Shows the new departure date in a form the user can correct.", "Changes the booking only after the user confirms.", "Shows your system's own message if the room is taken."],
+    bring: ["Availability and rates", "Reservations", "Rooms, charges and guest requests"],
+    faq: [["Do hotels start from an empty page?", "No. An app for a hotel comes with predefined skills to pick from, such as check availability, book a room, list arrivals and post a room charge. You connect them to your APIs."], ["Can guests and staff use the same assistant?", "Each user gets what your API lets them do, because every call runs with the signed-in user's own access."], ["Can a hotel with a restaurant use both?", "Yes. Restaurant and hotel apps can live in one account, and shared API configs and skills can be attached to either."]],
+  },
   "franchise-management": {
     seoTitle: "AI agents for franchise management software",
     metaDescription: "Give every franchise location the same AI agents with its own keys and settings. Build a workflow once and attach it where it is needed.",
