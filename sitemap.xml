@@ -46,6 +46,11 @@
 <priority>0.7</priority>
 </url>
 <url>
+<loc>https://sageion.com/hotel-operations/</loc>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
 <loc>https://sageion.com/solutions/</loc>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
@@ -202,6 +207,11 @@
 </url>
 <url>
 <loc>https://sageion.com/solutions/restaurant-crms/</loc>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://sageion.com/solutions/hotel-software/</loc>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
