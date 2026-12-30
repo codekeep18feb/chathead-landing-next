@@ -1,8 +1,12 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-105.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-107.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [x] LAND-105 On-prem guide: the install commands always fetch the newest installer (`--pull always`). A customer who tried 0.1.0-rc8 before
+      still has that image, and Docker would have used it again (docs/land-105-newest-installer, 2026-12-30). Not published yet
+- [ ] LAND-106 Docs for lists that come a page at a time (ABS-102, CC-75, ADM-210): the API editor's setting and "Show more" / arrows in the chat.
+      Publish only with or after the production release of these
 - [x] LAND-104 (published 2026-12-30) Hotels next to restaurants (needs OPS-10 on production): page /hotel-operations, solution /solutions/hotel-software, home, roadmap, docs,
       pricing, footer (docs/land-104-hotels, 2026-12-30). Publish only once Hotels is open there
 - [x] LAND-103 (published 2026-12-30) What batches 2 and 3 brought: What's new, docs (the chat's settings, chat history, copy an app, setup files, moving between
