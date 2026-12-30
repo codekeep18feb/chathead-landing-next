@@ -1,18 +1,27 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-100.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-105.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [x] LAND-104 (published 2026-12-30) Hotels next to restaurants (needs OPS-10 on production): page /hotel-operations, solution /solutions/hotel-software, home, roadmap, docs,
+      pricing, footer (docs/land-104-hotels, 2026-12-30). Publish only once Hotels is open there
+- [x] LAND-103 (published 2026-12-30) What batches 2 and 3 brought: What's new, docs (the chat's settings, chat history, copy an app, setup files, moving between
+      cloud and own server), /platform, home, pricing, /deployment, roadmap (docs/land-103-setup-files, 2026-12-30). Publish only with or
+      after the production release of batch 3; set the release's month in What's new then
+- [x] LAND-101 (published 2026-12-30) Privacy notice: the second email address for notices (AUTH-81); on-prem guide: `SAGEION_LINK_PORT` (RUN-86). Written on
+      docs/land-101-second-email (2026-12-29). Publish only with or after the production release of both, and an installer that has RUN-86
+- [x] LAND-100 `npm audit` named 5 packages of the website's build (1 critical); now none: next 15.5.31, sharp 0.35.6, source-map-js, semver, and
+      `overrides` in package.json for the postcss that next pins; drop it when next brings 8.5.23 or newer (fix/land-100-packages, 2026-12-29).
+      All 112 pages have the same text and layout as before. The live site is plain files and never ran them
 - [x] LAND-99 On-prem guide and /deployment: servers without internet get the offline package, in the installer since 0.1.0-rc9 (RUN-40, RUN-82;
-      docs/land-99-offline-package, 2026-12-29). Not published
+      docs/land-99-offline-package, published 2026-12-29)
 - [ ] LAND-98 Partners page without the form that threw every application away: types, steps, rules, no rates (feat/land-98-partners-page,
-      2026-12-29). Not published. After the admin release (ADM-158) switch `APPLY` in `src/app/partners/page.js` to
+      published 2026-12-29). Once the partner programme is open (it starts closed, COMP-108) switch `APPLY` in `src/app/partners/page.js` to
       https://admin.sageion.com/partners/apply, then link the page in the footer.
 - [x] LAND-97 Docs, Client Integration: one uid is one person in the whole account, apps with their own numbering need a prefix (UAUTH-18; docs/land-97-user-ids,
-      2026-12-28). Not published: only with the prod release of UserAuth and AuthHandler
-- [ ] LAND-96 Model results customers share (QRY-32, QRY-51, COMP-103). Built 2026-12-28, not published: the docs section, the sentence on /privacy
-  (docs/land-96-*) and the page /model-results (feat/land-96-model-results-page), which reads the published list itself. Publish with the
-  prod release. Left, once results are published: take `robots: noindex` out of the page, add it to sitemap.js and the footer.
+      published 2026-12-29)
+- [ ] LAND-96 Model results customers share (QRY-32, QRY-51, COMP-103). Published 2026-12-29: the docs section, the sentence on /privacy
+  (docs/land-96-*) and the page /model-results (feat/land-96-model-results-page), which reads the published list itself. Left, once results are published: take `robots: noindex` out of the page, add it to sitemap.js and the footer.
 - [x] LAND-95 The six missing /platform screens, drawn from the admin code (branch feat/land-95-missing-screens, 2026-12-27)
 - [x] LAND-94 15 admin screens on /platform redrawn clean (`AdminFeatures/AdminUi.js`; keep them like the real admin) (branch feat/land-94-clean-admin-ui, 2026-12-27)
 - [x] LAND-93 Hero polish: the run is shown inside the CRM, Lexend headlines, smaller section headings (branch feat/land-92-calm-hero, 2026-12-27)
@@ -21,7 +30,7 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [ ] LAND-90 Fill the "Still needed" slots. Only `npm run dev` shows them, the live site never does (`shared/ProofSlot.js`)
       - Home: one customer quote with their written OK, 3 to 6 logos, one measured number, one short customer story
 - [x] LAND-91 What else kickdemo.com does better: try the demo right in the hero; one idea per section with more space
-      Done (feat/land-91-questions, 2026-12-28, not published): common questions per reader (CTO, product owner, support lead) and a
+      Done (feat/land-91-questions, published 2026-12-29): common questions per reader (CTO, product owner, support lead) and a
       picture of a run (`ReaderQuestions.js`, drawn after the admin's Trace lookup)
       Then (feat/land-91-try-in-hero, 2026-12-29, not published): pick one of three requests in the hero and watch that real run, with a link to
       the live demo's page for it (the live demo needs a sign-in, so it isn't embedded); more space between the home page's sections
@@ -260,5 +269,7 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-66 Phones: the closed Navbar menu waits off screen to the right and makes /documentation 750 px wide at 375, so the
       page can slide sideways. Check the other pages too (found 2026-12-25)
       Done (fix/land-66-menu-off-screen, 2026-12-28): the closed menu is hidden in place; 375 px wide on every page tried
+- [x] LAND-102 Partners page: one company can have several roles, who pays whom, the customer agrees first (docs/land-102-partner-roles, 2026-12-29;
+      publish only with the release that has AUTH-83)
 - [ ] LAND-64 Count visits and sign-up clicks. Needs the owner's choice of tool: a new vendor means a compliance check
       (sub-processor list, privacy policy) first.

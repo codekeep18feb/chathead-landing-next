@@ -271,7 +271,43 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
                     link_configuration: { show: true, type: "internal", selector_uid: "v2_visual_response_designer" }
                   },
                   
-                  // 6. Whitelabel & Billing
+                  // 6. The chat, and taking a setup along
+                  {
+                    tag_type: "li",
+                    text: "How the Chat Looks",
+                    sub_items: [
+                      {
+                        tag_type: "li",
+                        text: "Chat history",
+                        link_configuration: { show: true, type: "internal", selector_uid: "v2_chat_history" }
+                      }
+                    ],
+                    link_configuration: { show: true, type: "internal", selector_uid: "v2_chat_settings" }
+                  },
+                  {
+                    tag_type: "li",
+                    text: "Copy or Move an App",
+                    sub_items: [
+                      {
+                        tag_type: "li",
+                        text: "Copy an app",
+                        link_configuration: { show: true, type: "internal", selector_uid: "v2_copy_app" }
+                      },
+                      {
+                        tag_type: "li",
+                        text: "Setup files",
+                        link_configuration: { show: true, type: "internal", selector_uid: "v2_setup_file" }
+                      },
+                      {
+                        tag_type: "li",
+                        text: "Cloud and your own server",
+                        link_configuration: { show: true, type: "internal", selector_uid: "v2_move_setup" }
+                      }
+                    ],
+                    link_configuration: { show: true, type: "internal", selector_uid: "v2_setup_files" }
+                  },
+
+                  // 7. Whitelabel & Billing
                   {
                     tag_type: "li",
                     text: "Whitelabel & Billing",

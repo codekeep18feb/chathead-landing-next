@@ -55,6 +55,12 @@ const Footer = () => {
               </li>
 
               <li>
+                <Link href="/hotel-operations">
+                  Hotel Operations
+                </Link>
+              </li>
+
+              <li>
                 <Link href="/security">
                   Security & Compliance
                 </Link>

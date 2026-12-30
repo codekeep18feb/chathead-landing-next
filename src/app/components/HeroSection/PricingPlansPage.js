@@ -20,7 +20,7 @@ const PricingPlansPage = () => {
 
       <div className={styles.header}>
         <h2 className={styles.mainTitle}>
-          Runtime Pricing<span className={styles.cursor}></span>That Scales
+          Runtime Pricing{" "}<span className={styles.cursor}></span>That Scales
         </h2>
 
         <p>
@@ -123,7 +123,7 @@ const PricingPlansPage = () => {
               </td>
 
               <td className={styles.bestForCell}>
-                Restaurants & groups running agents live
+                Restaurants, hotels & groups running agents live
               </td>
 
               <td className={styles.priceTerminal}>
@@ -171,7 +171,7 @@ const PricingPlansPage = () => {
               </td>
 
               <td className={styles.bestForCell}>
-                Chains, groups & restaurant platforms
+                Chains, groups & larger platforms
               </td>
 
               <td className={styles.priceTerminal}>

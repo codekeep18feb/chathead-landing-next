@@ -13,7 +13,13 @@ export default function RoadmapNextPage() {
     {
       icon: "📥",
       title: "Bulk API Import & Copy an App",
-      description: "Create API configs in bulk from cURLs or OpenAPI/Swagger specs, and set up a new app like an existing one, step by step.",
+      description: "Create API configs in bulk from cURLs or OpenAPI/Swagger specs, and copy an app with its skills, APIs and chains for the next customer.",
+      status: "shipped",
+    },
+    {
+      icon: "📦",
+      title: "Take Your Setup With You",
+      description: "Download an app or your whole account as one encrypted file and load it again later, in a new account, on your own server or back in the cloud.",
       status: "shipped",
     },
     {
@@ -30,9 +36,9 @@ export default function RoadmapNextPage() {
     },
     {
       icon: "🏨",
-      title: "Hotels & Stays",
-      description: "After restaurants and food service: ready-made skills for hotel restaurants, room service, banquets and front-desk requests, then the rest of hospitality.",
-      status: "planned",
+      title: "Hotels",
+      description: "Predefined skills for hotels: availability, bookings, arrivals, room status, room charges and guest requests. The rest of hospitality is next.",
+      status: "shipped",
     },
     {
       icon: "🌗",
@@ -43,13 +49,13 @@ export default function RoadmapNextPage() {
     {
       icon: "🎙️",
       title: "Voice-Enabled AI Chat",
-      description: "Speak directly to the AI agent. Native voice input and real-time audio synthesis for a hands-free restaurant operator experience.",
+      description: "Speak directly to the AI agent. Native voice input and real-time audio synthesis for a hands-free operator experience.",
       status: "upcoming",
     },
     {
       icon: "📞",
       title: "PBX / SIP AI Agents",
-      description: "Direct SIP trunk integration. The AI agent answers the restaurant phone line, handles reservations, and routes calls deterministically.",
+      description: "Direct SIP trunk integration. The AI agent answers your phone line, handles reservations, and routes calls deterministically.",
       status: "upcoming",
     },
     {
@@ -79,7 +85,7 @@ export default function RoadmapNextPage() {
         <span className={styles.badge}>🚀 ROADMAP</span>
         <h1 className={styles.mainTitle}>What&apos;s next for Sageion?</h1>
         <p className={styles.subtitle}>
-          Pushing the boundaries of what an AI agent layer can do for restaurant operations
+          What AI agents can do inside your product today, and what we are building next
         </p>
       </div>
 

@@ -27,7 +27,7 @@ const options = [
       "Connectors with OAuth: Slack, Teams, Google Drive, WhatsApp, Telegram, Twilio, Stripe",
       "Also the place where on-prem licences are issued",
     ],
-    footer: "Best for: restaurant groups and hospitality software teams that want to ship fast with no infrastructure.",
+    footer: "Best for: restaurant, hotel and hospitality software teams that want to ship fast with no infrastructure.",
   },
   {
     key: "onprem",
@@ -45,6 +45,7 @@ const options = [
       "\"No data leaves this network\" setting: AI steps stay inside, and each cloud connector stays off until you turn it on",
       "Signed licence key: the first signup with a valid licence owns the install",
       "Install owner controls the signup policy and invites new admins",
+      "Bring your apps over from Sageion Cloud, or back, with a setup file",
     ],
     footer: "Best for: hotel chains, large POS and restaurant-software vendors, and franchise groups with data-residency or compliance requirements.",
   },

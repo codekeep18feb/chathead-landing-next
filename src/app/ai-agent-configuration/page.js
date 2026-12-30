@@ -250,7 +250,7 @@ const AiAgentWorkflowInfo = () => {
               <span className={styles.highlight}>Authenticate inside the chat.</span>
             </h2>
             <p className={styles.secondaryAuthDesc}>
-              Your Restaurant owners shouldn't have to jump through hoops just to approve a refund. 
+              Your users shouldn't have to jump through hoops just to approve a refund. 
               With secondary sign-in, users can prove who they are inside the AI 
               chat with a one-time code.
             </p>

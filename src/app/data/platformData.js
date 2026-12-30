@@ -44,6 +44,12 @@ export const platformList = {
       href: "/whats-new",
       text: "A guided checklist for a new app: it shows the auth, API configs, chains, connectors and skills another app has, and ticks off what you have added.",
     },
+    {
+      icon: "fa-solid fa-download",
+      subHeading: "Take Your Setup With You",
+      href: "/documentation#v2_setup_files",
+      text: "Download an app or the whole account as one encrypted file, and load it again later, in a new account or on your own server. Keys, users and chats are not in it.",
+    },
   ],
   integration: [
     {

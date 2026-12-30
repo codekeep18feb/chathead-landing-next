@@ -10,7 +10,7 @@ const SITE = "https://sageion.com";
 // Public pages worth indexing. Leave out test and internal pages (herosection, video_test).
 const PAGES = [
   "", "crm-controlled-agent-runtime", "platform", "pricing", "deployment", "security", "compare", "why-runtime",
-  "restaurant-operations", "solutions", "ai-agent-configuration",
+  "restaurant-operations", "hotel-operations", "solutions", "ai-agent-configuration",
   "server-triggers", "identity", "billing", "documentation", "documentation/on-prem", "blog",
   "partners", "roadmap", "whats-new", "contact_us", "ai-transparency", "shared-responsibility", "subprocessors",
   "dpa", "privacy",

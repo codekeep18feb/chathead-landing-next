@@ -19,7 +19,7 @@ const ConnectorsPage = () => {
       title: "Reusable Definition Library",
       subtitle: "Build once. Attach anywhere.",
       description:
-        "Every connector is a named, pre-configured operation with its parameters saved. Build a 'Send WhatsApp Confirmation' definition once, and every restaurant on your tenant attaches it with one click.",
+        "Every connector is a named, pre-configured operation with its parameters saved. Build a 'Send WhatsApp Confirmation' definition once, and every app on your account attaches it with one click.",
       details: [
         "Tenant-scoped definitions published by the admin",
         "Per-app attachment — nothing auto-inherits",
