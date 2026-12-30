@@ -100,8 +100,8 @@ const HeroSection = () => {
             <a href="https://admin.sageion.com/signup" className={styles.primary}>
               Start free →
             </a>
-            <a href="https://admin.sageion.com/schedule_demo" className={styles.secondary}>
-              Book a call
+            <a href="#co-build" className={styles.secondary}>
+              Free 14-day POC
             </a>
           </div>
         </div>
