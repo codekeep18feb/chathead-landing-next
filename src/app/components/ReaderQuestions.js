@@ -13,7 +13,7 @@ const READERS = [
     questions: [
       ["Does the model see our users' tokens?", "No. Your server returns an encrypted token for the signed-in user. Sageion uses it to call your APIs, and the model never gets it."],
       ["What do we have to build?", "One script tag, one login endpoint, and signed user IDs. You add code to a workflow only when one of its steps has to wait."],
-      ["What if we leave?", "Your users, records and rules never moved: they are still in your own systems, behind your own APIs."],
+      ["What if we leave?", "Your users, records and rules never moved: they are still in your own systems, behind your own APIs. Your skills, API configs and chains fit in one setup file, so you can come back later or go on with Sageion on your own server."],
     ],
   },
   {

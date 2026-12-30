@@ -1,8 +1,11 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-103.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-104.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [ ] LAND-103 What batches 2 and 3 brought: What's new, docs (the chat's settings, chat history, copy an app, setup files, moving between
+      cloud and own server), /platform, home, pricing, /deployment, roadmap (docs/land-103-setup-files, 2026-12-30). Publish only with or
+      after the production release of batch 3; set the release's month in What's new then
 - [ ] LAND-101 Privacy notice: the second email address for notices (AUTH-81); on-prem guide: `SAGEION_LINK_PORT` (RUN-86). Written on
       docs/land-101-second-email (2026-12-29). Publish only with or after the production release of both, and an installer that has RUN-86
 - [x] LAND-100 `npm audit` named 5 packages of the website's build (1 critical); now none: next 15.5.31, sharp 0.35.6, source-map-js, semver, and

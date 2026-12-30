@@ -13,7 +13,13 @@ export default function RoadmapNextPage() {
     {
       icon: "📥",
       title: "Bulk API Import & Copy an App",
-      description: "Create API configs in bulk from cURLs or OpenAPI/Swagger specs, and set up a new app like an existing one, step by step.",
+      description: "Create API configs in bulk from cURLs or OpenAPI/Swagger specs, and copy an app with its skills, APIs and chains for the next customer.",
+      status: "shipped",
+    },
+    {
+      icon: "📦",
+      title: "Take Your Setup With You",
+      description: "Download an app or your whole account as one encrypted file and load it again later, in a new account, on your own server or back in the cloud.",
       status: "shipped",
     },
     {
@@ -79,7 +85,7 @@ export default function RoadmapNextPage() {
         <span className={styles.badge}>🚀 ROADMAP</span>
         <h1 className={styles.mainTitle}>What&apos;s next for Sageion?</h1>
         <p className={styles.subtitle}>
-          Pushing the boundaries of what an AI agent layer can do for restaurant operations
+          What AI agents can do inside your product today, and what we are building next
         </p>
       </div>
 

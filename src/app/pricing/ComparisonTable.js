@@ -41,7 +41,7 @@ const featureDescriptions = {
   "On-Prem Deployment": "Run Sageion on your own servers. Sold as a separate yearly licence, with a free 30-day evaluation: see On-prem licences below.",
   "Custom AI Training": "Train AI models specifically for your domain or proprietary data.",
   "Quarterly Business Reviews": "Regular strategy sessions to optimize AI agent usage.",
-  "Copy an App for Each Client": "Make a ready copy of an app, with its knowledge, bot content and settings, for each new client or brand. Limited by your plan's app count.",
+  "Copy an App for Each Client": "Make a ready copy of an app, with its skills, API configs, chains, knowledge and settings, for each new client or brand. Limited by your plan's app count.",
   "Your Own AI Provider & Keys": "Answer your guests with your own OpenAI, Anthropic, Gemini, Groq, Mistral or private model, on your own keys.",
   "Backup AI Model": "If your chosen model fails or is busy, a backup model answers instead, so guests are not left waiting.",
   "Compare Models Before Switching": "Ask several models the same questions on your own knowledge and compare answers, speed and cost.",

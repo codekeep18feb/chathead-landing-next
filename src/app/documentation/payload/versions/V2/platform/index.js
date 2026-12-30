@@ -3,6 +3,7 @@
 import integrationsApisWorkflows from "./integrationsApisWorkflows.js";
 import apiConfigs from "./apiConfigs.js";
 import authAndConnections from "./authAndConnections.js";
+import chatAndSetup from "./chatAndSetup.js";
 
 const platformPayload = [
   // ============================================================
@@ -450,6 +451,8 @@ const platformPayload = [
       { tag_type: "li", text: "Keep text templates short." },
     ],
   },
+
+  ...chatAndSetup,
 
   // ============================================================
   // WHITELABEL & BILLING

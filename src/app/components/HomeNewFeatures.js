@@ -23,7 +23,7 @@ const BUILD_FASTER = [
   {
     icon: "fa-solid fa-clone",
     title: "Start each new brand from one you already run",
-    body: "Copy an app in one click, with its settings, look, bot content and knowledge. For its own APIs, chains and skills, a guided checklist shows what the first app has and ticks off what the new one still needs.",
+    body: "Copy an app with its settings, look, knowledge, skills, APIs and chains, and leave out what the new brand doesn’t need. You see what comes along before anything is copied.",
     proof: "Share an API setup once, attach it to every brand",
   },
   {

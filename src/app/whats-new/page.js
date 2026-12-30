@@ -6,10 +6,59 @@ import styles from "../components/shared/Updates.module.css";
 export const metadata = {
   title: "What's new in Sageion: latest releases | Sageion",
   description:
-    "Recent Sageion releases: ask-first skills, file uploads, signed user IDs, languages, on-prem with a local AI model, and connectors.",
+    "Recent Sageion releases: setup files you can take along, chat history, ask-first skills, file uploads, signed user IDs, languages, on-prem with a local AI model, and connectors.",
 };
 
 const releases = [
+  {
+    date: "December 2026",
+    tag: "Take it with you release",
+    entries: [
+      {
+        title: "Take your setup with you",
+        pills: ["Platform"],
+        text: "Download an app, or your whole account, as one encrypted setup file: skills, API configs, chains and settings. Load it again later, also in a new account.",
+        points: [
+          "You see what is new and what differs, and nothing that is there changes without your choice",
+          "Keys, users and chats are never in the file",
+        ],
+        link: { href: "/documentation#v2_setup_files", label: "How setup files work →" },
+      },
+      {
+        title: "Move between the cloud and your own server",
+        pills: ["Deployment"],
+        text: "Build your apps on Sageion Cloud and bring them to your own server, or the other way round. The two never have to reach each other, so it also works without internet on your side.",
+        link: { href: "/documentation#v2_move_setup", label: "The three steps →" },
+      },
+      {
+        title: "Copy an app, with its skills",
+        pills: ["Builder"],
+        text: "A copy now takes the app's own skills, API configs and chains along, and you can leave parts out. What your apps share stays shared.",
+      },
+      {
+        title: "Chat history for your users",
+        pills: ["AI Agent"],
+        text: "A signed-in user can scroll back to their own earlier questions, answers and actions. You turn it on per app, and it needs signed user IDs, so nobody reads another person's messages.",
+        link: { href: "/documentation#v2_chat_history", label: "Chat history →" },
+      },
+      {
+        title: "A chat that fits your product",
+        pills: ["Widget"],
+        text: "Choose the chat's colours, how messages arrive, and one or two short messages at the chat button. A button in the chat's header makes it bigger.",
+        link: { href: "/documentation#v2_chat_settings", label: "Chat settings →" },
+      },
+      {
+        title: "Your API's own words when something is refused",
+        pills: ["AI Agent"],
+        text: "When your API refuses a request, the user sees your text for that answer. If you wrote none, they see the message your API sent, word for word.",
+      },
+      {
+        title: "Any AI service for a self-hosted install",
+        pills: ["Deployment"],
+        text: "On your own server, an AI step can use any AI service with an API of its own. You try the connection before you save it.",
+      },
+    ],
+  },
   {
     date: "December 2026",
     tag: "Trust & control release",
