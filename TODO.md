@@ -1,6 +1,6 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-119 (LAND-113 is on docs/land-113-cloud-reports, LAND-117 on docs/land-117-averaged-reports).
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-119 (LAND-117 is on docs/land-117-averaged-reports).
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [ ] LAND-118 Privacy page: visitors of demo.sageion.com are counted per day, without a cookie (COMP-115, DEMO-9, CRMFE-14; asked by the user,
@@ -15,6 +15,9 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-114 /model-results shows two of our own test runs, marked as ours and not as customer reports (user, 2026-12-31): GPT-6 Luna and the
       local models we ship, 240 questions. From AIAgentHF_Query eval/intent/results; the 21 questions without a result count as not handled.
       The language line on /deployment said "almost every time" and now gives the counts (docs/land-114-own-tests, 2026-12-31). Published 2026-12-31
+- [x] LAND-113 Sageion Cloud customers can send a report too (ADM-224): `/model-results` says where, and shows "Sageion Cloud" for theirs; the
+      sentence on /privacy covers it (docs/land-113-cloud-reports, 2026-12-31, on top of LAND-112). Publish only with or after the
+      production release of QRY-91, ABS-104, LIC-7, PLAT-17 and ADM-224: until then nobody has the card
 - [x] LAND-112 "Compare models before you switch" is gone from What's new and the pricing table (user, 2026-12-31): switching works on the existing
       setup, and that is what both say now. A comparison comes only from results customers shared: What's new links /model-results, which shows
       the reports we approved, or else asks people to try a model and tell us. The words "send a report" wait for a release with the key that

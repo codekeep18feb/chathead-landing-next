@@ -13,6 +13,7 @@ const or = (value, unit) => (value === null || value === undefined ? "–" : `${
 // We only know the hardware of the server Sageion runs on.
 const hardware = (row, m) =>
   row.where === "this server" ? `${m.processor}, ${m.cpus ?? "?"} CPUs, ${m.memory_gb ?? "?"} GB` : "–";
+const INSTALL = { test: "Test", production: "Production", cloud: "Sageion Cloud" };
 const when = (r) => (r.from === r.to ? r.to : `${r.from} to ${r.to}`);
 
 export function Table({ title, sub, heads, rows }) {
@@ -80,7 +81,7 @@ export default function Results() {
         rows={skills.map(([r, m]) => [
           m.model, WHERE[m.where] || m.where, m.questions, share(m.started, m.questions), share(m.no_skill, m.questions), share(m.unsure, m.questions),
           share(m.failed, m.questions), m.reviewed ? `${m.corrected} of ${m.reviewed} checked` : "None checked", m.guest_down,
-          or(m.seconds_middle, "s"), r.install === "test" ? "Test" : r.install === "production" ? "Production" : "–", when(r),
+          or(m.seconds_middle, "s"), INSTALL[r.install] || "–", when(r),
         ])}
       />
       <Table
