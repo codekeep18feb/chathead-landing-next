@@ -1,15 +1,18 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-114.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-115.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [x] LAND-114 /model-results shows two of our own test runs, marked as ours and not as customer reports (user, 2026-12-31): GPT-6 Luna and the
+      local models we ship, 240 questions. From AIAgentHF_Query eval/intent/results; the 21 questions without a result count as not handled.
+      The language line on /deployment said "almost every time" and now gives the counts (docs/land-114-own-tests, 2026-12-31). Published 2026-12-31
 - [x] LAND-113 Sageion Cloud customers can send a report too (ADM-224): `/model-results` says where, and shows "Sageion Cloud" for theirs; the
       sentence on /privacy covers it (docs/land-113-cloud-reports, 2026-12-31, on top of LAND-112). Publish only with or after the
       production release of QRY-91, ABS-104, LIC-7, PLAT-17 and ADM-224: until then nobody has the card
 - [x] LAND-112 "Compare models before you switch" is gone from What's new and the pricing table (user, 2026-12-31): switching works on the existing
       setup, and that is what both say now. A comparison comes only from results customers shared: What's new links /model-results, which shows
       the reports we approved, or else asks people to try a model and tell us. The words "send a report" wait for a release with the key that
-      seals reports (RUN-79; the card is hidden without it), and Sageion Cloud has no such card at all (docs/land-112-switch-models, 2026-12-31). Not published yet
+      seals reports (RUN-79; the card is hidden without it), and Sageion Cloud has no such card at all (docs/land-112-switch-models, 2026-12-31). Published 2026-12-31
 - [x] LAND-111 The docs use the admin's new names: "All apps / This app" and "Allowed websites" (ADM-222; docs/land-111-clearer-names, 2026-12-31).
       Published 2026-12-31 with LAND-106 and LAND-108 to LAND-110
 - [x] LAND-110 Languages at a glance: "Guests can write in 12 languages, always on" next to "The assistant replies in the languages you choose" on the

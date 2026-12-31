@@ -16,7 +16,7 @@ const hardware = (row, m) =>
 const INSTALL = { test: "Test", production: "Production", cloud: "Sageion Cloud" };
 const when = (r) => (r.from === r.to ? r.to : `${r.from} to ${r.to}`);
 
-function Table({ title, sub, heads, rows }) {
+export function Table({ title, sub, heads, rows }) {
   if (!rows.length) return null;
   return (
     <section className={styles.section}>
@@ -26,8 +26,9 @@ function Table({ title, sub, heads, rows }) {
         <table className={styles.matrix}>
           <thead>
             <tr>
-              {heads.map((h) => (
-                <th key={h} scope="col">{h}</th>
+              {heads.map((h, i) => (
+                // The name column stays in view while the table scrolls: keep it narrow, so the numbers fit on a phone.
+                <th key={h} scope="col" style={i ? undefined : { width: 150 }}>{h}</th>
               ))}
             </tr>
           </thead>
@@ -63,7 +64,7 @@ export default function Results() {
   if (!results.length) {
     return (
       <p className={styles.lead} style={{ textAlign: "center", marginBottom: 56 }} role="status">
-        Nothing is published yet. Be the first: switch to another model on the setup you have, use it for a few days, and{" "}
+        No customer reports yet. Be the first: switch to another model on the setup you have, use it for a few days, and{" "}
         <Link href="/contact_us">tell us how it went</Link>.
       </p>
     );
