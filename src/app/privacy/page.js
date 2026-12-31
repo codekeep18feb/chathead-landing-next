@@ -12,6 +12,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy policy"
+      updated="31 December 2026"
       intro="This policy explains what personal data Sageion handles, why, who else sees it, how long we keep it, and how to use your rights. It is written to be read, not skimmed past."
     >
       <h2>1. Who we are, and our two roles</h2>
@@ -21,8 +22,8 @@ export default function PrivacyPage() {
       </p>
       <ul>
         <li>
-          <strong>As controller</strong> for people who visit sageion.com, contact us, or hold an
-          admin account on the Sageion platform. This policy covers that data in full.
+          <strong>As controller</strong> for people who visit sageion.com, contact us, get a first
+          email from us, or hold an admin account on the Sageion platform. This policy covers that data in full.
         </li>
         <li>
           <strong>As processor</strong> (a &quot;data processor&quot; under India&apos;s DPDP Act, a
@@ -55,6 +56,13 @@ export default function PrivacyPage() {
             <td><V>{LEGAL.contactRetention}</V>, unless you become a customer</td>
           </tr>
           <tr>
+            <td>People at companies we write to first</td>
+            <td>Name, role, work email, company, where we found the address, and the days we wrote and
+              you answered</td>
+            <td>Asking your company once if Sageion is useful to it (legitimate interest)</td>
+            <td>180 days after our last contact, checked every month. At once if you say no</td>
+          </tr>
+          <tr>
             <td>People who apply to our partner programme, and partners</td>
             <td>Name, email, company, country, website, industries and what you write in the application;
               for partners also the agreement you accepted, when, and under which name</td>
@@ -82,6 +90,15 @@ export default function PrivacyPage() {
       <p>
         We do not use analytics, advertising or tracking cookies, and we do not sell or share
         personal data for cross-context behavioural advertising.
+      </p>
+
+      <p>
+        <strong>If you got a first email from us.</strong> We write to one person per company, about
+        their work. We use a work address that your company publishes, or that you or someone we both
+        know gave us; never a bought list. Answer &quot;no&quot; to the email, or write to{" "}
+        <a href={`mailto:${LEGAL.privacyEmail}`}>{LEGAL.privacyEmail}</a>, and we delete your details
+        and don&apos;t write again. To keep that promise we store only a fingerprint (a hash) of your
+        address. You can object at any time, without giving a reason.
       </p>
 
       <p>
