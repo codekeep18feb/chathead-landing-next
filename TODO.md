@@ -1,11 +1,14 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-115 (LAND-113 is on docs/land-113-cloud-reports).
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-116 (LAND-113 is on docs/land-113-cloud-reports).
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [x] LAND-115 The local models' row on /model-results and the language line on /deployment show the newest run (QRY-90, 2026-12-31) instead of the
+      one of 2026-12-23: the better one overall, but with 15 instead of 3 wrongly started skills, which the table says (user: "keep the best one").
+      Each row has its test date (docs/land-115-newest-test, 2026-12-31)
 - [x] LAND-114 /model-results shows two of our own test runs, marked as ours and not as customer reports (user, 2026-12-31): GPT-6 Luna and the
       local models we ship, 240 questions. From AIAgentHF_Query eval/intent/results; the 21 questions without a result count as not handled.
-      The language line on /deployment said "almost every time" and now gives the counts (docs/land-114-own-tests, 2026-12-31)
+      The language line on /deployment said "almost every time" and now gives the counts (docs/land-114-own-tests, 2026-12-31). Published 2026-12-31
 - [x] LAND-112 "Compare models before you switch" is gone from What's new and the pricing table (user, 2026-12-31): switching works on the existing
       setup, and that is what both say now. A comparison comes only from results customers shared: What's new links /model-results, which shows
       the reports we approved, or else asks people to try a model and tell us. The words "send a report" wait for a release with the key that
