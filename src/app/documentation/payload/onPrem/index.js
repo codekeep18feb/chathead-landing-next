@@ -182,7 +182,7 @@ docker compose up -d`),
 <script>
   sageion_os.mount({ appId: "APP-...", apiKey: "YOUR_CLIENT_SECRET", region: "US", match: "/" });
 </script>`, "html"),
-  p("Click **Go Live** when the agent is ready: a draft app never shows the chat. To allow only your own sites, list them under **Whitelabel Domains**, together with your admin panel's address. The widget's methods are the same as in the cloud: see Client Integration.", [{ text: "Client Integration", link: "/documentation/#v2_client_integration" }]),
+  p("Click **Go Live** when the agent is ready: a draft app never shows the chat. To allow only your own sites, list them under **Allowed websites**, together with your admin panel's address. The widget's methods are the same as in the cloud: see Client Integration.", [{ text: "Client Integration", link: "/documentation/#v2_client_integration" }]),
   h3("Can your users reach the server?", "op_reach"),
   p("Your site can be hosted anywhere. The chat runs in each visitor's browser, and that browser talks straight to your Sageion server."),
   {
@@ -270,7 +270,7 @@ docker compose up -d --remove-orphans`),
       ["A service isn't healthy", "Run `docker compose ps` to find it, then `docker compose logs <service>` to read why."],
       ["Links in emails have the wrong port", "Links carry `HTTPS_PORT` from `.env` when it isn't 443. Behind your own proxy, set `SAGEION_LINK_PORT` to the port people really open, for example `443`, then run `docker compose up -d`."],
       ["The confirmation email doesn't come", "Check the `SMTP` settings in `.env`, then run `docker compose up -d`. With test mail on, look at `http://localhost:8025`."],
-      ["The chat doesn't appear on your site", "Check that the visitor's browser can open `https://<your address>` without a warning, that the app is live, and that the site is listed if you filled in **Whitelabel Domains**."],
+      ["The chat doesn't appear on your site", "Check that the visitor's browser can open `https://<your address>` without a warning, that the app is live, and that the site is listed if you filled in **Allowed websites**."],
       ["A skill can't reach your API", "List its address in `SAGEION_EGRESS_HOSTS` (public) or `SAGEION_OUTBOUND_ALLOW_CIDRS` (private)."],
       ["AI answers are slow", "The local model runs on the processor, which is fine for a trial but slow for busy chats. For production, use a model server with a GPU or your own provider key."],
       ["The certificate is about to expire", "`./install.sh check-cert` warns you 21 days ahead; run it daily from cron. Renew a Let's Encrypt one with `./install.sh renew-cert`."],

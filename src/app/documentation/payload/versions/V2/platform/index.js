@@ -30,7 +30,7 @@ const platformPayload = [
           {
             tag_type: "p",
             text:
-              "Open your app, then **App Agents & Servers → Auth Integration**, and choose the **App Level** tab. Click **+ Generate Encryption " +
+              "Open your app, then **App Agents & Servers → Auth Integration**, and choose the **This app** tab. Click **+ Generate Encryption " +
               "Keypair**, give the public key to your login endpoint, then save the endpoint as " +
               "Primary Authentication. See Auth Servers.",
             link_parts: [{ text: "Auth Servers", link: "/documentation/#v2_authentication_configure" }],
@@ -43,7 +43,7 @@ const platformPayload = [
           {
             tag_type: "p",
             text:
-              "Open **API Config**, choose the **App Level** tab, click **+ Create New API**, paste a cURL and a sample " +
+              "Open **API Config**, choose the **This app** tab, click **+ Create New API**, paste a cURL and a sample " +
               "response, and save. Click **Run API** to check it. See API Configs.",
             link_parts: [{ text: "API Configs", link: "/documentation/#v2_api_configurations" }],
           },
@@ -301,9 +301,9 @@ const platformPayload = [
   {
     tag_type: "p",
     text:
-      "An app can keep its own app-scoped API configs, chains and skills alongside " +
+      "An app can keep its own API configs, chains and skills alongside " +
       "the shared ones it attaches. For auth, an app can attach the tenant's login " +
-      "server, which gets that app's Client Secret, or define its own app-level auth config, " +
+      "server, which gets that app's Client Secret, or define its own auth config, " +
       "which takes precedence for that app.",
   },
   {
@@ -525,13 +525,13 @@ const platformPayload = [
   },
   {
     tag_type: "h3",
-    text: "Whitelabel domains",
+    text: "Allowed websites",
     selector_uid: "v2_whitelabel_setup",
   },
   {
     tag_type: "p",
     text:
-      "Each app has a Whitelabel Domains list (for example app.yourbrand.com). When " +
+      "Each app has a list of **Allowed websites** (for example app.yourbrand.com). When " +
       "the list is set, the widget only runs on those domains and their subdomains; " +
       "anywhere else it shows a \"domain is not authorized\" error. That includes the " +
       "admin's Preview Panel, so add the admin panel's address too.",

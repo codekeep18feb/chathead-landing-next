@@ -215,8 +215,8 @@ const apiConfigsPayload = [
   {
     tag_type: "p",
     text:
-      "Configs have the same two scopes as everything else: \"Tenant Level\" configs are " +
-      "shared and created from Global Level Settings; \"App Level\" configs belong to one " +
+      "Configs have the same two scopes as everything else: \"All apps\" (tenant level) configs are " +
+      "shared and created under Global Level Settings; \"This app\" (app level) configs belong to one " +
       "app. Inside an app you can \"Attach to this app\" or \"Detach from this app\" a " +
       "shared config, but only the tenant admin can edit it.",
   },

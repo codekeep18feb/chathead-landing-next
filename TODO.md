@@ -1,8 +1,10 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-111.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-112.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [x] LAND-111 The docs use the admin's new names: "All apps / This app" and "Allowed websites" (ADM-222; docs/land-111-clearer-names, 2026-12-31).
+      Not published yet: publish with or after the production release of ADM-222
 - [x] LAND-110 Languages at a glance: "Guests can write in 12 languages, always on" next to "The assistant replies in the languages you choose" on the
       home page, the same in What's new and the roadmap. The site said guests may write in a language "you turn on"; the ticks are about replies
       only (docs/land-110-languages, 2026-12-31; with ADM-221, PLAT-15). Not published yet: publish with or after the release of those two
