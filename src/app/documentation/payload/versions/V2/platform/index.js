@@ -440,6 +440,35 @@ const platformPayload = [
   },
   {
     tag_type: "h3",
+    text: "Long lists, a page at a time",
+    selector_uid: "v2_paged_lists",
+  },
+  {
+    tag_type: "p",
+    text:
+      "Many APIs return a long list in pages. Open the API Config and answer \"Does this API return its list a page at a time?\". " +
+      "The chat then shows the first page, and the visitor goes on to the next one there. This works for an answer that is shown as " +
+      "Multiple Screens, also when the list is the last step of a chain.",
+  },
+  {
+    tag_type: "ul",
+    items: [
+      { tag_type: "li", text: "By page number, for example page=2. Your first page can be 1 or 0." },
+      { tag_type: "li", text: "By offset, for example offset=20." },
+      { tag_type: "li", text: "By cursor: your answer holds the value for the next page." },
+      { tag_type: "li", text: "By next link: your answer, or its Link header, holds the next address. It has to be on the same host." },
+    ],
+  },
+  {
+    tag_type: "p",
+    text:
+      "Sageion fills in what it finds in your call and your sample answer; check it and correct it if needed. It sends the page values itself, " +
+      "so visitors are never asked for them. If your answer holds the number of all entries, the chat shows \"20 of 134\". A list from top to " +
+      "bottom gets a \"Show more\" button, a list from left to right gets arrows, and you can choose the other one. The next page is always " +
+      "fetched as the same visitor. Without this setting, nothing changes.",
+  },
+  {
+    tag_type: "h3",
     text: "Best practices",
     selector_uid: "v2_visual_designer_best_practices",
   },

@@ -15,6 +15,12 @@ const releases = [
     tag: "Take it with you release",
     entries: [
       {
+        title: "Long lists, a page at a time",
+        pills: ["Platform"],
+        text: "Does your API return long lists in pages? Say so once, and visitors go through them in the chat, with \"Show more\" or arrows. Page numbers, offsets, cursors and next links all work.",
+        link: { href: "/documentation#v2_paged_lists", label: "How to switch it on →" },
+      },
+      {
         title: "Hotels are here",
         pills: ["Platform"],
         text: "Pick Hotel when you create an app and get predefined skills for it: availability, rates, bookings, arrivals, room status, room charges and guest requests. Connect them to your own APIs.",
