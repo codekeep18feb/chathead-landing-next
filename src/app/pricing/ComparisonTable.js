@@ -44,7 +44,7 @@ const featureDescriptions = {
   "Copy an App for Each Client": "Make a ready copy of an app, with its skills, API configs, chains, knowledge and settings, for each new client or brand. Limited by your plan's app count.",
   "Your Own AI Provider & Keys": "Answer your guests with your own OpenAI, Anthropic, Gemini, Groq, Mistral or private model, on your own keys.",
   "Backup AI Model": "If your chosen model fails or is busy, a backup model answers instead, so guests are not left waiting.",
-  "Compare Models Before Switching": "Ask several models the same questions on your own knowledge and compare answers, speed and cost.",
+  "Switch Models on Your Existing Setup": "Choose another AI model and keep your skills, API configs and chains as they are. It applies within a minute.",
   "AI Usage Report": "Calls and tokens by job and model over the last 30 days.",
   "Abuse Protection": "Per-visitor and per-app limits stop scripts from using up your AI messages.",
 };
@@ -85,7 +85,7 @@ const featureIcons = {
   "AI Bot Type": FiCpu,
   "Your Own AI Provider & Keys": FiKey,
   "Backup AI Model": FiRefreshCw,
-  "Compare Models Before Switching": FiSliders,
+  "Switch Models on Your Existing Setup": FiSliders,
   "AI Usage Report": FiPieChart,
   "Abuse Protection": FiShield,
   "Team Members": FiUserPlus,
@@ -152,7 +152,7 @@ const groupedFeatures = {
   "AI Models": [
     { label: "Your Own AI Provider & Keys", values: ["❌", "✅", "✅"] },
     { label: "Backup AI Model", values: ["❌", "✅", "✅"] },
-    { label: "Compare Models Before Switching", values: ["❌", "✅", "✅"] },
+    { label: "Switch Models on Your Existing Setup", values: ["❌", "✅", "✅"] },
     { label: "AI Usage Report", values: ["❌", "✅", "✅"] },
     { label: "Abuse Protection", values: ["✅", "✅", "✅"] },
   ],

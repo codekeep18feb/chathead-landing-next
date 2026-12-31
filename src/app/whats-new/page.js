@@ -145,9 +145,10 @@ const releases = [
         link: { href: "/pricing", label: "See plans →" },
       },
       {
-        title: "Compare models before you switch",
+        title: "Switch models on your existing setup",
         pills: ["AI Agent"],
-        text: "Ask up to four models the same questions on one app's knowledge and compare their answers, speed and cost side by side. Nothing is shown to guests and no AI messages are used.",
+        text: "Choose another AI model and keep your skills, API configs and chains as they are. The change applies within a minute, with nothing to rebuild. Try one and tell us how it went: the results we approve are shown together.",
+        link: { href: "/model-results", label: "Models in real use →" },
       },
       {
         title: "AI usage report",
