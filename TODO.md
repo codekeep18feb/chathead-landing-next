@@ -1,8 +1,10 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-117.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-118.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [ ] LAND-117 Privacy page: a new report of the same Sageion Cloud account replaces the one before (COMP-113, QRY-92;
+      docs/land-117-averaged-reports). Publish with or after the release of QRY-92, not before
 - [ ] LAND-116 (written on docs/land-116-privacy-first-emails, 2026-12-31; waits for the user's yes to publish, then set the date on the page)
       Privacy page: people at companies we write a first email to: name, role, work address, where it is from, 180 days, how to say no
       (COMP-112). Must be published before the first email of MKT-11, planned for 2027-01-11

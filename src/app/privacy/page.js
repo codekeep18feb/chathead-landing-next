@@ -107,8 +107,9 @@ export default function PrivacyPage() {
         self-hosted install, the type of hardware. It holds no guest data and does not name the
         sender. On Sageion Cloud we count these numbers only while the account owner has it
         switched on, and we keep the receipt code of a report with the account, so we could look
-        up who sent it. We review each report before publishing, and delete it when asked with its
-        receipt code.
+        up who sent it. A new report from the same Sageion Cloud account holds its last 90 days and
+        replaces the one before. We review each report before publishing, and delete it when asked
+        with its receipt code.
       </p>
 
       <h2>3. What we process for businesses (guest data)</h2>
