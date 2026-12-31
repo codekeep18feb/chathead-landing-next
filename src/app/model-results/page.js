@@ -11,11 +11,11 @@ export const metadata = {
   robots: { index: false },
 };
 
-// Our own runs of AIAgentHF_Query eval/intent (results/gpt-6-luna.json, tiered-e5-qwen2.5-1.5b.json). A question without a
+// Our own runs of AIAgentHF_Query eval/intent (results/gpt-6-luna.json, tiered-2026-12-31.json). A question without a
 // result counts as not handled, also when no skill was the right outcome.
 const OWN_TESTS = [
-  ["GPT-6 Luna", "At the provider (OpenAI)", "240 of 240", "0 of 96", "0", "1.2 s"],
-  ["Local models we ship (e5-small + Qwen2.5 1.5B)", "Raspberry Pi 5, no internet needed", "167 of 240", "3 of 96", "21", "7 s"],
+  ["GPT-6 Luna", "At the provider (OpenAI)", "22 Dec 2026", "240 of 240", "0 of 96", "0", "1.2 s"],
+  ["Built-in local model, for testing only (Qwen2.5 1.5B with e5-small)", "On-prem: Intel i5-12400, 4 cores, no internet needed", "31 Dec 2026", "188 of 240", "15 of 96", "0", "3.1 s"],
 ];
 
 export default function ModelResultsPage() {
@@ -36,8 +36,8 @@ export default function ModelResultsPage() {
 
       <Table
         title="Our own tests"
-        sub="240 test questions we wrote for a restaurant, in 12 language versions, December 2026. These are not customer reports. The translations haven't been checked by native speakers, and the software has changed since. Your results will differ."
-        heads={["Model", "Ran on", "Handled correctly", "Started a skill when it shouldn't", "Gave no result", "Usual time to pick the skill"]}
+        sub="Each row is one run on one system, with 240 questions we wrote for a restaurant, in 12 language versions. These are not customer reports, and the translations haven't been checked by native speakers. With your own skills or another model, your results can be totally different. The on-prem row is the small model that comes built in, for testing only. We keep changing the software, so these numbers will change too."
+        heads={["Model", "Ran on", "Tested", "Handled correctly", "Started a skill when it shouldn't", "Gave no result", "Usual time to pick the skill"]}
         rows={OWN_TESTS}
       />
 

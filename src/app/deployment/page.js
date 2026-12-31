@@ -230,8 +230,10 @@ export default function DeploymentPage() {
           for a first reply on a desktop Intel i5). For production, use a model server with
           a GPU or your own provider key. Forms, API calls and the admin panel don&apos;t
           use the model and stay fast. Languages: <Link href="/model-results">in our test</Link>{" "}
-          the bundled model handled 19 of 20 questions correctly in English and Spanish, about 8 of 10
-          in Hindi, Hinglish and Bengali, and fewer than half in Tamil and Telugu script. No internet on the server at all?{" "}
+          the bundled model handled 39 of 40 questions correctly in English and Spanish, 17 of 20
+          each in Hindi, Hinglish and Bengali, and about half in Tamil and Telugu script.
+          That was one run on one system, with a small model
+          meant for testing: with your own skills or another model, results can be totally different. No internet on the server at all?{" "}
           <Link href="/documentation/on-prem">Bring everything over in one package</Link>.
         </p>
       </section>
