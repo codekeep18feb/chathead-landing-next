@@ -12,7 +12,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="31 December 2026"
+      updated="1 January 2027"
       intro="This policy explains what personal data Sageion handles, why, who else sees it, how long we keep it, and how to use your rights. It is written to be read, not skimmed past."
     >
       <h2>1. Who we are, and our two roles</h2>
@@ -102,10 +102,13 @@ export default function PrivacyPage() {
       </p>
 
       <p>
-        <strong>Model results.</strong> The owner of a self-hosted install can choose to share how
-        its AI model performs: counts, speed, model name and type of hardware. It holds no guest
-        data and does not name the sender. We review it before publishing, and delete it when asked
-        with its receipt code.
+        <strong>Model results.</strong> The owner of a self-hosted install or of a Sageion Cloud account
+        can choose to share how its AI model performs: counts, speed, model name and, from a
+        self-hosted install, the type of hardware. It holds no guest data and does not name the
+        sender. On Sageion Cloud we count these numbers only while the account owner has it
+        switched on, and we keep the receipt code of a report with the account, so we could look
+        up who sent it. We review each report before publishing, and delete it when asked with its
+        receipt code.
       </p>
 
       <h2>3. What we process for businesses (guest data)</h2>
