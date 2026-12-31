@@ -1,8 +1,10 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-116 (LAND-113 is on docs/land-113-cloud-reports).
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-117 (LAND-113 is on docs/land-113-cloud-reports).
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [ ] LAND-116 Privacy page: people at companies we write a first email to: name, role, work address, where it is from, 180 days, how to say no
+      (COMP-112). Must be published before the first email of MKT-11, planned for 2027-01-11
 - [x] LAND-115 The local models' row on /model-results and the language line on /deployment show the newest run (QRY-90, 2026-12-31) instead of the
       one of 2026-12-23: the better one overall, but with 15 instead of 3 wrongly started skills, which the table says (user: "keep the best one").
       Each row has its test date, and both pages say the on-prem result is from the small built-in model, for testing only,
