@@ -1,8 +1,11 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-113.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-114.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [x] LAND-113 Sageion Cloud customers can send a report too (ADM-224): `/model-results` says where, and shows "Sageion Cloud" for theirs; the
+      sentence on /privacy covers it (docs/land-113-cloud-reports, 2026-12-31, on top of LAND-112). Publish only with or after the
+      production release of QRY-91, ABS-104, LIC-7, PLAT-17 and ADM-224: until then nobody has the card
 - [x] LAND-112 "Compare models before you switch" is gone from What's new and the pricing table (user, 2026-12-31): switching works on the existing
       setup, and that is what both say now. A comparison comes only from results customers shared: What's new links /model-results, which shows
       the reports we approved, or else asks people to try a model and tell us. The words "send a report" wait for a release with the key that
