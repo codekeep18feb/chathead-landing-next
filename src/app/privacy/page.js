@@ -12,7 +12,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="31 December 2026"
+      updated="1 January 2027"
       intro="This policy explains what personal data Sageion handles, why, who else sees it, how long we keep it, and how to use your rights. It is written to be read, not skimmed past."
     >
       <h2>1. Who we are, and our two roles</h2>
