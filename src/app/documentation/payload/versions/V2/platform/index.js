@@ -469,6 +469,31 @@ const platformPayload = [
   },
   {
     tag_type: "h3",
+    text: "Buttons on a card",
+    selector_uid: "v2_card_buttons",
+  },
+  {
+    tag_type: "p",
+    text:
+      "Every card of a list can have its own buttons, for example \"Reorder\" on each item. Add them in the designer with \"+ Add Button Group\", " +
+      "then use \"+ Add Trigger\" in the Controls panel to say what a click does:",
+  },
+  {
+    tag_type: "ul",
+    items: [
+      { tag_type: "li", text: "API: runs one of your API Configs right away." },
+      { tag_type: "li", text: "Chain: starts an API chain, with an approval in between if the chain has one." },
+      { tag_type: "li", text: "Skill: opens the skill's form, with the values the card knows already filled in." },
+    ],
+  },
+  {
+    tag_type: "p",
+    text:
+      "Sageion then lists the fields to fill. Take their values from the card: [[{{ item.material_id }}]] is the item whose button was clicked. " +
+      "For a chain, these are the fields of its first step. What a button uses has to be attached to the app too.",
+  },
+  {
+    tag_type: "h3",
     text: "Best practices",
     selector_uid: "v2_visual_designer_best_practices",
   },

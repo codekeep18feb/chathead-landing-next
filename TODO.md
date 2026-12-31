@@ -1,8 +1,10 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-109.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-110.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [x] LAND-109 Docs for buttons on a card (API, chain, skill; ADM-215, ADM-216) and variables in an OpenAPI import (ADM-217), also in What's new
+  (docs/land-109-card-buttons, 2026-12-31)
 - [x] LAND-108 Pages for the CEO, the CTO and developers, in the sales deck's words: "What do you want to know?" and "The wall / With Sageion"
       (instead of the ten problem cards) on the home page, "Has your agent met these yet?" on /why-runtime, "Keep the winner" on /pricing,
       Sageion Allies on /partners, moving with a setup file corrected on /deployment (feat/land-108-reader-paths, 2026-12-31). Not published yet

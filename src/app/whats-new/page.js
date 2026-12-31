@@ -21,6 +21,12 @@ const releases = [
         link: { href: "/documentation#v2_paged_lists", label: "How to switch it on →" },
       },
       {
+        title: "A button that starts more",
+        pills: ["Platform"],
+        text: "A button on a card can run one API call, start a whole chain, or open a skill's form. It knows which item was clicked, so nobody types an ID.",
+        link: { href: "/documentation#v2_card_buttons", label: "How to add one →" },
+      },
+      {
         title: "Hotels are here",
         pills: ["Platform"],
         text: "Pick Hotel when you create an app and get predefined skills for it: availability, rates, bookings, arrivals, room status, room charges and guest requests. Connect them to your own APIs.",

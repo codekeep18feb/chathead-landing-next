@@ -192,7 +192,8 @@ const apiConfigsPayload = [
       "2.0 document, a JSON list, or named requests with their sample responses. Options " +
       "let you set a base URL and strip cookies and browser-only headers. You can import up " +
       "to 50 at a time; each one opens in the normal editor so you can check it before " +
-      "saving, or skip it.",
+      "saving, or skip it. IDs in an OpenAPI address stay variables under their own name: " +
+      "/orders/{order_id} becomes /orders/[[{{ order_id }}]].",
   },
   {
     tag_type: "h4",
