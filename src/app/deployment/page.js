@@ -143,8 +143,8 @@ export default function DeploymentPage() {
           </table>
         </div>
         <p className={styles.sectionLead}>
-          Building your agent is the same in all of them. An app doesn&apos;t move from
-          one to the other, though, so if you know it must run on your servers, build it there.
+          Building your agent is the same in all of them, and an app can move from one to the other
+          later with a setup file. Your keys and passwords are not in it, so you enter those again.
         </p>
       </section>
 

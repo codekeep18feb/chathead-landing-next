@@ -20,6 +20,8 @@ import {
 import { TrustBadgesSection } from "./components/TrustBadges";
 import ReaderQuestions from "./components/ReaderQuestions";
 import CoBuild from "./components/CoBuild";
+import ReaderPaths from "./components/ReaderPaths";
+import WallTable from "./components/WallTable";
 
 /* ============================================================
    THE STORY (kept short on purpose; detail lives on /platform,
@@ -51,71 +53,6 @@ const NOT_FOR_YOU = [
   "Bots that answer WhatsApp, email or SMS. Your users reach agents in your app's assistant (a backend API is on the way); connectors can still send messages out while an agent runs.",
   "Letting a model improvise with your data. Every action is one you set up.",
 ];
-
-const NIGHTMARE = [
-  {
-    icon: "🎬",
-    title: "The demo works",
-    body: "One API. One prompt. One happy meeting. Everyone agrees: ship it. Nobody asks who will keep it alive.",
-    stat: "The calm before",
-  },
-  {
-    icon: "🔐",
-    title: "It has to act as the user",
-    body: "Every call must run as the person signed in, and the model must never hold their token. Now security and compliance reviews reach every piece you stitched: its logs, its data, its vendors, etc.",
-    stat: "Audits you own",
-  },
-  {
-    icon: "⏳",
-    title: "The work starts waiting",
-    body: "A manager has to approve. A back office takes its time. So you save the paused run, wait, wake it, time it out, retry, etc. Quietly, you are now running a workflow engine.",
-    stat: "State you own",
-  },
-  {
-    icon: "🧩",
-    title: "Every customer wants it different",
-    body: "One wants an approval on every order. Another wants none. A third wants its own wording. Then each wants its own plan, allowance and limit, and someone must meter every run, enforce every cap and explain every bill. Each difference becomes a code change, a branch, a flag, etc.",
-    stat: "Forks and meters you maintain",
-  },
-  {
-    icon: "🖼️",
-    title: "A message is not enough",
-    body: "Users do not want a paragraph about their stock. They want the table. So you hand-code a screen for this API, another for that one, another for every error. HTML, CSS and JavaScript, stored somewhere, filled with live data, squeezed into a chat box. Then an API adds a field, and you code it all again.",
-    stat: "A screen per API, forever",
-  },
-  {
-    icon: "👆",
-    title: "Then the screens must answer back",
-    body: "Pick a row. Fill a field. Press approve. Every screen now needs inputs, checks, loading and error states, and a way to send the answer back to the exact run that is waiting for it.",
-    stat: "Interactions you wire",
-  },
-  {
-    icon: "🔀",
-    title: "Then a button must start another flow",
-    body: "\"Reorder\" should start a purchase. \"Refund\" should start a refund. Now a control in one flow must launch another, carry the data across, and still act as the same user.",
-    stat: "Flows calling flows",
-  },
-  {
-    icon: "📈",
-    title: "The requests never stop",
-    body: "Refunds, bookings, reports, a workflow nobody has imagined yet, etc. Each one is new code. Or you settle for less: one language, plain text, \"later\".",
-    stat: "A backlog without end",
-  },
-  {
-    icon: "🧱",
-    title: "One wrong piece",
-    body: "A framework changes direction, or cannot do what you now need. Migration means rewriting the glue, moving the data and testing every flow again, until the stack costs more than the feature earns.",
-    stat: "Migrations you fund",
-  },
-  {
-    icon: "🕳️",
-    title: "The slow drain",
-    body: "Some scenarios you never support. The rest you patch. Every template that pours live data into HTML is one missed escape away from a cross-site scripting hole. The work never ends, and the product your customers actually pay for waits in the next room.",
-    stat: "Your core business, on hold",
-    finale: true,
-  },
-];
-
 
 const RESCUE = [
   "Acting as each signed-in user",
@@ -494,6 +431,8 @@ export default function Home() {
         </div>
       </section>
 
+      <ReaderPaths />
+
       <CoBuild />
 
       <ProofSlot
@@ -510,49 +449,9 @@ export default function Home() {
           2. THE PROBLEM → THE SOLUTION
           ============================================================ */}
 
+      <WallTable />
+
       <section className={styles.storySection}>
-        {/* THE PROBLEM */}
-
-        <div className={styles.storyHeader}>
-          <span className={styles.storyBadge}>🕯️ A horror story in ten chapters</span>
-
-          <h2 className={styles.storyTitle}>
-            Building Your Own Agent Stack.
-            <br />
-            <span className={styles.storyHighlight}>
-              It Starts So Well.
-            </span>
-          </h2>
-
-          <p className={styles.storySubtitle}>
-            Building an agent is the easy part. Keeping it running, safe and
-            growing is where the story turns.
-          </p>
-        </div>
-
-        <SlideRow label="The horror story" unit="chapters" wrapClass={styles.horrorRow}>
-          {NIGHTMARE.map((item, i) => (
-            <div
-              key={i}
-              className={`${styles.storyCard} ${styles.horrorCard} ${
-                item.finale ? styles.horrorFinale : ""
-              }`}
-              style={{ "--dread": i / (NIGHTMARE.length - 1) }}
-            >
-              <span className={styles.horrorChapter}>
-                {item.finale ? "The end" : `Chapter ${i + 1}`}
-              </span>
-              <div className={styles.storyIcon}>{item.icon}</div>
-
-              <h3>{item.title}</h3>
-
-              <p>{item.body}</p>
-
-              <div className={styles.storyStat}>❌ {item.stat}</div>
-            </div>
-          ))}
-        </SlideRow>
-
         {/* THE RESCUE */}
 
         <div className={styles.rescueCard}>
@@ -560,8 +459,8 @@ export default function Home() {
             🛡️
           </div>
           <div className={styles.rescueBody}>
-            <span className={styles.rescueKicker}>Then the knight arrives</span>
-            <h3>Sageion: the hard chapters, already handled, in one package.</h3>
+            <span className={styles.rescueKicker}>What you get instead</span>
+            <h3>The hard parts, already handled, in one package.</h3>
             <p>
               The table is drawn from your own API response: the first screen
               is designed for you from a sample, and a saved screen can be

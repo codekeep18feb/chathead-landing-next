@@ -1,8 +1,11 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-108.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-109.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [x] LAND-108 Pages for the CEO, the CTO and developers, in the sales deck's words: "What do you want to know?" and "The wall / With Sageion"
+      (instead of the ten problem cards) on the home page, "Has your agent met these yet?" on /why-runtime, "Keep the winner" on /pricing,
+      Sageion Allies on /partners, moving with a setup file corrected on /deployment (feat/land-108-reader-paths, 2026-12-31). Not published yet
 - [x] LAND-107 The 14-Day Co-Build: a free POC on the visitor's own APIs, on the home page and /contact_us (`components/CoBuild.js`), and
       the hero's second button leads to it (feat/land-107-free-demo, 2026-12-31). Not published yet
 - [x] LAND-105 On-prem guide: the install commands always fetch the newest installer (`--pull always`). A customer who tried 0.1.0-rc8 before

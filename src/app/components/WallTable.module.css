@@ -1,0 +1,100 @@
+.table {
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  overflow: hidden;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+}
+
+.head,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.head span {
+  padding: 14px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #475569;
+  background: #f8fafc;
+}
+
+.head span:last-child {
+  color: #ffffff;
+  background: var(--primary-color);
+}
+
+.row {
+  border-top: 1px solid #e2e8f0;
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 18px 24px;
+}
+
+.mark {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #b42318;
+}
+
+.wall h3 {
+  margin: 0 0 3px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.wall p,
+.table .ours {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.table .ours {
+  display: flex;
+  align-items: center;
+  padding: 18px 24px;
+  color: #0f172a;
+  background: color-mix(in srgb, var(--primary-color) 5%, #ffffff);
+}
+
+@media (max-width: 700px) {
+  .head {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .wall {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 18px 18px 14px;
+  }
+
+  .table .ours {
+    display: block;
+    padding: 14px 18px 18px;
+  }
+
+  .ours::before {
+    content: "With Sageion";
+    display: block;
+    margin-bottom: 3px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-color);
+  }
+}

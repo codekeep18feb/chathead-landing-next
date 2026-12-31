@@ -8,7 +8,7 @@ const PLATFORM_FEATURES = [
   {
     id: "ai-agent-config",
     title: "AI Agent Configuration",
-    description: "Map intents to your existing backend APIs. Deterministic execution with zero hallucinations.",
+    description: "Map intents to your existing backend APIs. Deterministic execution: your data is never made up.",
     icon: "🤖",
     path: "/ai-agent-configuration",
   },

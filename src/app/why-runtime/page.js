@@ -22,6 +22,16 @@ export default function WhyRuntimePage() {
     { aspect: "Billing lock-in", framework: "Bundled / contractual", sageion: "Designed for exit" },
   ];
 
+  // The same six as in the sales deck (LAND-108). Each is covered by a test or by how the runtime stores a waiting run.
+  const met = [
+    ["Race condition", "Your backend answers before our step is even saved?", "We keep the answer, and the run picks it up."],
+    ["Out-of-order events", "\"Done\" arrives before \"started\"?", "The order does not matter. We tested 720 of them."],
+    ["State recovery", "The user reloads the page in the middle?", "Same step, still there."],
+    ["Zombie tasks", "Nobody ever approves?", "The wait ends at the time you set, and the chat says so."],
+    ["Idempotency", "\"Confirm\" is sent twice?", "It runs once."],
+    ["Identity spoofing", "Someone changes the user ID in the browser?", "Refused, when you use signed user IDs."],
+  ];
+
   // Moved here from the home page: which parts the AI may touch.
   const aiRows = [
     { concern: "Understanding the request (intent)", ai: true },
@@ -69,6 +79,20 @@ export default function WhyRuntimePage() {
               ))}
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section className={styles.section} aria-labelledby="met-these">
+        <h2 id="met-these" className={styles.sectionTitle}>Has Your Agent Met These Yet?</h2>
+        <p className={styles.sectionSubtitle}>They never show up in the demo. They show up with real users.</p>
+        <div className={styles.cardGrid}>
+          {met.map(([name, question, answer]) => (
+            <div key={name} className={styles.card}>
+              <h3>{name}</h3>
+              <p>{question}</p>
+              <p className={styles.cardNote}>{answer}</p>
+            </div>
+          ))}
         </div>
       </section>
 

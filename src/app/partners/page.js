@@ -11,31 +11,31 @@ const APPLY = { href: "/contact_us", label: "Talk to us about partnering" };
 const TYPES = [
   {
     icon: "fa-link",
-    title: "Referral partner",
+    title: "Referral Ally",
     text: "You know companies that make CRMs or business software. You introduce us, we do the rest, and we pay you when they buy.",
     who: "Advisers, consultants, founders with a network",
-    level: "Open to every partner",
+    level: "Open to every Ally",
   },
   {
     icon: "fa-diagram-project",
-    title: "Solution partner",
+    title: "Solution Ally",
     text: "You connect a customer's APIs, set up their skills and support them. They pay you directly, at the price you agree.",
     who: "Agencies, system integrators, freelancers",
-    level: "For certified partners",
+    level: "For certified Allies",
   },
   {
     icon: "fa-tags",
-    title: "Reseller",
+    title: "Reseller Ally",
     text: "You buy our plans at a partner price and sell them on, with your own price and invoice.",
     who: "Software resellers, managed service providers",
-    level: "For certified partners",
+    level: "For certified Allies",
   },
   {
     icon: "fa-layer-group",
-    title: "White label",
+    title: "White-label Ally",
     text: "You offer agents inside your own product and under your own brand, with a contract made for it.",
     who: "Software platforms with many business customers",
-    level: "For certified partners, by contract",
+    level: "For certified Allies, by contract",
   },
 ];
 
@@ -57,7 +57,7 @@ export default function PartnersPage() {
   return (
     <div className={styles.page}>
       <section className={styles.hero}>
-        <span className={styles.heroBadge}>Partner programme</span>
+        <span className={styles.heroBadge}>Sageion Allies, our partner programme</span>
         <h1 className={styles.heroTitle}>
           Bring AI agents to the <span className={styles.highlight}>software companies you know</span>
         </h1>
