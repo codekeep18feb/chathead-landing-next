@@ -1,8 +1,10 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-117 (LAND-113 is on docs/land-113-cloud-reports).
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-119 (LAND-113 is on docs/land-113-cloud-reports, LAND-117 on docs/land-117-averaged-reports).
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [ ] LAND-118 Privacy page: visitors of demo.sageion.com are counted per day, without a cookie (COMP-115, DEMO-9, CRMFE-14; asked by the user,
+      2026-12-31; docs/land-118-demo-visit-counter). Must be published before the demo site starts to count
 - [ ] LAND-116 (written on docs/land-116-privacy-first-emails, 2026-12-31; waits for the user's yes to publish, then set the date on the page)
       Privacy page: people at companies we write a first email to: name, role, work address, where it is from, 180 days, how to say no
       (COMP-112). Must be published before the first email of MKT-11, planned for 2027-01-11
