@@ -6,7 +6,7 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-115 The local models' row on /model-results and the language line on /deployment show the newest run (QRY-90, 2026-12-31) instead of the
       one of 2026-12-23: the better one overall, but with 15 instead of 3 wrongly started skills, which the table says (user: "keep the best one").
       Each row has its test date, and both pages say the on-prem result is from the small built-in model, for testing only,
-      one run on one system, and can be totally different with other skills or another model (docs/land-115-newest-test, 2026-12-31)
+      one run on one system, and can be totally different with other skills or another model (docs/land-115-newest-test, 2026-12-31). Published 2026-12-31
 - [x] LAND-114 /model-results shows two of our own test runs, marked as ours and not as customer reports (user, 2026-12-31): GPT-6 Luna and the
       local models we ship, 240 questions. From AIAgentHF_Query eval/intent/results; the 21 questions without a result count as not handled.
       The language line on /deployment said "almost every time" and now gives the counts (docs/land-114-own-tests, 2026-12-31). Published 2026-12-31
