@@ -20,8 +20,8 @@ export default function ModelResultsPage() {
           Measured in <span className={styles.highlight}>real use</span>
         </h1>
         <p className={styles.lead}>
-          Which model should run your agent, and on what hardware? These numbers come from Sageion on
-          customers&apos; own servers, counted while people asked questions. The owners chose to share them.
+          Which model should run your agent, and on what hardware? Customers tell us how a model did for them,
+          counted while people asked questions. We check each report, and the approved ones are shown here together.
         </p>
       </section>
 
@@ -32,10 +32,10 @@ export default function ModelResultsPage() {
         <ul className={styles.sources}>
           <li>Reported by customers. Each result is sealed when it is measured, and we review it before we publish it.</li>
           <li>A started skill is not always the right one. Corrections by an admin and thumbs down from guests show the mistakes people noticed.</li>
-          <li>Every business has different skills and questions, so test a model with your own before you switch.</li>
+          <li>Every business has different skills and questions, so try a model with your own. You can switch back at any time, and your setup stays as it is.</li>
           <li>Tokens per second are shown when the model runs in llama.cpp. Other engines do not report them.</li>
           <li>
-            Want to share yours? See <Link href="/documentation/on-prem/">the self-hosting docs</Link>.
+            Want to share yours? <Link href="/contact_us">Tell us</Link>.
           </li>
         </ul>
       </section>

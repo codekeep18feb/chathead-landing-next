@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import styles from "../compare/compare.module.css";
 
 const URL_LIST = "https://licence-issuer2.sageion.com/prod/model_results";
@@ -58,7 +59,14 @@ export default function Results() {
 
   if (failed) return <p className={styles.lead} role="status">The results could not be loaded. Please try again later.</p>;
   if (!results) return <p className={styles.lead} role="status">Loading results…</p>;
-  if (!results.length) return <p className={styles.lead} role="status">No results are published yet.</p>;
+  if (!results.length) {
+    return (
+      <p className={styles.lead} style={{ textAlign: "center", marginBottom: 56 }} role="status">
+        Nothing is published yet. Be the first: switch to another model on the setup you have, use it for a few days, and{" "}
+        <Link href="/contact_us">tell us how it went</Link>.
+      </p>
+    );
+  }
 
   const skills = results.flatMap((r) => r.models.map((m) => [r, m])).sort((a, b) => b[1].questions - a[1].questions);
   const steps = results.flatMap((r) => (r.steps || []).map((s) => [r, s])).sort((a, b) => b[1].calls - a[1].calls);

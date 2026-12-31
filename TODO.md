@@ -1,24 +1,28 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-112.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-113.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [x] LAND-112 "Compare models before you switch" is gone from What's new and the pricing table (user, 2026-12-31): switching works on the existing
+      setup, and that is what both say now. A comparison comes only from results customers shared: What's new links /model-results, which shows
+      the reports we approved, or else asks people to try a model and tell us. The words "send a report" wait for a release with the key that
+      seals reports (RUN-79; the card is hidden without it), and Sageion Cloud has no such card at all (docs/land-112-switch-models, 2026-12-31). Not published yet
 - [x] LAND-111 The docs use the admin's new names: "All apps / This app" and "Allowed websites" (ADM-222; docs/land-111-clearer-names, 2026-12-31).
-      Not published yet: publish with or after the production release of ADM-222
+      Published 2026-12-31 with LAND-106 and LAND-108 to LAND-110
 - [x] LAND-110 Languages at a glance: "Guests can write in 12 languages, always on" next to "The assistant replies in the languages you choose" on the
       home page, the same in What's new and the roadmap. The site said guests may write in a language "you turn on"; the ticks are about replies
-      only (docs/land-110-languages, 2026-12-31; with ADM-221, PLAT-15). Not published yet: publish with or after the release of those two
+      only (docs/land-110-languages, 2026-12-31; with ADM-221, PLAT-15). Published 2026-12-31
 - [x] LAND-109 Docs for buttons on a card (API, chain, skill; ADM-215, ADM-216) and variables in an OpenAPI import (ADM-217), also in What's new
   (docs/land-109-card-buttons, 2026-12-31)
 - [x] LAND-108 Pages for the CEO, the CTO and developers, in the sales deck's words: "What do you want to know?" and "The wall / With Sageion"
       (instead of the ten problem cards) on the home page, "Has your agent met these yet?" on /why-runtime, "Keep the winner" on /pricing,
-      Sageion Allies on /partners, moving with a setup file corrected on /deployment (feat/land-108-reader-paths, 2026-12-31). Not published yet
+      Sageion Allies on /partners, moving with a setup file corrected on /deployment (feat/land-108-reader-paths, 2026-12-31). Published 2026-12-31
 - [x] LAND-107 The 14-Day Co-Build: a free POC on the visitor's own APIs, on the home page and /contact_us (`components/CoBuild.js`), and
-      the hero's second button leads to it (feat/land-107-free-demo, 2026-12-31). Not published yet
+      the hero's second button leads to it (feat/land-107-free-demo, 2026-12-31). Published 2026-12-31
 - [x] LAND-105 On-prem guide: the install commands always fetch the newest installer (`--pull always`). A customer who tried 0.1.0-rc8 before
-      still has that image, and Docker would have used it again (docs/land-105-newest-installer, 2026-12-30). Not published yet
+      still has that image, and Docker would have used it again (docs/land-105-newest-installer, 2026-12-30). Published 2026-12-31
 - [x] LAND-106 Docs for lists that come a page at a time (ABS-102, CC-75, ADM-210): the API editor's setting and "Show more" / arrows in the chat, also in What's new
-      (feat/land-108-reader-paths, 2026-12-31). Not published yet: publish only with or after the production release of these
+      (feat/land-108-reader-paths, 2026-12-31). Published 2026-12-31
 - [x] LAND-104 (published 2026-12-30) Hotels next to restaurants (needs OPS-10 on production): page /hotel-operations, solution /solutions/hotel-software, home, roadmap, docs,
       pricing, footer (docs/land-104-hotels, 2026-12-30). Publish only once Hotels is open there
 - [x] LAND-103 (published 2026-12-30) What batches 2 and 3 brought: What's new, docs (the chat's settings, chat history, copy an app, setup files, moving between
