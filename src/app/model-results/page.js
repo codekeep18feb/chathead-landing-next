@@ -15,7 +15,7 @@ export const metadata = {
 // result counts as not handled, also when no skill was the right outcome.
 const OWN_TESTS = [
   ["GPT-6 Luna", "At the provider (OpenAI)", "22 Dec 2026", "240 of 240", "0 of 96", "0", "1.2 s"],
-  ["Local models we ship (e5-small + Qwen2.5 1.5B)", "Intel i5-12400, 4 cores, no internet needed", "31 Dec 2026", "188 of 240", "15 of 96", "0", "3.1 s"],
+  ["Built-in local model, for testing only (Qwen2.5 1.5B with e5-small)", "On-prem: Intel i5-12400, 4 cores, no internet needed", "31 Dec 2026", "188 of 240", "15 of 96", "0", "3.1 s"],
 ];
 
 export default function ModelResultsPage() {
@@ -36,7 +36,7 @@ export default function ModelResultsPage() {
 
       <Table
         title="Our own tests"
-        sub="240 test questions we wrote for a restaurant, in 12 language versions. These are not customer reports. The translations haven't been checked by native speakers. We keep changing the software, so these numbers will change too, and your results will differ."
+        sub="Each row is one run on one system, with 240 questions we wrote for a restaurant, in 12 language versions. These are not customer reports, and the translations haven't been checked by native speakers. With your own skills or another model, your results can be totally different. The on-prem row is the small model that comes built in, for testing only. We keep changing the software, so these numbers will change too."
         heads={["Model", "Ran on", "Tested", "Handled correctly", "Started a skill when it shouldn't", "Gave no result", "Usual time to pick the skill"]}
         rows={OWN_TESTS}
       />
