@@ -1,8 +1,11 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-110.
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-111.
 
 ## Legal details for /privacy, /dpa and /subprocessors
+- [x] LAND-110 Languages at a glance: "Guests can write in 12 languages, always on" next to "The assistant replies in the languages you choose" on the
+      home page, the same in What's new and the roadmap. The site said guests may write in a language "you turn on"; the ticks are about replies
+      only (docs/land-110-languages, 2026-12-31; with ADM-221, PLAT-15). Not published yet: publish with or after the release of those two
 - [x] LAND-109 Docs for buttons on a card (API, chain, skill; ADM-215, ADM-216) and variables in an OpenAPI import (ADM-217), also in What's new
   (docs/land-109-card-buttons, 2026-12-31)
 - [x] LAND-108 Pages for the CEO, the CTO and developers, in the sales deck's words: "What do you want to know?" and "The wall / With Sageion"

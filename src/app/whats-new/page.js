@@ -130,7 +130,7 @@ const releases = [
       {
         title: "Multilingual guests",
         pills: ["AI Agent"],
-        text: "Guests can write in their own language, including a mix with English such as Hinglish, and the same skills, chains and APIs serve them. Choose your languages in the admin, on Sageion Cloud and On-Prem.",
+        text: "Guests can write in 12 languages, including a mix with English such as Hinglish. That is always on. In the admin you choose which languages the assistant replies in, on Sageion Cloud and On-Prem.",
         points: [
           "Tested: English, Hinglish, Hindi and Spanish. Beta: Tamil, Telugu, Bengali, Marathi and their Latin-letter mixes",
           "Reply in the guest's language, or always in your default",

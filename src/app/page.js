@@ -197,7 +197,7 @@ const ALL_IN_ONE = [
 const HOW_IT_WORKS = [
   {
     step: "Understand",
-    body: "The AI reads the request, in English or another language you turn on, and matches it to one of the actions you have set up.",
+    body: "The AI reads the request, in English or any of 11 other languages, and matches it to one of the actions you have set up.",
     clip: "prefilled-form",
     caption: "The description and time come from the message. Only the picture is missing.",
   },

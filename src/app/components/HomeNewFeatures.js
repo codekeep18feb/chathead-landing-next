@@ -190,7 +190,7 @@ export function DeployAnywhereSection() {
 
 const LANGUAGES = {
   tested: ["English", "Hinglish", "Hindi · हिन्दी", "Spanish · Español"],
-  beta: ["Tamil · தமிழ்", "Tanglish", "Telugu · తెలుగు", "Bengali · বাংলা", "Banglish", "Marathi · मराठी"],
+  beta: ["Tamil · தமிழ்", "Tanglish", "Telugu · తెలుగు", "Telugu in Latin letters", "Bengali · বাংলা", "Banglish", "Marathi · मराठी", "Marathi in Latin letters"],
 };
 
 const LANGUAGE_POINTS = [
@@ -209,7 +209,7 @@ const LANGUAGE_POINTS = [
   {
     icon: "fa-solid fa-plug",
     title: "Your APIs hear it too",
-    body: "The guest’s language is sent to your POS and booking APIs as Accept-Language or {{user_lang}}, so menus, item names and order messages come back translated by your own system.",
+    body: "The reply language is sent to your POS and booking APIs as Accept-Language or {{user_lang}}, so menus, item names and order messages come back translated by your own system.",
     proof: "No duplicate menus to maintain",
   },
 ];
@@ -224,9 +224,22 @@ export function GuestLanguagesSection() {
           <span className={page.storyHighlight}> In Their Own Language</span>
         </h2>
         <p className={page.storySubtitle}>
-          The same skills, chains and APIs serve guests in English, Hinglish,
-          Hindi, Spanish and more, with nothing rebuilt per language.
+          The same skills, chains and APIs serve them all, with nothing rebuilt
+          per language.
         </p>
+      </div>
+
+      <div className={styles.twoFacts}>
+        <div className={styles.fact}>
+          <span className={styles.factLabel}>Guests can write in</span>
+          <strong>12 languages</strong>
+          <span className={styles.proof}>✓ Always on, nothing to set up</span>
+        </div>
+        <div className={styles.fact}>
+          <span className={styles.factLabel}>The assistant replies in</span>
+          <strong>The languages you choose</strong>
+          <span>English until you tick more in the admin</span>
+        </div>
       </div>
 
       <div className={styles.flow}>
@@ -255,11 +268,10 @@ export function GuestLanguagesSection() {
       </SlideRow>
 
       <div className={styles.connectors}>
-        <div className={styles.connectorsLabel}>Languages</div>
+        <div className={styles.connectorsLabel}>The 12 languages</div>
         <p className={styles.connectorsLead}>
-          Replies are in English until you turn on more languages in the admin.
-          Tested languages are ready to use. Beta languages reply with your
-          own template translations.
+          ✓ Tested: our own messages are translated too. Beta: replies use your
+          template translations, else English.
         </p>
         <div className={styles.chips}>
           {LANGUAGES.tested.map((l) => (
