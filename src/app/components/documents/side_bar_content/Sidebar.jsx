@@ -264,6 +264,16 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
                       },
                       {
                         tag_type: "li",
+                        text: "Long lists, a page at a time",
+                        link_configuration: { show: true, type: "internal", selector_uid: "v2_paged_lists" }
+                      },
+                      {
+                        tag_type: "li",
+                        text: "Buttons on a card",
+                        link_configuration: { show: true, type: "internal", selector_uid: "v2_card_buttons" }
+                      },
+                      {
+                        tag_type: "li",
                         text: "Best practices",
                         link_configuration: { show: true, type: "internal", selector_uid: "v2_visual_designer_best_practices" }
                       }

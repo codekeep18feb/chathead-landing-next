@@ -4,6 +4,7 @@ import React, { useRef, useState } from "react";
 import styles from "./pricing.module.css";
 import ComparisonTable from "./ComparisonTable";
 import OnPremLicences from "./OnPremLicences";
+import BeforeYouDecide from "./BeforeYouDecide";
 import DevEffort from "../components/shared/DevEffort";
 
 function Pricing() {
@@ -223,6 +224,8 @@ function Pricing() {
 
       {/* ===== ON-PREM LICENCES ===== */}
       <OnPremLicences />
+
+      <BeforeYouDecide />
 
       {/* ===== SEE ALL FEATURES ===== */}
       <div className={styles.seeAllWrapper}>

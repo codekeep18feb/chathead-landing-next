@@ -15,6 +15,18 @@ const releases = [
     tag: "Take it with you release",
     entries: [
       {
+        title: "Long lists, a page at a time",
+        pills: ["Platform"],
+        text: "Does your API return long lists in pages? Say so once, and visitors go through them in the chat, with \"Show more\" or arrows. Page numbers, offsets, cursors and next links all work.",
+        link: { href: "/documentation#v2_paged_lists", label: "How to switch it on →" },
+      },
+      {
+        title: "A button that starts more",
+        pills: ["Platform"],
+        text: "A button on a card can run one API call, start a whole chain, or open a skill's form. It knows which item was clicked, so nobody types an ID.",
+        link: { href: "/documentation#v2_card_buttons", label: "How to add one →" },
+      },
+      {
         title: "Hotels are here",
         pills: ["Platform"],
         text: "Pick Hotel when you create an app and get predefined skills for it: availability, rates, bookings, arrivals, room status, room charges and guest requests. Connect them to your own APIs.",
@@ -118,7 +130,7 @@ const releases = [
       {
         title: "Multilingual guests",
         pills: ["AI Agent"],
-        text: "Guests can write in their own language, including a mix with English such as Hinglish, and the same skills, chains and APIs serve them. Choose your languages in the admin, on Sageion Cloud and On-Prem.",
+        text: "Guests can write in 12 languages, including a mix with English such as Hinglish. That is always on. In the admin you choose which languages the assistant replies in, on Sageion Cloud and On-Prem.",
         points: [
           "Tested: English, Hinglish, Hindi and Spanish. Beta: Tamil, Telugu, Bengali, Marathi and their Latin-letter mixes",
           "Reply in the guest's language, or always in your default",

@@ -25,7 +25,7 @@ export default function RoadmapNextPage() {
     {
       icon: "🌐",
       title: "Multilingual Guests",
-      description: "Guests write in English, Hinglish, Hindi, Spanish and more, and get answers in their own language from the same skills and APIs. Choose your languages in the admin; more move from beta to tested next.",
+      description: "Guests write in any of 12 languages, always on. You choose the languages the assistant replies in. More move from beta to tested next.",
       status: "shipped",
     },
     {

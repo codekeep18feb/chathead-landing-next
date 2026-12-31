@@ -30,7 +30,7 @@ const platformPayload = [
           {
             tag_type: "p",
             text:
-              "Open your app, then **App Agents & Servers → Auth Integration**, and choose the **App Level** tab. Click **+ Generate Encryption " +
+              "Open your app, then **App Agents & Servers → Auth Integration**, and choose the **This app** tab. Click **+ Generate Encryption " +
               "Keypair**, give the public key to your login endpoint, then save the endpoint as " +
               "Primary Authentication. See Auth Servers.",
             link_parts: [{ text: "Auth Servers", link: "/documentation/#v2_authentication_configure" }],
@@ -43,7 +43,7 @@ const platformPayload = [
           {
             tag_type: "p",
             text:
-              "Open **API Config**, choose the **App Level** tab, click **+ Create New API**, paste a cURL and a sample " +
+              "Open **API Config**, choose the **This app** tab, click **+ Create New API**, paste a cURL and a sample " +
               "response, and save. Click **Run API** to check it. See API Configs.",
             link_parts: [{ text: "API Configs", link: "/documentation/#v2_api_configurations" }],
           },
@@ -301,9 +301,9 @@ const platformPayload = [
   {
     tag_type: "p",
     text:
-      "An app can keep its own app-scoped API configs, chains and skills alongside " +
+      "An app can keep its own API configs, chains and skills alongside " +
       "the shared ones it attaches. For auth, an app can attach the tenant's login " +
-      "server, which gets that app's Client Secret, or define its own app-level auth config, " +
+      "server, which gets that app's Client Secret, or define its own auth config, " +
       "which takes precedence for that app.",
   },
   {
@@ -440,6 +440,60 @@ const platformPayload = [
   },
   {
     tag_type: "h3",
+    text: "Long lists, a page at a time",
+    selector_uid: "v2_paged_lists",
+  },
+  {
+    tag_type: "p",
+    text:
+      "Many APIs return a long list in pages. Open the API Config and answer \"Does this API return its list a page at a time?\". " +
+      "The chat then shows the first page, and the visitor goes on to the next one there. This works for an answer that is shown as " +
+      "Multiple Screens, also when the list is the last step of a chain.",
+  },
+  {
+    tag_type: "ul",
+    items: [
+      { tag_type: "li", text: "By page number, for example page=2. Your first page can be 1 or 0." },
+      { tag_type: "li", text: "By offset, for example offset=20." },
+      { tag_type: "li", text: "By cursor: your answer holds the value for the next page." },
+      { tag_type: "li", text: "By next link: your answer, or its Link header, holds the next address. It has to be on the same host." },
+    ],
+  },
+  {
+    tag_type: "p",
+    text:
+      "Sageion fills in what it finds in your call and your sample answer; check it and correct it if needed. It sends the page values itself, " +
+      "so visitors are never asked for them. If your answer holds the number of all entries, the chat shows \"20 of 134\". A list from top to " +
+      "bottom gets a \"Show more\" button, a list from left to right gets arrows, and you can choose the other one. The next page is always " +
+      "fetched as the same visitor. Without this setting, nothing changes.",
+  },
+  {
+    tag_type: "h3",
+    text: "Buttons on a card",
+    selector_uid: "v2_card_buttons",
+  },
+  {
+    tag_type: "p",
+    text:
+      "Every card of a list can have its own buttons, for example \"Reorder\" on each item. Add them in the designer with \"+ Add Button Group\", " +
+      "then use \"+ Add Trigger\" in the Controls panel to say what a click does:",
+  },
+  {
+    tag_type: "ul",
+    items: [
+      { tag_type: "li", text: "API: runs one of your API Configs right away." },
+      { tag_type: "li", text: "Chain: starts an API chain, with an approval in between if the chain has one." },
+      { tag_type: "li", text: "Skill: opens the skill's form, with the values the card knows already filled in." },
+    ],
+  },
+  {
+    tag_type: "p",
+    text:
+      "Sageion then lists the fields to fill. Take their values from the card: [[{{ item.material_id }}]] is the item whose button was clicked. " +
+      "For a chain, these are the fields of its first step. What a button uses has to be attached to the app too.",
+  },
+  {
+    tag_type: "h3",
     text: "Best practices",
     selector_uid: "v2_visual_designer_best_practices",
   },
@@ -471,13 +525,13 @@ const platformPayload = [
   },
   {
     tag_type: "h3",
-    text: "Whitelabel domains",
+    text: "Allowed websites",
     selector_uid: "v2_whitelabel_setup",
   },
   {
     tag_type: "p",
     text:
-      "Each app has a Whitelabel Domains list (for example app.yourbrand.com). When " +
+      "Each app has a list of **Allowed websites** (for example app.yourbrand.com). When " +
       "the list is set, the widget only runs on those domains and their subdomains; " +
       "anywhere else it shows a \"domain is not authorized\" error. That includes the " +
       "admin's Preview Panel, so add the admin panel's address too.",

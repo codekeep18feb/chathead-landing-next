@@ -703,11 +703,11 @@ watch(() => [auth.user, auth.loading], syncUser);
         children: [
           {
             tag_type: "p",
-            text: "**Cause:** Your hostname is not in this app's allowed domains.",
+            text: "**Cause:** Your hostname is not in this app's list of allowed websites.",
           },
           {
             tag_type: "p",
-            text: "**Fix:** Add the domain in your app's **Whitelabel Domains** page (or ask whoever manages the app), then reload.",
+            text: "**Fix:** Add the domain in your app's **Allowed websites** page (or ask whoever manages the app), then reload.",
           },
         ],
       },

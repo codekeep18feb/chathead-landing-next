@@ -143,8 +143,8 @@ export default function DeploymentPage() {
           </table>
         </div>
         <p className={styles.sectionLead}>
-          Building your agent is the same in all of them. An app doesn&apos;t move from
-          one to the other, though, so if you know it must run on your servers, build it there.
+          Building your agent is the same in all of them, and an app can move from one to the other
+          later with a setup file. Your keys and passwords are not in it, so you enter those again.
         </p>
       </section>
 
@@ -229,7 +229,9 @@ export default function DeploymentPage() {
           good for a trial, too slow for a busy production chat (our test took 43 seconds
           for a first reply on a desktop Intel i5). For production, use a model server with
           a GPU or your own provider key. Forms, API calls and the admin panel don&apos;t
-          use the model and stay fast. No internet on the server at all?{" "}
+          use the model and stay fast. Languages: in our test the bundled model picked the
+          right action for English, Hindi, Hinglish, Spanish and Bengali almost every time, but
+          missed many requests in Tamil and Telugu. No internet on the server at all?{" "}
           <Link href="/documentation/on-prem">Bring everything over in one package</Link>.
         </p>
       </section>

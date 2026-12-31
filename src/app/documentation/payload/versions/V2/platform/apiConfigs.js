@@ -192,7 +192,8 @@ const apiConfigsPayload = [
       "2.0 document, a JSON list, or named requests with their sample responses. Options " +
       "let you set a base URL and strip cookies and browser-only headers. You can import up " +
       "to 50 at a time; each one opens in the normal editor so you can check it before " +
-      "saving, or skip it.",
+      "saving, or skip it. IDs in an OpenAPI address stay variables under their own name: " +
+      "/orders/{order_id} becomes /orders/[[{{ order_id }}]].",
   },
   {
     tag_type: "h4",
@@ -214,8 +215,8 @@ const apiConfigsPayload = [
   {
     tag_type: "p",
     text:
-      "Configs have the same two scopes as everything else: \"Tenant Level\" configs are " +
-      "shared and created from Global Level Settings; \"App Level\" configs belong to one " +
+      "Configs have the same two scopes as everything else: \"All apps\" (tenant level) configs are " +
+      "shared and created under Global Level Settings; \"This app\" (app level) configs belong to one " +
       "app. Inside an app you can \"Attach to this app\" or \"Detach from this app\" a " +
       "shared config, but only the tenant admin can edit it.",
   },
