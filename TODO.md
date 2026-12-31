@@ -6,7 +6,7 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 - [x] LAND-112 "Compare models before you switch" is gone from What's new and the pricing table (user, 2026-12-31): switching works on the existing
       setup, and that is what both say now. A comparison comes only from results customers shared: What's new links /model-results, which shows
       the reports we approved, or else asks people to try a model and tell us. The words "send a report" wait for a release with the key that
-      seals reports (RUN-79; the card is hidden without it), and Sageion Cloud has no such card at all (docs/land-112-switch-models, 2026-12-31). Not published yet
+      seals reports (RUN-79; the card is hidden without it), and Sageion Cloud has no such card at all (docs/land-112-switch-models, 2026-12-31). Published 2026-12-31
 - [x] LAND-111 The docs use the admin's new names: "All apps / This app" and "Allowed websites" (ADM-222; docs/land-111-clearer-names, 2026-12-31).
       Published 2026-12-31 with LAND-106 and LAND-108 to LAND-110
 - [x] LAND-110 Languages at a glance: "Guests can write in 12 languages, always on" next to "The assistant replies in the languages you choose" on the
