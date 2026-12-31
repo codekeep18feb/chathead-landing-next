@@ -271,7 +271,9 @@ export function GuestLanguagesSection() {
         <div className={styles.connectorsLabel}>The 12 languages</div>
         <p className={styles.connectorsLead}>
           ✓ Tested: our own messages are translated too. Beta: replies use your
-          template translations, else English.
+          template translations, else English. On your own server, how well a
+          language is understood{" "}
+          <Link href="/deployment">depends on the AI model you run</Link>.
         </p>
         <div className={styles.chips}>
           {LANGUAGES.tested.map((l) => (
