@@ -266,6 +266,7 @@ docker compose up -d --remove-orphans`),
     tag_type: "table",
     headers: ["What you see", "What to do"],
     rows: [
+      ["The installer says images could not be downloaded", "Usually it was started without a licence. Sign in to the admin panel, open **Try on-prem** and copy your licence. Then run `SAGEION_LICENCE=SGL1... ./install.sh -y` in the same folder, with your licence in it. You don't need a Docker account."],
       ["The installer doesn't accept the licence", "Copy all of it, from `SGL1` to the end. If it has ended, ask us for a new one."],
       ["A service isn't healthy", "Run `docker compose ps` to find it, then `docker compose logs <service>` to read why."],
       ["Links in emails have the wrong port", "Links carry `HTTPS_PORT` from `.env` when it isn't 443. Behind your own proxy, set `SAGEION_LINK_PORT` to the port people really open, for example `443`, then run `docker compose up -d`."],
