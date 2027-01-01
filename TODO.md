@@ -4,7 +4,7 @@ Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: L
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [ ] LAND-117 Privacy page: a new report of the same Sageion Cloud account replaces the one before, which is then deleted (COMP-113, QRY-92;
-      docs/land-117-averaged-reports). Publish with or after the release of QRY-92, not before, and set the date on the page
+      docs/land-117-averaged-reports). Text approved by the user 2027-01-01. Publish with or after the release of QRY-92, not before, and set the date on the page
 - [x] LAND-120 (docs/land-120-licence-steps, published 2027-01-01, merge e8b430f2) Sign-up steps as a big "Do this first" block
       at the top of the on-prem guide and in the cloud guide's Prerequisite, for people who skim (user, 2027-01-01). "Usually within 24 hours" is
       gone from the site: company emails are approved at once since 2027-01-01 (AUTH-70 setting); put it back if review is switched on again
