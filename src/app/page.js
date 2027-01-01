@@ -281,7 +281,7 @@ const NEEDS = [
   "APIs that already do the work. Sageion calls them; it doesn't replace them.",
   "A developer for the first setup: one script tag, one login endpoint, and signed user IDs.",
   "Your API to make the decisions. A workflow picks its next step from the status your API returns, for example 200 or 409.",
-  "An account from us, usually within 24 hours. New apps are set up for restaurants and hotels today.",
+  "An account: sign up with your company email. New apps are set up for restaurants and hotels today.",
 ];
 
 const LIMITS = [
@@ -752,9 +752,8 @@ export default function Home() {
           </h2>
 
           <p className={styles.storySubtitle}>
-            Keep your backend. Connect your APIs. Ask for an account and we
-            usually open it within 24 hours; your first agent can be live the
-            same day. New apps are set up for restaurants and hotels today.
+            Keep your backend. Connect your APIs. Sign up with your
+            company email; your first agent can be live the same day. New apps are set up for restaurants and hotels today.
           </p>
         </div>
 

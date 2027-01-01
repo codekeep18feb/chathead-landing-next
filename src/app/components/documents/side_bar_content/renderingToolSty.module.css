@@ -157,6 +157,114 @@
   }
 }
 
+/* Do this first (LAND-120) */
+.firstSteps {
+  max-width: 860px;
+  margin: 18px 0 28px;
+  padding: 22px 24px;
+  border: 3px solid #b45309;
+  border-left-width: 12px;
+  border-radius: 14px;
+  background: #fef3c7;
+  color: #111827;
+  scroll-margin-top: 110px;
+}
+
+.firstSteps .firstTitle {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #111827;
+}
+
+.firstSteps .firstText,
+.firstSteps .firstSkip {
+  margin: 6px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #111827;
+}
+
+.firstSteps ol {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.firstSteps li {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.firstSteps li strong,
+.firstSteps li span {
+  display: block;
+  line-height: 1.45;
+}
+
+.firstSteps li strong {
+  font-size: 1.15rem;
+}
+
+.firstSteps li div > span {
+  font-size: 1rem;
+  color: #374151;
+}
+
+.firstSteps li .firstNumber {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #b45309;
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.firstSteps .firstButton {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: #4338ca;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.firstSteps .firstButton:hover,
+.firstSteps .firstButton:focus-visible {
+  background: #312e81;
+}
+
+.firstSteps .firstSkip a {
+  color: #3730a3;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .firstSteps {
+    padding: 18px 12px;
+    border-left-width: 8px;
+  }
+
+  .firstSteps li {
+    gap: 12px;
+    padding: 14px 12px;
+  }
+}
+
 .startCards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));

@@ -80,7 +80,7 @@ const comparison = [
   ["Address", "sageion.com", "Your own domain or IP", "Your own domain or IP"],
   ["AI model", "Hosted", "Local model, your own model server, or a provider with your key", "Chosen for each AI job, including Sageion hosted AI"],
   ["Email delivery", "Sageion", "Your SMTP account", "Your SMTP account"],
-  ["Sign-up", "We open your account, usually within 24 hours", "Licence owner + invite / signup policy", "Licence owner + invite / signup policy"],
+  ["Sign-up", "Company email, then the link we send you", "Licence owner + invite / signup policy", "Licence owner + invite / signup policy"],
   ["Upgrades", "Automatic", "Run the installer again", "Run the installer again"],
   ["AI speed", "Fast", "Slow on a small server without a graphics card", "Fast for the jobs you send out"],
   ["Who writes the skills", "AI drafts, you approve", "You, by hand, when only the local model is used", "AI drafts, you approve"],
@@ -155,8 +155,8 @@ export default function DeploymentPage() {
         </p>
         <ol className={styles.steps}>
           <li>
-            <strong>Ask for an account</strong>
-            No card needed. We usually answer within 24 hours.
+            <strong>Sign up with your company email</strong>
+            No card needed. Open the link we email you to finish.
           </li>
           <li>
             <strong>Create your app</strong>

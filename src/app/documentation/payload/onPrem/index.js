@@ -3,6 +3,7 @@
 // Facts are from the install's README and install.sh (lambda_runtime/onprem/bundle); commands were run
 // on a real install.
 import { hostingSwitch } from "../hostingSwitch.js";
+import { signUpSteps } from "../signUpSteps.js";
 
 // The public package that holds the setup files, on Docker Hub (RUN-42).
 const INSTALLER = "sageion/sageion-installer";
@@ -18,13 +19,14 @@ export const onPrem = [
   { tag_type: "h1", text: "Sageion on your own server" },
   p("Install the whole platform on one Linux server with Docker, or try it on a Windows computer first. You get your own admin panel at your own address, and your accounts, apps and chats are kept on that server."),
   hostingSwitch("onprem"),
+  signUpSteps("onprem"),
 
   h2("What's different from Sageion Cloud", "The setup differs. Building your agent doesn't.", "op_differences"),
   {
     tag_type: "table",
     headers: ["", "Sageion Cloud", "Your own server"],
     rows: [
-      ["**To begin**", "Sign up", "Get a licence, then install"],
+      ["**To begin**", "Sign up", "Sign up, copy your free licence key, then install"],
       ["**Admin panel**", "admin.sageion.com", "Your own address"],
       ["**Accounts**", "Your Sageion account", "New accounts that exist only on your server"],
       ["**Apps and skills**", "Built in the cloud", "Built on your server, or brought over from the cloud with a setup file"],
@@ -42,7 +44,7 @@ export const onPrem = [
     "A Linux server (amd64 or arm64), with **Docker 24+**, **Compose 2.24+**, `openssl` and `curl`. A Windows computer is fine for building and testing: its own steps are just below.",
     "At least **4 CPU cores, 8 GB of memory and 30 GB of disk**. The local AI model needs another 2.5 GB of disk and is happier with more memory.",
     "The address people will open: a domain that points at the server, or the server's IP.",
-    "A **licence key**. The owner of a Sageion Cloud account opens **Try on-prem** in the admin and gets one that is free for 30 days. No account yet? Ask for one first: we usually answer within 24 hours. The same key downloads the software.",
+    "A **licence key**, free for 30 days. The steps are at the top of this page. Without it the software can't be downloaded.",
     "An **SMTP account** for email. The first owner confirms their address through an emailed link."
   ),
 
@@ -124,7 +126,7 @@ docker run --rm --pull always -v "$PWD:/out" ${INSTALLER}`),
           ul(
             "**Your address:** the domain or IP people will open.",
             "**The AI model:** choose **local** to run the AI on this server, so your users' questions stay on it. With **openai** or **mistral** those questions go to that provider, using your key.",
-            "**Your licence key:** it starts with `SGL1`. This question comes last: with **local**, the 2.5 GB model downloads first."
+            "**Your licence key:** it starts with `SGL1`. No key yet? Get it with the steps at the top of this page. This question comes last: with **local**, the 2.5 GB model downloads first."
           ),
           p("With **local**, nothing leaves your network by default. The installer also creates the passwords, keys and certificate. After the licence it downloads the software, about 10 GB the first time. Your settings are saved in `.env`."),
         ],
