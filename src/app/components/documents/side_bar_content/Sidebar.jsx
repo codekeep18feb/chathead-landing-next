@@ -370,6 +370,11 @@ export default function Sidebar({ selectedFilter, onLinkClick }) {
                 sub_items: [
                   {
                     tag_type: "li",
+                    text: "First: get your licence key",
+                    link_configuration: { show: true, type: "internal", selector_uid: "op_licence" }
+                  },
+                  {
+                    tag_type: "li",
                     text: "What's different from Cloud",
                     link_configuration: { show: true, type: "internal", selector_uid: "op_differences" }
                   },

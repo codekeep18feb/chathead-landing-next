@@ -1,3 +1,5 @@
+import { signUpSteps } from "../../signUpSteps.js";
+
 export const prerequisites = [
   {
     tag_type: "div",
@@ -20,19 +22,11 @@ export const prerequisites = [
           },
         ],
       },
+      signUpSteps("cloud"),
+      { tag_type: "p", text: "Signed in? Now create your app:" },
       {
         tag_type: "ol",
         items: [
-          {
-            tag_type: "li",
-            text: "Ask for an account on the sign-up page: your name, work email, phone and company, then three short questions about your product. No card is needed.",
-            link_parts: [{ text: "sign-up page", link: "https://admin.sageion.com/signup" }],
-          },
-          {
-            tag_type: "li",
-            text: "Wait for our email. We look at each request, usually within 24 hours. The email has a link to finish: choose a workspace ID and a password, and your account opens. Already have an account? Just log in.",
-            link_parts: [{ text: "log in", link: "https://admin.sageion.com/login" }],
-          },
           {
             tag_type: "li",
             text: "Click **Create App**, enter an App Name without spaces and pick a Region. Pick the industry: Hospitality / Restaurant or Hospitality / Hotel. It decides which predefined skills you are offered. Keep **Create as draft** ticked and save.",

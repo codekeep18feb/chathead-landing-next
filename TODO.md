@@ -1,10 +1,15 @@
 # TODO
 
-Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-119 (LAND-117 is on docs/land-117-averaged-reports).
+Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-121 (LAND-117 is on docs/land-117-averaged-reports).
 
 ## Legal details for /privacy, /dpa and /subprocessors
-- [ ] LAND-118 Privacy page: visitors of demo.sageion.com are counted per day, without a cookie (COMP-115, DEMO-9, CRMFE-14; asked by the user,
-      2026-12-31; docs/land-118-demo-visit-counter). Must be published before the demo site starts to count
+- [ ] LAND-120 (written on docs/land-120-licence-steps, 2027-01-01; waits for the user's yes to publish) Sign-up steps as a big "Do this first" block
+      at the top of the on-prem guide and in the cloud guide's Prerequisite, for people who skim (user, 2027-01-01). "Usually within 24 hours" is
+      gone from the site: company emails are approved at once since 2027-01-01 (AUTH-70 setting); put it back if review is switched on again
+- [ ] LAND-119 (written on docs/land-119-install-without-licence, 2027-01-01; waits for the user's yes to publish) On-prem guide: what to do when
+      the installer says images could not be downloaded: it was started without a licence (RUN-104)
+- [x] LAND-118 Privacy page: visitors of demo.sageion.com are counted per day, without a cookie (COMP-115, DEMO-9, CRMFE-14; asked by the user,
+      2026-12-31; docs/land-118-demo-visit-counter). Published 2027-01-01 (merge cbdf77fc), before the demo site counts
 - [ ] LAND-116 (written on docs/land-116-privacy-first-emails, 2026-12-31; waits for the user's yes to publish, then set the date on the page)
       Privacy page: people at companies we write a first email to: name, role, work address, where it is from, 180 days, how to say no
       (COMP-112). Must be published before the first email of MKT-11, planned for 2027-01-11

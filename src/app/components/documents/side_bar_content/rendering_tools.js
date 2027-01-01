@@ -120,6 +120,33 @@ const HostingSwitch = ({ items, current }) => (
   </nav>
 );
 
+// What nobody may skip, big and in the warning colour: the steps without which the rest of the page can't work (LAND-120).
+const FirstSteps = ({ id, title, text, items, skip, skipLink }) => (
+  <section className={styles.firstSteps} id={id} aria-label={title}>
+    <p className={styles.firstTitle}>{title}</p>
+    <p className={styles.firstText}>{text}</p>
+    <ol>
+      {items.map((step, i) => (
+        <li key={step.title}>
+          <span className={styles.firstNumber} aria-hidden="true">{i + 1}</span>
+          <div>
+            <strong>{step.title}</strong>
+            <span>{step.text}</span>
+            {step.button && (
+              <a className={styles.firstButton} href={step.button.href} target="_blank" rel="noreferrer">
+                {step.button.text} →
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p className={styles.firstSkip}>
+      {skip} {skipLink && <a href={skipLink.href}>{skipLink.text}</a>}
+    </p>
+  </section>
+);
+
 // The page's opening: where to start, by reader.
 const StartCards = ({ items }) => (
   <div className={styles.startCards}>
@@ -567,6 +594,19 @@ const ContentRenderer = ({ content, groupSections = false, bare = false }) => {
 
           case "hosting_switch":
             return <HostingSwitch key={index} items={item.items} current={item.current} />;
+
+          case "first_steps":
+            return (
+              <FirstSteps
+                key={index}
+                id={item.selector_uid}
+                title={item.title}
+                text={item.text}
+                items={item.items}
+                skip={item.skip}
+                skipLink={item.skipLink}
+              />
+            );
 
           case "start_cards":
             return <StartCards key={index} items={item.items} />;
