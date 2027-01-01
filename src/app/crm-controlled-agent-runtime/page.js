@@ -215,8 +215,8 @@ export default function CrmControlledAgentRuntimePage() {
       <section className={styles.ctaSection}>
         <h2 className={styles.ctaTitle}>See one running in your product</h2>
         <p className={styles.ctaSubtitle}>
-          Start free: we usually open new accounts within 24 hours, and your
-          first agent can be live the same day. Or book a call and we will walk
+          Start free with your company email; your first agent can be live the
+          same day. Or book a call and we will walk
           through your own workflow.
         </p>
         <div className={styles.ctaButtons}>

@@ -12,7 +12,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="31 December 2026"
+      updated="1 January 2027"
       intro="This policy explains what personal data Sageion handles, why, who else sees it, how long we keep it, and how to use your rights. It is written to be read, not skimmed past."
     >
       <h2>1. Who we are, and our two roles</h2>
@@ -22,7 +22,7 @@ export default function PrivacyPage() {
       </p>
       <ul>
         <li>
-          <strong>As controller</strong> for people who visit sageion.com, contact us, get a first
+          <strong>As controller</strong> for people who visit sageion.com or demo.sageion.com, contact us, get a first
           email from us, or hold an admin account on the Sageion platform. This policy covers that data in full.
         </li>
         <li>
@@ -48,6 +48,16 @@ export default function PrivacyPage() {
               storage and never sent to us.</td>
             <td>Running the website (legitimate interest)</td>
             <td>We keep none of it ourselves</td>
+          </tr>
+          <tr>
+            <td>Visitors of our demo site, demo.sageion.com</td>
+            <td>Which demo pages you open, how long, and whether you used the chat (not what you
+              wrote). To count you once a day, your IP address and browser name are turned into a
+              code, with a key that is new every day and is then deleted. We store neither the address nor
+              the name, and set no cookie.</td>
+            <td>Seeing how many people the demos reach (legitimate interest). To object, turn on
+              &quot;Do Not Track&quot; or Global Privacy Control in your browser: then we don&apos;t count you</td>
+            <td>The code: up to 4 days. After that only daily totals, 400 days</td>
           </tr>
           <tr>
             <td>People who contact us</td>
@@ -88,8 +98,8 @@ export default function PrivacyPage() {
         </tbody>
       </table>
       <p>
-        We do not use analytics, advertising or tracking cookies, and we do not sell or share
-        personal data for cross-context behavioural advertising.
+        We do not use analytics, advertising or tracking cookies: the count on our demo site above
+        works without any. We do not sell or share personal data for cross-context behavioural advertising.
       </p>
 
       <p>
@@ -107,9 +117,9 @@ export default function PrivacyPage() {
         self-hosted install, the type of hardware. It holds no guest data and does not name the
         sender. On Sageion Cloud we count these numbers only while the account owner has it
         switched on, and we keep the receipt code of a report with the account, so we could look
-        up who sent it. A new report from the same Sageion Cloud account holds its last 90 days and
-        replaces the one before. We review each report before publishing, and delete it when asked
-        with its receipt code.
+        up who sent it. A new report from the same Sageion Cloud account covers up to the last 90 days
+        and replaces the one before: once the new one is published, we delete the old one. We review
+        each report before publishing, and delete it when asked with its receipt code.
       </p>
 
       <h2>3. What we process for businesses (guest data)</h2>
