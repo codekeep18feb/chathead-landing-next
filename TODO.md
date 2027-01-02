@@ -2,10 +2,10 @@
 
 Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-132 (121 to 129 are on other branches).
 
-- [ ] LAND-131 On-prem guide, Windows steps, after a first try in WSL failed (RUN-109; user, 2027-01-02; docs/land-131-windows-docker, cut
+- [x] LAND-131 On-prem guide, Windows steps, after a first try in WSL failed (RUN-109; user, 2027-01-02; docs/land-131-windows-docker, cut
       from the live version): Docker must be the one inside Ubuntu, with a check; install under `~/sageion`, not on a `/mnt/` drive; what two
-      error messages mean; copy `tls/ca.pem`, never `tls/ca.key`. Right for the published installer and for the next one. Written and
-      looked at, not published. Still not tried on Windows by us (RUN-73), and the page says so
+      error messages mean; copy `tls/ca.pem`, never `tls/ca.key`. what to do when Docker refuses the Ubuntu user. Published 2027-01-02,
+      with installer 0.1.0-rc10.2. Still no full install on Windows (RUN-73), and the page says we haven't run the steps ourselves
 - [x] LAND-130 On-prem guide: the installer's email question is named in step 2, with what to answer (user, 2027-01-02;
       docs/land-130-email-question, cut from the live version). Right for the published installer, where Enter means `later`, and for
       the next one, where Enter means `test` (RUN-108). Published 2027-01-02
