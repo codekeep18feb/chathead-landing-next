@@ -189,7 +189,8 @@ export default function DeploymentPage() {
         </p>
         <p className={styles.sectionLead}>
           <strong>On Windows?</strong> You can build and test on your own computer: install
-          Ubuntu (one command) and Docker Desktop, then follow the same steps.{" "}
+          Ubuntu (one command) and Docker Desktop, turn on Docker for Ubuntu, then follow the same
+          steps in the Ubuntu window.{" "}
           <Link href="/documentation/on-prem/#op_windows">See the Windows steps</Link>. For
           real users, use a Linux server.
         </p>

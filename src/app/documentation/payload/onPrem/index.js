@@ -63,9 +63,12 @@ export const onPrem = [
       {
         title: "Install Docker Desktop",
         content: [
-          p("In its settings, turn on **General → Use WSL 2 based engine**, and turn on Ubuntu under **Resources → WSL Integration**. Then check it in the Ubuntu window; both lines should print a version:"),
-          code(`docker --version
-docker compose version`),
+          p("In its settings, turn on **General → Use WSL 2 based engine**, turn on Ubuntu under **Resources → WSL Integration**, and click **Apply**."),
+          note("warning", "Docker must be the one inside Ubuntu",
+            p("Open a new Ubuntu window and run this. It must print `linux`:"),
+            code(`docker version --format '{{.Client.Os}}'`),
+            p("It prints `windows`? Then the install will fail. Turn on Ubuntu under **Resources → WSL Integration**, click **Apply**, open a new Ubuntu window and check again. Ubuntu isn't in that list? First run `wsl --set-version Ubuntu 2` in PowerShell.")
+          ),
           p("Docker Desktop needs a paid plan in companies with more than 250 employees or $10 million in yearly revenue."),
         ],
       },
@@ -81,7 +84,8 @@ memory=12GB`),
         title: "Go on with section 2, in the Ubuntu window",
         content: [
           ul(
-            "Type every command in **Ubuntu**, not in PowerShell. Start with `cd ~`: under `/mnt/c` it is slow, and your keys are less protected.",
+            "Type every command in **Ubuntu**, not in PowerShell.",
+            "Run `cd ~` first, so Sageion goes into your home folder (`~/sageion`). Don't install under `/mnt/c`, `/mnt/d` or any other `/mnt/` drive: it is slow there, and your passwords and keys are not protected.",
             "When it asks for your address, give the computer's own IP: run `ipconfig` in PowerShell and take the IPv4 address of your Wi-Fi or network cable.",
             "Ports 80 and 443 must be free, so stop IIS or another web server first."
           ),
@@ -93,8 +97,20 @@ memory=12GB`),
           p("Then your browser opens Sageion without a warning. Run the first line in Ubuntu, in the install's folder, and the second in PowerShell. Restart the browser."),
           code(`cp tls/ca.pem /mnt/c/Users/Public/sageion-ca.crt`),
           code(`certutil -user -addstore Root C:\\Users\\Public\\sageion-ca.crt`),
+          note("danger", "Copy tls/ca.pem, never tls/ca.key",
+            p("`ca.key` is the secret key of your certificates. Keep it in the install's folder. Copied it by mistake? Delete that copy.")
+          ),
         ],
       },
+    ],
+  },
+  h3("If you see this on Windows", "op_windows_errors"),
+  {
+    tag_type: "table",
+    headers: ["What you see", "What it means, and what to do"],
+    rows: [
+      ["`COMPOSE_FILE environment variable is invalid`, `GetFileAttributesEx` or `could not be found in this WSL 2 distro`", "Ubuntu doesn't have its own Docker yet. Turn on Ubuntu in Docker Desktop under **Resources → WSL Integration**, open a new Ubuntu window and run `./install.sh` again."],
+      ["`pull access denied for sageion/sageion-onprem`", "The licence was not asked for, or not entered. You don't need a Docker account. Check that Docker prints `linux` (see above), run `./install.sh` again and paste your licence key when it asks."],
     ],
   },
   note("info", "Good to know on Windows",
