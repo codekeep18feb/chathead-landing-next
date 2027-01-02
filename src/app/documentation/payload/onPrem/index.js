@@ -45,7 +45,7 @@ export const onPrem = [
     "At least **4 CPU cores, 8 GB of memory and 30 GB of disk**. The local AI model needs another 2.5 GB of disk and is happier with more memory.",
     "The address people will open: a domain that points at the server, or the server's IP.",
     "A **licence key**, free for 30 days. The steps are at the top of this page. Without it the software can't be downloaded.",
-    "An **SMTP account** for email. The first owner confirms their address through an emailed link."
+    "An **SMTP account** for email. Only trying it out? You don't need one: answer `test` when the installer asks about email."
   ),
 
   h3("On a Windows computer? Do this first", "op_windows"),
@@ -122,11 +122,12 @@ docker run --rm --pull always -v "$PWD:/out" ${INSTALLER}`),
         title: "Run the installer",
         content: [
           code(`./install.sh`),
-          p("It asks for three things:"),
+          p("It asks for four things:"),
           ul(
             "**Your address:** the domain or IP people will open.",
             "**The AI model:** choose **local** to run the AI on this server, so your users' questions stay on it. With **openai** or **mistral** those questions go to that provider, using your key.",
-            "**Your licence key:** it starts with `SGL1`. No key yet? Get it with the steps at the top of this page. This question comes last: with **local**, the 2.5 GB model downloads first."
+            "**Your licence key:** it starts with `SGL1`. No key yet? Get it with the steps at the top of this page. With **local**, the 2.5 GB model downloads before this question.",
+            "**Email, at the very end:** type `test` if you're trying Sageion out, or `yes` to use your own SMTP account. Don't skip it: you need an emailed link to sign up."
           ),
           p("With **local**, nothing leaves your network by default. The installer also creates the passwords, keys and certificate. After the licence it downloads the software, about 10 GB the first time. Your settings are saved in `.env`."),
         ],
@@ -134,10 +135,10 @@ docker run --rm --pull always -v "$PWD:/out" ${INSTALLER}`),
       {
         title: "Set up email",
         content: [
-          p("Your install sends its emails (sign-up links, password resets, invites) through your own SMTP account. The installer offers to set it up at the end; you can also run this at any time:"),
+          p("Your install sends its emails (sign-up links, password resets, invites) through your own SMTP account. Answered `yes` or `test` at the end of the installer? Then this step is done. To set up your SMTP account later, or change it:"),
           code(`./install.sh email`),
           p("It asks for the server, port, user name, password and sender, sends a test email, and saves them only if that worked. Use the port with STARTTLS, normally **587**; port 465 doesn't work. Gmail needs an app password."),
-          p("Only trying it out? Keep every email on the server instead, and read it at `http://localhost:8025` on that machine. `./install.sh email` replaces it later."),
+          p("Only trying it out? This does the same as answering `test`: every email stays on the server and reaches nobody. Read it at `http://localhost:8025` on that machine, also the link to sign up. Before real use, run `./install.sh email`."),
           code(`./install.sh test-mail on`),
           p("Changed the email settings on a running install? Run `docker compose up -d` again."),
         ],
