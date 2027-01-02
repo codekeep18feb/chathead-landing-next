@@ -2,9 +2,9 @@
 
 Task IDs `LAND-n` follow the TODO rules in the workspace CLAUDE.md. Next free: LAND-131 (121 to 129 are on other branches).
 
-- [ ] LAND-130 On-prem guide: the installer's email question is named in step 2, with what to answer (user, 2027-01-02;
+- [x] LAND-130 On-prem guide: the installer's email question is named in step 2, with what to answer (user, 2027-01-02;
       docs/land-130-email-question, cut from the live version). Right for the published installer, where Enter means `later`, and for
-      the next one, where Enter means `test` (RUN-108). Publish: waits for the user's yes to deploy
+      the next one, where Enter means `test` (RUN-108). Published 2027-01-02
 
 ## Legal details for /privacy, /dpa and /subprocessors
 - [ ] LAND-117 Privacy page: a new report of the same Sageion Cloud account replaces the one before, which is then deleted (COMP-113, QRY-92;
