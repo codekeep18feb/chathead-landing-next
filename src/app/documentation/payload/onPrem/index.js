@@ -110,6 +110,7 @@ memory=12GB`),
     headers: ["What you see", "What it means, and what to do"],
     rows: [
       ["`COMPOSE_FILE environment variable is invalid`, `GetFileAttributesEx` or `could not be found in this WSL 2 distro`", "Ubuntu doesn't have its own Docker yet. Turn on Ubuntu in Docker Desktop under **Resources → WSL Integration**, open a new Ubuntu window and run `./install.sh` again."],
+      ["`permission denied while trying to connect to the docker API`", "Your Ubuntu user may not use Docker yet. Run `sudo usermod -aG docker $USER` and open a new Ubuntu window. Still refused? Run `wsl --shutdown` in PowerShell, then open Docker Desktop and Ubuntu again."],
       ["`pull access denied for sageion/sageion-onprem`", "The licence was not asked for, or not entered. You don't need a Docker account. Check that Docker prints `linux` (see above), run `./install.sh` again and paste your licence key when it asks."],
     ],
   },
